@@ -38,6 +38,7 @@ while IFS=$'\t' read -r name key sha dest; do
         || { cat "$tmp/log" >&2; echo "$name: signature check failed" >&2; exit 1; }
 
     # Same xz check type as INSTALL/ventoy_pack.sh.
+    mkdir -p "$(dirname "$repo/$dest")"
     xz --check=crc32 -c "$file" > "$repo/$dest"
     echo "$name: from Microsoft, signature valid, written to $dest"
 done < "$here/files.tsv"
