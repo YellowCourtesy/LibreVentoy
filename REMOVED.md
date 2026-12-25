@@ -2,7 +2,7 @@
 
 This fork ships only binaries that it can build from source or that Microsoft signed. 231 files from upstream commit `a54d7d29` (1.1.19) did not meet that and were removed.
 
-**This branch cannot produce a working Ventoy yet.** 12 of the 17 boot files and 35 of the 86 Linux tools can be built from source again, along with GRUB. The scripts are in [build/](build/README.md). Files marked "until rebuilt" come back as build output. They will not be committed again.
+**This branch builds an installer for Linux on x86 that makes a USB stick which boots Linux ISOs, with Secure Boot off.** Windows ISOs, ARM64 and the Windows installer do not work yet. 13 of the 17 boot files and 41 of the 86 Linux tools can be built from source again, along with GRUB. The scripts are in [build/](build/README.md). Files marked "until rebuilt" come back as build output. They will not be committed again.
 
 Microsoft's boot manager is no longer stored here either. The build downloads it from Microsoft, as described in [MICROSOFT.md](MICROSOFT.md).
 
@@ -12,19 +12,19 @@ Microsoft's boot manager is no longer stored here either. The build downloads it
 |---|---|---|---|
 | LiveCD | 49 | for good | No Ventoy LiveCD ISO. The USB stick does not use it. |
 | Kerio Control module | 1 | for good | Kerio Control ISOs are not expected to boot. |
-| 32-bit Secure Boot files | 3 | for good | No Secure Boot on 32-bit UEFI machines. Nothing boots on 32-bit UEFI until Ventoy's own GRUB is installed as BOOTIA32.EFI. |
+| 32-bit Secure Boot files | 3 | for good | No Secure Boot on 32-bit UEFI machines. The package installs Ventoy's own GRUB as BOOTIA32.EFI instead. |
 | ImDisk driver | 6 | for good | Mounting the ISO fails where Windows cannot mount it itself: Windows 7 and older, and some WinPE ISOs. |
 | Ventoy Secure Boot certificate | 1 | for good | No Secure Boot until this project has its own key. |
 | OpenWrt placeholder | 1 | for good | None known. |
 | Editor caches and Flash files | 4 | for good | None known. No page in the repository loads the Flash files. |
-| 64-bit Secure Boot loader | 2 | until checked | No Secure Boot. UEFI boot needs Ventoy's own GRUB installed as BOOTX64.EFI. |
+| 64-bit Secure Boot loader | 2 | until checked | No Secure Boot. The package installs Ventoy's own GRUB as BOOTX64.EFI instead. |
 | Windows boot configuration | 1 | until rebuilt | WinPE ISOs that boot through wimboot do not start. |
 | Modules for small Linux distributions | 9 | until rebuilt | Affects LibreELEC, CRUX, Dragora, Lakka and Vine ISOs. |
 | BSD files | 22 | until rebuilt | FreeBSD, pfSense, ClonOS, MidnightBSD and DragonFly ISOs do not boot. |
 | MIPS files | 20 | until rebuilt | No support for MIPS64 machines. |
 | Windows programs | 9 | until rebuilt | No Windows installer, Plugson or Vlnk for Windows, and Windows ISOs cannot find their installation files (vtoyjump). |
-| Boot files | 17 | 12 rebuilt, 5 to do | The four `aa64` files (ARM64) and `ventoy_efiboot.img.xz` are still missing. |
-| Linux tools | 86 | 35 rebuilt, 3 not needed, 48 to do | The programs that Linux ISOs need on x86 are back. The Linux installer and everything for ARM64 and MIPS is still missing. |
+| Boot files | 17 | 13 rebuilt, 4 to do | The four `aa64` files (ARM64) are still missing. |
+| Linux tools | 86 | 41 rebuilt, 3 not needed, 42 to do | The programs that Linux ISOs need on x86 and the command line installer are back. The graphical installers, the web interface, Plugson, vlnk and everything for ARM64 and MIPS are still missing. |
 
 ## Still here, to be replaced
 

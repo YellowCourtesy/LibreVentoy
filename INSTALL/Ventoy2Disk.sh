@@ -25,8 +25,8 @@ export PATH="$(pwd)/tool/$TOOLDIR:$PATH"
 echo ''
 echo '**********************************************'
 echo "      Ventoy: $curver  $TOOLDIR"
-echo "      longpanda admin@ventoy.net"
-echo "      https://www.ventoy.net"
+echo "      LibreVentoy, an unofficial build of Ventoy"
+echo "      https://github.com/YellowCourtesy/LibreVentoy"
 echo '**********************************************'
 echo ''
 
@@ -40,6 +40,7 @@ if ! [ -f ./boot/boot.img ]; then
     exit 1
 fi
 
+echo "LibreVentoy $curver, $(uname -srm)" >> ./log.txt
 echo "############# Ventoy2Disk $* [$TOOLDIR] ################" >> ./log.txt
 date >> ./log.txt
 

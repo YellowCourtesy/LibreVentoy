@@ -1,0 +1,12 @@
+# Tools that pack the finished files. Debian 10 as in Dockerfile.
+FROM debian:buster-slim@sha256:bb3dc79fddbca7e8903248ab916bb775c96ec61014b3d02b4f06043b604726dc
+
+ARG SNAPSHOT=20240701T000000Z
+ARG MIRROR=http://snapshot.debian.org
+RUN printf 'deb %s/archive/debian/%s buster main\ndeb %s/archive/debian-security/%s buster/updates main\n' "$MIRROR" "$SNAPSHOT" "$MIRROR" "$SNAPSHOT" > /etc/apt/sources.list \
+ && rm -f /etc/apt/sources.list.d/* \
+ && apt-get -o Acquire::Check-Valid-Until=false -o Acquire::Retries=5 update \
+ && apt-get install -y --no-install-recommends cpio dosfstools mtools xz-utils \
+ && rm -rf /var/lib/apt/lists/*
+
+ENV LC_ALL=C TZ=UTC

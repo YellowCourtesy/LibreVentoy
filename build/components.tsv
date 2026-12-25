@@ -9,6 +9,7 @@ efifs-ia32	boot	efifs ia32	EDK2/efiffs
 ipxe	boot	ipxe	IPXE
 wimboot	boot	wimboot	wimboot
 memdisk	boot	memdisk	
+efiboot	boot	efiboot	EfiISO/ISO
 busybox-64	tools64	busybox 64	BUSYBOX
 busybox-32	tools32	busybox 32	BUSYBOX
 small-tools-64	tools64	small-tools 64	BUSYBOX/chmod Ventoy2Disk/Ventoy2Disk/xz-embedded-20130513 LZIP VtoyTool VBLADE ZSTD
@@ -21,3 +22,7 @@ fuseiso-64	tools64	fuseiso 64	FUSEISO
 fuseiso-32	tools32	fuseiso 32	FUSEISO
 veritysetup-64	tools64	veritysetup 64	
 veritysetup-32	tools32	veritysetup 32	
+exfat-64	tools64	exfat 64	
+exfat-32	tools32	exfat 32	
+vtoycli-64	tools64	vtoycli 64	vtoycli
+vtoycli-32	tools32	vtoycli 32	vtoycli

@@ -98,21 +98,23 @@ jobs:
       with:
         path: parts
         merge-multiple: true
-    - name: Pack the files Ventoy adds to a Linux initramfs
+    - name: Pack the installer for Linux, twice, and compare
       run: |
-        build/image.sh tools64
+        build/image.sh pack
         mkdir tree
-        cp -r IMG tree/
+        cp -r INSTALL IMG COPYING tree/
         for f in parts/*.tar.xz; do tar xJf "$f" -C tree; done
         # shellcheck source=build/date.sh
         . build/date.sh
-        docker run --rm --network none -e SOURCE_DATE_EPOCH -v "$PWD:/src:ro" -v "$PWD/tree:/tree" \
-          libreventoy-tools64 bash /src/build/pack-cpio.sh /tree
-        sha256sum tree/INSTALL/ventoy/*
+        for i in 1 2; do
+          docker run --rm --network none --hostname "pack$i" -e SOURCE_DATE_EPOCH -v "$PWD:/src:ro" \
+            -v "$PWD/tree:/tree" -v "$PWD/package$i:/out" libreventoy-pack bash /src/build/pack.sh /tree /out
+        done
+        diff -r package1 package2
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
       with:
-        name: boot-files
-        path: tree/INSTALL
+        name: installer
+        path: package1
 
   microsoft:
     runs-on: ubuntu-24.04

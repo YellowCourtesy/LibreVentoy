@@ -1,3 +1,5 @@
+This is LibreVentoy, an unofficial build of Ventoy. Every program in it is built
+from source: https://github.com/YellowCourtesy/LibreVentoy
 
 ========== Ventoy2Disk.sh ===============
 
@@ -11,35 +13,11 @@ Ventoy2Disk.sh CMD [ OPTION ] /dev/sdX
     
   OPTION: (optional)
    -r SIZE_MB  preserve some space at the bottom of the disk (only for install)
-   -s          enable  secure boot support (default is enabled)
-   -S          disable secure boot support (default is enabled)
+   -S          accepted and ignored: this build has no secure boot support,
+               turn Secure Boot off in the firmware settings
    -g          use GPT partition style, default is MBR style (only for install)
 
 Please refer https://www.ventoy.net/en/doc_start.html for details.   
-
-
-========== VentoyWeb.sh ===============
-1. sudo bash VentoyWeb.sh 
-2. open your browser and visit http://127.0.0.1:24680
-
-
-========== VentoyPlugson.sh ===============
-1. sudo bash VentoyPlugson.sh /dev/sdX
-2. open your browser and visit http://127.0.0.1:24681
-
-========== VentoyVlnk.sh ===============
-Usage:  sudo bash VentoyVlnk.sh CMD FILE
-  CMD:
-   -c FILE      create vlnk for FILE
-   -l VLNK      parse vlnk file
-   -v           print verbose info
-   -h           print this help
-
-
-========= VentoyGUI ===================
-VentoyGUI is native GUI program for Linux (GTK/QT)
-1. Just double-click the file (e.g. VentoyGUI.x86_64)
-2. If it can not startup after double-click, you can open the terminal and just execute the file (e.g.  ./VentoyGUI.x86_64)
 
 
 ========== CreatePersistentImg.sh ===============

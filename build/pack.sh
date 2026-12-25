@@ -1,0 +1,126 @@
+#!/bin/bash
+# Pack the installer for Linux on x86: ventoy-VERSION-linux.tar.gz.
+# Usage: pack.sh TREE OUTPUT_FOLDER
+# TREE is a copy of this repository with the build results copied over it.
+# Runs in the "pack" container. It does the same as INSTALL/ventoy_pack.sh for
+# the parts that can be built from source, but needs no root and no loop device,
+# and gives the same result for the same input.
+set -euo pipefail
+: "${SOURCE_DATE_EPOCH:?}"
+export LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH
+umask 022
+here=$(cd "$(dirname "$0")" && pwd)
+tree=$(cd "$1" && pwd)
+mkdir -p "$2"
+out=$(cd "$2" && pwd)
+inst=$tree/INSTALL
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+xz32() { xz --check=crc32 -c "$1"; }
+tarball() { # tarball FILE FOLDER_TO_START_IN NAME
+    tar --sort=name --owner=0 --group=0 --numeric-owner --mtime="@$SOURCE_DATE_EPOCH" \
+        -C "$2" -cf - "$3" | gzip -9n > "$1"
+}
+
+version=$(sed -n 's/^set VENTOY_VERSION="\(.*\)"$/\1/p' "$inst/grub/grub.cfg")
+[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "bad version: $version" >&2; exit 1; }
+
+bash "$here/pack-cpio.sh" "$tree"
+
+### The 32 MB boot partition ###
+esp=$work/esp
+mkdir -p "$esp/grub" "$esp/ventoy" "$esp/EFI/BOOT" "$esp/tool"
+cp -r "$inst/grub/." "$esp/grub/"
+rm -r "$esp/grub/help" "$esp/grub/menu"
+rm -f "$esp"/grub/i386-pc/*.img
+tarball "$esp/grub/help.tar.gz" "$inst/grub" ./help
+tarball "$esp/grub/menu.tar.gz" "$inst/grub" ./menu
+
+# The language menu, as ventoy_pack.sh makes it: Chinese first, the rest sorted.
+lang_entry() {
+    title=$(sed -n 's/.*"VTLANG_LANGUAGE_NAME"[^"]*"\([^"]*\)".*/\1/p' "$inst/grub/menu/$1.json")
+    [ -n "$title" ] || { echo "no language name in $1.json" >&2; exit 1; }
+    printf 'menuentry "%s  -  %s" --class=menu_lang_item --class=debug_menu_lang --class=F5tool {\n    vt_load_menu_lang %s\n}\n' "$1" "$title" "$1"
+}
+{
+    lang_entry zh_CN
+    for f in "$inst"/grub/menu/*.json; do
+        l=$(basename "$f" .json)
+        [ "$l" = zh_CN ] || lang_entry "$l"
+    done
+    # shellcheck disable=SC2016
+    printf 'menuentry "$VTLANG_RETURN_PREVIOUS" --class=vtoyret VTOY_RET {\n        echo "Return ..."\n}\n'
+} >> "$esp/grub/menulang.cfg"
+
+# Named one by one, so that a missing file stops the script.
+for f in ipxe.krn iso9660_ia32.efi iso9660_x64.efi memdisk udf_ia32.efi udf_x64.efi \
+         ventoy.cpio ventoy_efiboot.img.xz ventoy_ia32.efi ventoy_x64.efi ventoy_x86.cpio \
+         vtoyutil_ia32.efi vtoyutil_x64.efi wimboot.i386.efi.xz wimboot.x86_64.xz; do
+    cp "$inst/ventoy/$f" "$esp/ventoy/"
+done
+
+# Upstream starts GRUB through other people's signed loaders, for Secure Boot.
+# Here the firmware starts GRUB itself, so Secure Boot has to be off.
+cp "$inst/EFI/BOOT/grubx64_real.efi" "$esp/EFI/BOOT/BOOTX64.EFI"
+cp "$inst/EFI/BOOT/grubia32_real.efi" "$esp/EFI/BOOT/BOOTIA32.EFI"
+
+# ventoy_check_official_device() in ventoy_cmd.c refuses to start if the
+# aarch64 file is missing. Upstream puts the first 16 KB of vtoycli in all
+# three. Nothing runs them.
+for a in i386 x86_64 aarch64; do
+    echo "Marker file. Ventoy's GRUB checks that it exists." > "$esp/tool/mount.exfat-fuse_$a"
+done
+cp "$inst/tool/create_ventoy_iso_part_dm.sh" "$esp/tool/"
+
+find "$esp" -exec touch -d "@$SOURCE_DATE_EPOCH" {} +
+img=$work/ventoy.disk.img
+truncate -s 32M "$img"
+# Format options from format_ventoy_disk_mbr() in ventoy_lib.sh, plus a fixed
+# serial number, the sector count of a disk and the position of the partition.
+mkfs.vfat -F 16 -n VTOYEFI -s 1 -i 56454e54 --invariant "$img" > /dev/null
+export MTOOLS_SKIP_CHECK=1
+# grub.cfg first, so that it is at the front of the partition.
+mmd -i "$img" ::/grub
+mcopy -m -i "$img" "$esp/grub/grub.cfg" ::/grub/
+(cd "$esp" && find . -mindepth 1 | sort) | while read -r p; do
+    p=${p#./}
+    case $p in grub|grub/grub.cfg) continue ;; esac
+    if [ -d "$esp/$p" ]; then mmd -i "$img" "::/$p"; else mcopy -m -i "$img" "$esp/$p" "::/$p"; fi
+done
+
+### The installer ###
+dir=ventoy-$version
+pkg=$work/$dir
+mkdir -p "$pkg/boot" "$pkg/ventoy" "$pkg/tool"
+echo "$version" > "$pkg/ventoy/version"
+xz32 "$img" > "$pkg/ventoy/ventoy.disk.img.xz"
+
+# boot.img and core.img, as grub-bios-setup writes them to a hard disk. The two
+# bytes at 0x66 (GRUB_BOOT_MACHINE_DRIVE_CHECK in include/grub/i386/pc/boot.h)
+# become no-ops, for BIOSes that report the wrong drive. The optional
+# Reed-Solomon copy of core.img is left out.
+cp "$inst/grub/i386-pc/boot.img" "$pkg/boot/boot.img"
+[ "$(od -An -tx1 -j102 -N1 "$pkg/boot/boot.img")" = " eb" ] || { echo "boot.img is not as expected" >&2; exit 1; }
+printf '\x90\x90' | dd of="$pkg/boot/boot.img" bs=1 seek=102 conv=notrunc status=none
+xz32 "$inst/grub/i386-pc/core.img" > "$pkg/boot/core.img.xz"
+[ "$(stat -c %s "$inst/grub/i386-pc/core.img")" -le $((2014 * 512)) ] || { echo "core.img is too large" >&2; exit 1; }
+
+cp "$inst"/tool/{VentoyWorker.sh,ventoy_lib.sh,create_ventoy_iso_part_dm.sh} "$pkg/tool/"
+for a in i386 x86_64; do
+    mkdir "$pkg/tool/$a"
+    cp "$inst/tool/$a/xzcat" "$pkg/tool/$a/"
+    for f in ash hexdump mkexfatfs mount.exfat-fuse vtoycli; do
+        xz32 "$inst/tool/$a/$f" > "$pkg/tool/$a/$f.xz"
+    done
+done
+cp "$inst"/{Ventoy2Disk.sh,CreatePersistentImg.sh,ExtendPersistentImg.sh,README} "$pkg/"
+cp -r "$inst/plugin" "$pkg/"
+cp "$tree/COPYING" "$pkg/"
+sed -i 's/\r$//' "$pkg"/*.sh "$pkg"/tool/*.sh
+find "$pkg" -type d -exec chmod 755 {} +
+find "$pkg" -type f -exec chmod 644 {} +
+chmod 755 "$pkg"/*.sh "$pkg"/tool/*.sh "$pkg"/tool/*/xzcat
+
+tarball "$out/$dir-linux.tar.gz" "$work" "$dir"
+(cd "$out" && sha256sum "$dir-linux.tar.gz" | tee sha256.txt)
