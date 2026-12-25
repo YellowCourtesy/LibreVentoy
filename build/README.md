@@ -16,6 +16,7 @@ The workflow `ci.yml` is started by hand. It stores results in the `build-cache`
 - GRUB 2.04: the signature by Daniel Kiper is good.
 - iPXE: the archive in `IPXE/` is identical to the official commit.
 - EDK2 and wimboot: downloaded from the projects' GitHub pages. Only the SHA-256 is checked.
+- EfiFs: downloaded from GitHub at a fixed commit. Its GRUB copy is identical to the official Git commit.
 - Syslinux 6.03: downloaded from kernel.org. Its signature has not been checked, because the signing key could not be found.
 
 ## Building one component by hand

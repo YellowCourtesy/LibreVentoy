@@ -2,7 +2,7 @@
 
 This fork ships only binaries that it can build from source or that Microsoft signed. 231 files from upstream commit `a54d7d29` (1.1.19) did not meet that and were removed.
 
-**Nothing has been rebuilt yet, so this branch cannot produce a working Ventoy.** Files marked "until rebuilt" come back as build output. They will not be committed again.
+**This branch cannot produce a working Ventoy yet.** 12 of the 17 boot files can be built from source again, along with GRUB. The scripts are in [build/](build/README.md). Files marked "until rebuilt" come back as build output. They will not be committed again.
 
 Microsoft's boot manager is no longer stored here either. The build downloads it from Microsoft, as described in [MICROSOFT.md](MICROSOFT.md).
 
@@ -23,7 +23,7 @@ Microsoft's boot manager is no longer stored here either. The build downloads it
 | BSD files | 22 | until rebuilt | FreeBSD, pfSense, ClonOS, MidnightBSD and DragonFly ISOs do not boot. |
 | MIPS files | 20 | until rebuilt | No support for MIPS64 machines. |
 | Windows programs | 9 | until rebuilt | No Windows installer, Plugson or Vlnk for Windows, and Windows ISOs cannot find their installation files (vtoyjump). |
-| Boot files | 17 | until rebuilt | The stick does not boot properly without these. |
+| Boot files | 17 | 12 rebuilt, 5 to do | The four `aa64` files (ARM64) and `ventoy_efiboot.img.xz` are still missing. |
 | Linux tools | 86 | until rebuilt | The Linux installer and Linux ISO boot support do not work without these. |
 
 ## Still here, to be replaced

@@ -4,3 +4,6 @@ grub-2.04.tar.xz	e5292496995ad42dabe843a0192cf2a2c502e7ffcc7479398232b10a472df77
 edk2-stable201911.zip	c6f691aa91afbaab811a369fe729f61d8e5b58bb5ad79a45446c9ee849c1a60b	https://codeload.github.com/tianocore/edk2/zip/edk2-stable201911
 wimboot-2.7.3.tar.gz	3cf04ca4a5b4466e624570d980638f8ab72feaed9b94106dd6ed2bed674a4cdf	https://github.com/ipxe/wimboot/archive/refs/tags/v2.7.3.tar.gz
 syslinux-6.03.tar.xz	26d3986d2bea109d5dc0e4f8c4822a459276cf021125e8c9f23c3cca5d8c850e	https://mirrors.edge.kernel.org/pub/linux/utils/boot/syslinux/syslinux-6.03.tar.xz
+# efifs: the EfiFs commit and the GRUB commit it names as submodule. See recipes/efifs.sh.
+efifs-6e00f7e.tar.gz	e3207e120fc77232f4af55bd919f2f5aff793cc95fe676fc534161b4adb3b7d1	https://github.com/pbatard/efifs/archive/6e00f7ebe3472446a705b7ae706fff83e448fa0d.tar.gz
+grub-4dd4ceec.tar.gz	f8b7985259c5d69cf14169dce4890cb5f43435c85426f6137c6278c7606260e0	https://gitlab.freedesktop.org/gnu-grub/grub/-/archive/4dd4ceec023111a4ccf69f8de6fa0885c6847a35/grub-4dd4ceec023111a4ccf69f8de6fa0885c6847a35.tar.gz

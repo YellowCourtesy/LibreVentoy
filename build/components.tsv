@@ -7,3 +7,5 @@ edk2-ia32	edk2 ia32	EDK2
 ipxe	ipxe	IPXE
 wimboot	wimboot	wimboot
 memdisk	memdisk	
+efifs-x64	efifs x64	EDK2/efiffs
+efifs-ia32	efifs ia32	EDK2/efiffs
