@@ -12,6 +12,7 @@ IFS=$'\t' read -r _ env recipe paths <<<"$line"
     case $env in
         windows) files=(build-windows.sh) ;;
         boot) files=(Dockerfile image.sh build.sh date.sh in-container.sh) ;;
+        boot-arm64) files=(Dockerfile Dockerfile.boot-arm64 image.sh build.sh date.sh in-container.sh) ;;
         *) files=(Dockerfile.tools image.sh build.sh date.sh in-container.sh) ;;
     esac
     git rev-parse "${files[@]/#/HEAD:build/}" \

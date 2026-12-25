@@ -37,7 +37,7 @@ jobs:
     - id: list
       run: |
         echo "components=$(grep -v '^#' build/components.tsv | cut -f1,2 | jq -Rnc \
-          '[inputs | split("\t") | {name: .[0], os: (if .[1] == "windows" then "windows-2022" else "ubuntu-24.04" end)}]')" >> "$GITHUB_OUTPUT"
+          '[inputs | split("\t") | {name: .[0], os: ({windows: "windows-2022", toolsaa64: "ubuntu-24.04-arm"}[.[1]] // "ubuntu-24.04")}]')" >> "$GITHUB_OUTPUT"
     - name: Make sure the cache release exists
       env:
         GH_TOKEN: ${{ github.token }}

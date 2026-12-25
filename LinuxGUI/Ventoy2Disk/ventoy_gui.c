@@ -120,7 +120,7 @@ void ventoy_syslog(int level, const char *Fmt, ...)
     if (fp)
     {
         fprintf(fp, "[%04u/%02u/%02u %02u:%02u:%02u] %s", 
-           ttm.tm_year + 1900, ttm.tm_mon, ttm.tm_mday,
+           ttm.tm_year + 1900, ttm.tm_mon + 1, ttm.tm_mday,
            ttm.tm_hour, ttm.tm_min, ttm.tm_sec,
            buf);
         fclose(fp);
@@ -128,7 +128,7 @@ void ventoy_syslog(int level, const char *Fmt, ...)
 
     #if 0
     printf("[%04u/%02u/%02u %02u:%02u:%02u] %s", 
-           ttm.tm_year + 1900, ttm.tm_mon, ttm.tm_mday,
+           ttm.tm_year + 1900, ttm.tm_mon + 1, ttm.tm_mday,
            ttm.tm_hour, ttm.tm_min, ttm.tm_sec,
            buf);
     #endif

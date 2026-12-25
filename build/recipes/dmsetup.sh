@@ -1,11 +1,14 @@
-# Usage: dmsetup.sh 64|32
+# Usage: dmsetup.sh 64|32|aa64
 # device-mapper 1.02.28. Upstream used CentOS 5's package of the same version,
 # this is the original archive. An old version on purpose, for old kernels.
 bits=$1
+case $bits in 64) machine=x86_64 ;; 32) machine=i686 ;; aa64) machine=aarch64 ;; esac
 tar xf /dl/device-mapper.1.02.28.tgz
 cd device-mapper.1.02.28
-# Its config.guess is too old to look at the machine, so name it.
-./configure --build=$([ "$bits" = 64 ] && echo x86_64 || echo i686)-linux-gnu \
+# Its config.guess is too old to look at the machine, so name it. ARM64 is
+# newer than both files, so use Debian's.
+if [ "$bits" = aa64 ]; then cp /usr/share/misc/config.{guess,sub} autoconf/; fi
+./configure --build=$machine-linux-gnu \
     --disable-nls --disable-selinux --disable-shared --enable-static_link CC=musl-gcc
 # Both changes are from DMSETUP/build.txt. rpl_malloc is a function that
 # configure expects the program to bring along when it can't run its test.

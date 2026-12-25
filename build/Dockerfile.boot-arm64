@@ -1,0 +1,6 @@
+# The boot file environment (Dockerfile) plus Debian's compiler for ARM64. The
+# package list still points to the same dated snapshot.
+FROM libreventoy-boot
+RUN apt-get -o Acquire::Check-Valid-Until=false -o Acquire::Retries=5 update \
+ && apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu libc6-dev-arm64-cross \
+ && rm -rf /var/lib/apt/lists/*

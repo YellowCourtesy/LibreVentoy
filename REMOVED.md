@@ -2,7 +2,7 @@
 
 This fork ships only binaries that it can build from source or that Microsoft signed. 231 files from upstream commit `a54d7d29` (1.1.19) did not meet that and were removed.
 
-**This branch builds an installer for Linux on x86 that makes a USB stick which boots Linux and Windows ISOs, with Secure Boot off.** ARM64 and the Windows installer do not work yet. 13 of the 17 boot files and 41 of the 86 Linux tools can be built from source again, along with GRUB. The scripts are in [build/](build/README.md). Files marked "until rebuilt" come back as build output. They will not be committed again.
+**This branch builds an installer for Linux on x86 and ARM64 that makes a USB stick which boots Linux and Windows ISOs, with Secure Boot off.** The Windows installer does not work yet. All 17 boot files and 71 of the 86 Linux tools can be built from source again, along with GRUB. The scripts are in [build/](build/README.md). Files marked "until rebuilt" come back as build output. They will not be committed again.
 
 Microsoft's boot manager is no longer stored here either. The build downloads it from Microsoft and puts it in the package, as described in [MICROSOFT.md](MICROSOFT.md).
 
@@ -23,8 +23,8 @@ Microsoft's boot manager is no longer stored here either. The build downloads it
 | BSD files | 22 | until rebuilt | FreeBSD, pfSense, ClonOS, MidnightBSD and DragonFly ISOs do not boot. |
 | MIPS files | 20 | until rebuilt | No support for MIPS64 machines. |
 | Windows programs | 9 | 2 rebuilt, 7 to do | No Windows installer, Plugson or Vlnk for Windows. vtoyjump, which Windows ISOs need, is back. |
-| Boot files | 17 | 13 rebuilt, 4 to do | The four `aa64` files (ARM64) are still missing. |
-| Linux tools | 86 | 41 rebuilt, 3 not needed, 42 to do | The programs that Linux ISOs need on x86 and the command line installer are back. The graphical installers, the web interface, Plugson, vlnk and everything for ARM64 and MIPS are still missing. |
+| Boot files | 17 | rebuilt | Nothing. |
+| Linux tools | 86 | 71 rebuilt, 3 not needed, 12 to do | The programs that Linux ISOs need, the command line installer, the web installer, Plugson and vlnk are back for x86 and ARM64. The GTK and Qt installers and the archive for BSD ISOs are still missing. |
 
 ## Still here, to be replaced
 

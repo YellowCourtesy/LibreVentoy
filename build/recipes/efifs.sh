@@ -1,4 +1,4 @@
-# Usage: efifs.sh x64|ia32
+# Usage: efifs.sh x64|ia32|aa64
 # EfiFs, the UEFI drivers for ISO 9660 and UDF, with Ventoy's three changed
 # files from EDK2/efiffs/mod. The unchanged copies in EDK2/efiffs/org are
 # identical to EfiFs commit 6e00f7e, the last one before those files changed.
@@ -7,6 +7,7 @@ postfix=$1
 case $postfix in
     x64)  arch=X64 ;;
     ia32) arch=IA32 ;;
+    aa64) arch=AARCH64; export GCC48_AARCH64_PREFIX=aarch64-linux-gnu- ;;
     *) echo "unknown architecture $postfix" >&2; exit 1 ;;
 esac
 

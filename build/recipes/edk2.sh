@@ -1,9 +1,10 @@
-# Usage: edk2.sh x64|ia32
+# Usage: edk2.sh x64|ia32|aa64
 # EDK2 stable201911 from TianoCore, with Ventoy's programs from EDK2/edk2_mod.
 postfix=$1
 case $postfix in
     x64)  arch=X64;  shim=yes ;;
     ia32) arch=IA32; shim=no ;;
+    aa64) arch=AARCH64; shim=no ;;
     *) echo "unknown architecture $postfix" >&2; exit 1 ;;
 esac
 

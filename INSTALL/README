@@ -21,6 +21,26 @@ Ventoy2Disk.sh CMD [ OPTION ] /dev/sdX
 Please refer https://www.ventoy.net/en/doc_start.html for details.   
 
 
+========== VentoyWeb.sh ===============
+
+sudo bash VentoyWeb.sh [ -H IP_ADDRESS ] [ -p PORT ]
+The same installer as a web page. Open http://127.0.0.1:24680 in a browser.
+Without options it can only be reached from this computer.
+
+
+========== VentoyPlugson.sh ===============
+
+sudo bash VentoyPlugson.sh [ -H IP_ADDRESS ] [ -P PORT ] /dev/sdX
+Settings for the stick as a web page. Mount its first partition, run this and
+open http://127.0.0.1:24681 in a browser.
+
+
+========== VentoyVlnk.sh ===============
+
+sudo sh VentoyVlnk.sh -c FILE     make a small vlnk file that points to an ISO on another disk
+sudo sh VentoyVlnk.sh -l VLNK     show where a vlnk file points
+
+
 ========== CreatePersistentImg.sh ===============
 
 sudo bash CreatePersistentImg.sh  [ -s SIZE_IN_MB ] [ -t FSTYPE ] [ -l LABEL ]   for example:

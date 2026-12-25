@@ -4,7 +4,7 @@ The files in this folder replace prebuilt binaries that upstream Ventoy keeps in
 
 - `components.tsv` lists the components, their recipe and the repository folders they use.
 - `sources.tsv` lists the official source archives with their SHA-256.
-- `Dockerfile` is the build environment for the boot files: Debian 10 by image digest, with packages from a dated Debian archive. `Dockerfile.tools` is the one for Linux programs, as amd64 and i386. `Dockerfile.pack` has the tools for packing. `image.sh` builds any of them.
+- `Dockerfile` is the build environment for the boot files: Debian 10 by image digest, with packages from a dated Debian archive. `Dockerfile.boot-arm64` adds Debian's cross compiler for ARM64. `Dockerfile.tools` is the one for Linux programs, as amd64, i386 and arm64. The arm64 one runs on an ARM64 machine or through QEMU. `Dockerfile.pack` has the tools for packing. `image.sh` builds any of them.
 - `recipes/` holds one script per project.
 - `build-windows.sh` does the same as `build.sh` for Windows programs, on a GitHub runner with Visual Studio 2022. Microsoft's compiler cannot be pinned, so its version is stored with the result.
 - `bcd/` holds the boot configuration for WinPE as text, and the script that turns it into the format Windows reads.
@@ -27,6 +27,8 @@ The workflow `ci.yml` is started by hand. It stores results in the `build-cache`
 - squashfs-tools 4.4, vblade and XZ Embedded: Ventoy changed these. The differences to the official source were listed and match what Ventoy needs them for.
 - exFAT 1.3.0: the two release archives from the project's GitHub page. Only the SHA-256 is checked. Ventoy changes one line, which the recipe adds.
 - The FAT library in `vtoycli/fat_io_lib`: compared with its GitHub repository. The code is the same apart from one unused include and one type cast in `fat_filelib.c`.
+- The web pages of Plugson and the web installer: every file of jQuery 2.1.4, Bootstrap 3.3.5, AdminLTE 2.3.0, DataTables 1.10.7, Font Awesome 4.4.0, Ionicons 2.0.1 and Chart.js 1.0.2 was compared with the packages on npm. They are identical, apart from line endings, except for these edits by Ventoy: fonts, spacing and some removed rules in the AdminLTE style sheets, one font size in `bootstrap.min.css`, and a different email pattern in `jquery.validate.min.js` 1.14.0. Lines that would load two scripts from another web site in old Internet Explorer were removed here.
+- Plugson and the web installer also contain LibHTTP 1.8 and exFAT 1.3.0, compared with the official releases. LibHTTP is identical in the web installer. Plugson adds two checks so that the folder `www/` can come from its own archive. exFAT is changed to write to a disk that is already open. Their FAT library and XZ Embedded match the copies above, apart from logging and type casts.
 - Syslinux 6.03: downloaded from kernel.org. Its signature has not been checked, because the signing key could not be found.
 
 ## Building one component by hand

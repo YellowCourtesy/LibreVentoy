@@ -1,13 +1,14 @@
-# Usage: unsquashfs.sh 64|32
+# Usage: unsquashfs.sh 64|32|aa64
 # squashfs-tools 4.4 with Ventoy's changes. The libraries it uses are the
 # archives in SQUASHFS/SRC plus zlib. build/README.md says how they were checked.
 bits=$1
+case $bits in 64) machine=x86_64 ;; 32) machine=i686 ;; aa64) machine=aarch64 ;; esac
 S=$PWD/SQUASHFS
 mkdir -p "$S/LIB" "$OUT/SQUASHFS"
 cp -r /src/SQUASHFS/. "$S/"
 cd "$S/SRC"
 export CC=musl-gcc
-host=$([ "$bits" = 64 ] && echo x86_64 || echo i686)-linux-gnu
+host=$machine-linux-gnu
 
 tar xf lz4-1.8.1.2.tar.gz
 make -C lz4-1.8.1.2/lib install PREFIX="$S/LIB/LZ4" BUILD_SHARED=no

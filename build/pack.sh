@@ -1,5 +1,5 @@
 #!/bin/bash
-# Pack the installer for Linux on x86: ventoy-VERSION-linux.tar.gz.
+# Pack the installer for Linux on x86 and ARM64: ventoy-VERSION-linux.tar.gz.
 # Usage: pack.sh TREE OUTPUT_FOLDER
 # TREE is a copy of this repository with the build results copied over it.
 # Runs in the "pack" container. It does the same as INSTALL/ventoy_pack.sh for
@@ -54,9 +54,9 @@ lang_entry() {
 } >> "$esp/grub/menulang.cfg"
 
 # Named one by one, so that a missing file stops the script.
-for f in ipxe.krn iso9660_ia32.efi iso9660_x64.efi memdisk udf_ia32.efi udf_x64.efi \
-         ventoy.cpio ventoy_efiboot.img.xz ventoy_ia32.efi ventoy_x64.efi ventoy_x86.cpio \
-         vtoyjump32.exe vtoyjump64.exe vtoyutil_ia32.efi vtoyutil_x64.efi wimboot.i386.efi.xz wimboot.x86_64.xz; do
+for f in ipxe.krn iso9660_{aa64,ia32,x64}.efi memdisk udf_{aa64,ia32,x64}.efi \
+         ventoy.cpio ventoy_efiboot.img.xz ventoy_{aa64,ia32,x64}.efi ventoy_{arm64,x86}.cpio \
+         vtoyjump32.exe vtoyjump64.exe vtoyutil_{aa64,ia32,x64}.efi wimboot.i386.efi.xz wimboot.x86_64.xz; do
     cp "$inst/ventoy/$f" "$esp/ventoy/"
 done
 
@@ -72,6 +72,7 @@ xz32 "$work/common_bootmgr" > "$esp/ventoy/common_bootmgr.xz"
 # Here the firmware starts GRUB itself, so Secure Boot has to be off.
 cp "$inst/EFI/BOOT/grubx64_real.efi" "$esp/EFI/BOOT/BOOTX64.EFI"
 cp "$inst/EFI/BOOT/grubia32_real.efi" "$esp/EFI/BOOT/BOOTIA32.EFI"
+cp "$inst/EFI/BOOT/BOOTAA64.EFI" "$esp/EFI/BOOT/BOOTAA64.EFI"
 
 # ventoy_check_official_device() in ventoy_cmd.c refuses to start if the
 # aarch64 file is missing. Upstream puts the first 16 KB of vtoycli in all
@@ -111,18 +112,48 @@ xz32 "$img" > "$pkg/ventoy/ventoy.disk.img.xz"
 cp "$inst/grub/i386-pc/boot.img" "$pkg/boot/boot.img"
 [ "$(od -An -tx1 -j102 -N1 "$pkg/boot/boot.img")" = " eb" ] || { echo "boot.img is not as expected" >&2; exit 1; }
 printf '\x90\x90' | dd of="$pkg/boot/boot.img" bs=1 seek=102 conv=notrunc status=none
+# On a hard disk the partition table is at 0x1be. boot.img has its code for
+# floppy drives there, which the web and Windows installers would copy as
+# partitions 3 and 4.
+dd if=/dev/zero of="$pkg/boot/boot.img" bs=1 seek=446 count=64 conv=notrunc status=none
 xz32 "$inst/grub/i386-pc/core.img" > "$pkg/boot/core.img.xz"
 [ "$(stat -c %s "$inst/grub/i386-pc/core.img")" -le $((2014 * 512)) ] || { echo "core.img is too large" >&2; exit 1; }
 
 cp "$inst"/tool/{VentoyWorker.sh,ventoy_lib.sh,create_ventoy_iso_part_dm.sh} "$pkg/tool/"
-for a in i386 x86_64; do
+for a in i386 x86_64 aarch64; do
     mkdir "$pkg/tool/$a"
     cp "$inst/tool/$a/xzcat" "$pkg/tool/$a/"
-    for f in ash hexdump mkexfatfs mount.exfat-fuse vtoycli; do
+    for f in ash hexdump mkexfatfs mount.exfat-fuse vtoycli Plugson V2DServer vlnk; do
         xz32 "$inst/tool/$a/$f" > "$pkg/tool/$a/$f.xz"
     done
 done
-cp "$inst"/{Ventoy2Disk.sh,CreatePersistentImg.sh,ExtendPersistentImg.sh,README} "$pkg/"
+
+# The pages of VentoyWeb.sh, as LinuxGUI/language.sh and ventoy_pack.sh make them.
+cp -r "$tree/LinuxGUI/WebUI" "$pkg/"
+sed -i 's/.*SCRIPT_DEL_THIS \(.*\)/\1/g' "$pkg/WebUI/index.html"
+python3 -c 'import json, sys; json.load(open(sys.argv[1], encoding="utf-8-sig"))' "$tree/LANGUAGES/languages.json"
+{ echo "var vtoy_language_data = "; cat "$tree/LANGUAGES/languages.json"; echo ";"; } |
+    sed 's/\r$//' > "$pkg/WebUI/static/js/languages.js"
+
+# The pages of VentoyPlugson.sh, as Plugson/pack.sh makes them, but with the
+# version instead of the date.
+mkdir "$work/plugson"
+cp -r "$tree/Plugson/www" "$work/plugson/"
+www=$work/plugson/www
+sed -i -e "s#.*plugson_build_date.*#                <b id=\"plugson_build_date\">$version</b>#" \
+    -e "s/?v=[0-9][0-9]*/?v=$version/g" "$www/index.html"
+printf '%s' "$version" > "$www/buildtime"
+for d in help menu; do
+    # The first five letters of each name, such as en_US.
+    (cd "$inst/grub/$d" && printf '%.5s' *) > "$www/${d}list"
+done
+chmod -R u=rwX,go=rX "$www"
+tar --format=gnu --sort=name --owner=0 --group=0 --numeric-owner --mtime="@$SOURCE_DATE_EPOCH" \
+    -C "$work/plugson" -cf "$work/www.tar" www
+xz32 "$work/www.tar" > "$pkg/tool/plugson.tar.xz"
+
+cp "$inst"/{Ventoy2Disk.sh,VentoyWeb.sh,VentoyPlugson.sh,CreatePersistentImg.sh,ExtendPersistentImg.sh,README} "$pkg/"
+cp "$tree/Vlnk/VentoyVlnk.sh" "$pkg/"
 cp -r "$inst/plugin" "$pkg/"
 cp "$tree/COPYING" "$pkg/"
 sed -i 's/\r$//' "$pkg"/*.sh "$pkg"/tool/*.sh

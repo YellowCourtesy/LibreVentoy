@@ -1,7 +1,8 @@
-# Usage: vtoycli.sh 64|32
+# Usage: vtoycli.sh 64|32|aa64
 # vtoycli, which the installer uses to read and change Ventoy's partition. It
 # includes the FAT library in vtoycli/fat_io_lib.
-if [ "$1" = 64 ]; then inst=$OUT/INSTALL/tool/x86_64; else inst=$OUT/INSTALL/tool/i386; fi
+case $1 in 64) inst=x86_64 ;; 32) inst=i386 ;; aa64) inst=aarch64 ;; esac
+inst=$OUT/INSTALL/tool/$inst
 mkdir -p "$inst"
 cp -r /src/vtoycli .
 cd vtoycli

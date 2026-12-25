@@ -1,5 +1,5 @@
 #!/bin/bash
-# Pack ventoy.cpio and ventoy_x86.cpio, the files Ventoy adds to the initramfs
+# Pack ventoy.cpio, ventoy_x86.cpio and ventoy_arm64.cpio, the files Ventoy adds to the initramfs
 # of a Linux ISO. Same content as IMG/mkcpio.sh, but the result depends only on
 # the input: fixed order, fixed times, no inode numbers.
 # Usage: pack-cpio.sh TREE
@@ -19,6 +19,15 @@ pack() { # pack FOLDER ARCHIVE
     find "$1" | sort | cpio -o -H newc --owner=0:0 --reproducible --quiet > "$2"
 }
 compress() { xz --check=crc32 "$@"; }
+finish() { # finish FOLDER ARCHIVE: put the tools in an archive of their own
+    cd "$1/ventoy"
+    pack ./tool "$work/tool.cpio"
+    compress "$work/tool.cpio"
+    rm -r tool
+    mv "$work/tool.cpio.xz" .
+    cd ..
+    pack . "$work/$2"
+}
 
 # ventoy.cpio: scripts only
 cp -r "$img/cpio" "$work/all"
@@ -47,12 +56,18 @@ cp "$root"/DMSETUP/dmsetup{32,64} "$root"/SQUASHFS/unsquashfs_{32,64} \
 mkdir -p tool/vtoytool/00
 cp "$root"/VtoyTool/vtoytool/00/vtoytool_{32,64} tool/vtoytool/00/
 chmod -R 777 .
-pack ./tool "$work/tool.cpio"
-compress "$work/tool.cpio"
-rm -r "$work/x86/ventoy/tool"
-mv "$work/tool.cpio.xz" .
-cd ..
-pack . "$work/ventoy_x86.cpio"
+finish "$work/x86" ventoy_x86.cpio
+
+# ventoy_arm64.cpio: programs for ARM64. The scripts are the ones for x86.
+cp -r "$img/cpio_arm64" "$work/arm64"
+cd "$work/arm64/ventoy"
+cp "$img"/cpio_x86/ventoy/tool/*.sh "$root/DMSETUP/dmsetupaa64" "$root/SQUASHFS/unsquashfs_aa64" \
+   "$root/FUSEISO/vtoy_fuse_iso_aa64" "$root/VBLADE/vblade-master/vblade_aa64" \
+   "$root/LZIP/lunzipaa64" "$root/ZSTD/zstdcataa64" tool/
+mkdir -p tool/vtoytool/00
+cp "$root/VtoyTool/vtoytool/00/vtoytool_aa64" tool/vtoytool/00/
+chmod -R 777 .
+finish "$work/arm64" ventoy_arm64.cpio
 
 mkdir -p "$root/INSTALL/ventoy"
-cp "$work/ventoy.cpio" "$work/ventoy_x86.cpio" "$root/INSTALL/ventoy/"
+cp "$work/ventoy.cpio" "$work/ventoy_x86.cpio" "$work/ventoy_arm64.cpio" "$root/INSTALL/ventoy/"

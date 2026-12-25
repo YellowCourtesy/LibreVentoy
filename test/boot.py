@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Start a disk image in QEMU, press keys and take pictures.
 
-Usage: boot.py IMAGE bios|uefi OUTPUT_FOLDER STEP...
+Usage: boot.py IMAGE bios|uefi|arm64 OUTPUT_FOLDER STEP...
 
 A step is SECONDS:KEYS. It waits that long, takes a picture and then presses
 the keys, which are separated by commas and named as in QEMU's sendkey. "-"
@@ -18,19 +18,27 @@ import time
 image, firmware, out, steps = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
 os.makedirs(out, exist_ok=True)
 sock = os.path.join(out, 'qmp')
-kvm = os.access('/dev/kvm', os.W_OK)
-# Five-level paging is off because few real computers have it.
-cmd = ['qemu-system-x86_64', '-M', 'q35', '-m', '4096', '-smp', '2', '-nic', 'none', '-display', 'none',
-       '-accel', 'kvm' if kvm else 'tcg', '-cpu', 'host' if kvm else 'max,la57=off',
-       '-drive', f'file={image},format=raw,if=none,id=stick,snapshot=on',
-       '-device', 'qemu-xhci', '-device', 'usb-storage,drive=stick', '-device', 'usb-kbd',
-       # QEMU's standard card gives distorted pictures of Windows on UEFI.
-       '-vga', 'virtio' if firmware == 'uefi' else 'std',
-       '-serial', f'file:{out}/serial.txt', '-qmp', f'unix:{sock},server,wait=off']
-if firmware == 'uefi':
+arm = firmware == 'arm64'
+kvm = not arm and os.access('/dev/kvm', os.W_OK)
+if arm:
+    # Files of Ubuntu's qemu-efi-aarch64 package, without Secure Boot.
+    code, variables = '/usr/share/AAVMF/AAVMF_CODE.no-secboot.fd', '/usr/share/AAVMF/AAVMF_VARS.fd'
+    cmd = ['qemu-system-aarch64', '-M', 'virt', '-cpu', 'cortex-a57', '-accel', 'tcg', '-device', 'virtio-gpu-pci']
+else:
     # Files of Ubuntu's ovmf package, without Secure Boot.
-    shutil.copy('/usr/share/OVMF/OVMF_VARS_4M.fd', f'{out}/vars.fd')
-    cmd += ['-drive', 'if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd',
+    code, variables = '/usr/share/OVMF/OVMF_CODE_4M.fd', '/usr/share/OVMF/OVMF_VARS_4M.fd'
+    # Five-level paging is off because few real computers have it.
+    cmd = ['qemu-system-x86_64', '-M', 'q35', '-accel', 'kvm' if kvm else 'tcg',
+           '-cpu', 'host' if kvm else 'max,la57=off',
+           # QEMU's standard card gives distorted pictures of Windows on UEFI.
+           '-vga', 'virtio' if firmware == 'uefi' else 'std']
+cmd += ['-m', '4096', '-smp', '2', '-nic', 'none', '-display', 'none',
+        '-drive', f'file={image},format=raw,if=none,id=stick,snapshot=on',
+        '-device', 'qemu-xhci', '-device', 'usb-storage,drive=stick', '-device', 'usb-kbd',
+        '-serial', f'file:{out}/serial.txt', '-qmp', f'unix:{sock},server,wait=off']
+if firmware != 'bios':
+    shutil.copy(variables, f'{out}/vars.fd')
+    cmd += ['-drive', f'if=pflash,format=raw,readonly=on,file={code}',
             '-drive', f'if=pflash,format=raw,file={out}/vars.fd']
 qemu = subprocess.Popen(cmd)
 try:
