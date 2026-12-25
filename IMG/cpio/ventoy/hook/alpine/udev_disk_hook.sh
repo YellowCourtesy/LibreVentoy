@@ -46,7 +46,8 @@ MDEV="${vtdiskname#/dev/}2"
 
 vtoydm -i -f $VTOY_PATH/ventoy_image_map -d /dev/${MDEV:0:-1} > $VTOY_PATH/iso_file_list
 
-vtLine=$(grep '[-][-] modloop-lts ' $VTOY_PATH/iso_file_list)
+# The standard and extended ISOs have modloop-lts, the virt ISO has modloop-virt.
+vtLine=$(grep '[-][-] modloop-[a-z0-9]* ' $VTOY_PATH/iso_file_list | head -n1)
 sector=$(echo $vtLine | awk '{print $(NF-1)}')
 length=$(echo $vtLine | awk '{print $NF}')
 
