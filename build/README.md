@@ -9,9 +9,9 @@ The files in this folder replace prebuilt binaries that upstream Ventoy keeps in
 - `build-windows.sh` does the same as `build.sh` for Windows programs, on a GitHub runner with Visual Studio 2022. Microsoft's compiler cannot be pinned, so its version is stored with the result.
 - `bcd/` holds the boot configuration for WinPE as text, and the script that turns it into the format Windows reads.
 - `build.sh` builds a component twice, without network access, and stops if the two results differ.
-- `../test/` makes a virtual USB stick with the finished installer, starts it in QEMU and takes pictures. The workflow does this with Windows when `test_windows` is ticked.
+- `../test/` makes a virtual USB stick with the finished installer, starts it in QEMU and takes pictures. The workflow does this with Windows when `test_windows` is ticked. With `test_windows_installer` it installs with the Windows package on a virtual disk and starts that.
 - `pack-cpio.sh` packs the Linux programs into the archives Ventoy adds to a Linux initramfs.
-- `pack.sh` packs everything into `ventoy-VERSION-linux.tar.gz`, the installer. The workflow packs it twice and compares. The result is the `installer` artifact of the run.
+- `pack.sh` packs the installers: `ventoy-VERSION-linux.tar.gz` and `ventoy-VERSION-windows.zip`. The workflow packs them twice and compares. The result is the `installer` artifact of the run.
 - `key.sh` prints the cache key: a hash of the recipe, the sources and the build environment.
 
 The workflow `ci.yml` is started by hand. It stores results in the `build-cache` release under their cache key and signs a record of where each was built. A result is used again only if its key matches and that record checks out.
@@ -29,6 +29,7 @@ The workflow `ci.yml` is started by hand. It stores results in the `build-cache`
 - The FAT library in `vtoycli/fat_io_lib`: compared with its GitHub repository. The code is the same apart from one unused include and one type cast in `fat_filelib.c`.
 - The web pages of Plugson and the web installer: every file of jQuery 2.1.4, Bootstrap 3.3.5, AdminLTE 2.3.0, DataTables 1.10.7, Font Awesome 4.4.0, Ionicons 2.0.1 and Chart.js 1.0.2 was compared with the packages on npm. They are identical, apart from line endings, except for these edits by Ventoy: fonts, spacing and some removed rules in the AdminLTE style sheets, one font size in `bootstrap.min.css`, and a different email pattern in `jquery.validate.min.js` 1.14.0. Lines that would load two scripts from another web site in old Internet Explorer were removed here.
 - Plugson and the web installer also contain LibHTTP 1.8 and exFAT 1.3.0, compared with the official releases. LibHTTP is identical in the web installer. Plugson adds two checks so that the folder `www/` can come from its own archive. exFAT is changed to write to a disk that is already open. Their FAT library and XZ Embedded match the copies above, apart from logging and type casts.
+- The Windows installer also contains FatFs 0.14, compared with the official release. Ventoy changed its settings, the position and label of the partition it formats, and two places where a number could overflow. Its FAT library and XZ Embedded match the copies above, apart from logging and one string function.
 - Syslinux 6.03: downloaded from kernel.org. Its signature has not been checked, because the signing key could not be found.
 
 ## Building one component by hand

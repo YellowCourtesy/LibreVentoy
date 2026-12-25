@@ -1,5 +1,6 @@
 #!/bin/bash
-# Pack the installer for Linux on x86 and ARM64: ventoy-VERSION-linux.tar.gz.
+# Pack the installers: ventoy-VERSION-linux.tar.gz (x86 and ARM64) and
+# ventoy-VERSION-windows.zip.
 # Usage: pack.sh TREE OUTPUT_FOLDER
 # TREE is a copy of this repository with the build results copied over it.
 # Runs in the "pack" container. It does the same as INSTALL/ventoy_pack.sh for
@@ -162,4 +163,16 @@ find "$pkg" -type f -exec chmod 644 {} +
 chmod 755 "$pkg"/*.sh "$pkg"/tool/*.sh "$pkg"/tool/*/xzcat
 
 tarball "$out/$dir-linux.tar.gz" "$work" "$dir"
-(cd "$out" && sha256sum "$dir-linux.tar.gz" | tee sha256.txt)
+
+### The installer for Windows ###
+# Ventoy2Disk.exe runs on every x86 PC. The programs in altexe/ are for the
+# other machines.
+rm -r "$pkg/WebUI" "$pkg"/*.sh "$pkg/README"
+cp "$pkg/tool/plugson.tar.xz" "$tree/LANGUAGES/languages.json" "$pkg/ventoy/"
+rm -r "$pkg/tool"
+mkdir "$pkg/altexe"
+cp "$inst"/{Ventoy2Disk,VentoyPlugson,VentoyVlnk}.exe "$inst/FOR_X64_ARM.txt" "$pkg/"
+cp "$inst"/{Ventoy2Disk_X64,Ventoy2Disk_ARM64,VentoyPlugson_X64}.exe "$pkg/altexe/"
+python3 "$here/make-zip.py" "$pkg" "$out/$dir-windows.zip"
+
+(cd "$out" && sha256sum "$dir-linux.tar.gz" "$dir-windows.zip" | tee sha256.txt)

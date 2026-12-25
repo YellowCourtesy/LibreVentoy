@@ -41,3 +41,9 @@ vtoycli-aa64	toolsaa64	vtoycli aa64	vtoycli
 gui-tools-64	tools64	gui-tools 64	Plugson/src LinuxGUI/Ventoy2Disk Vlnk/src
 gui-tools-32	tools32	gui-tools 32	Plugson/src LinuxGUI/Ventoy2Disk Vlnk/src
 gui-tools-aa64	toolsaa64	gui-tools aa64	Plugson/src LinuxGUI/Ventoy2Disk Vlnk/src
+ventoy2disk-x86	windows	windows-program Ventoy2Disk x86	Ventoy2Disk/Ventoy2Disk
+ventoy2disk-x64	windows	windows-program Ventoy2Disk x64	Ventoy2Disk/Ventoy2Disk
+ventoy2disk-arm64	windows	windows-program Ventoy2Disk arm64	Ventoy2Disk/Ventoy2Disk
+plugson-x86	windows	windows-program VentoyPlugson x86	Plugson/src Plugson/vs/VentoyPlugson/VentoyPlugson
+plugson-x64	windows	windows-program VentoyPlugson x64	Plugson/src Plugson/vs/VentoyPlugson/VentoyPlugson
+vlnk-x86	windows	windows-program VentoyVlnk x86	Vlnk/src Vlnk/vs/VentoyVlnk/VentoyVlnk

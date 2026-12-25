@@ -17,6 +17,10 @@ on:
         description: Also start Windows Server 2022 from a virtual USB stick and take pictures
         type: boolean
         default: false
+      test_windows_installer:
+        description: Also run the Windows package on a virtual disk and start the result
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -119,7 +123,7 @@ jobs:
         merge-multiple: true
     - name: Download the Microsoft file and check its signature
       run: sudo apt-get update && sudo apt-get install -y osslsigncode && bash microsoft/fetch.sh
-    - name: Pack the installer for Linux, twice, and compare
+    - name: Pack the installers twice and compare
       run: |
         build/image.sh pack
         mkdir tree
@@ -183,4 +187,59 @@ jobs:
       if: always()
       with:
         name: windows-test-${{ matrix.firmware }}
+        path: pictures
+
+  # Installs with the Windows package and opens its programs.
+  windows-installer-test:
+    if: inputs.test_windows_installer
+    needs: pack
+    runs-on: windows-2022
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      with:
+        name: installer
+        path: installer
+    - name: Install, update and open the programs
+      shell: pwsh
+      run: |
+        $iso = 'alpine-standard-3.20.3-x86_64.iso'
+        curl.exe -fsSL --retry 3 -O "https://dl-cdn.alpinelinux.org/alpine/v3.20/releases/x86_64/$iso"
+        # From the .sha256 file next to it.
+        if ((Get-FileHash $iso).Hash -ne 'c66fc1e0470781f8ecbab8eb9cc8d906066171a5e0c6c1ab20aedc7061836d27') { throw 'wrong hash' }
+        test/windows-installer.ps1 (Get-Item installer/ventoy-*-windows.zip).FullName $iso result
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      if: always()
+      with:
+        name: windows-installer-test
+        path: result
+
+  windows-installer-boot:
+    needs: windows-installer-test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      with:
+        name: windows-installer-test
+        path: result
+    - name: Start the disk that Windows made
+      run: |
+        sudo apt-get update && sudo apt-get install -y qemu-system-x86 ovmf
+        sudo chmod 666 /dev/kvm
+        # The last 512 bytes are the description of the VHD.
+        truncate -s -512 result/stick.vhd
+        for firmware in bios uefi; do
+          test/boot.py result/stick.vhd "$firmware" "pictures/$firmware" 25:ret 8:ret 40:- 30:-
+        done
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      if: always()
+      with:
+        name: windows-installer-boot
         path: pictures

@@ -2,7 +2,7 @@
 
 This fork ships only binaries that it can build from source or that Microsoft signed. 231 files from upstream commit `a54d7d29` (1.1.19) did not meet that and were removed.
 
-**This branch builds an installer for Linux on x86 and ARM64 that makes a USB stick which boots Linux and Windows ISOs, with Secure Boot off.** The Windows installer does not work yet. All 17 boot files and 71 of the 86 Linux tools can be built from source again, along with GRUB. The scripts are in [build/](build/README.md). Files marked "until rebuilt" come back as build output. They will not be committed again.
+**This branch builds an installer for Windows and for Linux on x86 and ARM64 that makes a USB stick which boots Linux and Windows ISOs, with Secure Boot off.** All 17 boot files and 71 of the 86 Linux tools can be built from source again, along with GRUB. The scripts are in [build/](build/README.md). Files marked "until rebuilt" come back as build output. They will not be committed again.
 
 Microsoft's boot manager is no longer stored here either. The build downloads it from Microsoft and puts it in the package, as described in [MICROSOFT.md](MICROSOFT.md).
 
@@ -22,7 +22,7 @@ Microsoft's boot manager is no longer stored here either. The build downloads it
 | Modules for small Linux distributions | 9 | until rebuilt | Affects LibreELEC, CRUX, Dragora, Lakka and Vine ISOs. |
 | BSD files | 22 | until rebuilt | FreeBSD, pfSense, ClonOS, MidnightBSD and DragonFly ISOs do not boot. |
 | MIPS files | 20 | until rebuilt | No support for MIPS64 machines. |
-| Windows programs | 9 | 2 rebuilt, 7 to do | No Windows installer, Plugson or Vlnk for Windows. vtoyjump, which Windows ISOs need, is back. |
+| Windows programs | 9 | 8 rebuilt, 1 not planned | `Ventoy2Disk_ARM.exe` is only for Windows on 32-bit ARM (Windows RT), which Microsoft no longer supports. The rebuilt programs are not signed, so Windows shows a warning when they start. |
 | Boot files | 17 | rebuilt | Nothing. |
 | Linux tools | 86 | 71 rebuilt, 3 not needed, 12 to do | The programs that Linux ISOs need, the command line installer, the web installer, Plugson and vlnk are back for x86 and ARM64. The GTK and Qt installers and the archive for BSD ISOs are still missing. |
 
