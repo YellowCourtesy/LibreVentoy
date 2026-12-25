@@ -12,6 +12,12 @@ unzip -q /dl/edk2-stable201911.zip -d EDK2
 cp -a /src/EDK2/edk2_mod/edk2-edk2-stable201911 EDK2/
 cp /src/EDK2/build.sh /src/EDK2/build_shim.sh EDK2/
 
+# Debian's GCC makes position-independent code by default, which EDK2's GenFw
+# rejects on IA32. EDK2 adds the same two flags in its own GCC5_IA32_CC_FLAGS.
+sed -i '/^DEFINE GCC48_IA32_CC_FLAGS /s/ -m32 / -m32 -fno-pic -fno-pie /' \
+    EDK2/edk2-edk2-stable201911/BaseTools/Conf/tools_def.template
+grep -q '^DEFINE GCC48_IA32_CC_FLAGS .* -fno-pic -fno-pie ' EDK2/edk2-edk2-stable201911/BaseTools/Conf/tools_def.template
+
 export PYTHON_COMMAND=python3
 make -j"$(nproc)" -C EDK2/edk2-edk2-stable201911/BaseTools
 
