@@ -182,6 +182,7 @@ static void select_language(const char *lang)
     LANG_MENU_ITEM_TEXT("menu_part_style", "STR_MENU_PART_STYLE");
     LANG_MENU_ITEM_TEXT("menu_item_part_cfg", "STR_MENU_PART_CFG");
     LANG_MENU_ITEM_TEXT("menu_item_clear", "STR_MENU_CLEAR");
+    LANG_MENU_ITEM_TEXT("menu_item_check", "STR_CHECK_TITLE");
     LANG_MENU_ITEM_TEXT("menu_item_show_all", "STR_SHOW_ALL_DEV");
 
     LANG_BUTTON_TEXT("space_check_btn", "STR_PRESERVE_SPACE");
@@ -553,7 +554,13 @@ void on_check_stick(GtkMenuItem *menuItem, gpointer data)
 {
     int ret;
     int active;
+    int i;
+    char *arg = NULL;
     char *report = NULL;
+    char **lines = NULL;
+    const char *format = NULL;
+    const char *place = NULL;
+    GString *text = NULL;
     GtkWidget *dialog = NULL;
 
     if (g_thread_run || ventoy_code_is_busy())
@@ -576,12 +583,38 @@ void on_check_stick(GtkMenuItem *menuItem, gpointer data)
     }
 
     ret = ventoy_stick_check(g_disk_list[active].disk_path, report, VTOY_CHECK_REPORT_LEN);
+
+    /* Put the texts of the language into the report. */
+    text = g_string_new(NULL);
+    lines = g_strsplit(report, "\n", -1);
+    for (i = 0; lines[i]; i++)
+    {
+        arg = strchr(lines[i], '=');
+        if (arg)
+        {
+            *arg++ = 0;
+            format = language_string(lines[i]);
+            format = format ? format : lines[i];
+            place = strstr(format, "%s");
+            if (place)
+            {
+                g_string_append_len(text, format, place - format);
+                g_string_append(text, arg);
+                format = place + 2;
+            }
+            g_string_append(text, format);
+        }
+        g_string_append_c(text, '\n');
+    }
+    g_strfreev(lines);
+
     dialog = gtk_message_dialog_new(NULL, GTK_DIALOG_MODAL, (ret == 0) ? GTK_MESSAGE_INFO : GTK_MESSAGE_WARNING, 
-        GTK_BUTTONS_OK, "%s", report);
-    gtk_window_set_title(GTK_WINDOW(dialog), STICKCHECK_TITLE);
+        GTK_BUTTONS_OK, "%s", text->str);
+    gtk_window_set_title(GTK_WINDOW(dialog), language_string("STR_CHECK_TITLE"));
     gtk_dialog_run(GTK_DIALOG(dialog));
     gtk_widget_destroy(dialog);
 
+    g_string_free(text, TRUE);
     free(report);
 }
 

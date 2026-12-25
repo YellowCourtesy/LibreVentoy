@@ -14,8 +14,53 @@
 /* Read Length bytes at Offset of the whole disk. Both are multiples of 512. Returns 0 if OK. */
 typedef int (*stickcheck_read_pf)(void *ctx, unsigned long long offset, void *buf, unsigned int length);
 
-/* Gets one line of the report, in ASCII, without a line end. */
-typedef void (*stickcheck_print_pf)(void *ctx, const char *line);
+/*
+ * Everything the check can say, in English. %s is a name or a number, always in
+ * ASCII. LANGUAGES/languages.json has the same texts in this order, with
+ * STR_CHECK_ in front of the names, as the last ones of each language.
+ */
+#define STICKCHECK_TEXTS(X) \
+    X(TITLE,            "Check Boot Files") \
+    X(OK,               "The boot files are the same as in this package.") \
+    X(OK_NOTE,          "Not checked: your ISO files, and your settings in the ventoy folder next to them.") \
+    X(DIFFERENT,        "The boot files are NOT the same as in this package.") \
+    X(DIFFERENT_NOTE,   "If you did not change them yourself, don't start a computer from this stick. An update writes all of them again and keeps your ISO files.") \
+    X(FAILED,           "The boot files could not be checked.") \
+    X(PACKAGE_DAMAGED,  "The files of this package are damaged. Unpack it again.") \
+    X(NO_MEMORY,        "Not enough memory.") \
+    X(DISK_UNREADABLE,  "The disk cannot be read.") \
+    X(NO_STICK,         "There is no LibreVentoy on this disk, or its partition table was changed.") \
+    X(PART_UNREADABLE,  "Partition 2 (VTOYEFI) cannot be read.") \
+    X(PART_DAMAGED,     "The file system in partition 2 (VTOYEFI) is damaged. Update the stick to repair it.") \
+    X(STICK_VERSION,    "Version on the stick: %s") \
+    X(PACKAGE_VERSION,  "Version of this package: %s") \
+    X(OTHER_VERSION,    "Nothing was compared. Use the package of the version that is on the stick, or update the stick.") \
+    X(CHANGED,          "CHANGED: %s") \
+    X(MISSING,          "MISSING: %s") \
+    X(ADDED,            "ADDED: %s") \
+    X(BOOT_SECTOR,      "CHANGED: boot sector (sector 0)") \
+    X(BOOT_LOADER,      "CHANGED: BIOS boot loader (after the partition table)") \
+    X(PART_SECTOR,      "CHANGED: first sector of partition 2 (VTOYEFI)") \
+    X(MORE,             "... and more") \
+    X(PACKAGE_FILES,    "Files and folders in the package: %s") \
+    X(STICK_FILES,      "Files and folders on the stick: %s") \
+    X(SYSTEM_FILES,     "Made by an operating system and without effect: %s") \
+    X(SECURE_BOOT_YES,  "Secure Boot support: yes") \
+    X(SECURE_BOOT_NO,   "Secure Boot support: no")
+
+typedef enum
+{
+#define STICKCHECK_X(Name, Text) SC_##Name,
+    STICKCHECK_TEXTS(STICKCHECK_X)
+#undef STICKCHECK_X
+    SC_MAX
+}stickcheck_text;
+
+/* The longest line of a report in ASCII, with the 0 at the end */
+#define STICKCHECK_LINE_LEN 1024
+
+/* Gets one line of the report. arg is what to put in place of %s, or "". */
+typedef void (*stickcheck_print_pf)(void *ctx, stickcheck_text id, const char *arg);
 
 /*
  * boot: the 512 bytes of boot/boot.img
@@ -32,8 +77,13 @@ int stickcheck
     const unsigned char *part, unsigned int part_len
 );
 
-/* What the result means, for a window. The menu entry and the window have the title below. */
-#define STICKCHECK_TITLE "Check Boot Files"
-const char * stickcheck_verdict(int result);
+/* What the result means. Line 0 is always there, line 1 maybe. SC_MAX if not. */
+stickcheck_text stickcheck_verdict(int result, int line);
+
+/* "STR_CHECK_OK" and so on */
+const char * stickcheck_key(stickcheck_text id);
+
+/* Write the English text with arg into out, which has STICKCHECK_LINE_LEN bytes. */
+void stickcheck_english(char *out, stickcheck_text id, const char *arg);
 
 #endif

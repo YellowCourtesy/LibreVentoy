@@ -1402,7 +1402,7 @@ static int ventoy_api_check(struct mg_connection *conn, VTOY_JSON *json)
 
     result = ventoy_stick_check(g_disk_list[i].disk_path, report, VTOY_CHECK_REPORT_LEN);
 
-    /* The report has no character that JSON or HTML treat specially, apart from the line ends. */
+    /* The report has no character that JSON or HTML treat specially, apart from the line ends. index.html puts the texts of the language in. */
     for (c = report; *c; c++)
     {
         if (*c == '\n')

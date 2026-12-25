@@ -165,7 +165,7 @@ cp "$inst/tool/VentoyGTK.glade" "$pkg/tool/LibreVentoyGTK.glade"
 # The pages of VentoyWeb.sh, as LinuxGUI/language.sh and ventoy_pack.sh make them.
 cp -r "$tree/LinuxGUI/WebUI" "$pkg/"
 sed -i 's/.*SCRIPT_DEL_THIS \(.*\)/\1/g' "$pkg/WebUI/index.html"
-python3 -c 'import json, sys; json.load(open(sys.argv[1], encoding="utf-8-sig"))' "$tree/LANGUAGES/languages.json"
+python3 "$here/check-languages.py" "$tree/LANGUAGES/languages.json"
 { echo "var vtoy_language_data = "; cat "$tree/LANGUAGES/languages.json"; echo ";"; } |
     sed 's/\r$//' > "$pkg/WebUI/static/js/languages.js"
 

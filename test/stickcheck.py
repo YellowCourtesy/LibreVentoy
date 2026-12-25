@@ -86,9 +86,9 @@ expect('replaced file', mtools(disk(), 'mcopy', '-o', other, '::/EFI/BOOT/fbx64.
 at = part.index(b'set VENTOY_VERSION="') - 1000
 expect('one byte in grub.cfg', patch(disk(), P2 + at), 1, 'CHANGED: grub/grub.cfg')
 expect('missing file', mtools(disk(), 'mdel', '::/EFI/BOOT/mmx64.efi'), 1, 'MISSING: EFI/BOOT/mmx64.efi')
-expect('added file', mtools(disk(), 'mcopy', other, '::/grub/new file.cfg'), 1, 'ADDED:   grub/new file.cfg')
+expect('added file', mtools(disk(), 'mcopy', other, '::/grub/new file.cfg'), 1, 'ADDED: grub/new file.cfg')
 d = mtools(disk(), 'mmd', '::/System Volume Information')
-expect('Windows folder', mtools(d, 'mcopy', other, '::/System Volume Information/IndexerVolumeGuid'), 0, '2 of them')
+expect('Windows folder', mtools(d, 'mcopy', other, '::/System Volume Information/IndexerVolumeGuid'), 0, 'Made by an operating system and without effect: 2')
 version = part.index(b'set VENTOY_VERSION="') + 20
 expect('other version', patch(disk(), P2 + version, b'9'), 2, 'Nothing was compared')
 expect('empty disk', bytearray(40 << 20), 2, 'no LibreVentoy')

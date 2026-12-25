@@ -12,6 +12,7 @@ The files in this folder replace prebuilt binaries that upstream Ventoy keeps in
 - `bcd/` holds the boot configuration for WinPE as text, and the script that turns it into the format Windows reads.
 - `build.sh` builds a component twice, without network access, and stops if the two results differ.
 - `../test/` makes a virtual USB stick with the finished installer, starts it in QEMU and takes pictures. The workflow does this with Windows when `test_windows` is ticked. With `test_windows_installer` it installs with the Windows package on a virtual disk and starts that.
+- `check-languages.py` checks that all languages have the same texts in the same order. The Windows installer needs that.
 - `rename.py` changes the name that people see from Ventoy to LibreVentoy. `check-updates.sh` reports what is new in Ventoy. Both are for [UPDATING.md](../UPDATING.md). `ventoy-base` has the version of Ventoy that this fork is based on.
 - `pack-cpio.sh` packs the Linux programs and the kernel modules into the archives Ventoy uses at boot.
 - `pack.sh` packs the installers: `libreventoy-VERSION-linux.tar.gz` and `libreventoy-VERSION-windows.zip`. `pack-twice.sh` runs it twice and compares. The result is the `installer` artifact of the run.

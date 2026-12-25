@@ -21,6 +21,8 @@
 #ifndef __LANGUAGE_H__
 #define __LANGUAGE_H__
 
+#include "stickcheck.h"
+
 
 typedef enum STR_ID
 {
@@ -95,6 +97,11 @@ typedef enum STR_ID
 	STR_DONATE, //54
 
 	STR_4KN_UNSUPPORTED, //55
+
+	/* STR_CHECK_TITLE and so on, from 56 */
+#define STICKCHECK_X(Name, Text) STR_CHECK_##Name,
+	STICKCHECK_TEXTS(STICKCHECK_X)
+#undef STICKCHECK_X
 
 	STR_ID_MAX
 }STR_ID;

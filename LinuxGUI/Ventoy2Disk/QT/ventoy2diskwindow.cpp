@@ -209,6 +209,7 @@ void Ventoy2DiskWindow::update_ui_language()
     ui->menuPartition_Style->setTitle(_LANG_STR("STR_MENU_PART_STYLE"));
     ui->actionPartition_Configuration->setText(_LANG_STR("STR_MENU_PART_CFG"));
     ui->actionClear_Ventoy->setText(_LANG_STR("STR_MENU_CLEAR"));
+    ui->actionCheck_Boot_Files->setText(_LANG_STR("STR_CHECK_TITLE"));
     ui->actionShow_All_Devices->setText(_LANG_STR("STR_SHOW_ALL_DEV"));
 
     dev = _LANG_STR("STR_DEVICE");
@@ -782,7 +783,7 @@ void Ventoy2DiskWindow::on_actionCheck_Boot_Files_triggered()
     int ret;
     int index;
     char *report;
-    QString title_warn, msg;
+    QString title_warn, title, msg, text;
 
     if (m_thread->m_running || ventoy_code_is_busy())
     {
@@ -806,13 +807,31 @@ void Ventoy2DiskWindow::on_actionCheck_Boot_Files_triggered()
     }
 
     ret = ventoy_stick_check(g_disk_list[index].disk_path, report, VTOY_CHECK_REPORT_LEN);
+    /* Put the texts of the language into the report. */
+    foreach (const QString &line, QString(report).split('\n'))
+    {
+        int pos = line.indexOf('=');
+        if (pos > 0)
+        {
+            lang_string(line.left(pos), msg);
+            pos = msg.indexOf("%s");
+            if (pos >= 0)
+            {
+                msg.replace(pos, 2, line.mid(line.indexOf('=') + 1));
+            }
+            text += msg;
+        }
+        text += "\n";
+    }
+
+    lang_string("STR_CHECK_TITLE", title);
     if (ret == 0)
     {
-        QMessageBox::information(NULL, STICKCHECK_TITLE, report);
+        QMessageBox::information(NULL, title, text);
     }
     else
     {
-        QMessageBox::warning(NULL, STICKCHECK_TITLE, report);
+        QMessageBox::warning(NULL, title, text);
     }
     free(report);
 }

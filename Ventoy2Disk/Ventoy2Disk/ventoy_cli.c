@@ -486,7 +486,7 @@ int VentoyCLIMain(int argc, char** argv)
 
     if (CliCfg.op == 2)
     {
-        CHAR *Report = malloc(VTOY_CHECK_REPORT_LEN);
+        WCHAR *Report = malloc(VTOY_CHECK_REPORT_LEN * sizeof(WCHAR));
         if (Report)
         {
             ret = StickCheckPhyDrive(pDrvInfo->PhyDrive, Report, VTOY_CHECK_REPORT_LEN);

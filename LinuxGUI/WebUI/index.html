@@ -393,6 +393,7 @@
         $('span#vtoy_menu_part_style').text(vtoy_cur_language.STR_MENU_PART_STYLE);
         $('span#vtoy_menu_part_config').text(vtoy_cur_language.STR_MENU_PART_CFG);
         $('span#vtoy_menu_clean_ventoy').text(vtoy_cur_language.STR_MENU_CLEAR);
+        $('span#vtoy_menu_check_stick').text(vtoy_cur_language.STR_CHECK_TITLE);
         $('span#vtoy_menu_show_all_device').text(vtoy_cur_language.STR_SHOW_ALL_DEV);
         
         $('span#vtoy_preserve_space_tip').text(vtoy_cur_language.STR_PRESERVE_SPACE);        
@@ -887,11 +888,17 @@
             disk : vtoy_cur_dev_list[index].name
         }, function(data) {
             var icon = (data.check === 0) ? 'fa-check-circle" style="color:green;' : 'fa-warning" style="color:#f39c12;';
-            var report = data.report ? data.report : 'The boot files could not be checked.';
+            // Each line is the name of a text, "=" and what to put in place of the %s.
+            var report = (data.report ? data.report : 'STR_CHECK_FAILED=').split('|').map(function(line) {
+                var pos = line.indexOf('=');
+                return pos < 0 ? line : vtoy_cur_language[line.substr(0, pos)].replace('%s', function() {
+                    return line.substr(pos + 1);
+                });
+            }).join('<br/>');
             
             Modal.alert({
-                title:'<span class="fa ' + icon + ' font-weight:bold;"> Check Boot Files</span>', 
-                msg:'<div style="font-size:14px; max-height:400px; overflow:auto;">' + report.replace(/\|/g, "<br/>") + '</div>', 
+                title:'<span class="fa ' + icon + ' font-weight:bold;"> ' + vtoy_cur_language.STR_CHECK_TITLE + '</span>', 
+                msg:'<div style="font-size:14px; max-height:400px; overflow:auto;">' + report + '</div>', 
                 btnok:vtoy_cur_language.STR_BTN_OK
             });
         });

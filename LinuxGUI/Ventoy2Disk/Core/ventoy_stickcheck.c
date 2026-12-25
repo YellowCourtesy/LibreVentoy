@@ -91,24 +91,37 @@ static int check_read(void *ctx, unsigned long long offset, void *buf, unsigned 
     return 0;
 }
 
-static void check_print(void *ctx, const char *line)
+static void check_add(check_ctx *check, const char *text)
 {
-    check_ctx *check = (check_ctx *)ctx;
-    int n = (int)strlen(line);
+    int n = (int)strlen(text);
 
-    vlog("check: %s\n", line);
-    if (n + 2 < check->len - check->pos)
+    if (n < check->len - check->pos)
     {
-        memcpy(check->report + check->pos, line, n);
+        memcpy(check->report + check->pos, text, n + 1);
         check->pos += n;
-        check->report[check->pos++] = '\n';
-        check->report[check->pos] = 0;
     }
 }
 
-/* Returns a STICKCHECK_ value and fills report, which has at least VTOY_CHECK_REPORT_LEN bytes. */
+static void check_print(void *ctx, stickcheck_text id, const char *arg)
+{
+    char line[STICKCHECK_LINE_LEN];
+
+    stickcheck_english(line, id, arg);
+    vlog("check: %s\n", line);
+
+    snprintf(line, sizeof(line), "%s=%s\n", stickcheck_key(id), arg);
+    check_add((check_ctx *)ctx, line);
+}
+
+/*
+ * Returns a STICKCHECK_ value and fills report, which has at least
+ * VTOY_CHECK_REPORT_LEN bytes. Each line of it is the name of a text in
+ * languages.json, a "=" and what to put in place of the %s in that text. An
+ * empty line stays empty.
+ */
 int ventoy_stick_check(const char *devpath, char *report, int len)
 {
+    int i;
     int rc = STICKCHECK_FAILED;
     int bootlen = 0;
     unsigned int corelen = 0;
@@ -137,20 +150,35 @@ int ventoy_stick_check(const char *devpath, char *report, int len)
     part = check_unxz(VENTOY_FILE_DISK_IMG, VTOYEFI_PART_BYTES, &partlen);
     if (!boot || bootlen != 512 || !core || !part)
     {
-        check_print(&ctx, "The files of this package cannot be read.");
+        check_print(&ctx, SC_PACKAGE_DAMAGED, "");
         goto end;
     }
 
     ctx.fd = open(devpath, O_RDONLY | O_BINARY);
     if (ctx.fd < 0)
     {
-        check_print(&ctx, "The disk cannot be opened.");
+        check_print(&ctx, SC_DISK_UNREADABLE, "");
         goto end;
     }
     rc = stickcheck(check_read, check_print, &ctx, boot, core, corelen, part, partlen);
 
 end:
-    snprintf(report, len, "%s\n\n%s", stickcheck_verdict(rc), details ? details : "Not enough memory.");
+    ctx.pos = 0;
+    ctx.len = len;
+    ctx.report = report;
+    for (i = 0; stickcheck_verdict(rc, i) != SC_MAX; i++)
+    {
+        check_print(&ctx, stickcheck_verdict(rc, i), "");
+    }
+    check_add(&ctx, "\n");
+    if (details)
+    {
+        check_add(&ctx, details);
+    }
+    else
+    {
+        check_print(&ctx, SC_NO_MEMORY, "");
+    }
     vlog("check result: %d\n", rc);
     if (ctx.fd >= 0)
     {

@@ -102,6 +102,18 @@ try {
         }
         Stop-Process $p
     }
+    # The same window in other languages, with the disk from above.
+    $names = (Get-Content -Raw -Encoding utf8 'ventoy\languages.json' | ConvertFrom-Json).name
+    foreach ($language in 'Arabic', 'Hindi', 'Russian') {
+        $name = $names | Where-Object { $_ -like "$language (*" }
+        Set-Content 'LibreVentoy2Disk.ini' -Encoding unicode "[Ventoy]`r`nLanguage=$name`r`nPartStyle=0`r`nShowAllDevice=1"
+        $p = Start-Process '.\LibreVentoy2Disk.exe' -PassThru
+        Start-Sleep 8
+        [void][Win.Api]::PostMessage($p.MainWindowHandle, 0x111, [IntPtr]0xA009, [IntPtr]0)
+        Start-Sleep 6
+        Save-Screen "CheckBootFiles-$language"
+        Stop-Process $p
+    }
 } finally {
     Get-ChildItem $dir -Filter *.txt | Where-Object Name -Match '^(log|cli_)' | Copy-Item -Destination $Out
     Get-ChildItem $dir -Filter *.log | Copy-Item -Destination $Out

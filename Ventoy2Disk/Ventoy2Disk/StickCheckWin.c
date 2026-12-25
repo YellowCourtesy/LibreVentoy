@@ -16,7 +16,7 @@ typedef struct CHECK_CTX
 {
     HANDLE hDrive;
     BYTE *Bounce;   /* the disk is opened without buffering, which needs an aligned buffer */
-    CHAR *Report;
+    WCHAR *Report;
     int Pos;
     int Len;
 }CHECK_CTX;
@@ -99,29 +99,67 @@ static int CheckRead(void *ctx, unsigned long long offset, void *buf, unsigned i
     return 0;
 }
 
-static void CheckPrint(void *ctx, const char *line)
+static void CheckAdd(CHECK_CTX *Check, const WCHAR *Text, int n)
 {
-    CHECK_CTX *Check = (CHECK_CTX *)ctx;
-    int n = (int)strlen(line);
-
-    Log("check: %s", line);
-    if (n + 2 < Check->Len - Check->Pos)
+    if (n < Check->Len - Check->Pos)
     {
-        memcpy(Check->Report + Check->Pos, line, n);
+        memcpy(Check->Report + Check->Pos, Text, n * sizeof(WCHAR));
         Check->Pos += n;
-        Check->Report[Check->Pos++] = '\n';
         Check->Report[Check->Pos] = 0;
     }
 }
 
-/* Returns a STICKCHECK_ value and fills Report, which has VTOY_CHECK_REPORT_LEN bytes. */
-int StickCheckPhyDrive(int PhyDrive, CHAR *Report, int Len)
+/* Arg is always ASCII. */
+static void CheckAddA(CHECK_CTX *Check, const CHAR *Text)
 {
+    WCHAR c;
+
+    for (; *Text; Text++)
+    {
+        c = (WCHAR)*Text;
+        CheckAdd(Check, &c, 1);
+    }
+}
+
+static void CheckPrint(void *ctx, stickcheck_text id, const char *arg)
+{
+    CHECK_CTX *Check = (CHECK_CTX *)ctx;
+    /* The texts have the same order as in stickcheck.h. NULL without a window. */
+    const WCHAR *Text = _G((enum STR_ID)(STR_CHECK_TITLE + id));
+    const WCHAR *Place;
+    CHAR Line[STICKCHECK_LINE_LEN];
+
+    stickcheck_english(Line, id, arg);
+    Log("check: %s", Line);
+
+    if (Text == NULL || *Text == 0)
+    {
+        CheckAddA(Check, Line);
+    }
+    else
+    {
+        Place = wcsstr(Text, L"%s");
+        if (Place)
+        {
+            CheckAdd(Check, Text, (int)(Place - Text));
+            CheckAddA(Check, arg);
+            Text = Place + 2;
+        }
+        CheckAdd(Check, Text, (int)wcslen(Text));
+    }
+    CheckAdd(Check, L"\n", 1);
+}
+
+/* Returns a STICKCHECK_ value and fills Report, which has room for VTOY_CHECK_REPORT_LEN characters. */
+int StickCheckPhyDrive(int PhyDrive, WCHAR *Report, int Len)
+{
+    int i;
     int rc = STICKCHECK_FAILED;
     int BootLen = 0;
     unsigned int CoreLen = 0;
     unsigned int PartLen = 0;
     void *Boot = NULL;
+    WCHAR *Details = NULL;
     BYTE *Core = NULL;
     BYTE *Part = NULL;
     CHECK_CTX Ctx;
@@ -131,7 +169,7 @@ int StickCheckPhyDrive(int PhyDrive, CHAR *Report, int Len)
     memset(&Ctx, 0, sizeof(Ctx));
     Ctx.hDrive = INVALID_HANDLE_VALUE;
     Ctx.Len = Len - 1024;   /* room for the result */
-    Ctx.Report = (CHAR *)calloc(1, Len);
+    Ctx.Report = Details = (WCHAR *)calloc(Len, sizeof(WCHAR));
     Ctx.Bounce = (BYTE *)VirtualAlloc(NULL, SIZE_1MB, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
     if (!Ctx.Report || !Ctx.Bounce)
     {
@@ -143,27 +181,42 @@ int StickCheckPhyDrive(int PhyDrive, CHAR *Report, int Len)
     Part = CheckUnxz(VENTOY_FILE_DISK_IMG, VENTOY_EFI_PART_SIZE, &PartLen);
     if (!Boot || BootLen != 512 || !Core || !Part)
     {
-        CheckPrint(&Ctx, "The files of this package cannot be read.");
+        CheckPrint(&Ctx, SC_PACKAGE_DAMAGED, "");
         goto end;
     }
 
     Ctx.hDrive = GetPhysicalHandle(PhyDrive, FALSE, FALSE, TRUE);
     if (Ctx.hDrive == INVALID_HANDLE_VALUE)
     {
-        CheckPrint(&Ctx, "The disk cannot be opened.");
+        CheckPrint(&Ctx, SC_DISK_UNREADABLE, "");
         goto end;
     }
     rc = stickcheck(CheckRead, CheckPrint, &Ctx, (BYTE *)Boot, Core, CoreLen, Part, PartLen);
 
 end:
-    sprintf_s(Report, Len, "%s\n\n%s", stickcheck_verdict(rc), Ctx.Report ? Ctx.Report : "Not enough memory.");
+    Ctx.Pos = 0;
+    Ctx.Len = Len;
+    Ctx.Report = Report;
+    for (i = 0; stickcheck_verdict(rc, i) != SC_MAX; i++)
+    {
+        CheckPrint(&Ctx, stickcheck_verdict(rc, i), "");
+    }
+    CheckAdd(&Ctx, L"\n", 1);
+    if (Details && Ctx.Bounce)
+    {
+        CheckAdd(&Ctx, Details, (int)wcslen(Details));
+    }
+    else
+    {
+        CheckPrint(&Ctx, SC_NO_MEMORY, "");
+    }
     Log("check result: %d", rc);
     CHECK_CLOSE_HANDLE(Ctx.hDrive);
     if (Ctx.Bounce)
     {
         VirtualFree(Ctx.Bounce, 0, MEM_RELEASE);
     }
-    free(Ctx.Report);
+    free(Details);
     free(Boot);
     free(Core);
     free(Part);
@@ -174,7 +227,7 @@ void OnCheckStick(HWND hWnd, HWND hCombox)
 {
     int rc;
     int nCurSel;
-    CHAR *Report = NULL;
+    WCHAR *Report = NULL;
     HCURSOR OldCursor;
     PHY_DRIVE_INFO *pPhyDrive = NULL;
 
@@ -185,14 +238,14 @@ void OnCheckStick(HWND hWnd, HWND hCombox)
         return;
     }
     pPhyDrive = GetPhyDriveInfoById(nCurSel);
-    Report = (CHAR *)malloc(VTOY_CHECK_REPORT_LEN);
+    Report = (WCHAR *)malloc(VTOY_CHECK_REPORT_LEN * sizeof(WCHAR));
     if (pPhyDrive && Report)
     {
         /* It reads 33 MB, so it is not worth a thread. */
         OldCursor = SetCursor(LoadCursor(NULL, IDC_WAIT));
         rc = StickCheckPhyDrive(pPhyDrive->PhyDrive, Report, VTOY_CHECK_REPORT_LEN);
         SetCursor(OldCursor);
-        MessageBoxA(hWnd, Report, STICKCHECK_TITLE, MB_OK | (rc == STICKCHECK_OK ? MB_ICONINFORMATION : MB_ICONWARNING));
+        MessageBoxW(hWnd, Report, _G(STR_CHECK_TITLE), MB_OK | (rc == STICKCHECK_OK ? MB_ICONINFORMATION : MB_ICONWARNING));
     }
     free(Report);
 }

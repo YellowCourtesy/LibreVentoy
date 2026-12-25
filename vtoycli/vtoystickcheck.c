@@ -39,9 +39,12 @@ static int check_read(void *ctx, unsigned long long offset, void *buf, unsigned 
     return 0;
 }
 
-static void check_print(void *ctx, const char *line)
+static void check_print(void *ctx, stickcheck_text id, const char *arg)
 {
+    char line[STICKCHECK_LINE_LEN];
+
     (void)ctx;
+    stickcheck_english(line, id, arg);
     printf("%s\n", line);
 }
 
@@ -52,6 +55,7 @@ static void check_print(void *ctx, const char *line)
  */
 int stickcheck_main(int argc, char **argv)
 {
+    int i;
     int fd;
     int rc;
     ssize_t n;
@@ -67,7 +71,7 @@ int stickcheck_main(int argc, char **argv)
     in = malloc(INPUT_MAX + 1);
     if (!in)
     {
-        printf("Not enough memory.\n");
+        check_print(NULL, SC_NO_MEMORY, "");
         return STICKCHECK_FAILED;
     }
     while (len <= INPUT_MAX && (n = read(STDIN_FILENO, in + len, INPUT_MAX + 1 - len)) > 0)
@@ -76,7 +80,7 @@ int stickcheck_main(int argc, char **argv)
     }
     if (len <= BOOT_LEN + PART_LEN || len > INPUT_MAX)
     {
-        printf("The files of this package are damaged. Unpack it again.\n");
+        check_print(NULL, SC_PACKAGE_DAMAGED, "");
         free(in);
         return STICKCHECK_FAILED;
     }
@@ -91,7 +95,11 @@ int stickcheck_main(int argc, char **argv)
 
     rc = stickcheck(check_read, check_print, &fd, in, in + BOOT_LEN, (unsigned int)(len - BOOT_LEN - PART_LEN),
                     in + len - PART_LEN, PART_LEN);
-    printf("\n%s\n", stickcheck_verdict(rc));
+    printf("\n");
+    for (i = 0; stickcheck_verdict(rc, i) != SC_MAX; i++)
+    {
+        check_print(NULL, stickcheck_verdict(rc, i), "");
+    }
     close(fd);
     free(in);
     return rc;

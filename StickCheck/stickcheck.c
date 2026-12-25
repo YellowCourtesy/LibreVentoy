@@ -93,23 +93,24 @@ static int starts_with(const char *path, const char *prefix)
     return *path == 0 || *path == '/';
 }
 
-static void say(sc_report *r, const char *what, const char *name)
+static void say(sc_report *r, stickcheck_text id, const char *arg)
 {
-    char line[MAX_PATH_LEN + 64];
-
-    if (strlen(name) >= MAX_PATH_LEN)
-    {
-        name = "(name too long)";
-    }
-    sprintf(line, "%s%s", what, name);
-    r->print(r->ctx, line);
+    r->print(r->ctx, id, strlen(arg) < MAX_PATH_LEN ? arg : "...");
 }
 
-static void differs(sc_report *r, const char *what, const char *name)
+static void say_number(sc_report *r, stickcheck_text id, int number)
+{
+    char arg[16];
+
+    sprintf(arg, "%d", number);
+    say(r, id, arg);
+}
+
+static void differs(sc_report *r, stickcheck_text id, const char *arg)
 {
     if (r->different++ < MAX_REPORT)
     {
-        say(r, what, name);
+        say(r, id, arg);
     }
 }
 
@@ -477,7 +478,6 @@ static int is_system_file(const char *path)
 static void compare_files(sc_report *r, sc_fs *good, sc_fs *disk)
 {
     int i, j, secureboot, ignored = 0;
-    char line[96];
     sc_file *want, *have, *real, *content;
 
     real = fs_find(good, "EFI/BOOT/grubx64_real.efi");
@@ -507,12 +507,12 @@ static void compare_files(sc_report *r, sc_fs *good, sc_fs *disk)
             have->match = 1;
             if (!same_file(good, content, disk, have))
             {
-                differs(r, "CHANGED: ", want->path);
+                differs(r, SC_CHANGED, want->path);
             }
         }
         else if (secureboot || !is_secureboot_file(want->path))
         {
-            differs(r, "MISSING: ", want->path);
+            differs(r, SC_MISSING, want->path);
         }
     }
 
@@ -528,18 +528,17 @@ static void compare_files(sc_report *r, sc_fs *good, sc_fs *disk)
         }
         else
         {
-            differs(r, "ADDED:   ", disk->file[j].path);
+            differs(r, SC_ADDED, disk->file[j].path);
         }
     }
 
-    sprintf(line, "%d files and folders in the package, %d on the stick", good->count, disk->count);
-    r->print(r->ctx, line);
+    say_number(r, SC_PACKAGE_FILES, good->count);
+    say_number(r, SC_STICK_FILES, disk->count);
     if (ignored)
     {
-        sprintf(line, "%d of them were made by an operating system and do nothing", ignored);
-        r->print(r->ctx, line);
+        say_number(r, SC_SYSTEM_FILES, ignored);
     }
-    say(r, "Secure Boot support: ", secureboot ? "yes" : "no");
+    say(r, secureboot ? SC_SECURE_BOOT_YES : SC_SECURE_BOOT_NO, "");
 }
 
 /* Where partition 2 starts, or 0 if this is not the layout that the installers make. */
@@ -579,19 +578,47 @@ static u32 find_part2(const u8 *head, int gpt)
     return first;
 }
 
-const char * stickcheck_verdict(int result)
+stickcheck_text stickcheck_verdict(int result, int line)
 {
     switch (result)
     {
         case STICKCHECK_OK:
-            return "The boot files are the same as in this package.\n"
-                   "Not checked: your ISO files, and your settings in the ventoy folder next to them.";
+            return line == 0 ? SC_OK : line == 1 ? SC_OK_NOTE : SC_MAX;
         case STICKCHECK_DIFFERENT:
-            return "The boot files are NOT the same as in this package.\n"
-                   "If you did not change them yourself, don't start a computer from this stick. "
-                   "An update writes all of them again and keeps your ISO files.";
+            return line == 0 ? SC_DIFFERENT : line == 1 ? SC_DIFFERENT_NOTE : SC_MAX;
         default:
-            return "The boot files could not be checked.";
+            return line == 0 ? SC_FAILED : SC_MAX;
+    }
+}
+
+const char * stickcheck_key(stickcheck_text id)
+{
+    static const char * const key[] =
+    {
+#define STICKCHECK_X(Name, Text) "STR_CHECK_" #Name,
+        STICKCHECK_TEXTS(STICKCHECK_X)
+#undef STICKCHECK_X
+    };
+    return key[id];
+}
+
+void stickcheck_english(char *out, stickcheck_text id, const char *arg)
+{
+    static const char * const text[] =
+    {
+#define STICKCHECK_X(Name, Text) Text,
+        STICKCHECK_TEXTS(STICKCHECK_X)
+#undef STICKCHECK_X
+    };
+    const char *place = strstr(text[id], "%s");
+    size_t before = place ? (size_t)(place - text[id]) : strlen(text[id]);
+
+    /* The texts are short, and stickcheck() gives no arg longer than MAX_PATH_LEN. */
+    memcpy(out, text[id], before);
+    strcpy(out + before, place ? arg : "");
+    if (place)
+    {
+        strcat(out, place + 2);
     }
 }
 
@@ -623,7 +650,7 @@ int stickcheck
     if (part_len != PART_SIZE || core_len < SECTOR || core_len > (2040 - 34) * SECTOR ||
         fs_open(&good, part) || fs_scan(&good, "", 0, 0))
     {
-        print(ctx, "The files of this package are damaged. Unpack it again.");
+        print(ctx, SC_PACKAGE_DAMAGED, "");
         goto end;
     }
 
@@ -632,41 +659,41 @@ int stickcheck
     want = (u8 *)malloc(SECTOR + core_len);
     if (!head || !data || !want)
     {
-        print(ctx, "Not enough memory.");
+        print(ctx, SC_NO_MEMORY, "");
         goto end;
     }
 
     if (read_disk(ctx, 0, head, HEAD_SIZE))
     {
-        print(ctx, "The disk cannot be read.");
+        print(ctx, SC_DISK_UNREADABLE, "");
         goto end;
     }
     gpt = head[450] == 0xEE;
     start = find_part2(head, gpt);
     if (start < 2048)
     {
-        print(ctx, "There is no LibreVentoy on this disk, or its partition table was changed.");
+        print(ctx, SC_NO_STICK, "");
         goto end;
     }
     if (read_disk(ctx, (unsigned long long)start * SECTOR, data, PART_SIZE))
     {
-        print(ctx, "Partition 2 (VTOYEFI) cannot be read.");
+        print(ctx, SC_PART_UNREADABLE, "");
         goto end;
     }
     if (fs_open(&disk, data) || fs_scan(&disk, "", 0, 0))
     {
-        print(ctx, "The file system in partition 2 (VTOYEFI) is damaged. Update the stick to repair it.");
+        print(ctx, SC_PART_DAMAGED, "");
         rc = STICKCHECK_DIFFERENT;
         goto end;
     }
 
     fs_version(&good, package, sizeof(package));
     fs_version(&disk, version, sizeof(version));
-    say(&r, "Version on the stick: ", version[0] ? version : "unknown");
-    say(&r, "Version of this package: ", package);
+    say(&r, SC_STICK_VERSION, version[0] ? version : "?");
+    say(&r, SC_PACKAGE_VERSION, package);
     if (version[0] && strcmp(version, package))
     {
-        print(ctx, "Nothing was compared. Use the package of the version that is on the stick, or update the stick.");
+        print(ctx, SC_OTHER_VERSION, "");
         goto end;
     }
 
@@ -680,7 +707,7 @@ int stickcheck
     }
     if (memcmp(want, head, 384) || memcmp(want + 400, head + 400, 40))
     {
-        differs(&r, "CHANGED: ", "boot sector (sector 0)");
+        differs(&r, SC_BOOT_SECTOR, "");
     }
 
     memcpy(want, core, core_len);
@@ -691,19 +718,19 @@ int stickcheck
     }
     if (memcmp(want, head + core_start * SECTOR, core_len))
     {
-        differs(&r, "CHANGED: ", "BIOS boot loader (after the partition table)");
+        differs(&r, SC_BOOT_LOADER, "");
     }
 
     /* Byte 37 of a FAT16 boot sector says if it was unmounted cleanly. */
     if (memcmp(part, data, 37) || memcmp(part + 38, data + 38, SECTOR - 38))
     {
-        differs(&r, "CHANGED: ", "first sector of partition 2 (VTOYEFI)");
+        differs(&r, SC_PART_SECTOR, "");
     }
 
     compare_files(&r, &good, &disk);
     if (r.different > MAX_REPORT)
     {
-        print(ctx, "... and more");
+        print(ctx, SC_MORE, "");
     }
     rc = r.different ? STICKCHECK_DIFFERENT : STICKCHECK_OK;
 
