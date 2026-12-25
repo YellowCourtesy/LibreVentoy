@@ -11,12 +11,17 @@ IFS=$'\t' read -r _ env recipe paths <<<"$line"
     # Git's own hashes of the committed files.
     case $env in
         windows) files=(build-windows.sh) ;;
-        boot) files=(Dockerfile image.sh build.sh date.sh in-container.sh) ;;
-        boot-arm64) files=(Dockerfile Dockerfile.boot-arm64 image.sh build.sh date.sh in-container.sh) ;;
-        *) files=(Dockerfile.tools image.sh build.sh date.sh in-container.sh) ;;
+        boot) files=(Dockerfile build.sh date.sh in-container.sh) ;;
+        boot-arm64 | freebsd) files=(Dockerfile "Dockerfile.$env" build.sh date.sh in-container.sh) ;;
+        *) files=(Dockerfile.tools build.sh date.sh in-container.sh) ;;
     esac
     git rev-parse "${files[@]/#/HEAD:build/}" \
         "HEAD:build/recipes/${recipe%% *}.sh"
+    # Only the lines of image.sh for this environment.
+    awk -v env="$env" '
+        !on && /^    [a-z0-9|-]+\)/ { split($1, label, ")"); on = index("|" label[1] "|", "|" env "|") }
+        on { print }
+        on && /;;/ { exit }' build/image.sh
     # Name and hash only, so that a new download address changes nothing.
     build/sources-of.sh "$1" | cut -f1,2
     for p in $paths; do git rev-parse "HEAD:$p"; done

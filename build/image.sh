@@ -1,13 +1,13 @@
 #!/bin/bash
 # Build the container image of an environment from components.tsv.
-# Usage: image.sh boot|boot-arm64|tools64|tools32|toolsaa64|pack
+# Usage: image.sh boot|boot-arm64|freebsd|tools64|tools32|toolsaa64|pack
 # A different Debian mirror can be set in MIRROR.
 set -euo pipefail
 cd "$(dirname "$0")"
 args=(${MIRROR:+--build-arg MIRROR="$MIRROR" --network host} -t "libreventoy-$1")
 case $1 in
     boot) docker build "${args[@]}" -f Dockerfile . ;;
-    boot-arm64) "./$(basename "$0")" boot && docker build "${args[@]}" -f Dockerfile.boot-arm64 . ;;
+    boot-arm64|freebsd) "./$(basename "$0")" boot && docker build "${args[@]}" -f "Dockerfile.$1" . ;;
     pack) docker build "${args[@]}" -f Dockerfile.pack . ;;
     # Debian 10 as in Dockerfile, for amd64, i386 and arm64. The last
     # one needs an ARM64 computer, or QEMU for running ARM64 programs.

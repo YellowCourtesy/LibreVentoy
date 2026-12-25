@@ -56,7 +56,7 @@ lang_entry() {
 
 # Named one by one, so that a missing file stops the script.
 for f in ipxe.krn iso9660_{aa64,ia32,x64}.efi memdisk udf_{aa64,ia32,x64}.efi \
-         ventoy.cpio ventoy_efiboot.img.xz ventoy_{aa64,ia32,x64}.efi ventoy_{arm64,x86}.cpio \
+         ventoy.cpio ventoy_unix.cpio ventoy_efiboot.img.xz ventoy_{aa64,ia32,x64}.efi ventoy_{arm64,x86}.cpio \
          vtoyjump32.exe vtoyjump64.exe vtoyutil_{aa64,ia32,x64}.efi wimboot.i386.efi.xz wimboot.x86_64.xz; do
     cp "$inst/ventoy/$f" "$esp/ventoy/"
 done

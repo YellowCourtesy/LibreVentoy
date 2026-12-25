@@ -1,7 +1,8 @@
 #!/bin/bash
-# Pack ventoy.cpio, ventoy_x86.cpio and ventoy_arm64.cpio, the files Ventoy adds to the initramfs
-# of a Linux ISO. Same content as IMG/mkcpio.sh, but the result depends only on
-# the input: fixed order, fixed times, no inode numbers.
+# Pack ventoy.cpio, ventoy_x86.cpio and ventoy_arm64.cpio, the files Ventoy adds
+# to the initramfs of a Linux ISO, and ventoy_unix.cpio, the kernel modules for
+# BSD ISOs. Same content as IMG/mkcpio.sh and Unix/pack_unix.sh make, but the
+# result depends only on the input: fixed order, fixed times, no inode numbers.
 # Usage: pack-cpio.sh TREE
 # TREE is a copy of this repository with the build results copied over it.
 # The archives are written to TREE/INSTALL/ventoy.
@@ -69,5 +70,12 @@ cp "$root/VtoyTool/vtoytool/00/vtoytool_aa64" tool/vtoytool/00/
 chmod -R 777 .
 finish "$work/arm64" ventoy_arm64.cpio
 
+# ventoy_unix.cpio: GRUB reads the modules from it
+mkdir "$work/unix"
+cp -r "$root/Unix/ventoy_unix" "$work/unix/"
+rm -r "$work/unix/ventoy_unix/DragonFly"
+cd "$work/unix"
+pack ./ventoy_unix "$work/ventoy_unix.cpio"
+
 mkdir -p "$root/INSTALL/ventoy"
-cp "$work/ventoy.cpio" "$work/ventoy_x86.cpio" "$work/ventoy_arm64.cpio" "$root/INSTALL/ventoy/"
+cp "$work"/ventoy{,_x86,_arm64,_unix}.cpio "$root/INSTALL/ventoy/"

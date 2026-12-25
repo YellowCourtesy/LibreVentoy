@@ -127,7 +127,7 @@ jobs:
       run: |
         build/image.sh pack
         mkdir tree
-        cp -r INSTALL IMG COPYING LANGUAGES LinuxGUI Plugson Vlnk tree/
+        cp -r INSTALL IMG COPYING LANGUAGES LinuxGUI Plugson Unix Vlnk tree/
         for f in parts/*.tar.xz; do tar xJf "$f" -C tree; done
         # shellcheck source=build/date.sh
         . build/date.sh
