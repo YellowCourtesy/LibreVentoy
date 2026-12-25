@@ -48,3 +48,6 @@ plugson-x86	windows	windows-program VentoyPlugson x86	Plugson/src Plugson/vs/Ven
 plugson-x64	windows	windows-program VentoyPlugson x64	Plugson/src Plugson/vs/VentoyPlugson/VentoyPlugson
 vlnk-x86	windows	windows-program VentoyVlnk x86	Vlnk/src Vlnk/vs/VentoyVlnk/VentoyVlnk
 freebsd-kmod	freebsd	freebsd-kmod	Unix/ventoy_unix_src/FreeBSD
+desktop-64	gui64	desktop 64	LinuxGUI/Ventoy2Disk
+desktop-32	gui32	desktop 32	LinuxGUI/Ventoy2Disk
+desktop-aa64	guiaa64	desktop aa64	LinuxGUI/Ventoy2Disk

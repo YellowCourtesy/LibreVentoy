@@ -4,7 +4,7 @@ The files in this folder replace prebuilt binaries that upstream Ventoy keeps in
 
 - `components.tsv` lists the components, their recipe and the repository folders they use.
 - `sources.tsv` lists the official source archives with their SHA-256.
-- `Dockerfile` is the build environment for the boot files: Debian 10 by image digest, with packages from a dated Debian archive. `Dockerfile.boot-arm64` adds Debian's cross compiler for ARM64, and `Dockerfile.freebsd` adds Clang, which can compile for FreeBSD. `Dockerfile.tools` is the one for Linux programs, as amd64, i386 and arm64. The arm64 one runs on an ARM64 machine or through QEMU. `Dockerfile.pack` has the tools for packing. `image.sh` builds any of them.
+- `Dockerfile` is the build environment for the boot files: Debian 10 by image digest, with packages from a dated Debian archive. `Dockerfile.boot-arm64` adds Debian's cross compiler for ARM64, and `Dockerfile.freebsd` adds Clang, which can compile for FreeBSD. `Dockerfile.tools` is the one for Linux programs, as amd64, i386 and arm64. The arm64 one runs on an ARM64 machine or through QEMU. `Dockerfile.gui` adds GTK and Qt to them for the desktop installers. `LinuxGUI/build_gtk.sh`, `build_qt.sh`, `EXLIB/` and `Ventoy2Disk/QT/build/` are upstream's and are not used. `Dockerfile.pack` has the tools for packing. `image.sh` builds any of them.
 - `recipes/` holds one script per project.
 - `build-windows.sh` does the same as `build.sh` for Windows programs, on a GitHub runner with Visual Studio 2022. Microsoft's compiler cannot be pinned, so its version is stored with the result.
 - `bcd/` holds the boot configuration for WinPE as text, and the script that turns it into the format Windows reads.

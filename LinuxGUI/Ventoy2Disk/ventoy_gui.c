@@ -1225,12 +1225,25 @@ int real_main(int argc, char **argv)
     char path[PATH_MAX];
     char curpath[PATH_MAX];
 
+    char version[64] = "?";
+    FILE *fp = NULL;
+
     ret = adjust_cur_dir(argv[0]);
+
+    fp = fopen("./ventoy/version", "r");
+    if (fp)
+    {
+        if (fgets(version, sizeof(version), fp))
+        {
+            version[strcspn(version, "\r\n")] = 0;
+        }
+        fclose(fp);
+    }
 
     vlog("\n");
     vlog("=========================================================\n");
     vlog("=========================================================\n");
-    vlog("=============== VentoyGui %s ===============\n", VTOY_GUI_ARCH);
+    vlog("=============== VentoyGui %s %s ===============\n", version, VTOY_GUI_ARCH);
     vlog("=========================================================\n");
     vlog("=========================================================\n");
     vlog("log file is <%s>\n", g_log_file);

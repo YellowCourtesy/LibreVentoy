@@ -13,15 +13,16 @@ IFS=$'\t' read -r _ env recipe paths <<<"$line"
         windows) files=(build-windows.sh) ;;
         boot) files=(Dockerfile build.sh date.sh in-container.sh) ;;
         boot-arm64 | freebsd) files=(Dockerfile "Dockerfile.$env" build.sh date.sh in-container.sh) ;;
+        gui*) files=(Dockerfile.tools Dockerfile.gui build.sh date.sh in-container.sh) base=${env/gui/tools} ;;
         *) files=(Dockerfile.tools build.sh date.sh in-container.sh) ;;
     esac
     git rev-parse "${files[@]/#/HEAD:build/}" \
         "HEAD:build/recipes/${recipe%% *}.sh"
-    # Only the lines of image.sh for this environment.
-    awk -v env="$env" '
+    # Only the lines of image.sh for this environment and the one below it.
+    for e in "$env" ${base:-}; do awk -v env="$e" '
         !on && /^    [a-z0-9|-]+\)/ { split($1, label, ")"); on = index("|" label[1] "|", "|" env "|") }
         on { print }
-        on && /;;/ { exit }' build/image.sh
+        on && /;;/ { exit }' build/image.sh; done
     # Name and hash only, so that a new download address changes nothing.
     build/sources-of.sh "$1" | cut -f1,2
     for p in $paths; do git rev-parse "HEAD:$p"; done

@@ -127,7 +127,12 @@ for a in i386 x86_64 aarch64; do
     for f in ash hexdump mkexfatfs mount.exfat-fuse vtoycli Plugson V2DServer vlnk; do
         xz32 "$inst/tool/$a/$f" > "$pkg/tool/$a/$f.xz"
     done
+    cp "$inst/tool/$a"/Ventoy2Disk.{gtk3,qt5} "$pkg/tool/$a/"
+    cp "$inst/VentoyGUI.$a" "$pkg/"
 done
+# There is no GTK 2 program for ARM64.
+for a in i386 x86_64; do cp "$inst/tool/$a/Ventoy2Disk.gtk2" "$pkg/tool/$a/"; done
+cp "$inst"/tool/{VentoyGTK.glade,distro_gui_type.json} "$tree/LANGUAGES/languages.json" "$pkg/tool/"
 
 # The pages of VentoyWeb.sh, as LinuxGUI/language.sh and ventoy_pack.sh make them.
 cp -r "$tree/LinuxGUI/WebUI" "$pkg/"
@@ -157,17 +162,17 @@ cp "$inst"/{Ventoy2Disk.sh,VentoyWeb.sh,VentoyPlugson.sh,CreatePersistentImg.sh,
 cp "$tree/Vlnk/VentoyVlnk.sh" "$pkg/"
 cp -r "$inst/plugin" "$pkg/"
 cp "$tree/COPYING" "$pkg/"
-sed -i 's/\r$//' "$pkg"/*.sh "$pkg"/tool/*.sh
+sed -i 's/\r$//' "$pkg"/*.sh "$pkg"/tool/*.{sh,glade,json}
 find "$pkg" -type d -exec chmod 755 {} +
 find "$pkg" -type f -exec chmod 644 {} +
-chmod 755 "$pkg"/*.sh "$pkg"/tool/*.sh "$pkg"/tool/*/xzcat
+chmod 755 "$pkg"/*.sh "$pkg"/VentoyGUI.* "$pkg"/tool/*.sh "$pkg"/tool/*/{xzcat,Ventoy2Disk.*}
 
 tarball "$out/$dir-linux.tar.gz" "$work" "$dir"
 
 ### The installer for Windows ###
 # Ventoy2Disk.exe runs on every x86 PC. The programs in altexe/ are for the
 # other machines.
-rm -r "$pkg/WebUI" "$pkg"/*.sh "$pkg/README"
+rm -r "$pkg/WebUI" "$pkg"/*.sh "$pkg"/VentoyGUI.* "$pkg/README"
 cp "$pkg/tool/plugson.tar.xz" "$tree/LANGUAGES/languages.json" "$pkg/ventoy/"
 rm -r "$pkg/tool"
 mkdir "$pkg/altexe"

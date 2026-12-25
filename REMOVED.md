@@ -2,7 +2,7 @@
 
 This fork ships only binaries that it can build from source or that Microsoft signed. 231 files from upstream commit `a54d7d29` (1.1.19) did not meet that and were removed.
 
-**This branch builds an installer for Windows and for Linux on x86 and ARM64 that makes a USB stick which boots Linux, Windows and FreeBSD ISOs, with Secure Boot off.** All 17 boot files and 72 of the 86 Linux tools can be built from source again, along with GRUB. The scripts are in [build/](build/README.md). Files marked "until rebuilt" come back as build output. They will not be committed again.
+**This branch builds an installer for Windows and for Linux on x86 and ARM64 that makes a USB stick which boots Linux, Windows and FreeBSD ISOs, with Secure Boot off.** All 17 boot files and 83 of the 86 Linux tools can be built from source again, along with GRUB. The scripts are in [build/](build/README.md). Files marked "until rebuilt" come back as build output. They will not be committed again.
 
 Microsoft's boot manager is no longer stored here either. The build downloads it from Microsoft and puts it in the package, as described in [MICROSOFT.md](MICROSOFT.md).
 
@@ -24,7 +24,7 @@ Microsoft's boot manager is no longer stored here either. The build downloads it
 | MIPS files | 20 | until rebuilt | No support for MIPS64 machines. |
 | Windows programs | 9 | 8 rebuilt, 1 not planned | `Ventoy2Disk_ARM.exe` is only for Windows on 32-bit ARM (Windows RT), which Microsoft no longer supports. The rebuilt programs are not signed, so Windows shows a warning when they start. |
 | Boot files | 17 | rebuilt | Nothing. |
-| Linux tools | 86 | 72 rebuilt, 3 not needed, 11 to do | The programs that Linux ISOs need, the command line installer, the web installer, Plugson and vlnk are back for x86 and ARM64. The GTK and Qt installers are still missing. |
+| Linux tools | 86 | 83 rebuilt, 3 not needed | Nothing. The programs that Linux ISOs need, all installers, Plugson and vlnk are back for x86 and ARM64. |
 
 ## Still here, to be replaced
 
@@ -281,9 +281,11 @@ Removed until rebuilt. Source is here or at the original project. wimboot in thi
 
 ### Linux tools
 
-Removed until rebuilt. Source is here or at the original project.
+Rebuilt. Source is here or at the original project.
 
 Three will not come back. `LZIP/lz4cat64` was a second copy of `IMG/cpio_x86/ventoy/tool/lz4cat64`. `vtoytool/01` and `vtoytool/02` held one more build of `vtoytool_64`, for systems where the first did not start. All tools are now linked statically with musl instead of a mix of dietlibc, uClibc and glibc, except veritysetup, which uses static glibc.
+
+The desktop installers (`VentoyGUI` and `Ventoy2Disk.gtk2`, `.gtk3` and `.qt5`) use the GTK or Qt libraries of the system they run on. The 64-bit and ARM64 ones need glibc 2.17 or newer, the 32-bit ones 2.28.
 
 `veritysetup` contains Debian's prebuilt `libgcrypt`, `libgpg-error`, `popt` and `uuid` libraries. All tools contain the C library from Debian's packages.
 
