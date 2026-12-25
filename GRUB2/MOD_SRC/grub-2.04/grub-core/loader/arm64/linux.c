@@ -506,14 +506,12 @@ grub_cmd_extra_initrd_append (grub_command_t cmd __attribute__ ((unused)),
         return 1;
     }
 
-    if (grub_strstr(argv[0], ".ko"))
+    /* the full name, which need not be a .ko file: vtloopex.tar.xz */
+    if (ventoy_check_file_exist("%s", argv[0]))
     {
-        if (ventoy_check_file_exist("%s", argv[0]))
-        {
-            suffix = "";
-        }
+        suffix = "";
     }
-    else
+    else if (!grub_strstr(argv[0], ".ko"))
     {
         for (i = 0; i < sizeof(check_suffix) / sizeof(check_suffix[0]); i++)
         {

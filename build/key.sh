@@ -13,6 +13,7 @@ IFS=$'\t' read -r _ env recipe paths <<<"$line"
         windows) files=(build-windows.sh) ;;
         boot) files=(Dockerfile build.sh date.sh in-container.sh) ;;
         boot-arm64 | freebsd) files=(Dockerfile "Dockerfile.$env" build.sh date.sh in-container.sh) ;;
+        dragonfly) files=(Dockerfile Dockerfile.freebsd Dockerfile.dragonfly build.sh date.sh in-container.sh) base=freebsd ;;
         gui*) files=(Dockerfile.tools Dockerfile.gui build.sh date.sh in-container.sh) base=${env/gui/tools} ;;
         *) files=(Dockerfile.tools build.sh date.sh in-container.sh) ;;
     esac

@@ -45,3 +45,5 @@ libreelec-10.0.1.conf	5560ab6d1125a046d5285cb599eb36246c1ca1d1732d7d857277f2815f
 libreelec-9.2.0.conf	140f950f99d2a233395250c75c9e80af81acca7a1adc76870d30d2e415e0594e	https://raw.githubusercontent.com/LibreELEC/LibreELEC.tv/9.2.0/projects/Generic/linux/linux.x86_64.conf
 lakka-3.1.conf	91d08a378ac161bc136e43c8960b33f5aa788cdcd24430608b6f526f29aa01c4	https://raw.githubusercontent.com/libretro/Lakka-LibreELEC/v3.1/projects/Generic/linux/linux.x86_64.conf
 lakka-2.3.2.conf	df5baf0a4fb1152ec76777b9b86102df0a98ebe94363d4c3a9b2efaf7821adb0	https://raw.githubusercontent.com/libretro/Lakka-LibreELEC/v2.3.2/projects/Generic/linux/linux.x86_64.conf
+dfly-x86_64-6.4.2_REL.iso	972edc4ce9421cba501fbeb2f41dbc7236526441beb113d6204aa62ef0a5d63c	https://avalon.dragonflybsd.org/iso-images/dfly-x86_64-6.4.2_REL.iso
+dragonfly-6.4.2.tar.gz	26c450b87a38f2611191896051340b77245bf356d29b1cd67a02d423cc178d41	https://codeload.github.com/DragonFlyBSD/DragonFlyBSD/tar.gz/refs/tags/v6.4.2

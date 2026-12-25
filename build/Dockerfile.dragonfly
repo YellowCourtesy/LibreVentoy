@@ -1,0 +1,6 @@
+# The environment with Clang plus bsdtar, to take DragonFly's headers and
+# libraries from its ISO, and makefs, to make a BSD file system.
+FROM libreventoy-freebsd
+RUN apt-get -o Acquire::Check-Valid-Until=false -o Acquire::Retries=5 update \
+ && apt-get install -y --no-install-recommends makefs libarchive-tools \
+ && rm -rf /var/lib/apt/lists/*

@@ -10,13 +10,20 @@ configs=/src/build/kernel-configs
 # kernel already contains dm-builtin.c.
 dm_module() {
     local out=$OUT/IMG/vtloopex/$1/vtloopex/dm-mod/$2/64 release=$2 builtin=1 folders=drivers/md f
+    local flags=-fno-pie
     cp "$3" .config
     grep -q '^CONFIG_BLK_DEV_DM_BUILTIN=y' .config || builtin=0
     if grep -q '^CONFIG_DAX=m' .config; then folders='drivers/dax drivers/md'; fi
+    # The kernel then keeps three more values for each module, so the module has
+    # to leave room for them (struct mod_arch_specific in asm/module.h).
+    if grep -q '^CONFIG_UNWINDER_ORC=y' .config; then flags+=' -DCONFIG_UNWINDER_ORC=1'; fi
     # The last three only matter for the kernel itself, and need libraries that
     # are not in the build environment.
     scripts/config -e MD -m BLK_DEV_DM -d SYSTEM_TRUSTED_KEYRING -d STACK_VALIDATION -d UNWINDER_ORC \
         -e UNWINDER_FRAME_POINTER
+    # Without a line in the file, "make olddefconfig" would turn this on, and the
+    # module would need a function the kernel does not have (Dragora).
+    grep -Eq '^CONFIG_(CC_)?STACKPROTECTOR=y' .config || scripts/config -d STACKPROTECTOR
     make olddefconfig
     sed -i '/extract-cert/d' scripts/Makefile
     if [ "$builtin" = 0 ]; then
@@ -24,15 +31,16 @@ dm_module() {
     fi
     # Debian's compiler makes position-independent programs by default. Old
     # kernels do not turn that off themselves.
-    make -j"$(nproc)" KCFLAGS=-fno-pie modules_prepare
+    make -j"$(nproc)" KCFLAGS="$flags" modules_prepare
     [ "$(cat include/config/kernel.release)" = "$release" ] || { echo "not $release" >&2; exit 1; }
     mkdir -p "$out"
     for f in $folders; do
-        make -j"$(nproc)" KCFLAGS=-fno-pie "M=$f" modules
+        make -j"$(nproc)" KCFLAGS="$flags" "M=$f" modules
     done
     for f in drivers/dax/dax.ko drivers/md/dm-mod.ko; do
         [ -e "$f" ] || continue
         strip --strip-debug "$f"
+        python3 /src/build/plt32-to-pc32.py "$f"
         xz --check=crc32 -c "$f" > "$out/$(basename "$f").xz"
     done
 }
