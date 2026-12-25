@@ -731,14 +731,14 @@ void ventoy_disk_dump(ventoy_disk *cur)
 {
     if (cur->vtoydata.ventoy_valid)
     {
-        vdebug("%s [%s] %s\tVentoy: %s %s secureboot:%d preserve:%llu\n", 
+        vdebug("%s [%s] %s\tLibreVentoy: %s %s secureboot:%d preserve:%llu\n", 
             cur->disk_path, cur->human_readable_size, cur->disk_model,
             cur->vtoydata.ventoy_ver, cur->vtoydata.partition_style == MBR_PART_STYLE ? "MBR" : "GPT",
             cur->vtoydata.secure_boot_flag, (_ull)(cur->vtoydata.preserved_space));
     }
     else
     {
-        vdebug("%s [%s] %s\tVentoy: NA\n", cur->disk_path, cur->human_readable_size, cur->disk_model); 
+        vdebug("%s [%s] %s\tLibreVentoy: NA\n", cur->disk_path, cur->human_readable_size, cur->disk_model); 
     }
 }
 

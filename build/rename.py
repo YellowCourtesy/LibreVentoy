@@ -52,8 +52,8 @@ SKIP_LINE = re.compile(
     r'|mkpart Ventoy|A fork of Ventoy')
 
 PROGRAM = re.compile(r'(?<!Libre)(?<![A-Za-z0-9])Ventoy(2Disk|Plugson|Vlnk|GUI|Web|Worker|GTK)(?![A-Za-z0-9])')
-NAME = re.compile(r'(?<!Libre)(?<![A-Za-z0-9_])Ventoy(?![A-Za-z0-9])')
-NAME_ANY_ENDING = re.compile(r'(?<!Libre)(?<![A-Za-z0-9_])Ventoy')
+NAME = re.compile(r'(?<!Libre)(?:(?<![A-Za-z0-9_])|(?<=\\[nrt]))Ventoy(?![A-Za-z0-9])')
+NAME_ANY_ENDING = re.compile(r'(?<!Libre)(?:(?<![A-Za-z0-9_])|(?<=\\[nrt]))Ventoy')
 STRING = re.compile(r'"(?:[^"\\\n]|\\.)*"')
 
 # Exact changes: file, old, new. The script stops if there is neither.
