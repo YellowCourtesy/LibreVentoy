@@ -53,3 +53,11 @@ desktop-32	gui32	desktop 32	LinuxGUI/Ventoy2Disk
 desktop-aa64	guiaa64	desktop aa64	LinuxGUI/Ventoy2Disk
 dm-modules	boot	dm-modules	build/kernel-configs
 dragonfly	dragonfly	dragonfly	Unix/ventoy_unix_src/DragonFly Unix/ventoy_unix/DragonFly
+grub-mips64el-efi	boot-mips64	grub mips64el-efi	GRUB2/MOD_SRC
+busybox-m64e	toolsmips64	busybox m64e	BUSYBOX
+small-tools-m64e	toolsmips64	small-tools m64e	BUSYBOX/chmod Ventoy2Disk/Ventoy2Disk/xz-embedded-20130513 LZIP VtoyTool VBLADE ZSTD
+dmsetup-m64e	toolsmips64	dmsetup m64e	
+exfat-m64e	toolsmips64	exfat m64e	
+vtoycli-m64e	toolsmips64	vtoycli m64e	vtoycli
+gui-tools-m64e	toolsmips64	gui-tools m64e	Plugson/src LinuxGUI/Ventoy2Disk Vlnk/src
+desktop-m64e	guimips64	desktop m64e	LinuxGUI/Ventoy2Disk

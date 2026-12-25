@@ -1,11 +1,13 @@
-# Usage: desktop.sh 64|32|aa64
+# Usage: desktop.sh 64|32|aa64|m64e
 # The installer as a desktop program, with GTK 2, GTK 3 or Qt 5, and VentoyGUI,
 # which starts the one that fits the desktop. Same files and definitions as
-# LinuxGUI/build_gtk.sh and build_qt.sh. Upstream has no GTK 2 one for ARM64.
+# LinuxGUI/build_gtk.sh and build_qt.sh. Upstream has no GTK 2 one for ARM64
+# and MIPS64.
 case $1 in
     64) arch=x86_64 gtk='gtk2 gtk3' ;;
     32) arch=i386 gtk='gtk2 gtk3' ;;
     aa64) arch=aarch64 gtk=gtk3 ;;
+    m64e) arch=mips64el gtk=gtk3 ;;
     *) echo "unknown machine $1" >&2; exit 1 ;;
 esac
 inst=$OUT/INSTALL/tool/$arch

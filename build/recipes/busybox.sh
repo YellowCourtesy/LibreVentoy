@@ -1,4 +1,4 @@
-# Usage: busybox.sh 64|32|aa64
+# Usage: busybox.sh 64|32|aa64|m64e
 # BusyBox 1.32.0, the version named in BUSYBOX/build.txt: one full program, and
 # the single commands that are needed before the full one is unpacked.
 bits=$1
@@ -6,6 +6,7 @@ case $bits in
     64)   cpio=cpio_x86   inst=x86_64  ;;
     32)   cpio=cpio_x86   inst=i386    ;;
     aa64) cpio=cpio_arm64 inst=aarch64 ;;
+    m64e) cpio=cpio_mips64 inst=mips64el ;;
     *) echo "unknown machine $bits" >&2; exit 1 ;;
 esac
 bb=$OUT/IMG/$cpio/ventoy/busybox
@@ -44,13 +45,13 @@ xz --check=crc32 -c full/busybox > "$bb/busybox$bits.xz"
 
 # Ventoy's own configurations. The x86_64 ones name no compiler options, so they
 # also serve for i386.
-if [ "$bits" = aa64 ]; then conf=aarch64; else conf=x86_64; fi
+case $bits in aa64) conf=aarch64 ;; m64e) conf=mips64el ;; *) conf=x86_64 ;; esac
 for n in ash xzcat hexdump; do
     mkdir "$n"
     # musl's off_t is always 64 bits, also on i386, so LFS has to be on.
     sed 's/^# CONFIG_LFS is not set$/CONFIG_LFS=y/' "/src/BUSYBOX/${conf}_$n.config" > "$n/.config"
     grep -q '^CONFIG_LFS=y$' "$n/.config"
-    # The ARM64 ones name upstream's compiler. This one is chosen in build().
+    # The ARM64 and MIPS64 ones name upstream's compiler. This one is chosen in build().
     sed -i 's/^CONFIG_CROSS_COMPILER_PREFIX=.*/CONFIG_CROSS_COMPILER_PREFIX=""/' "$n/.config"
     build "$n"
     cp "$n/busybox" "$inst/$n"
@@ -59,6 +60,8 @@ if [ "$bits" = 64 ]; then
     cp ash/busybox "$bb/64h"
 elif [ "$bits" = aa64 ]; then
     cp ash/busybox "$bb/a64"
+elif [ "$bits" = m64e ]; then
+    cp ash/busybox "$bb/m64"
 else
     mkdir -p "$tool"
     cp ash/busybox "$bb/ash"
@@ -68,6 +71,6 @@ else
     cp ar/busybox "$tool/ar"
     cp inotifyd/busybox "$tool/inotifyd"
 fi
-if [ "$bits" != aa64 ]; then
+if [ "$bits" = 64 ] || [ "$bits" = 32 ]; then
     xz --check=crc32 -c xzcat/busybox > "$bb/xzcat${bits}_musl.xz"
 fi

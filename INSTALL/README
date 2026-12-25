@@ -24,8 +24,8 @@ Please refer https://www.ventoy.net/en/doc_start.html for details.
 ========== VentoyGUI ===============
 
 The same installer as a window. Start the file for your computer: VentoyGUI.x86_64,
-VentoyGUI.i386 (32-bit) or VentoyGUI.aarch64 (ARM64). It asks for the administrator
-password. It uses GTK or Qt, whichever fits the desktop. To choose, add --gtk2,
+VentoyGUI.i386 (32-bit), VentoyGUI.aarch64 (ARM64) or VentoyGUI.mips64el (MIPS64).
+It asks for the administrator password. It uses GTK or Qt, whichever fits the desktop. To choose, add --gtk2,
 --gtk3 or --qt5. If no window opens, look at log.txt or use VentoyWeb.sh.
 
 

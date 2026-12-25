@@ -21,7 +21,7 @@ Microsoft's boot manager is no longer stored here either. The build downloads it
 | Windows boot configuration | 1 | rebuilt | Nothing. It is generated from [common_bcd.txt](build/bcd/common_bcd.txt). |
 | Modules for small Linux distributions | 9 | 8 rebuilt, 1 not needed | Nothing. They are for one release each of LibreELEC (two), Lakka (two), CRUX, Dragora and Vine. |
 | BSD files | 22 | rebuilt | The modules for FreeBSD 9 to 15, pfSense, ClonOS and MidnightBSD 1 and 2 are back. MidnightBSD 3 and 4 have one too, which upstream does not. DragonFly is back too. |
-| MIPS files | 20 | until rebuilt | No support for MIPS64 machines. |
+| MIPS files | 20 | rebuilt | Nothing known. They have not been tried on a MIPS64 machine. |
 | Windows programs | 9 | 8 rebuilt, 1 not planned | `Ventoy2Disk_ARM.exe` is only for Windows on 32-bit ARM (Windows RT), which Microsoft no longer supports. The rebuilt programs are not signed, so Windows shows a warning when they start. |
 | Boot files | 17 | rebuilt | Nothing. |
 | Linux tools | 86 | 83 rebuilt, 3 not needed | Nothing. The programs that Linux ISOs need, all installers, Plugson and vlnk are back for x86 and ARM64. |
@@ -214,7 +214,7 @@ The FreeBSD and MidnightBSD modules are rebuilt. They turned out to compile on L
 
 ### MIPS files
 
-Removed until rebuilt. The compiler is a prebuilt download from the upstream developer.
+Rebuilt from source. Upstream used two prebuilt compilers, here it is Debian 10's own.
 
 | File | SHA-256 |
 |---|---|

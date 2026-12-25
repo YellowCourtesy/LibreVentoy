@@ -53,7 +53,7 @@ jobs:
   component:
     needs: list
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -87,6 +87,8 @@ jobs:
     - name: Build twice and compare
       if: steps.cache.outputs.hit == 'false' && runner.os == 'Linux'
       run: |
+        # GitHub has no MIPS64 computers. This runs their programs through QEMU.
+        case $NAME in *-m64e) sudo apt-get update && sudo apt-get install -y qemu-user-static ;; esac
         build/image.sh "$(grep -P "^$NAME\t" build/components.tsv | cut -f2)"
         build/fetch-sources.sh sources "$NAME"
         build/build.sh "$NAME" sources out

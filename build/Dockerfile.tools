@@ -1,5 +1,5 @@
 # Build environment for the programs that run on Linux. It is Debian 10 as in
-# Dockerfile, as amd64, i386 and arm64. The programs are linked
+# Dockerfile, as amd64, i386, arm64 and mips64el. The programs are linked
 # statically with musl, so they run on any distribution, whatever its C library.
 ARG BASE
 FROM $BASE

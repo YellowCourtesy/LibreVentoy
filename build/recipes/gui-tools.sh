@@ -1,9 +1,9 @@
-# Usage: gui-tools.sh 64|32|aa64
+# Usage: gui-tools.sh 64|32|aa64|m64e
 # Plugson (the settings page), V2DServer (the installer as a web page) and vlnk.
 # Same files and definitions as Plugson/build.sh, LinuxGUI/build.sh and
 # Vlnk/build.sh, linked statically with musl instead of the system's glibc.
 case $1 in
-    64) inst=x86_64 ;; 32) inst=i386 ;; aa64) inst=aarch64 ;;
+    64) inst=x86_64 ;; 32) inst=i386 ;; aa64) inst=aarch64 ;; m64e) inst=mips64el ;;
     *) echo "unknown machine $1" >&2; exit 1 ;;
 esac
 inst=$OUT/INSTALL/tool/$inst

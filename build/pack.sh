@@ -56,7 +56,7 @@ lang_entry() {
 
 # Named one by one, so that a missing file stops the script.
 for f in dragonfly.mfs.xz ipxe.krn iso9660_{aa64,ia32,x64}.efi memdisk udf_{aa64,ia32,x64}.efi \
-         ventoy.cpio ventoy_unix.cpio ventoy_efiboot.img.xz ventoy_{aa64,ia32,x64}.efi ventoy_{arm64,x86}.cpio \
+         ventoy.cpio ventoy_unix.cpio ventoy_efiboot.img.xz ventoy_{aa64,ia32,x64}.efi ventoy_{arm64,mips64,x86}.cpio \
          vtoyjump32.exe vtoyjump64.exe vtoyutil_{aa64,ia32,x64}.efi vtloopex.cpio wimboot.i386.efi.xz wimboot.x86_64.xz; do
     cp "$inst/ventoy/$f" "$esp/ventoy/"
 done
@@ -74,6 +74,7 @@ xz32 "$work/common_bootmgr" > "$esp/ventoy/common_bootmgr.xz"
 cp "$inst/EFI/BOOT/grubx64_real.efi" "$esp/EFI/BOOT/BOOTX64.EFI"
 cp "$inst/EFI/BOOT/grubia32_real.efi" "$esp/EFI/BOOT/BOOTIA32.EFI"
 cp "$inst/EFI/BOOT/BOOTAA64.EFI" "$esp/EFI/BOOT/BOOTAA64.EFI"
+cp "$inst/EFI/BOOT/BOOTMIPS.EFI" "$esp/EFI/BOOT/BOOTMIPS.EFI"
 
 # ventoy_check_official_device() in ventoy_cmd.c refuses to start if the
 # aarch64 file is missing. Upstream puts the first 16 KB of vtoycli in all
@@ -121,7 +122,7 @@ xz32 "$inst/grub/i386-pc/core.img" > "$pkg/boot/core.img.xz"
 [ "$(stat -c %s "$inst/grub/i386-pc/core.img")" -le $((2014 * 512)) ] || { echo "core.img is too large" >&2; exit 1; }
 
 cp "$inst"/tool/{VentoyWorker.sh,ventoy_lib.sh,create_ventoy_iso_part_dm.sh} "$pkg/tool/"
-for a in i386 x86_64 aarch64; do
+for a in i386 x86_64 aarch64 mips64el; do
     mkdir "$pkg/tool/$a"
     cp "$inst/tool/$a/xzcat" "$pkg/tool/$a/"
     for f in ash hexdump mkexfatfs mount.exfat-fuse vtoycli Plugson V2DServer vlnk; do
@@ -130,7 +131,7 @@ for a in i386 x86_64 aarch64; do
     cp "$inst/tool/$a"/Ventoy2Disk.{gtk3,qt5} "$pkg/tool/$a/"
     cp "$inst/VentoyGUI.$a" "$pkg/"
 done
-# There is no GTK 2 program for ARM64.
+# There is no GTK 2 program for ARM64 and MIPS64.
 for a in i386 x86_64; do cp "$inst/tool/$a/Ventoy2Disk.gtk2" "$pkg/tool/$a/"; done
 cp "$inst"/tool/{VentoyGTK.glade,distro_gui_type.json} "$tree/LANGUAGES/languages.json" "$pkg/tool/"
 

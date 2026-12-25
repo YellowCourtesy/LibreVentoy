@@ -1,4 +1,4 @@
-# Usage: grub.sh x86_64-efi|i386-efi|i386-pc|arm64-efi
+# Usage: grub.sh x86_64-efi|i386-efi|i386-pc|arm64-efi|mips64el-efi
 # GRUB 2.04 from GNU, with Ventoy's changed files from GRUB2/MOD_SRC on top.
 platform=$1
 case $platform in
@@ -7,6 +7,10 @@ case $platform in
     i386-pc)    conf="--target=i386 --with-platform=pc";    arg= ;;
     # From GRUB2/buildgrub.sh.
     arm64-efi)  conf="--target=aarch64-linux-gnu --with-platform=efi"; arg=arm64 ;;
+    # Debian's name for the target. Its compiler uses the 64-bit ABI by default,
+    # and position-independent code, which does not fit GRUB's -mno-abicalls.
+    mips64el-efi) conf="--target=mips64el-linux-gnuabi64 --with-platform=efi"; arg=mips64el
+        export TARGET_CC='mips64el-linux-gnuabi64-gcc -fno-pie -no-pie' ;;
     *) echo "unknown platform $platform" >&2; exit 1 ;;
 esac
 

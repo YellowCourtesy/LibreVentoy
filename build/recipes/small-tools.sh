@@ -1,4 +1,4 @@
-# Usage: small-tools.sh 64|32|aa64
+# Usage: small-tools.sh 64|32|aa64|m64e
 # Ventoy's own small programs, and small ones by others whose complete source
 # is in this repository. The original build commands are in the build.sh or
 # build.txt next to each source. They used dietlibc for most of these; here it
@@ -8,12 +8,13 @@ case $bits in
     64)   arch=VTOY_X86_64 cpio=cpio_x86   lz4=lz4cat64   zstd=zstdcat64 ;;
     32)   arch=VTOY_I386   cpio=cpio_x86   lz4=lz4cat     zstd=zstdcat ;;
     aa64) arch=VTOY_AA64   cpio=cpio_arm64 lz4=lz4cataa64 zstd=zstdcataa64 ;;
+    m64e) arch=VTOY_MIPS64 cpio=cpio_mips64 lz4=lz4catm64e ;;
     *) echo "unknown word size $bits" >&2; exit 1 ;;
 esac
 CC='musl-gcc -static -Os -s -D_FILE_OFFSET_BITS=64'
 bb=$OUT/IMG/$cpio/ventoy/busybox
 tool=$OUT/IMG/$cpio/ventoy/tool
-mkdir -p "$bb" "$tool" "$OUT/VtoyTool/vtoytool/00" "$OUT/VBLADE/vblade-master" "$OUT/LZIP" "$OUT/ZSTD"
+mkdir -p "$bb" "$tool" "$OUT/VtoyTool/vtoytool/00"
 
 # vtchmod: makes the unpacked busybox executable.
 $CC /src/BUSYBOX/chmod/vtchmod.c -o "$bb/vtchmod$bits"
@@ -35,8 +36,12 @@ $CC /src/LZIP/smallz4cat.c -o "$tool/$lz4"
 cp -r /src/VtoyTool .
 (cd VtoyTool && $CC -D$arch -DUSE_DIET_C -Wall -DBUILD_VTOY_TOOL ./*.c BabyISO/*.c -IBabyISO -o "$OUT/VtoyTool/vtoytool/00/vtoytool_$bits")
 
+# Ventoy does not use the rest on MIPS64.
+if [ "$bits" = m64e ]; then return; fi
+
 # vblade
 cp -r /src/VBLADE/vblade-master vblade
+mkdir -p "$OUT/VBLADE/vblade-master" "$OUT/LZIP" "$OUT/ZSTD"
 (cd vblade && $CC linux.c aoe.c ata.c bpf.c -o "$OUT/VBLADE/vblade-master/vblade_$bits")
 
 # lunzip 1.11, identical to the official archive

@@ -1,6 +1,6 @@
 #!/bin/bash
-# Pack ventoy.cpio, ventoy_x86.cpio and ventoy_arm64.cpio, the files Ventoy adds
-# to the initramfs of a Linux ISO, ventoy_unix.cpio, the kernel modules for BSD
+# Pack ventoy.cpio, ventoy_x86.cpio, ventoy_arm64.cpio and ventoy_mips64.cpio,
+# the files Ventoy adds to the initramfs of a Linux ISO, ventoy_unix.cpio, the kernel modules for BSD
 # ISOs, and vtloopex.cpio, the kernel modules for small Linux distributions.
 # Same content as IMG/mkcpio.sh, Unix/pack_unix.sh and IMG/mkloopex.sh make, but
 # the result depends only on the input: fixed order and times, no inode numbers.
@@ -71,6 +71,15 @@ cp "$root/VtoyTool/vtoytool/00/vtoytool_aa64" tool/vtoytool/00/
 chmod -R 777 .
 finish "$work/arm64" ventoy_arm64.cpio
 
+# ventoy_mips64.cpio: programs for MIPS64. Upstream has no more than these.
+cp -r "$img/cpio_mips64" "$work/mips64"
+cd "$work/mips64/ventoy"
+cp "$img"/cpio_x86/ventoy/tool/*.sh "$root/DMSETUP/dmsetupm64e" tool/
+mkdir -p tool/vtoytool/00
+cp "$root/VtoyTool/vtoytool/00/vtoytool_m64e" tool/vtoytool/00/
+chmod -R 777 .
+finish "$work/mips64" ventoy_mips64.cpio
+
 # ventoy_unix.cpio: GRUB reads the modules from it
 mkdir "$work/unix"
 cp -r "$root/Unix/ventoy_unix" "$work/unix/"
@@ -90,4 +99,4 @@ cd "$work/loopex"
 pack . "$work/vtloopex.cpio"
 
 mkdir -p "$root/INSTALL/ventoy"
-cp "$work"/ventoy{,_x86,_arm64,_unix}.cpio "$work/vtloopex.cpio" "$root/INSTALL/ventoy/"
+cp "$work"/ventoy{,_x86,_arm64,_mips64,_unix}.cpio "$work/vtloopex.cpio" "$root/INSTALL/ventoy/"

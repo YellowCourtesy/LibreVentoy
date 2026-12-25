@@ -1,4 +1,4 @@
-# Usage: exfat.sh 64|32|aa64
+# Usage: exfat.sh 64|32|aa64|m64e
 # mkexfatfs and mount.exfat-fuse from relan/exfat 1.3.0, the version named in
 # ExFAT/buidexfat.sh, with libfuse 2.9.9.
 bits=$1
@@ -6,6 +6,7 @@ case $bits in
     64)   host=x86_64-linux-gnu  inst=x86_64 ;;
     32)   host=i686-linux-gnu    inst=i386 ;;
     aa64) host=aarch64-linux-gnu inst=aarch64 ;;
+    m64e) host=mips64el-linux-gnu inst=mips64el ;;
     *) echo "unknown machine $bits" >&2; exit 1 ;;
 esac
 inst=$OUT/INSTALL/tool/$inst
