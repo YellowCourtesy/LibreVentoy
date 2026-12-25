@@ -451,7 +451,7 @@ static int is_secureboot_file(const char *path)
     static const char *name[] =
     {
         "EFI/BOOT/grubx64.efi", "EFI/BOOT/grubx64_real.efi", "EFI/BOOT/MokManager.efi", "EFI/BOOT/mmx64.efi",
-        "EFI/BOOT/fbx64.efi", "EFI/BOOT/grub.efi", "ENROLL_THIS_KEY_IN_MOKMANAGER.cer",
+        "EFI/BOOT/fbx64.efi", "EFI/BOOT/fbx64.lst", "EFI/BOOT/grub.efi", "ENROLL_THIS_KEY_IN_MOKMANAGER.cer",
         "EFI/BOOT/BOOTIA32.EFI", "EFI/BOOT/grubia32.efi", "EFI/BOOT/grubia32_real.efi", "EFI/BOOT/mmia32.efi",
     };
     u32 i;

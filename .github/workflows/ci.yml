@@ -26,6 +26,11 @@ on:
         type: boolean
         default: false
 
+      sign:
+        description: Make a signed package for users. Waits until the owner approves it
+        type: boolean
+        default: false
+
 permissions:
   contents: write
   id-token: write
@@ -131,8 +136,61 @@ jobs:
         name: ${{ matrix.name }}
         path: ${{ steps.cache.outputs.file }}
 
-  pack:
+  # What the owner is asked to sign, see SecureBoot.md.
+  boot-files:
+    if: inputs.sign
     needs: component
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      with:
+        path: parts
+        merge-multiple: true
+    - name: List the hashes of the boot files
+      run: |
+        sudo apt-get update && sudo apt-get install -y osslsigncode
+        LIST_ONLY=1 build/pack-twice.sh parts list
+        {
+          echo "To sign: the boot files of $(sed -n 's/^set VENTOY_VERSION="\(.*\)"$/\1/p' INSTALL/grub/grub.cfg), commit $GITHUB_SHA"
+          echo
+          echo "SHA-256 of the list: $(sha256sum < list/fbx64.list | cut -d' ' -f1)"
+        } | tee "$GITHUB_STEP_SUMMARY"
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      with:
+        name: boot-files
+        path: list/fbx64.list
+
+  # GitHub starts this job after the owner has approved it. Only then does
+  # GitHub confirm that it belongs to the environment "signing", and the loader
+  # accepts nothing without that. See build/sign-list.py.
+  sign:
+    needs: boot-files
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: signing
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      with:
+        name: boot-files
+    - run: build/sign-list.py fbx64.list fbx64.sig
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      with:
+        name: signature
+        path: fbx64.sig
+
+  # The jobs before this one are skipped if the package is not to be signed.
+  # GitHub then skips all later ones too, unless they have such a condition.
+  pack:
+    needs: [component, sign]
+    if: ${{ !cancelled() && needs.component.result == 'success' && (needs.sign.result == 'success' || !inputs.sign) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -146,7 +204,13 @@ jobs:
     - name: Pack the installers twice and compare
       run: |
         sudo apt-get update && sudo apt-get install -y osslsigncode
-        build/pack-twice.sh parts package
+        build/pack-twice.sh parts package ${{ inputs.sign && 'parts/fbx64.sig' || '' }}
+    - name: Test the check of the signed list
+      run: |
+        IFS=$'\t' read -r file hash address < <(grep '^bearssl' build/sources.tsv)
+        curl -fsSL --retry 3 -o "$file" "$address"
+        echo "$hash  $file" | sha256sum -c
+        test/bootlist.py "$file" 500
     - name: Test the check of the boot files
       run: |
         sudo apt-get install -y mtools
@@ -163,7 +227,7 @@ jobs:
   # Uses the runner's hardware virtualization. The result is a set of pictures
   # to look at. The job does not judge them.
   windows-test:
-    if: inputs.test_windows
+    if: ${{ !cancelled() && needs.pack.result == 'success' && inputs.test_windows }}
     needs: pack
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -210,7 +274,7 @@ jobs:
 
   # Installs with the Windows package and opens its programs.
   windows-installer-test:
-    if: inputs.test_windows_installer
+    if: ${{ !cancelled() && needs.pack.result == 'success' && inputs.test_windows_installer }}
     needs: pack
     runs-on: windows-2022
     timeout-minutes: 30
@@ -237,6 +301,7 @@ jobs:
         path: result
 
   windows-installer-boot:
+    if: ${{ !cancelled() && needs.windows-installer-test.result == 'success' }}
     needs: windows-installer-test
     runs-on: ubuntu-24.04
     timeout-minutes: 30

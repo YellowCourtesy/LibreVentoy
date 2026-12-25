@@ -32,15 +32,16 @@
 #include <Protocol/Security2.h>
 #include <IndustryStandard/PeImage.h>
 #include <VtoyShim.h>
+#include <VtoyList.h>
 
 #define CUR_SBAT_VER    1
 
 /*
  * SHA-256 of Ventoy's own EFI files. build/shim-hashes.py finds the start mark
  * in the finished program and writes the hashes after it. The first one is the
- * hash of grubx64_real.efi. Unused entries stay zero.
+ * hash of grubx64_real.efi. Unused entries stay zero. All are zero in a package
+ * with a signed list, see VtoyList.c.
  */
-#define VTOY_HASH_NUM   16
 STATIC volatile struct
 {
     CHAR8 Mark[32];
@@ -220,7 +221,21 @@ END:
 }
 
 
-/* Is this file, byte for byte, the entry Index of the hash table? */
+/* Were the hashes written into this program? */
+STATIC BOOLEAN EFIAPI HasHashTable(VOID)
+{
+    UINTN i;
+    UINT8 Used = 0;
+
+    for (i = 0; i < 32; i++)
+    {
+        Used |= gVtoyHashTable.Hash[0][i];
+    }
+
+    return Used ? TRUE : FALSE;
+}
+
+/* Is this file, byte for byte, the entry Index of the hash table or of the signed list? */
 STATIC BOOLEAN EFIAPI IsVtoyFile(CONST UINT8 *Sha256Hash, UINTN Index)
 {
     UINTN i;
@@ -233,7 +248,7 @@ STATIC BOOLEAN EFIAPI IsVtoyFile(CONST UINT8 *Sha256Hash, UINTN Index)
         Diff |= gVtoyHashTable.Hash[Index][i] ^ Sha256Hash[i];
     }
 
-    return (Used != 0 && Diff == 0) ? TRUE : FALSE;
+    return ((Used != 0 && Diff == 0) || VtoyListHas(Sha256Hash, Index)) ? TRUE : FALSE;
 }
 
 STATIC EFI_STATUS EFIAPI CheckVtoyGrub
@@ -524,6 +539,7 @@ STATIC EFI_STATUS EFIAPI ShimEfiMain
     SHIM_LOCK *ShimLock = NULL;
     shim_void_func_pf Func1 = NULL;
     shim_void_func_pf Func2 = NULL;
+    UINTN Check = 0;
 
     /* We must be launched by shim */
     Status = gBS->LocateProtocol(&gShimLockGUID, NULL, (VOID**)&ShimLock);
@@ -537,6 +553,16 @@ STATIC EFI_STATUS EFIAPI ShimEfiMain
     gShimLock.Verify = ShimLock->Verify;
     gShimLock.Hash = ShimLock->Hash;
     gShimLock.Context = ShimLock->Context;
+
+    if (!HasHashTable())
+    {
+        Status = VtoyListLoad(ImageHandle, &Check);
+        if (EFI_ERROR(Status))
+        {
+            vErr(L"The signed list of boot files (EFI/BOOT/fbx64.lst) is missing or was changed. %lx %lu", Status, Check);
+            return Status;
+        }
+    }
 
     Status = InstallVtoyShimProtocol();
     if (EFI_ERROR(Status))

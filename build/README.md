@@ -15,7 +15,7 @@ The files in this folder replace prebuilt binaries that upstream Ventoy keeps in
 - `rename.py` changes the name that people see from Ventoy to LibreVentoy. `check-updates.sh` reports what is new in Ventoy. Both are for [UPDATING.md](../UPDATING.md). `ventoy-base` has the version of Ventoy that this fork is based on.
 - `pack-cpio.sh` packs the Linux programs and the kernel modules into the archives Ventoy uses at boot.
 - `pack.sh` packs the installers: `libreventoy-VERSION-linux.tar.gz` and `libreventoy-VERSION-windows.zip`. `pack-twice.sh` runs it twice and compares. The result is the `installer` artifact of the run.
-- `shim-hashes.py` and `same-except-signature.py` are for Secure Boot, see [SecureBoot.md](../SecureBoot.md).
+- `shim-hashes.py`, `sign-list.py`, `fbx64.sha256` and `same-except-signature.py` are for Secure Boot, see [SecureBoot.md](../SecureBoot.md). `../test/bootlist.py` tests the check of the signed list.
 - `key.sh` prints the cache key: a hash of the recipe, the sources and the build environment.
 
 The workflow `ci.yml` is started by hand. It stores results in the `build-cache` release under their cache key and signs a record of where each was built. A result is used again only if its key matches and that record checks out.
@@ -29,6 +29,7 @@ The workflow `ci.yml` is started by hand. It stores results in the `build-cache`
 - BusyBox, device-mapper, cryptsetup, libfuse, zlib and zstd 1.6.0: the signatures by their maintainers are good.
 - lz4 1.8.1.2, zstd 1.4.4, XZ Utils 5.0.4 and lzo 2.10, for `unsquashfs`: downloaded from the projects. Only the SHA-256 is checked. The first two are identical to the archives upstream kept in its repository. So is every source file of XZ Utils. Upstream had lzo 2.08 with three small edits. 2.10 has the one that matters, a fix for GCC 6.
 - shim 16.1: Rocky Linux's signatures on both packages are checked in the build. The source package was compiled with the compilers of Rocky Linux 9.7 and 9.8. Both times the result was identical to Rocky's own unsigned package, and to the signed files without their signatures.
+- BearSSL 0.6, for the check in `fbx64.efi`: downloaded from the project. Only the SHA-256 is checked. The security fixes made since then are in parts that are not used here.
 - GNU Unifont 17.0.05 and 7-Zip 26.05: downloaded from ftp.gnu.org and from the 7-Zip project's GitHub page. Only the SHA-256 is checked. Upstream uses `7za.exe` from `ventoy/7zip`. The source there is identical to the official one, apart from line endings.
 - squashfs-tools 4.4, vblade and XZ Embedded: Ventoy changed these. The differences to the official source were listed and match what Ventoy needs them for. In squashfs-tools and vblade, the function that reads an ISO stored in several pieces was wrong and is fixed here. Upstream's script for Alpine Linux could not start the "virt" edition, which is fixed too.
 - exFAT 1.3.0: the two release archives from the project's GitHub page. Only the SHA-256 is checked. Ventoy changes one line, which the recipe adds.

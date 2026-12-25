@@ -3,7 +3,9 @@
 # libreventoy-VERSION-windows.zip. The programs get their names here. In the
 # repository they have the names that Ventoy gave them.
 # Usage: pack.sh TREE OUTPUT_FOLDER
-# TREE is a copy of this repository with the build results copied over it.
+# TREE is a copy of this repository with the build results copied over it. If
+# it has fbx64.sig, the proof from sign-list.py, the package is a signed one.
+# With LIST_ONLY=1 the only output is fbx64.list, which is what to sign.
 # Runs in the "pack" container. It does the same as INSTALL/ventoy_pack.sh for
 # the parts that can be built from source, but needs no root and no loop device,
 # and gives the same result for the same input.
@@ -77,13 +79,24 @@ xz32 "$work/common_bootmgr" > "$esp/ventoy/common_bootmgr.xz"
 
 # Secure Boot, see SecureBoot.md. BOOTX64.EFI is Rocky Linux's shim, signed by
 # Microsoft. It starts fbx64.efi, which starts GRUB. The user accepts the hash
-# of fbx64.efi once, with mmx64.efi. fbx64.efi has the hashes of all other EFI
-# files in it. The 32-bit and ARM64 files have no Secure Boot support, so there
-# the firmware starts GRUB itself.
+# of fbx64.efi once, with mmx64.efi. The hashes of all other EFI files are in
+# fbx64.lst, with the proof that LibreVentoy's workflow made it. In a package
+# that is not signed they are in fbx64.efi itself. The 32-bit and ARM64 files
+# have no Secure Boot support, so there the firmware starts GRUB itself.
 cp "$inst"/EFI/BOOT/{BOOTX64.EFI,mmx64.efi,fbx64.efi,grubx64_real.efi} "$esp/EFI/BOOT/"
 xz -dc "$esp/ventoy/wimboot.x86_64.xz" > "$work/wimboot.x86_64"
-python3 "$here/shim-hashes.py" "$esp/EFI/BOOT/fbx64.efi" "$esp/EFI/BOOT/grubx64_real.efi" \
+python3 "$here/shim-hashes.py" list "$work/fbx64.list" "$esp/EFI/BOOT/grubx64_real.efi" \
     "$esp"/ventoy/{iso9660,udf,ventoy,vtoyutil}_x64.efi "$work/wimboot.x86_64"
+if [ -n "${LIST_ONLY:-}" ] || [ -f "$tree/fbx64.sig" ]; then
+    python3 "$here/shim-hashes.py" same "$esp/EFI/BOOT/fbx64.efi" "$here/fbx64.sha256"
+    if [ -n "${LIST_ONLY:-}" ]; then
+        cp "$work/fbx64.list" "$out/"
+        exit 0
+    fi
+    python3 "$here/shim-hashes.py" signed "$work/fbx64.list" "$tree/fbx64.sig" "$esp/EFI/BOOT/fbx64.lst"
+else
+    python3 "$here/shim-hashes.py" unsigned "$esp/EFI/BOOT/fbx64.efi" "$work/fbx64.list"
+fi
 cp "$inst/EFI/BOOT/grubia32_real.efi" "$esp/EFI/BOOT/BOOTIA32.EFI"
 cp "$inst/EFI/BOOT/BOOTAA64.EFI" "$esp/EFI/BOOT/BOOTAA64.EFI"
 cp "$inst/EFI/BOOT/BOOTMIPS.EFI" "$esp/EFI/BOOT/BOOTMIPS.EFI"

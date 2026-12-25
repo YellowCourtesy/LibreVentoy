@@ -1,10 +1,13 @@
 #!/bin/bash
 # Build everything on this computer and pack the installers.
-# Usage: all.sh [FOLDER]
+# Usage: all.sh [FOLDER [SIGNATURE]]
 #
 # The installers end up in FOLDER (default: out). Finished components are kept
 # in FOLDER/components under their cache key, so a second run only builds what
 # changed. The workflow ci.yml does the same on GitHub, in parallel.
+#
+# SIGNATURE is the file EFI/BOOT/fbx64.lst from the second partition of a stick.
+# With it you can make the same signed package again.
 #
 # Needs an x86-64 Linux computer with docker, git, curl, xz and osslsigncode.
 # - The ARM64 and MIPS64 components run in QEMU. Your system must have it
@@ -18,6 +21,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 REPO=${REPO:-YellowCourtesy/LibreVentoy}
 out=$(realpath -m "${1:-out}")
+signature=${2:+$(realpath "$2")}
 mkdir -p "$out/components" "$out/sources"
 
 # The cache keys come from the last commit.
@@ -58,4 +62,4 @@ while IFS=$'\t' read -r name env _; do
     rm -rf "$new"
 done < <(grep -v '^#' build/components.tsv)
 
-build/pack-twice.sh "$out/components" "$out"
+build/pack-twice.sh "$out/components" "$out" "$signature"

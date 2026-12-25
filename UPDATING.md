@@ -41,8 +41,10 @@ If `build/rename.py` stops with a message, Ventoy has moved or changed something
 
 ## 4. Build and test
 
-Run the workflow with both Windows tests. Only the parts that changed are built again. Every part and the package are built twice and compared.
+Run the workflow with both Windows tests, and without "Make a signed package". Only the parts that changed are built again. Every part and the package are built twice and compared.
 
 ## 5. Release
+
+Run the workflow with "Make a signed package" and approve it. If it stops because `fbx64.efi` changed, everybody will have to accept that file again. Undo the change, or put the new hash into `build/fbx64.sha256` and say so in the release notes.
 
 Try the result on a real USB stick, with Secure Boot on and off. Then merge `Testing` into the main branch.
