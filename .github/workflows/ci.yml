@@ -43,6 +43,7 @@ jobs:
   component:
     needs: list
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -69,7 +70,7 @@ jobs:
       if: steps.cache.outputs.hit == 'false'
       run: |
         docker build -t libreventoy-build build
-        build/fetch-sources.sh sources
+        build/fetch-sources.sh sources "$NAME"
         build/build.sh "$NAME" sources out
         tar --sort=name --owner=0 --group=0 --numeric-owner --mtime=@0 -cJf "${{ steps.cache.outputs.file }}" -C out .
     - name: Record where the file was built

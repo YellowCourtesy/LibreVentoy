@@ -9,7 +9,9 @@ IFS=$'\t' read -r _ recipe paths <<<"$line"
 {
     echo "$line"
     # Git's own hashes of the committed files.
-    git rev-parse "HEAD:build/Dockerfile" "HEAD:build/in-container.sh" \
-        "HEAD:build/sources.tsv" "HEAD:build/recipes/${recipe%% *}.sh"
+    git rev-parse "HEAD:build/Dockerfile" "HEAD:build/build.sh" "HEAD:build/in-container.sh" \
+        "HEAD:build/recipes/${recipe%% *}.sh"
+    # Name and hash only, so that a new download address changes nothing.
+    build/sources-of.sh "$1" | cut -f1,2
     for p in $paths; do git rev-parse "HEAD:$p"; done
 } | sha256sum | cut -c1-32

@@ -22,5 +22,5 @@ The workflow `ci.yml` is started by hand. It stores results in the `build-cache`
 ## Building one component by hand
 
     docker build -t libreventoy-build build
-    build/fetch-sources.sh sources
+    build/fetch-sources.sh sources grub-x86_64-efi
     build/build.sh grub-x86_64-efi sources out
