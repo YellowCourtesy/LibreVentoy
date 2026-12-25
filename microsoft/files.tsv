@@ -1,0 +1,4 @@
+# name	symbol server key	sha256 of the file	destination (compressed with xz)
+# The key is the PE header's TimeDateStamp (8 hex digits) followed by SizeOfImage (hex).
+# Format: https://learn.microsoft.com/windows-hardware/drivers/debugger/symbol-storage-format
+bootmgr.exe	5325310Cd4000	5e16bbbc8d4375b051d94c85a1b97dbd922ecdbffe8490228da7b2e0660bbcac	INSTALL/ventoy/common_bootmgr.xz
