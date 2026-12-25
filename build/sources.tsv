@@ -1,0 +1,6 @@
+# file	sha256	url
+# grub: GPG signature by Daniel Kiper (BE5C23209ACDDACEB20DB0A28C8189F1988C2166, in GNU's keyring) checked when this line was added.
+grub-2.04.tar.xz	e5292496995ad42dabe843a0192cf2a2c502e7ffcc7479398232b10a472df77d	https://ftp.gnu.org/gnu/grub/grub-2.04.tar.xz
+edk2-stable201911.zip	c6f691aa91afbaab811a369fe729f61d8e5b58bb5ad79a45446c9ee849c1a60b	https://codeload.github.com/tianocore/edk2/zip/edk2-stable201911
+wimboot-2.7.3.tar.gz	3cf04ca4a5b4466e624570d980638f8ab72feaed9b94106dd6ed2bed674a4cdf	https://github.com/ipxe/wimboot/archive/refs/tags/v2.7.3.tar.gz
+syslinux-6.03.tar.xz	26d3986d2bea109d5dc0e4f8c4822a459276cf021125e8c9f23c3cca5d8c850e	https://mirrors.edge.kernel.org/pub/linux/utils/boot/syslinux/syslinux-6.03.tar.xz

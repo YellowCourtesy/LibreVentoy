@@ -1,0 +1,9 @@
+# name	recipe and arguments	repository files it uses
+grub-x86_64-efi	grub x86_64-efi	GRUB2/MOD_SRC
+grub-i386-efi	grub i386-efi	GRUB2/MOD_SRC
+grub-i386-pc	grub i386-pc	GRUB2/MOD_SRC
+edk2-x64	edk2 x64	EDK2
+edk2-ia32	edk2 ia32	EDK2
+ipxe	ipxe	IPXE
+wimboot	wimboot	wimboot
+memdisk	memdisk	
