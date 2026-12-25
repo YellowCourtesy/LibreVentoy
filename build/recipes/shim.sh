@@ -22,7 +22,7 @@ new=built/usr/share/shim/16.1-1.el9/x64 old=signed/boot/efi/EFI/rocky
 mkdir -p "$OUT/INSTALL/EFI/BOOT"
 for f in shimx64:BOOTX64.EFI mmx64:mmx64.efi; do
     python3 -I /src/build/same-except-signature.py "$old/${f%:*}.efi" "$new/${f%:*}.efi"
-    cp "$old/${f%:*}.efi" "$OUT/INSTALL/EFI/BOOT/${f#*:}"
+    install -m 644 "$old/${f%:*}.efi" "$OUT/INSTALL/EFI/BOOT/${f#*:}"
 done
 
 # VtoyShim.c calls two functions of this shim by their address.
