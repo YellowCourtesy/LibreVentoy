@@ -68,7 +68,31 @@ kernel 4.19.48; (cd linux; dm_module crux 4.19.48 $configs/crux-3.5.config)
 # Its kernel is Linux-libre, which only leaves out firmware and drivers.
 kernel 4.19.79; (cd linux; echo -gnu > localversion; dm_module dragora 4.19.79-gnu $configs/dragora-3.0-beta1.config)
 
-# Vine Linux 6.5: /dl/linux-4.4.52.tar.xz
-# This kernel also compares a checksum of every function the module uses.
-kernel 4.4.52
-(cd linux; echo -2vl6 > localversion; cp $configs/vine-6.5.symvers Module.symvers; dm_module vine 4.4.52-2vl6 $configs/vine-6.5.config)
+# Vine Linux 6.5: /dl/kernel-4.4.52-2vl6.src.rpm
+# This kernel has large patches, and it compares a checksum of every function
+# that a module uses or offers. The source package has all of them, and they are
+# applied as in its kernel44-vl.spec.
+mkdir vine
+cd vine
+python3 /src/build/unpack-rpm.py $dl/kernel-4.4.52-2vl6.src.rpm
+tar xJf linux-4.4.tar.xz
+cd linux-4.4
+for p in patch-4.4.52.xz linux-2.6.23-windtunnel-printk.patch linux-3.9.2-tg3-support-newid.patch \
+         linux-4.4.52_update_e1000e_3.3.5.3.patch.xz linux-2.6.23-atkbd-dell-multimedia.patch \
+         linux-3.8-input-kill-stupid-messages.patch linux-2.6-valid-ether-addr.patch silence-fbcon-logo.patch \
+         linux-4.4-macbookair_middle2011_fixedmode_hackyhack.patch linux-3.7.1-pt1fix.patch \
+         linux-3.2-ide-piix-prefer-ata_piix.patch linux-2.6.23-VMWare5-fix-LSI_emulation.patch \
+         linux-2.6-at76.patch aufs4.4-20160615.tar.xz aufs4.4-20160615.patch \
+         tuxonice-for-linux-4.4.23-2016-04-21.patch.xz 0001-toi-4.1-attempt-to-fix-compiling-without-TOI.patch \
+         linux-3.18-LINUX_COMPILER-LANG_C.patch; do
+    case $p in
+        *.tar.xz) tar xJf "../$p" ;;
+        *.xz) xz -dc "../$p" | patch -p1 -s ;;
+        *) patch -p1 -s < "../$p" ;;
+    esac
+done
+echo "header-y += aufs_type.h" >> include/uapi/linux/Kbuild
+sed -i -e 's/^SUBLEVEL.*/SUBLEVEL = 52/' -e 's/^EXTRAVERSION.*/EXTRAVERSION =/' Makefile
+echo -2vl6 > localversion
+cp $configs/vine-6.5.symvers Module.symvers
+dm_module vine 4.4.52-2vl6 ../kernel-4.4-x86_64.config

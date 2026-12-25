@@ -39,7 +39,7 @@ linux-5.1.16.tar.xz	8a3e55be3e788700836db6f75875b4d3b824a581d1eacfc2fcd29ed4e727
 linux-4.19.79.tar.xz	f1143564364f278ba0893a7813afc02da6ecef6d5de147bd5011aa3cc1634b34	https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.19.79.tar.xz
 linux-4.19.48.tar.xz	01d0db4f10cc8e384241a605e29413e32c442aa6853c116877538b07c16893fa	https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.19.48.tar.xz
 linux-4.11.12.tar.xz	2e37d4e18094f66b8bd632cac0a3c08a39a14a1ada4a1c78a5e336c4d3036192	https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.11.12.tar.xz
-linux-4.4.52.tar.xz	e8d2ddaece73e1a34e045bbdcdcc1383f658e24537797f8d8e0dd520cf1b1f06	https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.4.52.tar.xz
+kernel-4.4.52-2vl6.src.rpm	49680443f8b4a16e2a6b848a81dffe23952a644932883dd98934525577f65333	http://updates.vinelinux.org/Vine-6.5/SRPMS/SRPMS.main/kernel-4.4.52-2vl6.src.rpm
 patch-4.11.12-rt14.patch.xz	0ba8106cea3808d40966ba687df844e83f966a5daf4d4d9b527c2932b8eb007e	https://cdn.kernel.org/pub/linux/kernel/projects/rt/4.11/older/patch-4.11.12-rt14.patch.xz
 libreelec-10.0.1.conf	5560ab6d1125a046d5285cb599eb36246c1ca1d1732d7d857277f2815f858aad	https://raw.githubusercontent.com/LibreELEC/LibreELEC.tv/10.0.1/projects/Generic/linux/linux.x86_64.conf
 libreelec-9.2.0.conf	140f950f99d2a233395250c75c9e80af81acca7a1adc76870d30d2e415e0594e	https://raw.githubusercontent.com/LibreELEC/LibreELEC.tv/9.2.0/projects/Generic/linux/linux.x86_64.conf

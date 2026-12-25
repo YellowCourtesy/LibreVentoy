@@ -78,7 +78,6 @@ blkdev_num_dev=$($VTOY_PATH/tool/dmsetup ls | $GREP ventoy | $SED 's/.*(\([0-9][
 vtDM=$(ventoy_find_dm_id ${blkdev_num})
 
 [ -b /dev/$vtDM ] || $BUSYBOX_PATH/mknod -m 0660 /dev/$vtDM b $blkdev_num_dev
-$BUSYBOX_PATH/rm -rf /dev/mapper
 
 #Create a fake IDE-CDROM driver can't be ide-scsi   /proc has been patched to /vtoy
 $BUSYBOX_PATH/mkdir -p /vtoy
@@ -91,5 +90,9 @@ echo 'cdrom' > /vtoy/ide/aztcd/media
 
 # OK finish
 set_ventoy_hook_finish
+
+# The installer stops if /dev/mapper/control exists. The function above can make
+# it again, so this comes last.
+$BUSYBOX_PATH/rm -rf /dev/mapper
 
 exit 0
