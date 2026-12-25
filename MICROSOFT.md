@@ -12,7 +12,7 @@ Files made by Microsoft are allowed, even though their source is not public. Non
 - **Signed by:** Microsoft Windows, issued by Microsoft Windows Production PCA 2011, under Microsoft Root Certificate Authority 2010. Timestamp 28 August 2019.
 - **Result:** the signature is valid and the file has not been changed since Microsoft signed it. The copy upstream Ventoy shipped is byte for byte the same as Microsoft's download. Checked on 25 December 2026.
 
-- **Not settled:** whether Microsoft allows this file to be redistributed inside a release. Upstream Ventoy does redistribute it.
+- **In the package:** yes, unchanged. It was not possible to confirm that Microsoft allows this file to be redistributed. The project owner chose to include it on 25 December 2026. Upstream Ventoy redistributes it too.
 
 To run the download and checks yourself:
 

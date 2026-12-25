@@ -1,5 +1,6 @@
 This is LibreVentoy, an unofficial build of Ventoy. Every program in it is built
-from source: https://github.com/YellowCourtesy/LibreVentoy
+from source, except for one file from Microsoft (ventoy/common_bootmgr.xz on the
+boot partition): https://github.com/YellowCourtesy/LibreVentoy
 
 ========== Ventoy2Disk.sh ===============
 

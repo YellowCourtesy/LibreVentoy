@@ -63,6 +63,10 @@ done
 # The boot configuration for WinPE ISOs.
 python3 "$here/bcd/make-bcd.py" "$here/bcd/common_bcd.txt" "$work/common_bcd"
 xz32 "$work/common_bcd" > "$esp/ventoy/common_bcd.xz"
+# Microsoft's boot manager, from microsoft/fetch.sh. Compressed again here, so
+# that the result does not depend on the xz version of the computer it ran on.
+xz -dc "$inst/ventoy/common_bootmgr.xz" > "$work/common_bootmgr"
+xz32 "$work/common_bootmgr" > "$esp/ventoy/common_bootmgr.xz"
 
 # Upstream starts GRUB through other people's signed loaders, for Secure Boot.
 # Here the firmware starts GRUB itself, so Secure Boot has to be off.

@@ -2,9 +2,9 @@
 
 This fork ships only binaries that it can build from source or that Microsoft signed. 231 files from upstream commit `a54d7d29` (1.1.19) did not meet that and were removed.
 
-**This branch builds an installer for Linux on x86 that makes a USB stick which boots Linux and Windows ISOs, with Secure Boot off.** ARM64 and the Windows installer do not work yet. WinPE ISOs in wimboot mode need a Microsoft file on old BIOS machines that the package does not include, see [MICROSOFT.md](MICROSOFT.md). 13 of the 17 boot files and 41 of the 86 Linux tools can be built from source again, along with GRUB. The scripts are in [build/](build/README.md). Files marked "until rebuilt" come back as build output. They will not be committed again.
+**This branch builds an installer for Linux on x86 that makes a USB stick which boots Linux and Windows ISOs, with Secure Boot off.** ARM64 and the Windows installer do not work yet. 13 of the 17 boot files and 41 of the 86 Linux tools can be built from source again, along with GRUB. The scripts are in [build/](build/README.md). Files marked "until rebuilt" come back as build output. They will not be committed again.
 
-Microsoft's boot manager is no longer stored here either. The build downloads it from Microsoft, as described in [MICROSOFT.md](MICROSOFT.md).
+Microsoft's boot manager is no longer stored here either. The build downloads it from Microsoft and puts it in the package, as described in [MICROSOFT.md](MICROSOFT.md).
 
 ## Summary
 
