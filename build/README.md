@@ -6,6 +6,8 @@ The files in this folder replace prebuilt binaries that upstream Ventoy keeps in
 - `sources.tsv` lists the official source archives with their SHA-256.
 - `Dockerfile` is the build environment for the boot files: Debian 10 by image digest, with packages from a dated Debian archive. `Dockerfile.tools` is the one for Linux programs, as amd64 and i386. `Dockerfile.pack` has the tools for packing. `image.sh` builds any of them.
 - `recipes/` holds one script per project.
+- `build-windows.sh` does the same as `build.sh` for Windows programs, on a GitHub runner with Visual Studio 2022. Microsoft's compiler cannot be pinned, so its version is stored with the result.
+- `bcd/` holds the boot configuration for WinPE as text, and the script that turns it into the format Windows reads.
 - `build.sh` builds a component twice, without network access, and stops if the two results differ.
 - `pack-cpio.sh` packs the Linux programs into the archives Ventoy adds to a Linux initramfs.
 - `pack.sh` packs everything into `ventoy-VERSION-linux.tar.gz`, the installer. The workflow packs it twice and compares. The result is the `installer` artifact of the run.

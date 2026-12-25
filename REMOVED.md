@@ -18,11 +18,11 @@ Microsoft's boot manager is no longer stored here either. The build downloads it
 | OpenWrt placeholder | 1 | for good | None known. |
 | Editor caches and Flash files | 4 | for good | None known. No page in the repository loads the Flash files. |
 | 64-bit Secure Boot loader | 2 | until checked | No Secure Boot. The package installs Ventoy's own GRUB as BOOTX64.EFI instead. |
-| Windows boot configuration | 1 | until rebuilt | WinPE ISOs that boot through wimboot do not start. |
+| Windows boot configuration | 1 | rebuilt | Nothing. It is generated from [common_bcd.txt](build/bcd/common_bcd.txt). |
 | Modules for small Linux distributions | 9 | until rebuilt | Affects LibreELEC, CRUX, Dragora, Lakka and Vine ISOs. |
 | BSD files | 22 | until rebuilt | FreeBSD, pfSense, ClonOS, MidnightBSD and DragonFly ISOs do not boot. |
 | MIPS files | 20 | until rebuilt | No support for MIPS64 machines. |
-| Windows programs | 9 | until rebuilt | No Windows installer, Plugson or Vlnk for Windows, and Windows ISOs cannot find their installation files (vtoyjump). |
+| Windows programs | 9 | 2 rebuilt, 7 to do | No Windows installer, Plugson or Vlnk for Windows. vtoyjump, which Windows ISOs need, is back. |
 | Boot files | 17 | 13 rebuilt, 4 to do | The four `aa64` files (ARM64) are still missing. |
 | Linux tools | 86 | 41 rebuilt, 3 not needed, 42 to do | The programs that Linux ISOs need on x86 and the command line installer are back. The graphical installers, the web interface, Plugson, vlnk and everything for ARM64 and MIPS are still missing. |
 
@@ -161,7 +161,7 @@ Removed until checked. Rocky Linux builds these. Microsoft signed BOOTX64.EFI bu
 
 ### Windows boot configuration
 
-Removed until rebuilt. Not a Microsoft file: it has no signature and contains an entry named "VentoyWim". It also sets DISABLE_INTEGRITY_CHECKS, which turns off driver signature checks in WinPE. To be generated from readable text.
+Now generated from [build/bcd/common_bcd.txt](build/bcd/common_bcd.txt) with the same entries. It was not a Microsoft file: it had no signature and contains an entry named "VentoyWim". It asks Windows to skip signature checks while it starts (DISABLE_INTEGRITY_CHECKS). That setting is kept, because modified WinPE ISOs may depend on it.
 
 | File | SHA-256 |
 |---|---|

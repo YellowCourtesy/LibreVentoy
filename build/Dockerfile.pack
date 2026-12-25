@@ -6,7 +6,7 @@ ARG MIRROR=http://snapshot.debian.org
 RUN printf 'deb %s/archive/debian/%s buster main\ndeb %s/archive/debian-security/%s buster/updates main\n' "$MIRROR" "$SNAPSHOT" "$MIRROR" "$SNAPSHOT" > /etc/apt/sources.list \
  && rm -f /etc/apt/sources.list.d/* \
  && apt-get -o Acquire::Check-Valid-Until=false -o Acquire::Retries=5 update \
- && apt-get install -y --no-install-recommends cpio dosfstools mtools xz-utils \
+ && apt-get install -y --no-install-recommends cpio dosfstools mtools python3 xz-utils \
  && rm -rf /var/lib/apt/lists/*
 
 ENV LC_ALL=C TZ=UTC

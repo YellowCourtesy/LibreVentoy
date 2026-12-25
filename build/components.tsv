@@ -26,3 +26,5 @@ exfat-64	tools64	exfat 64
 exfat-32	tools32	exfat 32	
 vtoycli-64	tools64	vtoycli 64	vtoycli
 vtoycli-32	tools32	vtoycli 32	vtoycli
+vtoyjump-64	windows	vtoyjump 64	vtoyjump/vtoyjump
+vtoyjump-32	windows	vtoyjump 32	vtoyjump/vtoyjump

@@ -8,9 +8,13 @@ line=$(grep -P "^$1\t" build/components.tsv) || { echo "unknown component $1" >&
 IFS=$'\t' read -r _ env recipe paths <<<"$line"
 {
     echo "$line"
-    case $env in boot) dockerfile=Dockerfile ;; *) dockerfile=Dockerfile.tools ;; esac
     # Git's own hashes of the committed files.
-    git rev-parse "HEAD:build/$dockerfile" "HEAD:build/image.sh" "HEAD:build/build.sh" "HEAD:build/date.sh" "HEAD:build/in-container.sh" \
+    case $env in
+        windows) files=(build-windows.sh) ;;
+        boot) files=(Dockerfile image.sh build.sh date.sh in-container.sh) ;;
+        *) files=(Dockerfile.tools image.sh build.sh date.sh in-container.sh) ;;
+    esac
+    git rev-parse "${files[@]/#/HEAD:build/}" \
         "HEAD:build/recipes/${recipe%% *}.sh"
     # Name and hash only, so that a new download address changes nothing.
     build/sources-of.sh "$1" | cut -f1,2

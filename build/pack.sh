@@ -56,9 +56,13 @@ lang_entry() {
 # Named one by one, so that a missing file stops the script.
 for f in ipxe.krn iso9660_ia32.efi iso9660_x64.efi memdisk udf_ia32.efi udf_x64.efi \
          ventoy.cpio ventoy_efiboot.img.xz ventoy_ia32.efi ventoy_x64.efi ventoy_x86.cpio \
-         vtoyutil_ia32.efi vtoyutil_x64.efi wimboot.i386.efi.xz wimboot.x86_64.xz; do
+         vtoyjump32.exe vtoyjump64.exe vtoyutil_ia32.efi vtoyutil_x64.efi wimboot.i386.efi.xz wimboot.x86_64.xz; do
     cp "$inst/ventoy/$f" "$esp/ventoy/"
 done
+
+# The boot configuration for WinPE ISOs.
+python3 "$here/bcd/make-bcd.py" "$here/bcd/common_bcd.txt" "$work/common_bcd"
+xz32 "$work/common_bcd" > "$esp/ventoy/common_bcd.xz"
 
 # Upstream starts GRUB through other people's signed loaders, for Secure Boot.
 # Here the firmware starts GRUB itself, so Secure Boot has to be off.

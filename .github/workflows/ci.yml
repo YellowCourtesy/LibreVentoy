@@ -31,7 +31,9 @@ jobs:
     steps:
     - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
     - id: list
-      run: echo "components=$(grep -v '^#' build/components.tsv | cut -f1 | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+      run: |
+        echo "components=$(grep -v '^#' build/components.tsv | cut -f1,2 | jq -Rnc \
+          '[inputs | split("\t") | {name: .[0], os: (if .[1] == "windows" then "windows-2022" else "ubuntu-24.04" end)}]')" >> "$GITHUB_OUTPUT"
     - name: Make sure the cache release exists
       env:
         GH_TOKEN: ${{ github.token }}
@@ -42,16 +44,21 @@ jobs:
 
   component:
     needs: list
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        name: ${{ fromJSON(needs.list.outputs.components) }}
+        include: ${{ fromJSON(needs.list.outputs.components) }}
     env:
       GH_TOKEN: ${{ github.token }}
       NAME: ${{ matrix.name }}
+    defaults:
+      run:
+        shell: bash
     steps:
+    - name: Keep line endings as committed
+      run: git config --global core.autocrlf false
     - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
     - name: Look for an earlier result
       id: cache
@@ -66,12 +73,20 @@ jobs:
           rm -f "$file"
           echo "hit=false" >> "$GITHUB_OUTPUT"
         fi
+    - name: Build twice and compare (Windows)
+      if: steps.cache.outputs.hit == 'false' && runner.os == 'Windows'
+      run: build/build-windows.sh "$NAME" out
     - name: Build twice and compare
-      if: steps.cache.outputs.hit == 'false'
+      if: steps.cache.outputs.hit == 'false' && runner.os == 'Linux'
       run: |
         build/image.sh "$(grep -P "^$NAME\t" build/components.tsv | cut -f2)"
         build/fetch-sources.sh sources "$NAME"
         build/build.sh "$NAME" sources out
+    - name: Pack the result
+      if: steps.cache.outputs.hit == 'false'
+      run: |
+        # xz on the Windows runner is in MSYS2.
+        [ "$RUNNER_OS" = Linux ] || PATH="$PATH:/c/msys64/usr/bin"
         tar --sort=name --owner=0 --group=0 --numeric-owner --mtime=@0 -cJf "${{ steps.cache.outputs.file }}" -C out .
     - name: Record where the file was built
       if: steps.cache.outputs.hit == 'false'
