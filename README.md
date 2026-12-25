@@ -1,3 +1,6 @@
+> **This is a fork of [Ventoy](https://github.com/ventoy/Ventoy) being rebuilt without unverified binaries. It does not work yet.**
+> [REMOVED.md](REMOVED.md) lists every file taken out and what that breaks. [MICROSOFT.md](MICROSOFT.md) covers the Microsoft file that the build downloads from Microsoft.
+
 <h1 align="center">
   <a href=https://www.ventoy.net/>Ventoy</a>
 </h1>

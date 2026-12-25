@@ -185,7 +185,6 @@ cd ../../
 
 cp $OPT ./ventoy   $tmpmnt/
 cp $OPT ./EFI   $tmpmnt/
-cp $OPT ./tool/ENROLL_THIS_KEY_IN_MOKMANAGER.cer $tmpmnt/
 
 
 mkdir -p $tmpmnt/tool
@@ -369,13 +368,6 @@ rm -f $tmpdir/README
 zip -r ventoy-${curver}-windows.zip $tmpdir/
 
 rm -rf $tmpdir
-
-echo "=============== run livecd.sh ==============="
-cd ../LiveCDGUI
-sh livecd.sh $1
-cd $CurDir
-
-mv ../LiveCDGUI/ventoy*.iso ./
 
 if [ -e ventoy-${curver}-windows.zip ] && [ -e ventoy-${curver}-linux.tar.gz ]; then
 
