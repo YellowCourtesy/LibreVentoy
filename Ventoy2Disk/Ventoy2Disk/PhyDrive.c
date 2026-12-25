@@ -1374,7 +1374,7 @@ static int FormatPart1LargeFAT32(UINT64 DiskSizeBytes, int CluserSize)
         if (FR_OK == Ret)
         {
             Log("f_mount SUCCESS");
-            Ret = f_setlabel(TEXT("0:Ventoy"));
+            Ret = f_setlabel(TEXT("0:LibreVentoy"));
             if (FR_OK == Ret)
             {
                 Log("f_setlabel SUCCESS");
@@ -1660,7 +1660,7 @@ int ClearVentoyFromPhyDrive(HWND hWnd, PHY_DRIVE_INFO *pPhyDrive, char *pDrvLett
         }
     }
 
-    Log("Clear Ventoy successfully finished");
+    Log("Clear LibreVentoy successfully finished");
 
 	//Refresh Drive Layout
 	DeviceIoControl(hDrive, IOCTL_DISK_UPDATE_PROPERTIES, NULL, 0, NULL, 0, &dwSize, NULL);
@@ -1677,7 +1677,7 @@ End:
 
     if (rc == 0)
     {
-        Log("Mounting Ventoy Partition ....................... ");
+        Log("Mounting LibreVentoy Partition ....................... ");
         Sleep(1000);
 
         state = 0;
@@ -1841,7 +1841,7 @@ int InstallVentoy2FileImage(PHY_DRIVE_INFO *pPhyDrive, int PartStyle)
     fopen_s(&fp, "VentoySparseImg.vtsi", "wb+");
     if (!fp)
     {
-        Log("Failed to create Ventoy img file");
+        Log("Failed to create LibreVentoy img file");
         goto End;
     }
 
@@ -1933,7 +1933,7 @@ int InstallVentoy2FileImage(PHY_DRIVE_INFO *pPhyDrive, int PartStyle)
     fwrite(pImgFooter, 1, sizeof(VTSI_FOOTER), fp);
     fclose(fp);
 
-    Log("Writing Ventoy image file finished, the file size should be %llu .", data_offset + 512 + ((dataLen + 511) / 512 * 512));
+    Log("Writing LibreVentoy image file finished, the file size should be %llu .", data_offset + 512 + ((dataLen + 511) / 512 * 512));
 
     rc = 0;
 
@@ -2187,7 +2187,7 @@ End:
 
     if (rc == 0)
     {
-        Log("Mounting Ventoy Partition ....................... ");
+        Log("Mounting LibreVentoy Partition ....................... ");
         Sleep(1000);
 
         state = 0;
@@ -2564,7 +2564,7 @@ int PartitionResizeForVentoy(PHY_DRIVE_INFO *pPhyDrive)
 
     if (g_CLI_Mode)
     {
-        Log("### Ventoy non-destructive CLI installation successfully finished.");
+        Log("### LibreVentoy non-destructive CLI installation successfully finished.");
     }
     else
     {
@@ -2580,15 +2580,15 @@ int PartitionResizeForVentoy(PHY_DRIVE_INFO *pPhyDrive)
         {
             if (pPhyDrive->VentoyVersion[0] == 0)
             {
-                Log("After process the Ventoy version is still invalid");
+                Log("After process the LibreVentoy version is still invalid");
                 goto End;
             }
 
-            Log("### Ventoy non-destructive installation successfully finished <%s>", pPhyDrive->VentoyVersion);
+            Log("### LibreVentoy non-destructive installation successfully finished <%s>", pPhyDrive->VentoyVersion);
         }
         else
         {
-            Log("### Ventoy non-destructive installation successfully finished <not found>");
+            Log("### LibreVentoy non-destructive installation successfully finished <not found>");
         }
 
         InitComboxCtrl(g_DialogHwnd, PhyDrive);
@@ -3125,7 +3125,7 @@ int UpdateVentoy2PhyDrive(PHY_DRIVE_INFO *pPhyDrive, int TryId)
 
     PROGRESS_BAR_SET_POS(PT_FORMAT_PART2);
 
-    Log("Write Ventoy to disk ............................ ");
+    Log("Write LibreVentoy to disk ............................ ");
     if (0 != FormatPart2Fat(hDrive, StartSector))
     {
         rc = 1;

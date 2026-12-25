@@ -116,7 +116,7 @@ int main(int argc, char *argv[])
     if (geteuid() != 0)
     {
         early_msgbox(GTK_MESSAGE_ERROR, GTK_BUTTONS_CLOSE, 
-                     "Ventoy2Disk permission denied!\r\nPlease run with root privileges.");
+                     "LibreVentoy2Disk permission denied!\r\nPlease run with root privileges.");
         return EACCES;
     }
 
@@ -141,7 +141,7 @@ int main(int argc, char *argv[])
     }
     
     snprintf(g_log_file, sizeof(g_log_file), "log.txt");
-    snprintf(g_ini_file, sizeof(g_ini_file), "./Ventoy2Disk.ini");
+    snprintf(g_ini_file, sizeof(g_ini_file), "./LibreVentoy2Disk.ini");
     for (i = 0; i < argc; i++)
     {
         if (argv[i] && argv[i + 1] && strcmp(argv[i], "-l") == 0)
@@ -166,7 +166,7 @@ int main(int argc, char *argv[])
     ventoy_log_init();
 
     vlog("================================================\n");
-    vlog("===== Ventoy2Disk %s powered by GTK%d.x =====\n", ventoy_get_local_version(), GTK_MAJOR_VERSION);
+    vlog("===== LibreVentoy2Disk %s powered by GTK%d.x =====\n", ventoy_get_local_version(), GTK_MAJOR_VERSION);
     vlog("================================================\n");
     vlog("log file is <%s> lastsize:%lld\n", g_log_file, (long long)logstat.st_size);
     vlog("ini file is <%s>\n", g_ini_file);
@@ -182,7 +182,7 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    if (!gtk_builder_add_from_file(pBuilder, "./tool/VentoyGTK.glade", &error))
+    if (!gtk_builder_add_from_file(pBuilder, "./tool/LibreVentoyGTK.glade", &error))
     {
         vlog("gtk_builder_add_from_file failed:%s\n", error->message);
         g_clear_error(&error);
@@ -221,7 +221,7 @@ int main(int argc, char *argv[])
     
     g_object_unref (G_OBJECT(pBuilder));
     
-    vlog("######## Ventoy2Disk GTK %s exit ########\n", ventoy_get_local_version());
+    vlog("######## LibreVentoy2Disk GTK %s exit ########\n", ventoy_get_local_version());
 
     /* log exit must at the end */
     ventoy_log_exit();

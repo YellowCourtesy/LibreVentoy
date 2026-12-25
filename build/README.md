@@ -12,8 +12,9 @@ The files in this folder replace prebuilt binaries that upstream Ventoy keeps in
 - `bcd/` holds the boot configuration for WinPE as text, and the script that turns it into the format Windows reads.
 - `build.sh` builds a component twice, without network access, and stops if the two results differ.
 - `../test/` makes a virtual USB stick with the finished installer, starts it in QEMU and takes pictures. The workflow does this with Windows when `test_windows` is ticked. With `test_windows_installer` it installs with the Windows package on a virtual disk and starts that.
+- `rename.py` changes the name that people see from Ventoy to LibreVentoy. `check-updates.sh` reports what is new in Ventoy. Both are for [UPDATING.md](../UPDATING.md). `ventoy-base` has the version of Ventoy that this fork is based on.
 - `pack-cpio.sh` packs the Linux programs and the kernel modules into the archives Ventoy uses at boot.
-- `pack.sh` packs the installers: `ventoy-VERSION-linux.tar.gz` and `ventoy-VERSION-windows.zip`. `pack-twice.sh` runs it twice and compares. The result is the `installer` artifact of the run.
+- `pack.sh` packs the installers: `libreventoy-VERSION-linux.tar.gz` and `libreventoy-VERSION-windows.zip`. `pack-twice.sh` runs it twice and compares. The result is the `installer` artifact of the run.
 - `shim-hashes.py` and `same-except-signature.py` are for Secure Boot, see [SecureBoot.md](../SecureBoot.md).
 - `key.sh` prints the cache key: a hash of the recipe, the sources and the build environment.
 
@@ -49,3 +50,12 @@ The workflow `ci.yml` is started by hand. It stores results in the `build-cache`
     build/image.sh boot
     build/fetch-sources.sh sources grub-x86_64-efi
     build/build.sh grub-x86_64-efi sources out
+
+## Tested systems
+
+In virtual computers only, not on real hardware yet. "Starts" means that the system came up to its login, desktop or installer.
+
+- 64-bit x86, BIOS and UEFI: Alpine Linux 3.20, Windows Server 2022 Setup
+- 64-bit x86, UEFI with Secure Boot: Alpine Linux 3.20 and Debian 13.8
+- 64-bit x86: FreeBSD 14.5 and 15.2, MidnightBSD 2 to 4, DragonFly BSD 6.4.2, LibreELEC 9.2.0 and 10.0.1, Lakka 3.1, CRUX 3.5, Dragora 3.0 beta 1, Vine Linux 6.5
+- MIPS64: only the installer, not starting from the stick

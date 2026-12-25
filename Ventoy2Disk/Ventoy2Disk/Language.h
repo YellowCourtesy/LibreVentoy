@@ -134,8 +134,8 @@ typedef enum OPT_SUBMENU
 #define VENTOY_LANGUAGE_INI_A   ".\\ventoy\\languages.ini"
 #define VENTOY_LANGUAGE_JSON_A  ".\\ventoy\\languages.json"
 
-#define VENTOY_CFG_INI     TEXT(".\\Ventoy2Disk.ini")
-#define VENTOY_CFG_INI_A   ".\\Ventoy2Disk.ini"
+#define VENTOY_CFG_INI     TEXT(".\\LibreVentoy2Disk.ini")
+#define VENTOY_CFG_INI_A   ".\\LibreVentoy2Disk.ini"
 #define VENTOY_MAX_LANGUAGE	 200
 
 #define GET_INI_STRING(Section, Key, Buf) GetPrivateProfileString(Section, Key, TEXT("#"), Buf, sizeof(Buf), VENTOY_LANGUAGE_INI)

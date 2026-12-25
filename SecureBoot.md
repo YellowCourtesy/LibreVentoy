@@ -10,7 +10,7 @@ With Secure Boot on, the computer shows "Verification failed: Security Violation
 2. Choose "Enroll hash from disk", then "VTOYEFI", "EFI/", "BOOT/" and "fbx64.efi".
 3. Choose "Continue", then "Yes", then "Reboot".
 
-A new version of the stick has a new `fbx64.efi`, so after an update you do this again. To avoid it, turn Secure Boot off, or install with `Ventoy2Disk.sh -S`, which leaves these files out. The other installers have the option "Secure Boot Support".
+A new version of the stick has a new `fbx64.efi`, so after an update you do this again. To avoid it, turn Secure Boot off, or install with `LibreVentoy2Disk.sh -S`, which leaves these files out. The other installers have the option "Secure Boot Support".
 
 Upstream Ventoy asks you to enroll its key instead ("Enroll key from disk"). Your computer then accepts everything the owner of that key signs, now and later. A hash accepts one file. This project has no key.
 

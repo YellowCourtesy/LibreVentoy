@@ -636,13 +636,13 @@ int ventoy_get_disk_info(const char *name, ventoy_disk *info)
 
     if (info->vtoydata.ventoy_valid)
     {
-        vdebug("%s Ventoy:<%s> %s secureboot:%d preserve:%llu\n", info->disk_path, info->vtoydata.ventoy_ver, 
+        vdebug("%s LibreVentoy:<%s> %s secureboot:%d preserve:%llu\n", info->disk_path, info->vtoydata.ventoy_ver, 
             info->vtoydata.partition_style == MBR_PART_STYLE ? "MBR" : "GPT",
             info->vtoydata.secure_boot_flag, (_ull)(info->vtoydata.preserved_space));
     }
     else
     {
-        vdebug("%s NO Ventoy detected\n", info->disk_path);
+        vdebug("%s NO LibreVentoy detected\n", info->disk_path);
     }
 
     return 0;

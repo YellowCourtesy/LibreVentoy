@@ -1,8 +1,8 @@
 #!/bin/sh
 
 if ! [ -f ./tool/ventoy_lib.sh ]; then
-    if [ -f ${0%Ventoy2Disk.sh}/tool/ventoy_lib.sh ]; then
-        cd ${0%Ventoy2Disk.sh}    
+    if [ -f ${0%LibreVentoy2Disk.sh}/tool/ventoy_lib.sh ]; then
+        cd ${0%LibreVentoy2Disk.sh}    
     fi
 fi
 
@@ -24,8 +24,8 @@ export PATH="$(pwd)/tool/$TOOLDIR:$PATH"
 
 echo ''
 echo '**********************************************'
-echo "      Ventoy: $curver  $TOOLDIR"
-echo "      LibreVentoy, an unofficial build of Ventoy"
+echo "      LibreVentoy: $curver  $TOOLDIR"
+echo "      A fork of Ventoy without unverified files"
 echo "      https://github.com/YellowCourtesy/LibreVentoy"
 echo '**********************************************'
 echo ''
@@ -33,7 +33,7 @@ echo ''
 
 if ! [ -f ./boot/boot.img ]; then
     if [ -d ./grub ]; then
-        echo "Don't run Ventoy2Disk.sh here, please download the released install package, and run the script in it."
+        echo "Don't run LibreVentoy2Disk.sh here, please download the released install package, and run the script in it."
     else
         echo "Please run under the correct directory!" 
     fi
@@ -41,7 +41,7 @@ if ! [ -f ./boot/boot.img ]; then
 fi
 
 echo "LibreVentoy $curver, $(uname -srm)" >> ./log.txt
-echo "############# Ventoy2Disk $* [$TOOLDIR] ################" >> ./log.txt
+echo "############# LibreVentoy2Disk $* [$TOOLDIR] ################" >> ./log.txt
 date >> ./log.txt
 
 #decompress tool
@@ -83,7 +83,7 @@ chmod +x -R ./tool/$TOOLDIR
 
 
 if [ -f /bin/bash ]; then
-    /bin/bash ./tool/VentoyWorker.sh $*
+    /bin/bash ./tool/LibreVentoyWorker.sh $*
 else
-    ash ./tool/VentoyWorker.sh $*
+    ash ./tool/LibreVentoyWorker.sh $*
 fi

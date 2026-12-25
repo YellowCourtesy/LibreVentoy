@@ -75,7 +75,7 @@ int main(int argc, char **argv)
     ventoy_get_disk_info(argv);    
 
     vlog("===============================================\n");
-    vlog("===== Ventoy Plugson %s:%s =====\n", ip, port);
+    vlog("===== LibreVentoy Plugson %s:%s =====\n", ip, port);
     vlog("===============================================\n");
 
     ventoy_disk_init();
@@ -94,7 +94,7 @@ int main(int argc, char **argv)
     rc = ventoy_http_start(ip, port);
     if (rc)
     {
-        printf("Ventoy failed to start http server, check ./ventoy/plugson.log for detail\n");
+        printf("LibreVentoy failed to start http server, check ./ventoy/plugson.log for detail\n");
     }
     else
     {

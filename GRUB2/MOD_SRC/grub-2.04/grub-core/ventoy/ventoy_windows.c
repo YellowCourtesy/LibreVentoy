@@ -2129,7 +2129,7 @@ grub_err_t ventoy_cmd_windows_chain_data(grub_extcmd_context_t ctxt, int argc, c
         unknown_image = 1;
         if (!g_ventoy_wimboot_mode)
         {
-            debug("Warning: %s was not recognized by Ventoy\n", args[0]);            
+            debug("Warning: %s was not recognized by LibreVentoy\n", args[0]);            
         }
     }
 

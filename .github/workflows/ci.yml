@@ -1,4 +1,4 @@
-name: Ventoy CI
+name: LibreVentoy CI
 
 # Started by hand only.
 #
@@ -9,6 +9,10 @@ name: Ventoy CI
 on:
   workflow_dispatch:
     inputs:
+      check_updates:
+        description: Only report what is new in Ventoy since the version used here. Builds nothing
+        type: boolean
+        default: false
       ignore_cache:
         description: Build everything again, even if nothing changed
         type: boolean
@@ -32,7 +36,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The first step of UPDATING.md.
+  updates:
+    if: inputs.check_updates
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - run: build/check-updates.sh | tee "$GITHUB_STEP_SUMMARY"
+
+  # All other jobs need this one, so none of them runs without it.
   list:
+    if: ${{ !inputs.check_updates }}
     runs-on: ubuntu-24.04
     outputs:
       components: ${{ steps.list.outputs.components }}
@@ -48,7 +64,7 @@ jobs:
       run: |
         gh release view build-cache -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
           gh release create build-cache -R "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
-            --title "Build cache" --notes "Finished build results, used by the build workflow. Not a Ventoy release."
+            --title "Build cache" --notes "Finished build results, used by the build workflow. Not a release."
 
   component:
     needs: list
@@ -166,16 +182,16 @@ jobs:
         7z x -y -ope windows.iso boot efi bootmgr bootmgr.efi sources/boot.wim > /dev/null
         xorriso -as mkisofs -quiet -iso-level 3 -J -R -V WINPE -b boot/etfsboot.com -no-emul-boot -boot-load-size 8 \
           -eltorito-alt-boot -e efi/microsoft/boot/efisys_noprompt.bin -no-emul-boot -o pe.iso pe
-        sudo test/make-stick.sh installer/ventoy-*.tar.gz windows.img MBR windows.iso
-        sudo test/make-stick.sh installer/ventoy-*.tar.gz pe.img GPT pe.iso
+        sudo test/make-stick.sh installer/libreventoy-*.tar.gz windows.img MBR windows.iso
+        sudo test/make-stick.sh installer/libreventoy-*.tar.gz pe.img GPT pe.iso
         sudo chown "$USER" ./*.img
     - name: Start both
       run: |
-        # Ventoy: first ISO, normal mode. Windows: Next, Install now, and wait
+        # Menu: first ISO, normal mode. Windows: Next, Install now, and wait
         # for the list of editions, which comes from the ISO.
         test/boot.py windows.img ${{ matrix.firmware }} pictures/windows 25:ret 8:ret \
           30:- 30:- 30:- 30:alt-n 10:alt-i 20:- 20:- 20:- 20:-
-        # Ventoy: first ISO, wimboot mode, first WIM file.
+        # Menu: first ISO, wimboot mode, first WIM file.
         test/boot.py pe.img ${{ matrix.firmware }} pictures/pe 25:ret 8:down,ret 10:ret \
           30:- 30:- 30:- 30:- 30:-
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -205,7 +221,7 @@ jobs:
         curl.exe -fsSL --retry 3 -O "https://dl-cdn.alpinelinux.org/alpine/v3.20/releases/x86_64/$iso"
         # From the .sha256 file next to it.
         if ((Get-FileHash $iso).Hash -ne 'c66fc1e0470781f8ecbab8eb9cc8d906066171a5e0c6c1ab20aedc7061836d27') { throw 'wrong hash' }
-        test/windows-installer.ps1 (Get-Item installer/ventoy-*-windows.zip).FullName $iso result
+        test/windows-installer.ps1 (Get-Item installer/libreventoy-*-windows.zip).FullName $iso result
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
       if: always()
       with:

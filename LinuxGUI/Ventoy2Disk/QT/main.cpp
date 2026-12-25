@@ -60,7 +60,7 @@ int main(int argc, char *argv[])
     ventoy_log_init();
 
     snprintf(g_log_file, sizeof(g_log_file), "./log.txt");
-    snprintf(g_ini_file, sizeof(g_ini_file), "./Ventoy2Disk.ini");
+    snprintf(g_ini_file, sizeof(g_ini_file), "./LibreVentoy2Disk.ini");
     for (int i = 0; i < argc; i++)
     {
         if (argv[i] && argv[i + 1] && strcmp(argv[i], "-l") == 0)
@@ -81,7 +81,7 @@ int main(int argc, char *argv[])
     }
 
     vlog("===================================================\n");
-    vlog("===== Ventoy2Disk %s powered by QT %s =====\n", ventoy_get_local_version(), qVersion());
+    vlog("===== LibreVentoy2Disk %s powered by QT %s =====\n", ventoy_get_local_version(), qVersion());
     vlog("===================================================\n");
     vlog("log file is <%s> lastsize:%lld\n", g_log_file, (long long)size);
     vlog("ini file is <%s>\n", g_ini_file);
@@ -112,7 +112,7 @@ int main(int argc, char *argv[])
     ventoy_disk_exit();
     ventoy_http_exit();
         
-    vlog("######## Ventoy2Disk QT %s exit ########\n", ventoy_get_local_version());
+    vlog("######## LibreVentoy2Disk QT %s exit ########\n", ventoy_get_local_version());
 
     /* log exit must at the end */
     ventoy_log_exit();

@@ -110,7 +110,7 @@ STATIC VOID EFIAPI ShowSBWarning(const EFI_DEVICE_PATH_PROTOCOL *DevicePath)
 
     DumpDevicePath(DevicePath);
 
-    vLog(L"\r\n####### Ventoy Security Boot Violation ##########\r\n");
+    vLog(L"\r\n####### LibreVentoy Security Boot Violation ##########\r\n");
 
     vLog(L"=======================================================");
     vLog(L"=======================================================");
@@ -255,7 +255,7 @@ STATIC EFI_STATUS EFIAPI CheckVtoyGrub
 
     if (!IsVtoyFile(Sha256Hash, 0))
     {
-        vErr(L"Ventoy hash check failed.");
+        vErr(L"LibreVentoy hash check failed.");
         gRT->ResetSystem(EfiResetWarm, EFI_SECURITY_VIOLATION, 0, NULL);
         return EFI_SECURITY_VIOLATION;
     }
@@ -466,7 +466,7 @@ STATIC EFI_STATUS EFIAPI InstallVtoyShimProtocol(VOID)
     Status = gBS->LocateProtocol(&Guid, NULL, (VOID**)&Prot);
     if (!EFI_ERROR(Status))
     {
-        vLog(L"Ventoy shim already loaded, cannot be nested.");
+        vLog(L"LibreVentoy shim already loaded, cannot be nested.");
         return EFI_ALREADY_STARTED;
     }
 

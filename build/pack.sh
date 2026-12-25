@@ -1,6 +1,7 @@
 #!/bin/bash
-# Pack the installers: ventoy-VERSION-linux.tar.gz (x86 and ARM64) and
-# ventoy-VERSION-windows.zip.
+# Pack the installers: libreventoy-VERSION-linux.tar.gz and
+# libreventoy-VERSION-windows.zip. The programs get their names here. In the
+# repository they have the names that Ventoy gave them.
 # Usage: pack.sh TREE OUTPUT_FOLDER
 # TREE is a copy of this repository with the build results copied over it.
 # Runs in the "pack" container. It does the same as INSTALL/ventoy_pack.sh for
@@ -112,7 +113,7 @@ mcopy -m -i "$img" "$esp/grub/grub.cfg" ::/grub/
 done
 
 ### The installer ###
-dir=ventoy-$version
+dir=libreventoy-$version
 pkg=$work/$dir
 mkdir -p "$pkg/boot" "$pkg/ventoy" "$pkg/tool"
 echo "$version" > "$pkg/ventoy/version"
@@ -132,19 +133,21 @@ dd if=/dev/zero of="$pkg/boot/boot.img" bs=1 seek=446 count=64 conv=notrunc stat
 xz32 "$inst/grub/i386-pc/core.img" > "$pkg/boot/core.img.xz"
 [ "$(stat -c %s "$inst/grub/i386-pc/core.img")" -le $((2014 * 512)) ] || { echo "core.img is too large" >&2; exit 1; }
 
-cp "$inst"/tool/{VentoyWorker.sh,ventoy_lib.sh,create_ventoy_iso_part_dm.sh} "$pkg/tool/"
+cp "$inst"/tool/{ventoy_lib.sh,create_ventoy_iso_part_dm.sh} "$pkg/tool/"
+cp "$inst/tool/VentoyWorker.sh" "$pkg/tool/LibreVentoyWorker.sh"
 for a in i386 x86_64 aarch64 mips64el; do
     mkdir "$pkg/tool/$a"
     cp "$inst/tool/$a/xzcat" "$pkg/tool/$a/"
     for f in ash hexdump mkexfatfs mount.exfat-fuse vtoycli Plugson V2DServer vlnk; do
         xz32 "$inst/tool/$a/$f" > "$pkg/tool/$a/$f.xz"
     done
-    cp "$inst/tool/$a"/Ventoy2Disk.{gtk3,qt5} "$pkg/tool/$a/"
-    cp "$inst/VentoyGUI.$a" "$pkg/"
+    for g in gtk3 qt5; do cp "$inst/tool/$a/Ventoy2Disk.$g" "$pkg/tool/$a/LibreVentoy2Disk.$g"; done
+    cp "$inst/VentoyGUI.$a" "$pkg/LibreVentoyGUI.$a"
 done
 # There is no GTK 2 program for ARM64 and MIPS64.
-for a in i386 x86_64; do cp "$inst/tool/$a/Ventoy2Disk.gtk2" "$pkg/tool/$a/"; done
-cp "$inst"/tool/{VentoyGTK.glade,distro_gui_type.json} "$tree/LANGUAGES/languages.json" "$pkg/tool/"
+for a in i386 x86_64; do cp "$inst/tool/$a/Ventoy2Disk.gtk2" "$pkg/tool/$a/LibreVentoy2Disk.gtk2"; done
+cp "$inst/tool/distro_gui_type.json" "$tree/LANGUAGES/languages.json" "$pkg/tool/"
+cp "$inst/tool/VentoyGTK.glade" "$pkg/tool/LibreVentoyGTK.glade"
 
 # The pages of VentoyWeb.sh, as LinuxGUI/language.sh and ventoy_pack.sh make them.
 cp -r "$tree/LinuxGUI/WebUI" "$pkg/"
@@ -170,26 +173,28 @@ tar --format=gnu --sort=name --owner=0 --group=0 --numeric-owner --mtime="@$SOUR
     -C "$work/plugson" -cf "$work/www.tar" www
 xz32 "$work/www.tar" > "$pkg/tool/plugson.tar.xz"
 
-cp "$inst"/{Ventoy2Disk.sh,VentoyWeb.sh,VentoyPlugson.sh,CreatePersistentImg.sh,ExtendPersistentImg.sh,README} "$pkg/"
-cp "$tree/Vlnk/VentoyVlnk.sh" "$pkg/"
+cp "$inst"/{CreatePersistentImg.sh,ExtendPersistentImg.sh,README} "$pkg/"
+for f in Ventoy2Disk VentoyWeb VentoyPlugson; do cp "$inst/$f.sh" "$pkg/Libre$f.sh"; done
+cp "$tree/Vlnk/VentoyVlnk.sh" "$pkg/LibreVentoyVlnk.sh"
 cp -r "$inst/plugin" "$pkg/"
 cp "$tree/COPYING" "$pkg/"
 sed -i 's/\r$//' "$pkg"/*.sh "$pkg"/tool/*.{sh,glade,json}
 find "$pkg" -type d -exec chmod 755 {} +
 find "$pkg" -type f -exec chmod 644 {} +
-chmod 755 "$pkg"/*.sh "$pkg"/VentoyGUI.* "$pkg"/tool/*.sh "$pkg"/tool/*/{xzcat,Ventoy2Disk.*}
+chmod 755 "$pkg"/*.sh "$pkg"/LibreVentoyGUI.* "$pkg"/tool/*.sh "$pkg"/tool/*/{xzcat,LibreVentoy2Disk.*}
 
 tarball "$out/$dir-linux.tar.gz" "$work" "$dir"
 
 ### The installer for Windows ###
-# Ventoy2Disk.exe runs on every x86 PC. The programs in altexe/ are for the
+# LibreVentoy2Disk.exe runs on every x86 PC. The programs in altexe/ are for the
 # other machines.
-rm -r "$pkg/WebUI" "$pkg"/*.sh "$pkg"/VentoyGUI.* "$pkg/README"
+rm -r "$pkg/WebUI" "$pkg"/*.sh "$pkg"/LibreVentoyGUI.* "$pkg/README"
 cp "$pkg/tool/plugson.tar.xz" "$tree/LANGUAGES/languages.json" "$pkg/ventoy/"
 rm -r "$pkg/tool"
 mkdir "$pkg/altexe"
-cp "$inst"/{Ventoy2Disk,VentoyPlugson,VentoyVlnk}.exe "$inst/FOR_X64_ARM.txt" "$pkg/"
-cp "$inst"/{Ventoy2Disk_X64,Ventoy2Disk_ARM64,VentoyPlugson_X64}.exe "$pkg/altexe/"
+cp "$inst/FOR_X64_ARM.txt" "$pkg/"
+for f in Ventoy2Disk VentoyPlugson VentoyVlnk; do cp "$inst/$f.exe" "$pkg/Libre$f.exe"; done
+for f in Ventoy2Disk_X64 Ventoy2Disk_ARM64 VentoyPlugson_X64; do cp "$inst/$f.exe" "$pkg/altexe/Libre$f.exe"; done
 python3 "$here/make-zip.py" "$pkg" "$out/$dir-windows.zip"
 
 (cd "$out" && sha256sum "$dir-linux.tar.gz" "$dir-windows.zip" | tee sha256.txt)

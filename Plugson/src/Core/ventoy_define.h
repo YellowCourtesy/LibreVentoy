@@ -34,7 +34,7 @@
 #include <linux/limits.h>
 #endif
 
-#define LOG_FILE "VentoyPlugson.log"
+#define LOG_FILE "LibreVentoyPlugson.log"
 
 #define SIZE_1MB    1048576
 #define SIZE_1GB    1073741824

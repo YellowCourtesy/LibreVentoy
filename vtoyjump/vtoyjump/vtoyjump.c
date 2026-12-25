@@ -1928,7 +1928,7 @@ static int EnumerateAllDisk(VarDiskInfo **ppDiskInfo, int *pDiskNum)
             GetHumanReadableGBSize(pDiskInfo[i].Capacity), pDiskInfo[i].Capacity,
             pDiskInfo[i].VendorId, pDiskInfo[i].ProductId);
     }
-    Log("Ventoy disk is PhyDvr%d", g_vtoy_disk_drive);
+    Log("LibreVentoy disk is PhyDvr%d", g_vtoy_disk_drive);
     Log("########## DUMP DISK END ##########");
 
     *ppDiskInfo = pDiskInfo;
@@ -2432,7 +2432,7 @@ static BOOL FindVentoyDiskBySig(UINT32 VtoySig, DWORD* pDiskNum)
     CHAR PhyPath[128];
     UINT8 SectorBuf[512];
 
-    Log("Find Ventoy Disk by Sig %08x ...", VtoySig);
+    Log("Find LibreVentoy Disk by Sig %08x ...", VtoySig);
 
     for (int DiskNum = 0; DiskNum < 32; DiskNum++)
     {
@@ -2569,7 +2569,7 @@ static int VentoyHook(ventoy_os_param *param)
                         Log("[%d] DiskSig=%08X PartStart=%lld", i, DiskSig, VtoyDiskExtent.StartingOffset.QuadPart);
                         if (DiskSig == VtoySig && VtoyDiskExtent.StartingOffset.QuadPart == SIZE_1MB)
                         {
-                            Log("Ventoy Disk Sig and offset match");
+                            Log("LibreVentoy Disk Sig and offset match");
                             vtoyfind = TRUE;
                             break;
                         }
@@ -2582,7 +2582,7 @@ static int VentoyHook(ventoy_os_param *param)
 
             if (vtoyfind)
             {
-                Log("Find Ventoy Letter: %C", VtoyLetter);
+                Log("Find LibreVentoy Letter: %C", VtoyLetter);
                 break;
             }
             else
@@ -2594,7 +2594,7 @@ static int VentoyHook(ventoy_os_param *param)
 
         if (vtoyfind == FALSE) // vlnk mode Ventoy partition has no letter
         {
-            Log("Warning: Ventoy partition has no drive letter, assume C: and find by sig");
+            Log("Warning: LibreVentoy partition has no drive letter, assume C: and find by sig");
             VtoyLetter = 'C';
             vtoyfind = FindVentoyDiskBySig(VtoySig, &VtoyDiskExtent.DiskNumber);
         }
@@ -2992,7 +2992,7 @@ int real_main(int argc, char **argv)
             Si.wShowWindow = SW_HIDE;
         }
 
-        Log("Ventoy jump %s ...", rc == 0 ? "success" : "failed");
+        Log("LibreVentoy jump %s ...", rc == 0 ? "success" : "failed");
     }
 
     Log("Now launch <%s> ...", LunchFile);
@@ -3012,7 +3012,7 @@ int real_main(int argc, char **argv)
 
     for (i = 0; rc && i < 1800; i++)
     {
-        Log("Ventoy hook failed, now wait and retry ...");
+        Log("LibreVentoy hook failed, now wait and retry ...");
         Sleep(1000);
         rc = VentoyHook(&g_os_param);
     }

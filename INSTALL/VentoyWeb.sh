@@ -1,7 +1,7 @@
 #!/bin/bash
 
 print_usage() {    
-    echo 'Usage:  VentoyWeb.sh [ OPTION ]'   
+    echo 'Usage:  LibreVentoyWeb.sh [ OPTION ]'   
     echo '  OPTION: (optional)'
     echo '   -H x.x.x.x  http server IP address (default is 127.0.0.1)'
     echo '   -p PORT     http server PORT (default is 24680)'
@@ -34,8 +34,8 @@ else
 fi
 
 if [ ! -f ./tool/$TOOLDIR/V2DServer ]; then
-    if [ -f ${0%VentoyWeb.sh}/tool/$TOOLDIR/V2DServer ]; then
-        cd ${0%VentoyWeb.sh}
+    if [ -f ${0%LibreVentoyWeb.sh}/tool/$TOOLDIR/V2DServer ]; then
+        cd ${0%LibreVentoyWeb.sh}
     fi
 fi
 
@@ -43,7 +43,7 @@ PATH=./tool/$TOOLDIR:$PATH
 
 if [ ! -f ./boot/boot.img ]; then
     if [ -d ./grub ]; then
-        echo "Don't run VentoyWeb.sh here, please download the released install package, and run the script in it."
+        echo "Don't run LibreVentoyWeb.sh here, please download the released install package, and run the script in it."
     else
         echo "Current directory is $PWD"
         echo "Please run under the correct directory!" 
@@ -109,10 +109,10 @@ vtVer=$(cat ventoy/version)
 echo ""
 echo "==============================================================="
 if [ "$LANG" = "zh_CN.UTF-8" ]; then
-    echo "  Ventoy Server $vtVer 已经启动 ..."
+    echo "  LibreVentoy Server $vtVer 已经启动 ..."
     echo "  请打开浏览器，访问 http://${HOST}:${PORT}"
 else
-    echo "  Ventoy Server $vtVer is running ..."
+    echo "  LibreVentoy Server $vtVer is running ..."
     echo "  Please open your browser and visit http://${HOST}:${PORT}"
 fi
 echo "==============================================================="

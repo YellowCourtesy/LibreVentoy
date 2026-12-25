@@ -1,29 +1,18 @@
-> **This is a fork of [Ventoy](https://github.com/ventoy/Ventoy) being rebuilt without unverified binaries. It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and boots Linux, Windows and BSD ISOs. Secure Boot works on 64-bit x86.**
-> [REMOVED.md](REMOVED.md) lists every file taken out and what that breaks. [MICROSOFT.md](MICROSOFT.md) covers the Microsoft file that the build downloads from Microsoft.
+# LibreVentoy
 
-<h1 align="center">
-  <a href=https://www.ventoy.net/>Ventoy</a>
-</h1>
+LibreVentoy makes a USB stick that starts the ISO files you copy to it. It is a fork of [Ventoy](https://github.com/ventoy/Ventoy) by longpanda, without unverified files: every program in it is built from source in this repository's workflow, or comes from Microsoft or Rocky Linux and is checked against their signatures. It is not made or supported by the author of Ventoy.
 
-<p align="center">
-  <img src="https://img.shields.io/github/release/ventoy/Ventoy.svg?style=for-the-badge">
-  <img src="https://img.shields.io/github/license/ventoy/Ventoy?style=for-the-badge">
-  <img src="https://img.shields.io/github/stars/ventoy/Ventoy?style=for-the-badge">
-  <img src="https://img.shields.io/github/downloads/ventoy/Ventoy/total.svg?style=for-the-badge">
-  <img src="https://img.shields.io/github/actions/workflow/status/ventoy/Ventoy/ci.yml?label=actions&logo=github&style=for-the-badge">
-</p>
+It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and boots Linux, Windows and BSD ISOs. It works without an internet connection. Secure Boot works on 64-bit x86.
 
-<h4 align="left">
-Ventoy is an open source tool to create bootable USB drive for ISO/WIM/IMG/VHD(x)/EFI files. <br/>
-With Ventoy, you don't need to format the disk over and over, just copy the image files to the USB drive and boot them.   
-You can copy many image files at a time and Ventoy will give you a boot menu to select them. <br/> 
-You can also browse ISO/WIM/IMG/VHD(x)/EFI files in local disk and boot them.<br/>
-x86 Legacy BIOS, IA32 UEFI, x86_64 UEFI, ARM64 UEFI and MIPS64EL UEFI are supported in the same way.<br/>
-Both MBR and GPT partition style are supported in the same way.<br/>
-Most type of OS supported(Windows/WinPE/Linux/Unix/ChromeOS/Vmware/Xen...) <br/>
-  1300+ ISO files are tested (<a href="https://www.ventoy.net/en/isolist.html">List</a>). 90%+ distros in <a href="https://distrowatch.com/">distrowatch.com</a> supported (<a href="https://www.ventoy.net/en/distrowatch.html">Details</a>). <br/>
-<br/>Official Website: <a href=https://www.ventoy.net>https://www.ventoy.net</a>
-</h4>
+- [REMOVED.md](REMOVED.md): every file taken out or replaced, and what that breaks
+- [MICROSOFT.md](MICROSOFT.md): the one file that the build downloads from Microsoft
+- [SecureBoot.md](SecureBoot.md): what to do at the first start with Secure Boot on
+- [build/README.md](build/README.md): how it is built and checked
+- [UPDATING.md](UPDATING.md): how new versions of Ventoy are taken over
+
+Settings files and folders on the stick keep Ventoy's names, such as `ventoy/ventoy.json`. So Ventoy's documentation applies here too.
+
+The lists below are from Ventoy. The systems tested with this fork are in [build/README.md](build/README.md).
 
 # Tested OS
 **Windows**  
@@ -45,11 +34,11 @@ VMware ESXi, Citrix XenServer, Xen XCP-ng
 # Tested Image Report
 [【How to report a successfully tested image file】](https://github.com/ventoy/Ventoy/issues/1195)
 
-# Ventoy Browser
-With Ventoy, you can also browse ISO/WIM/IMG/VHD(x)/EFI files in local disk and boot them. [Notes](https://www.ventoy.net/en/doc_browser.html)
+# LibreVentoy Browser
+With LibreVentoy, you can also browse ISO/WIM/IMG/VHD(x)/EFI files in local disk and boot them. [Notes](https://www.ventoy.net/en/doc_browser.html)
   
-# VentoyPlugson
-A GUI Ventoy plugin configurator. [VentoyPlugson](https://www.ventoy.net/en/plugin_plugson.html)
+# LibreVentoyPlugson
+A GUI LibreVentoy plugin configurator. [LibreVentoyPlugson](https://www.ventoy.net/en/plugin_plugson.html)
 
 # Features
 * 100% open source
@@ -83,7 +72,7 @@ A GUI Ventoy plugin configurator. [VentoyPlugson](https://www.ventoy.net/en/plug
 * USB drive write-protected support
 * USB normal use unaffected
 * Data nondestructive during version upgrade
-* No need to update Ventoy when a new distro is released
+* No need to update LibreVentoy when a new distro is released
 
 ![avatar](https://www.ventoy.net/static/img/screen/screen_uefi.png)
 

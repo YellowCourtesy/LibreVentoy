@@ -54,13 +54,13 @@
                     <tr id="tr_title_desc_cn">
                       <td class="td_ctrl_col">选项说明</td>
                       <td>
-                        Ventoy 菜单的语言版本。默认是 "en_US"。
+                        LibreVentoy 菜单的语言版本。默认是 "en_US"。
                       </td>
                     </tr>
                     <tr id="tr_title_desc_en">
                       <td class="td_ctrl_col">Option Description</td>
                       <td>
-                        Ventoy menu language. Default is "en_US",
+                        LibreVentoy menu language. Default is "en_US",
                       </td>
                     </tr>
                 </table>
@@ -100,17 +100,17 @@
                     <tr id="tr_title_desc_cn">
                       <td class="td_ctrl_col">选项说明</td>
                       <td>
-                        指定搜索ISO文件的根目录。默认Ventoy会搜索U盘上的所有目录和子目录，当你U盘上有海量的文件时，这个过程会很慢。<br/>
-                        这种情况下你可以把ISO文件单独放在某个子目录下，然后通过这个变量来指定搜索路径，此时Ventoy就只会搜索该目录及其子目录。<br/>
+                        指定搜索ISO文件的根目录。默认LibreVentoy会搜索U盘上的所有目录和子目录，当你U盘上有海量的文件时，这个过程会很慢。<br/>
+                        这种情况下你可以把ISO文件单独放在某个子目录下，然后通过这个变量来指定搜索路径，此时LibreVentoy就只会搜索该目录及其子目录。<br/>
                         注意这里不能设置为U盘根目录，必须为一个子目录。
                       </td>
                     </tr>
                     <tr id="tr_title_desc_en">
                       <td class="td_ctrl_col">Option Description</td>
                       <td>
-                        The root path where to search the image files. By default, Ventoy will search all the directories and subdirectories in the USB. This will be very slow when you have huge number of files in the USB.
+                        The root path where to search the image files. By default, LibreVentoy will search all the directories and subdirectories in the USB. This will be very slow when you have huge number of files in the USB.
                         In this case, you can put all the image files in one subdirectory and use this to specify the search path.
-                        After that Ventoy will only search this directory and its subdirectories for image files.<br/>
+                        After that LibreVentoy will only search this directory and its subdirectories for image files.<br/>
                         Note: the path must not be the mountpoint of the first partition, but a subdirectory.
                       </td>
                     </tr>
@@ -221,7 +221,7 @@
                     <td class="td_ctrl_col" id="td_title_desc">选项说明</td>
                     <td>
                       该选项只对标准Windows 11 ISO文件有效，对于其他镜像文件无效。
-                      当设置为1时，Ventoy 会在安装时创建以下几个注册表项用来绕过 Windows 11 安装程序的硬件检查。<br/>
+                      当设置为1时，LibreVentoy 会在安装时创建以下几个注册表项用来绕过 Windows 11 安装程序的硬件检查。<br/>
                       <code>HKEY_LOCAL_MACHINE\SYSTEM\Setup\LabConfig\BypassRAMCheck</code><br/>
                       <code>HKEY_LOCAL_MACHINE\SYSTEM\Setup\LabConfig\BypassTPMCheck</code><br/>
                       <code>HKEY_LOCAL_MACHINE\SYSTEM\Setup\LabConfig\BypassSecureBootCheck</code><br/>
@@ -232,7 +232,7 @@
                     <td class="td_ctrl_col" id="td_title_desc">Option Description</td>
                     <td>
                       This option only avaliable for standard Windows 11 ISO files.
-                      When set to 1, Ventoy will create the following registries to bypass Windows 11 hardware check when install. <br/>
+                      When set to 1, LibreVentoy will create the following registries to bypass Windows 11 hardware check when install. <br/>
                       <code>HKEY_LOCAL_MACHINE\SYSTEM\Setup\LabConfig\BypassRAMCheck</code><br/>
                       <code>HKEY_LOCAL_MACHINE\SYSTEM\Setup\LabConfig\BypassTPMCheck</code><br/>
                       <code>HKEY_LOCAL_MACHINE\SYSTEM\Setup\LabConfig\BypassSecureBootCheck</code><br/>
@@ -275,7 +275,7 @@
                     <td class="td_ctrl_col" id="td_title_desc">选项说明</td>
                     <td>
                       该选项只对标准Windows 11 ISO文件有效，对于其他镜像文件无效。
-                      当设置为1时，Ventoy 会在安装时创建以下注册表项用来绕过 Windows 11 安装时对在线账户的需求。<br/>
+                      当设置为1时，LibreVentoy 会在安装时创建以下注册表项用来绕过 Windows 11 安装时对在线账户的需求。<br/>
                       <code>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE\BypassNRO</code><br/>
                     </td>
                   </tr>
@@ -283,7 +283,7 @@
                     <td class="td_ctrl_col" id="td_title_desc">Option Description</td>
                     <td>
                       This option only avaliable for standard Windows 11 ISO files.
-                      When set to 1, Ventoy will create the following registry to bypass Windows 11 online account requirement when install. <br/>
+                      When set to 1, LibreVentoy will create the following registry to bypass Windows 11 online account requirement when install. <br/>
                       <code>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE\BypassNRO</code>
                     </td>
                   </tr>
@@ -457,8 +457,8 @@
                       <td>
                         最大搜索子目录的层数，取值为：<code>max</code> <code>0</code> <code>1</code> <code>2</code> <code>3</code> <code>...</code>
                         &nbsp;&nbsp;&nbsp;默认值为：<code>max</code><br/>
-                        默认Ventoy会递归搜索磁盘上的所有目录和子目录，不管目录结构有多深都会搜索到底。你可以通过这个参数来控制搜索时的路径深度。<br/><br/>
-                        <code>max</code> : 最大层数，也就是搜索所有子目录的意思。这也是 Ventoy 的默认值。<br/>
+                        默认LibreVentoy会递归搜索磁盘上的所有目录和子目录，不管目录结构有多深都会搜索到底。你可以通过这个参数来控制搜索时的路径深度。<br/><br/>
+                        <code>max</code> : 最大层数，也就是搜索所有子目录的意思。这也是 LibreVentoy 的默认值。<br/>
                         <code>0</code> : 搜索0层子目录，只列出根目录下的文件，不去搜索任何一个子目录。<br/>
                         <code>1</code> : 搜索1层子目录，除了根目录下的文件以外，再搜索根目录下的1级子目录。但是不再搜索1级子目录下的子目录（2级子目录）。<br/>
                         <code>2</code> : 搜索2层子目录，除了根目录下的文件以外，再搜索根目录下的1级子目录以及1级子目录下的子目录（2级子目录）。<br/>
@@ -472,9 +472,9 @@
                       <td>
                         Max subdirectory level when search for image files. It's value can be: <code>max</code> <code>0</code> <code>1</code> <code>2</code> <code>3</code> <code>...</code>
                         &nbsp;&nbsp;&nbsp;default is : <code>max</code><br/>
-                        By default, Ventoy will search all the directories and sub directories recursively no matter how deep the directory level is.<br/>
+                        By default, LibreVentoy will search all the directories and sub directories recursively no matter how deep the directory level is.<br/>
                         You can use this parameter to set a max-depth for the search path.<br/><br/>
-                        <code>max</code> : Maximum, search all the directories and subdirectories. This is Ventoy's default value.<br/>
+                        <code>max</code> : Maximum, search all the directories and subdirectories. This is LibreVentoy's default value.<br/>
                         <code>0</code> : Only search files in the root and don't search any subdirectories.<br/>
                         <code>1</code> : Search up to level 1 of subdirectories.<br/>
                         <code>2</code> : Search up to level 2 of subdirectories.<br/>

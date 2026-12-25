@@ -38,12 +38,12 @@ Push-Location $dir
 try {
     foreach ($action in '/I', '/U') {
         # Command line from the comment above VentoyCLIMain() in ventoy_cli.c.
-        $p = Start-Process .\Ventoy2Disk.exe -ArgumentList 'VTOYCLI', $action, "/PhyDrive:$disk", '/NoUSBCheck' -PassThru
-        if (-not $p.WaitForExit(300000)) { $p.Kill(); throw "Ventoy2Disk.exe $action did not finish" }
+        $p = Start-Process .\LibreVentoy2Disk.exe -ArgumentList 'VTOYCLI', $action, "/PhyDrive:$disk", '/NoUSBCheck' -PassThru
+        if (-not $p.WaitForExit(300000)) { $p.Kill(); throw "LibreVentoy2Disk.exe $action did not finish" }
         # cli_done.txt has 0 for success.
         $done = (Get-Content -Raw .\cli_done.txt).Trim()
-        Write-Output "Ventoy2Disk.exe ${action}: $done"
-        if ($done -ne '0') { throw "Ventoy2Disk.exe $action failed" }
+        Write-Output "LibreVentoy2Disk.exe ${action}: $done"
+        if ($done -ne '0') { throw "LibreVentoy2Disk.exe $action failed" }
         if ($action -eq '/I') {
             Start-Sleep 5
             $letter = (Get-Partition -DiskNumber $disk -PartitionNumber 1).DriveLetter
@@ -58,7 +58,7 @@ try {
     $letter = (Get-Partition -DiskNumber $disk -PartitionNumber 1).DriveLetter
     if ((Get-FileHash "${letter}:\$(Split-Path -Leaf $Iso)").Hash -ne $hash) { throw 'the ISO changed during the update' }
     Get-Partition -DiskNumber $disk | Format-Table
-    foreach ($program in 'Ventoy2Disk', 'VentoyPlugson', 'VentoyVlnk') {
+    foreach ($program in 'LibreVentoy2Disk', 'LibreVentoyPlugson', 'LibreVentoyVlnk') {
         $p = Start-Process ".\$program.exe" -PassThru
         Start-Sleep 8
         if ($p.HasExited) { throw "$program.exe closed at once, exit code $($p.ExitCode)" }

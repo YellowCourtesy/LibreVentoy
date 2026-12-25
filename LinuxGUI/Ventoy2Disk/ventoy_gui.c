@@ -431,7 +431,7 @@ int pre_check(void)
 
     if (bit != buildbit)
     {
-        vlog("Current system is %d bit (%s). Please run the correct VentoyGUI.\n", bit, VTOY_GUI_ARCH);
+        vlog("Current system is %d bit (%s). Please run the correct LibreVentoyGUI.\n", bit, VTOY_GUI_ARCH);
         return 1;
     }
 
@@ -1187,7 +1187,7 @@ static int detect_gui_exe_path(int argc, char **argv, const char *curpath, char 
         }
     }
 
-    snprintf(pathbuf, buflen, "%s/tool/%s/Ventoy2Disk.%s%d", curpath, VTOY_GUI_ARCH, guitype, ver);
+    snprintf(pathbuf, buflen, "%s/tool/%s/LibreVentoy2Disk.%s%d", curpath, VTOY_GUI_ARCH, guitype, ver);
 
     vlog("This is %s%d X environment.\n", guitype, ver);
     vlog("exe = %s\n", pathbuf);
@@ -1359,7 +1359,7 @@ int main(int argc, char **argv)
             if (env)
             {
                 g_xdg_ini = 1;
-                snprintf(g_ini_file, sizeof(g_ini_file), "%s/ventoy/Ventoy2Disk.ini", env);
+                snprintf(g_ini_file, sizeof(g_ini_file), "%s/ventoy/LibreVentoy2Disk.ini", env);
                 touch_new_file(g_ini_file);
             }
             else
@@ -1368,7 +1368,7 @@ int main(int argc, char **argv)
                 if (env && is_dir_exist("%s/.config", env))
                 {
                     g_xdg_ini = 1;
-                    snprintf(g_ini_file, sizeof(g_ini_file), "%s/.config/ventoy/Ventoy2Disk.ini", env);
+                    snprintf(g_ini_file, sizeof(g_ini_file), "%s/.config/ventoy/LibreVentoy2Disk.ini", env);
                     touch_new_file(g_ini_file);
                 }
             }
