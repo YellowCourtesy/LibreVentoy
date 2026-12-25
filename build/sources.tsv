@@ -29,3 +29,7 @@ freebsd-src-12.0.txz	0da393ac2174168a71c1c527d1453e07372295187d05c288250800cb152
 freebsd-src-13.0.txz	66566be2956fd6af2c5e265ec65b62207a10576a548dd2969c944fd019316a04	http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64/13.0-RELEASE/src.txz
 freebsd-src-14.0.txz	8412f81fea9a088a5839b9ae17f99da973a531cf6349a1868ec3d35546761c49	http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64/14.0-RELEASE/src.txz
 freebsd-src-15.0.txz	83c3e8157b6d7afcae57167fda75693bf1e5f581ca149a6ecb2d398b71bdfab0	http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64/15.0-RELEASE/src.txz
+midnightbsd-src-1.2.txz	427a09fd8fa9c6689cce7cec2e11beba617e831a0267223a7cfb23ba467061d6	https://discovery.midnightbsd.org/ftp/releases/amd64/1.2-RELEASE/src.txz
+midnightbsd-src-2.0.txz	f21884e766afe67cda7219132ac374c233c540feb6379ef7b78c34ecee23b49d	https://discovery.midnightbsd.org/ftp/releases/amd64/2.0-RELEASE/src.txz
+midnightbsd-src-3.0.0.txz	0b22277dfa4f2a1edbd437dd95db574957d819c6ae1c4b00888273db04e7cd59	https://discovery.midnightbsd.org/ftp/releases/amd64/3.0.0/src.txz
+midnightbsd-src-4.0.txz	792e775e6a831cbd9e4a08d12f146bc8dec45d55f14be88e762af42273b0cb7e	https://discovery.midnightbsd.org/ftp/releases/amd64/4.0/src.txz

@@ -20,7 +20,7 @@ Microsoft's boot manager is no longer stored here either. The build downloads it
 | 64-bit Secure Boot loader | 2 | until checked | No Secure Boot. The package installs Ventoy's own GRUB as BOOTX64.EFI instead. |
 | Windows boot configuration | 1 | rebuilt | Nothing. It is generated from [common_bcd.txt](build/bcd/common_bcd.txt). |
 | Modules for small Linux distributions | 9 | until rebuilt | Affects LibreELEC, CRUX, Dragora, Lakka and Vine ISOs. |
-| BSD files | 22 | 15 rebuilt, 7 to do | The modules for FreeBSD 9 to 15, pfSense and ClonOS are back. MidnightBSD and DragonFly ISOs do not boot. |
+| BSD files | 22 | 19 rebuilt, 3 to do | The modules for FreeBSD 9 to 15, pfSense, ClonOS and MidnightBSD 1 and 2 are back. MidnightBSD 3 and 4 have one too, which upstream does not. DragonFly ISOs do not boot. |
 | MIPS files | 20 | until rebuilt | No support for MIPS64 machines. |
 | Windows programs | 9 | 8 rebuilt, 1 not planned | `Ventoy2Disk_ARM.exe` is only for Windows on 32-bit ARM (Windows RT), which Microsoft no longer supports. The rebuilt programs are not signed, so Windows shows a warning when they start. |
 | Boot files | 17 | rebuilt | Nothing. |
@@ -185,7 +185,7 @@ Removed until rebuilt. Device-mapper modules with no recorded origin.
 
 ### BSD files
 
-Removed until rebuilt. The FreeBSD modules turned out to compile on Linux. MidnightBSD needs its own kernel source, and the DragonFly files need a DragonFly machine. The dmsetup file came from a DragonFly ISO.
+The FreeBSD and MidnightBSD modules are rebuilt. They turned out to compile on Linux. The DragonFly files are removed until rebuilt and need a DragonFly machine. The dmsetup file came from a DragonFly ISO.
 
 | File | SHA-256 |
 |---|---|

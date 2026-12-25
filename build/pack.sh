@@ -20,7 +20,7 @@ trap 'rm -rf "$work"' EXIT
 
 xz32() { xz --check=crc32 -c "$1"; }
 tarball() { # tarball FILE FOLDER_TO_START_IN NAME
-    tar --sort=name --owner=0 --group=0 --numeric-owner --mtime="@$SOURCE_DATE_EPOCH" \
+    tar --sort=name --owner=0 --group=0 --numeric-owner --mode=u=rwX,go=rX --mtime="@$SOURCE_DATE_EPOCH" \
         -C "$2" -cf - "$3" | gzip -9n > "$1"
 }
 

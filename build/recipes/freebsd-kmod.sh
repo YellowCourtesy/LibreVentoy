@@ -7,6 +7,10 @@
 #   /dl/freebsd-src-9.3.txz /dl/freebsd-src-10.0.txz /dl/freebsd-src-11.0.txz
 #   /dl/freebsd-src-12.0.txz /dl/freebsd-src-13.0.txz /dl/freebsd-src-14.0.txz
 #   /dl/freebsd-src-15.0.txz
+# MidnightBSD comes from FreeBSD and uses the same code. Upstream has modules
+# for its versions 1 and 2. Versions 3 and 4 are new here.
+#   /dl/midnightbsd-src-1.2.txz /dl/midnightbsd-src-2.0.txz
+#   /dl/midnightbsd-src-3.0.0.txz /dl/midnightbsd-src-4.0.txz
 code=/src/Unix/ventoy_unix_src/FreeBSD/geom_ventoy_src
 ko=$OUT/Unix/ventoy_unix
 dl=/dl
@@ -79,3 +83,19 @@ for release in 9.3 10.0 11.0 12.0 13.0 14.0 15.0; do
     fi
     rm -r "$release"
 done
+
+# Release, the FreeBSD series whose code fits, folder that grub.cfg looks in.
+# Version 1 is in 11.x, as upstream.
+while read -r release series folder; do
+    mkdir "$release"
+    tar xJf "$dl/midnightbsd-src-$release.txz" -C "$release" usr/src/sys
+    sys=$PWD/$release/usr/src/sys
+    kmod "$sys" "$code/$series/sys" amd64 "$ko/MidnightBSD/geom_ventoy_ko/$folder/64/geom_ventoy.ko.xz"
+    kmod "$sys" "$code/$series/sys" i386 "$ko/MidnightBSD/geom_ventoy_ko/$folder/32/geom_ventoy.ko.xz"
+    rm -r "$release"
+done <<EOF
+1.2 11.x 11.x
+2.0 11.x 2.x
+3.0.0 12.x 3.x
+4.0 13.x 4.x
+EOF
