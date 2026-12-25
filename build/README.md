@@ -9,6 +9,7 @@ The files in this folder replace prebuilt binaries that upstream Ventoy keeps in
 - `build-windows.sh` does the same as `build.sh` for Windows programs, on a GitHub runner with Visual Studio 2022. Microsoft's compiler cannot be pinned, so its version is stored with the result.
 - `bcd/` holds the boot configuration for WinPE as text, and the script that turns it into the format Windows reads.
 - `build.sh` builds a component twice, without network access, and stops if the two results differ.
+- `../test/` makes a virtual USB stick with the finished installer, starts it in QEMU and takes pictures. The workflow does this with Windows when `test_windows` is ticked.
 - `pack-cpio.sh` packs the Linux programs into the archives Ventoy adds to a Linux initramfs.
 - `pack.sh` packs everything into `ventoy-VERSION-linux.tar.gz`, the installer. The workflow packs it twice and compares. The result is the `installer` artifact of the run.
 - `key.sh` prints the cache key: a hash of the recipe, the sources and the build environment.

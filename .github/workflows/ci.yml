@@ -13,6 +13,10 @@ on:
         description: Build everything again, even if nothing changed
         type: boolean
         default: false
+      test_windows:
+        description: Also start Windows Server 2022 from a virtual USB stick and take pictures
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -139,3 +143,51 @@ jobs:
     - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
     - name: Download the Microsoft files and check their signatures
       run: sudo apt-get update && sudo apt-get install -y osslsigncode && bash microsoft/fetch.sh
+
+  # Uses the runner's hardware virtualization. The result is a set of pictures
+  # to look at. The job does not judge them.
+  windows-test:
+    if: inputs.test_windows
+    needs: pack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        firmware: [bios, uefi]
+    steps:
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      with:
+        name: installer
+        path: installer
+    - name: Get Windows Server 2022 (evaluation) from Microsoft and make the stick
+      run: |
+        sudo apt-get update && sudo apt-get install -y qemu-system-x86 ovmf p7zip-full xorriso
+        sudo chmod 666 /dev/kvm
+        # Link from Microsoft's Evaluation Center.
+        curl -fsSL --retry 3 -o windows.iso 'https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US'
+        # A WinPE ISO without the installation files, to test common_bcd.
+        mkdir pe
+        7z x -y -ope windows.iso boot efi bootmgr bootmgr.efi sources/boot.wim > /dev/null
+        xorriso -as mkisofs -quiet -iso-level 3 -J -R -V WINPE -b boot/etfsboot.com -no-emul-boot -boot-load-size 8 \
+          -eltorito-alt-boot -e efi/microsoft/boot/efisys_noprompt.bin -no-emul-boot -o pe.iso pe
+        sudo test/make-stick.sh installer/ventoy-*.tar.gz windows.img MBR windows.iso
+        sudo test/make-stick.sh installer/ventoy-*.tar.gz pe.img GPT pe.iso
+        sudo chown "$USER" ./*.img
+    - name: Start both
+      run: |
+        # Ventoy: first ISO, normal mode. Windows: Next, Install now, and wait
+        # for the list of editions, which comes from the ISO.
+        test/boot.py windows.img ${{ matrix.firmware }} pictures/windows 25:ret 8:ret \
+          30:- 30:- 30:- 30:alt-n 10:alt-i 20:- 20:- 20:- 20:-
+        # Ventoy: first ISO, wimboot mode, first WIM file.
+        test/boot.py pe.img ${{ matrix.firmware }} pictures/pe 25:ret 8:down,ret 10:ret \
+          30:- 30:- 30:- 30:- 30:-
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      if: always()
+      with:
+        name: windows-test-${{ matrix.firmware }}
+        path: pictures
