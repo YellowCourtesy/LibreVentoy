@@ -88,6 +88,7 @@ private slots:
     void on_actionPartition_Configuration_triggered();
 
     void on_actionClear_Ventoy_triggered();
+    void on_actionCheck_Boot_Files_triggered();
 
     void on_actionShow_All_Devices_toggled(bool arg1);
 

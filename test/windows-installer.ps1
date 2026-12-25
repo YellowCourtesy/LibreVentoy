@@ -1,7 +1,7 @@
 # Try the Windows package on a virtual disk, on a Windows computer.
 # Usage: windows-installer.ps1 PACKAGE.zip ISO OUTPUT_FOLDER
 # Run as administrator. Installs from the command line, copies the ISO, runs an
-# update, and opens the three programs to take pictures of the screen. The disk
+# update, checks the boot files, and opens the three programs to take pictures of the screen. The disk
 # ends up as OUTPUT_FOLDER\stick.vhd: a plain disk image with 512 bytes at the end.
 param([string]$Package, [string]$Iso, [string]$Out)
 $ErrorActionPreference = 'Stop'
@@ -18,6 +18,27 @@ function Invoke-Diskpart([string[]]$Lines) {
     $Lines | Set-Content -Encoding ascii $file
     diskpart /s $file
     if ($LASTEXITCODE) { throw "diskpart failed: $LASTEXITCODE" }
+}
+
+# Runs the check from the command line. The answer is 0 or 1 in cli_done.txt.
+function Test-BootFiles([string]$Expected, [string]$Text) {
+    $p = Start-Process .\LibreVentoy2Disk.exe -ArgumentList 'VTOYCLI', '/C', "/PhyDrive:$disk" -PassThru
+    if (-not $p.WaitForExit(120000)) { $p.Kill(); throw 'LibreVentoy2Disk.exe /C did not finish' }
+    $lines = Get-Content .\cli_log.txt | Where-Object { $_ -match 'check: |check result' }
+    $lines | Write-Output
+    if ((Get-Content -Raw .\cli_done.txt).Trim() -ne $Expected) { throw "the check of the boot files did not answer $Expected" }
+    if ($Text -and -not ($lines -match $Text)) { throw "the check of the boot files did not say: $Text" }
+}
+
+# Changes byte 100, which is code in the boot sector, and changes it back the next time.
+function Switch-BootByte {
+    $f = [IO.File]::Open("\\.\PhysicalDrive$disk", 'Open', 'ReadWrite', 'ReadWrite')
+    $sector = New-Object byte[] 512
+    [void]$f.Read($sector, 0, 512)
+    $sector[100] = $sector[100] -bxor 1
+    [void]$f.Seek(0, 'Begin')
+    $f.Write($sector, 0, 512)
+    $f.Close()
 }
 
 function Save-Screen([string]$Name) {
@@ -58,12 +79,27 @@ try {
     $letter = (Get-Partition -DiskNumber $disk -PartitionNumber 1).DriveLetter
     if ((Get-FileHash "${letter}:\$(Split-Path -Leaf $Iso)").Hash -ne $hash) { throw 'the ISO changed during the update' }
     Get-Partition -DiskNumber $disk | Format-Table
+    Test-BootFiles 0
+    Switch-BootByte
+    Test-BootFiles 1 'CHANGED: boot sector'
+    Switch-BootByte
+    Test-BootFiles 0
     foreach ($program in 'LibreVentoy2Disk', 'LibreVentoyPlugson', 'LibreVentoyVlnk') {
         $p = Start-Process ".\$program.exe" -PassThru
         Start-Sleep 8
         if ($p.HasExited) { throw "$program.exe closed at once, exit code $($p.ExitCode)" }
         Write-Output "$program.exe window: $($p.MainWindowTitle)"
         Save-Screen $program
+        if ($program -eq 'LibreVentoy2Disk') {
+            # Show all devices (the disk is not a USB one), then check the first
+            # one. Numbers from Language.h. It only reads.
+            Add-Type -Namespace Win -Name Api -MemberDefinition '[DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);'
+            [void][Win.Api]::PostMessage($p.MainWindowHandle, 0x111, [IntPtr]0xA006, [IntPtr]0)
+            Start-Sleep 5
+            [void][Win.Api]::PostMessage($p.MainWindowHandle, 0x111, [IntPtr]0xA009, [IntPtr]0)
+            Start-Sleep 8
+            Save-Screen 'CheckBootFiles'
+        }
         Stop-Process $p
     }
 } finally {

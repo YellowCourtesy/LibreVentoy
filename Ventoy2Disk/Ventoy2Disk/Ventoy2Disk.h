@@ -375,6 +375,10 @@ void VentoyStringToUpper(CHAR* str);
 BOOL AlertSuppressInit(void);
 void SetAlertPromptHookEnable(BOOL enable);
 int VentoyCLIMain(int argc, char** argv);
+
+#define VTOY_CHECK_REPORT_LEN  32768
+int StickCheckPhyDrive(int PhyDrive, CHAR *Report, int Len);
+void OnCheckStick(HWND hWnd, HWND hCombox);
 BOOL IsVentoyPhyDrive(int PhyDrive, UINT64 SizeBytes, MBR_HEAD* pMBR, UINT64* Part2StartSector, UINT64* GptPart2Attr);
 int GetVentoyFsNameInPhyDrive(PHY_DRIVE_INFO* CurDrive);
 void CLISetReserveSpace(int MB);

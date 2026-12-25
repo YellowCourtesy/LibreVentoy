@@ -194,6 +194,10 @@ static int CLI_CheckParam(int argc, char** argv, PHY_DRIVE_INFO* pDrvInfo, CLI_C
         {
             op = 1;
         }
+        else if (_stricmp(opt, "/C") == 0)
+        {
+            op = 2;
+        }
         else if (_stricmp(opt, "/GPT") == 0)
         {
             PartStyle = 1;
@@ -247,7 +251,7 @@ static int CLI_CheckParam(int argc, char** argv, PHY_DRIVE_INFO* pDrvInfo, CLI_C
     }
 
     Log("LibreVentoy CLI %s PhyDrive:%d %s SecureBoot:%d ReserveSpace:%dMB USBCheck:%u FS:%s NonDest:%d",
-        op == 0 ? "install" : "update",
+        op == 0 ? "install" : (op == 1 ? "update" : "check"),
         PhyDrive, PartStyle ? "GPT" : "MBR",
         g_SecureBoot, ReserveMB, USBCheck, GetVentoyFsFmtNameByTypeA(fstype), NonDest
         );
@@ -455,7 +459,8 @@ PHY_DRIVE_INFO* CLI_PhyDrvInfo(void)
 }
 
 /*
- * Ventoy2Disk.exe VTOYCLI  { /I | /U }  { /Drive:F: | /PhyDrive:1 }  /GPT  /NoSB  /R:4096 /NoUSBCheck
+ * /C checks if the boot files on the stick are the same as in this package. It changes nothing.
+ * Ventoy2Disk.exe VTOYCLI  { /I | /U | /C }  { /Drive:F: | /PhyDrive:1 }  /GPT  /NoSB  /R:4096 /NoUSBCheck
  * 
  */
 int VentoyCLIMain(int argc, char** argv)
@@ -476,6 +481,17 @@ int VentoyCLIMain(int argc, char** argv)
 
     if (CLI_CheckParam(argc, argv, pDrvInfo, &CliCfg))
     {
+        goto end;
+    }
+
+    if (CliCfg.op == 2)
+    {
+        CHAR *Report = malloc(VTOY_CHECK_REPORT_LEN);
+        if (Report)
+        {
+            ret = StickCheckPhyDrive(pDrvInfo->PhyDrive, Report, VTOY_CHECK_REPORT_LEN);
+            free(Report);
+        }
         goto end;
     }
 

@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Test "vtoycli check" with good, changed and broken sticks.
+
+Usage: test/stickcheck.py PACKAGE_FOLDER VTOYCLI [NUMBER_OF_RANDOM_TESTS]
+
+Makes disk images from the files of an unpacked Linux package, in memory
+(/dev/shm). Needs mtools, xz and no root.
+"""
+import filecmp, lzma, os, random, shutil, struct, subprocess, sys, tempfile
+
+package, vtoycli = sys.argv[1], os.path.abspath(sys.argv[2])
+rounds = int(sys.argv[3]) if len(sys.argv) > 3 else 200
+boot = open(f'{package}/boot/boot.img', 'rb').read()
+core = lzma.open(f'{package}/boot/core.img.xz').read()
+part = lzma.open(f'{package}/ventoy/ventoy.disk.img.xz').read()
+START = 4096    # first sector of partition 2 in the test disks
+work = tempfile.TemporaryDirectory(dir='/dev/shm')
+image, files = work.name + '/disk.img', work.name + '/files'
+open(files, 'wb').write(boot + core + part)
+failed = 0
+
+
+def disk(gpt=False):
+    """A disk like the installers make it (INSTALL/tool/VentoyWorker.sh)."""
+    d = bytearray(START * 512) + part
+    d[0:440] = boot[:440]
+    d[384:400] = os.urandom(16)
+    d[440:444] = os.urandom(4)
+    d[510:512] = b'\x55\xaa'
+    if gpt:
+        d[446:462] = struct.pack('<B3sB3sII', 0, b'', 0xEE, b'', 1, len(d) // 512 - 1)
+        d[92] = 0x22
+        d[512:520] = b'EFI PART'
+        struct.pack_into('<Q', d, 512 + 72, 2)
+        struct.pack_into('<II', d, 512 + 80, 128, 128)
+        struct.pack_into('<QQ', d, 1024 + 32, 2048, START - 1)
+        struct.pack_into('<QQ', d, 1024 + 128 + 32, START, START + 65535)
+        d[34 * 512:34 * 512 + len(core)] = core
+        d[17908] = 0x23
+    else:
+        d[446:462] = struct.pack('<B3sB3sII', 0x80, b'', 7, b'', 2048, START - 2048)
+        d[462:478] = struct.pack('<B3sB3sII', 0, b'', 0xEF, b'', START, 65536)
+        d[512:512 + len(core)] = core
+    return d
+
+
+def check(d):
+    open(image, 'wb').write(d)
+    r = subprocess.run([vtoycli, 'check', image], stdin=open(files, 'rb'), capture_output=True, text=True, timeout=60)
+    return r.returncode, r.stdout + r.stderr
+
+
+def expect(name, d, code, *texts):
+    global failed
+    rc, out = check(d)
+    ok = rc == code and all(t.lower() in out.lower() for t in texts)
+    print('ok    ' if ok else 'FAILED', name)
+    if not ok:
+        failed += 1
+        print(f'exit code {rc}, expected {code}\n{out}')
+
+
+def mtools(d, *command):
+    open(image, 'wb').write(d)
+    at = f'{image}@@{START * 512}'
+    subprocess.run([command[0], '-i', at, *command[1:]], check=True, stdin=subprocess.DEVNULL, env={**os.environ, 'MTOOLS_SKIP_CHECK': '1'})
+    return bytearray(open(image, 'rb').read())
+
+
+def patch(d, at, data=None):
+    d[at:at + 1] = bytes([d[at] ^ 1]) if data is None else data
+    return d
+
+
+other = work.name + '/other'
+open(other, 'wb').write(b'something else')
+P2 = START * 512
+expect('unchanged, MBR', disk(), 0)
+expect('unchanged, GPT', disk(True), 0)
+expect('mounted before', patch(disk(), P2 + 37), 0)
+expect('boot sector', patch(disk(), 100), 1, 'CHANGED: boot sector')
+expect('BIOS boot loader', patch(disk(), 512 + len(core) - 1), 1, 'CHANGED: BIOS boot loader')
+expect('BIOS boot loader, GPT', patch(disk(True), 34 * 512 + 5000), 1, 'CHANGED: BIOS boot loader')
+expect('partition boot sector', patch(disk(), P2 + 70), 1, 'CHANGED: first sector')
+expect('replaced file', mtools(disk(), 'mcopy', '-o', other, '::/EFI/BOOT/fbx64.efi'), 1, 'CHANGED: EFI/BOOT/fbx64.efi')
+at = part.index(b'set VENTOY_VERSION="') - 1000
+expect('one byte in grub.cfg', patch(disk(), P2 + at), 1, 'CHANGED: grub/grub.cfg')
+expect('missing file', mtools(disk(), 'mdel', '::/EFI/BOOT/mmx64.efi'), 1, 'MISSING: EFI/BOOT/mmx64.efi')
+expect('added file', mtools(disk(), 'mcopy', other, '::/grub/new file.cfg'), 1, 'ADDED:   grub/new file.cfg')
+d = mtools(disk(), 'mmd', '::/System Volume Information')
+expect('Windows folder', mtools(d, 'mcopy', other, '::/System Volume Information/IndexerVolumeGuid'), 0, '2 of them')
+version = part.index(b'set VENTOY_VERSION="') + 20
+expect('other version', patch(disk(), P2 + version, b'9'), 2, 'Nothing was compared')
+expect('empty disk', bytearray(40 << 20), 2, 'no LibreVentoy')
+expect('no file system', disk()[:P2] + bytearray(32 << 20), 1, 'damaged')
+expect('disk too short', disk()[:-512], 2, 'cannot be read')
+
+
+
+def unpack(name, d):
+    """All files of partition 2, read by mtools. Later uses replace the folder."""
+    folder = f'{work.name}/{name}'
+    shutil.rmtree(folder, ignore_errors=True)
+    os.mkdir(folder)
+    open(image, 'wb').write(d)
+    r = subprocess.run(['mcopy', '-s', '-n', '-i', f'{image}@@{P2}', '::/', folder], stdin=subprocess.DEVNULL,
+                       capture_output=True, env={**os.environ, 'MTOOLS_SKIP_CHECK': '1'})
+    return folder if r.returncode == 0 else None
+
+
+def same_tree(a, b):
+    c = filecmp.dircmp(a, b, ignore=[])
+    _, changed, errors = filecmp.cmpfiles(a, b, c.common_files, shallow=False)
+    return not (c.left_only or c.right_only or changed or errors or c.common_funny) and \
+        all(same_tree(f'{a}/{n}', f'{b}/{n}') for n in c.common_dirs)
+
+
+# Random damage where the structure of the disk is. It may not crash or hang,
+# and may not be called unchanged. Bytes that have no effect: the ID of the
+# stick, the rest of the first MB, the second copy of the FAT, and times.
+seed = int.from_bytes(os.urandom(4), 'little')
+random.seed(seed)
+root = 1 * 512 + 2 * 248 * 512
+codes = {0: 0, 1: 0, 2: 0}
+good = unpack('good', disk())
+for i in range(rounds):
+    d = disk(i % 2)
+    for _ in range(random.choice((1, 4, 300))):
+        area = random.choice(((0, 34 * 512), (P2, 64), (P2 + 512, 248 * 512), (P2 + root, 4096), (P2 + root + 16384, 300000)))
+        d[area[0] + random.randrange(area[1])] = random.choice((0, 0xFF, random.randrange(256)))
+    rc, out = check(d)
+    if rc not in codes or 'runtime error' in out or 'Sanitizer' in out:
+        failed += 1
+        print(f'FAILED random test {i}, seed {seed}: exit code {rc}\n{out[-3000:]}')
+        break
+    codes[rc] += 1
+    if rc == 0:
+        tree = unpack('tree', d)
+        if not tree or not same_tree(good, tree):
+            failed += 1
+            print(f'FAILED random test {i}, seed {seed}: called unchanged, but mtools finds a difference')
+            break
+print(f'random damage, seed {seed}: {codes[0]} without effect, {codes[1]} different, {codes[2]} not checkable')
+sys.exit(1 if failed else 0)

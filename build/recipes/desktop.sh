@@ -20,12 +20,12 @@ if [ "$1" = 32 ]; then bits=64; else bits=32; fi
 flags="-O2 -Wall -DSTATIC=static -DINIT= -fPIC -D_FILE_OFFSET_BITS=$bits"
 include="-I$S -I$S/Core -I$S/Web -I$S/Include -I$S/Lib/libhttp/include -I$S/Lib/fat_io_lib
     -I$S/Lib/xz-embedded/linux/include -I$S/Lib/xz-embedded/linux/include/linux -I$S/Lib/xz-embedded/userspace
-    -I$S/Lib/exfat/src/libexfat -I$S/Lib/exfat/src/mkfs"
+    -I$S/Lib/exfat/src/libexfat -I$S/Lib/exfat/src/mkfs -I/src/StickCheck"
 
 # The part that all of them share. Qt has its own stand-in for the web server.
 mkdir common
 # shellcheck disable=SC2086
-for f in "$S"/Core/*.c "$S"/Web/*.c "$S"/Lib/exfat/src/libexfat/*.c "$S"/Lib/exfat/src/mkfs/*.c \
+for f in /src/StickCheck/stickcheck.c "$S"/Core/*.c "$S"/Web/*.c "$S"/Lib/exfat/src/libexfat/*.c "$S"/Lib/exfat/src/mkfs/*.c \
          "$S"/Lib/fat_io_lib/*.c "$S/Lib/xz-embedded/linux/lib/decompress_unxz.c"; do
     gcc -std=gnu99 $flags -Wno-unused-function $include -c "$f" -o "common/$(basename "$f" .c).o"
 done

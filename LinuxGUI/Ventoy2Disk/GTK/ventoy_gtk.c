@@ -33,6 +33,7 @@
 #include <ventoy_util.h>
 #include <ventoy_disk.h>
 #include <ventoy_http.h>
+#include <stickcheck.h>
 
 #include <gtk/gtk.h>
 #include <gdk/gdkkeysyms.h>
@@ -546,6 +547,42 @@ void on_clear_ventoy(GtkMenuItem *menuItem, gpointer data)
 
     fill_dev_list(disk_name);
     g_thread_run = FALSE;
+}
+
+void on_check_stick(GtkMenuItem *menuItem, gpointer data) 
+{
+    int ret;
+    int active;
+    char *report = NULL;
+    GtkWidget *dialog = NULL;
+
+    if (g_thread_run || ventoy_code_is_busy())
+    {
+        msgbox(GTK_MESSAGE_INFO, GTK_BUTTONS_OK, "STR_WAIT_PROCESS");
+        return;
+    }
+
+    active = gtk_combo_box_get_active((GtkComboBox *)g_dev_combobox);
+    if (active < 0 || active >= g_disk_num)
+    {
+        vlog("invalid active combox id %d\n", active);
+        return;
+    }
+
+    report = malloc(VTOY_CHECK_REPORT_LEN);
+    if (!report)
+    {
+        return;
+    }
+
+    ret = ventoy_stick_check(g_disk_list[active].disk_path, report, VTOY_CHECK_REPORT_LEN);
+    dialog = gtk_message_dialog_new(NULL, GTK_DIALOG_MODAL, (ret == 0) ? GTK_MESSAGE_INFO : GTK_MESSAGE_WARNING, 
+        GTK_BUTTONS_OK, "%s", report);
+    gtk_window_set_title(GTK_WINDOW(dialog), STICKCHECK_TITLE);
+    gtk_dialog_run(GTK_DIALOG(dialog));
+    gtk_widget_destroy(dialog);
+
+    free(report);
 }
 
 static int install_proc(ventoy_disk *cur)
@@ -1109,6 +1146,7 @@ void on_init_window(GtkBuilder *pBuilder)
     
     SIGNAL("menu_item_part_cfg", "activate",  on_part_config);
     SIGNAL("menu_item_clear", "activate",  on_clear_ventoy);
+    SIGNAL("menu_item_check", "activate",  on_check_stick);
 
     agMain = gtk_accel_group_new();
     gtk_window_add_accel_group(GTK_WINDOW(g_topWindow), agMain);

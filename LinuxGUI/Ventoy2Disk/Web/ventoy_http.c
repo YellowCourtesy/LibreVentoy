@@ -1359,6 +1359,64 @@ static int ventoy_api_update(struct mg_connection *conn, VTOY_JSON *json)
 }
 
 
+static int ventoy_api_check(struct mg_connection *conn, VTOY_JSON *json)
+{
+    int i;
+    int pos = 0;
+    int result;
+    char *c = NULL;
+    char *buf = NULL;
+    char *report = NULL;
+    const char *diskname = NULL;
+
+    if (g_current_progress != PT_FINISH)
+    {
+        ventoy_json_result(conn, VTOY_JSON_BUSY_RET);
+        return 0;
+    }
+
+    diskname = vtoy_json_get_string_ex(json, "disk");
+    for (i = 0; diskname && i < g_disk_num; i++)
+    {
+        if (strcmp(g_disk_list[i].disk_name, diskname) == 0)
+        {
+            break;
+        }
+    }
+    if (!diskname || i >= g_disk_num)
+    {
+        ventoy_json_result(conn, VTOY_JSON_NOTFOUND_RET);
+        return 0;
+    }
+
+    report = malloc(VTOY_CHECK_REPORT_LEN);
+    buf = malloc(VTOY_CHECK_REPORT_LEN + 256);
+    if (!report || !buf)
+    {
+        check_free(report);
+        check_free(buf);
+        ventoy_json_result(conn, VTOY_JSON_FAILED_RET);
+        return 0;
+    }
+
+    result = ventoy_stick_check(g_disk_list[i].disk_path, report, VTOY_CHECK_REPORT_LEN);
+
+    /* The report has no character that JSON or HTML treat specially, apart from the line ends. */
+    for (c = report; *c; c++)
+    {
+        if (*c == '\n')
+        {
+            *c = '|';
+        }
+    }
+    pos = snprintf(buf, VTOY_CHECK_REPORT_LEN + 256, "{\"result\":\"success\",\"check\":%d,\"report\":\"%s\"}", result, report);
+    ventoy_json_buffer(conn, buf, pos);
+
+    check_free(report);
+    check_free(buf);
+    return 0;
+}
+
 static int ventoy_api_refresh_device(struct mg_connection *conn, VTOY_JSON *json)
 {
     (void)json;
@@ -1440,6 +1498,7 @@ static JSON_CB g_ventoy_json_cb[] =
     { "install",        ventoy_api_install        },
     { "update",         ventoy_api_update         },
     { "clean",          ventoy_api_clean          },
+    { "check",          ventoy_api_check          },
     { "get_percent",    ventoy_api_get_percent    },
 };
 

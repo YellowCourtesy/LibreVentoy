@@ -288,6 +288,14 @@
                       </object>
                     </child>
                     <child>
+                      <object class="GtkMenuItem" id="menu_item_check">
+                        <property name="label">Check Boot Files</property>
+                        <property name="visible">True</property>
+                        <property name="can_focus">False</property>
+                        <property name="use_underline">True</property>                        
+                      </object>
+                    </child>
+                    <child>
                       <object class="GtkCheckMenuItem" id="menu_item_show_all">
                         <property name="label">Show All Devices</property>
                         <property name="visible">True</property>

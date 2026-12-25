@@ -9,6 +9,9 @@ It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and bo
 - [SecureBoot.md](SecureBoot.md): what to do at the first start with Secure Boot on
 - [build/README.md](build/README.md): how it is built and checked
 - [UPDATING.md](UPDATING.md): how new versions of Ventoy are taken over
+- [PLAN.md](PLAN.md): features that may come later
+
+**Check boot files**: plugged your stick into a computer you don't trust? The installers can compare everything that starts from it with the package, and change nothing. Use a computer that you trust, and the package of the version that is on the stick. In the window it is "Option", "Check Boot Files". On the command line it is `sudo sh LibreVentoy2Disk.sh -c /dev/sdX` on Linux, and `LibreVentoy2Disk.exe VTOYCLI /C /PhyDrive:N` on Windows, which writes the answer to `cli_log.txt`. It does not check your ISO files or your settings.
 
 Settings files and folders on the stick keep Ventoy's names, such as `ventoy/ventoy.json`. So Ventoy's documentation applies here too.
 

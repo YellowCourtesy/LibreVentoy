@@ -265,6 +265,7 @@
     <addaction name="menuPartition_Style"/>
     <addaction name="actionPartition_Configuration"/>
     <addaction name="actionClear_Ventoy"/>
+    <addaction name="actionCheck_Boot_Files"/>
     <addaction name="actionShow_All_Devices"/>
    </widget>
    <widget class="QMenu" name="menuLanguage">
@@ -307,6 +308,11 @@
   <action name="actionClear_Ventoy">
    <property name="text">
     <string>Clear LibreVentoy</string>
+   </property>
+  </action>
+  <action name="actionCheck_Boot_Files">
+   <property name="text">
+    <string>Check Boot Files</string>
    </property>
   </action>
   <action name="actionShow_All_Devices">

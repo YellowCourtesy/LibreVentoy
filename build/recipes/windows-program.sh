@@ -14,11 +14,11 @@ fat='fat_access fat_cache fat_filelib fat_format fat_misc fat_string fat_table f
 # Short relative names, so that the folder does not end up in the program.
 case $program in
     Ventoy2Disk)
-        cp -r "$SRC/Ventoy2Disk/Ventoy2Disk/." .
+        cp -r "$SRC/Ventoy2Disk/Ventoy2Disk/." "$SRC"/StickCheck/stickcheck.[ch] .
         rc=Ventoy2Disk.rc manifest=Ventoy2Disk$res xz=xz-embedded-20130513
         define="/DUNICODE /D_UNICODE /DVTARCH_${machine^^} /DVTBIT=$bits /DFATFS_INC_FORMAT_SUPPORT=0 /DSTATIC=static /DINIT="
         include="/I. /Ifat_io_lib /I$xz/linux/include /I$xz/linux/include/linux /I$xz/userspace /Iff14/source"
-        files='AlertSuppress.c DiskService.c DiskService_diskpart.c DiskService_vds.c DiskService_wmsa.c Language.c
+        files='StickCheckWin.c stickcheck.c AlertSuppress.c DiskService.c DiskService_diskpart.c DiskService_vds.c DiskService_wmsa.c Language.c
             PartDialog.c PhyDrive.c Utility.c Ventoy2Disk.c VentoyJson.c WinDialog.c YesDialog.c crc32.c process.c ventoy_cli.c
             ff14/source/diskio.c ff14/source/ff.c ff14/source/ffsystem.c ff14/source/ffunicode.c'
         for f in $fat; do files="$files fat_io_lib/$f.c"; done

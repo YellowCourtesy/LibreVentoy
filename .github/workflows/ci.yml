@@ -147,6 +147,14 @@ jobs:
       run: |
         sudo apt-get update && sudo apt-get install -y osslsigncode
         build/pack-twice.sh parts package
+    - name: Test the check of the boot files
+      run: |
+        sudo apt-get install -y mtools
+        mkdir test-package
+        tar xzf package/libreventoy-*-linux.tar.gz -C test-package --strip-components=1
+        unxz test-package/tool/x86_64/vtoycli.xz
+        chmod +x test-package/tool/x86_64/vtoycli
+        test/stickcheck.py test-package test-package/tool/x86_64/vtoycli 200
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
       with:
         name: installer

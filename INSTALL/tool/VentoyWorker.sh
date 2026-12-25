@@ -10,6 +10,7 @@ print_usage() {
     echo '   -I  force install LibreVentoy to sdX (no matter if installed or not)'
     echo '   -u  update LibreVentoy in sdX'
     echo '   -l  list LibreVentoy information in sdX'
+    echo '   -c  check if the boot files in sdX are the same as in this package (changes nothing)'
     echo ''
     echo '  OPTION: (optional)'
     echo '   -r SIZE_MiB preserve some space (MiB) at the bottom of the disk (only for install)'
@@ -36,6 +37,8 @@ while [ -n "$1" ]; do
         MODE="update"
     elif [ "$1" = "-l" ]; then
         MODE="list"
+    elif [ "$1" = "-c" ]; then
+        MODE="check"
     elif [ "$1" = "-s" ]; then
         SECUREBOOT="YES"
     elif [ "$1" = "-S" ]; then
@@ -132,6 +135,13 @@ if [ "$MODE" = "list" ]; then
     fi
     echo ""
     exit 0
+fi
+
+if [ "$MODE" = "check" ]; then
+    { cat ./boot/boot.img; xzcat ./boot/core.img.xz; xzcat ./ventoy/ventoy.disk.img.xz; } | vtoycli check $DISK
+    rc=$?
+    echo ""
+    exit $rc
 fi
 
 #check mountpoint

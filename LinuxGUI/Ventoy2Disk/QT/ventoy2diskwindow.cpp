@@ -11,6 +11,7 @@ extern "C" {
 #include "ventoy_json.h"
 #include "ventoy_http.h"
 #include "ventoy_qt.h"
+#include "stickcheck.h"
 }
 
 MyQThread::MyQThread(QObject *parent) : QThread(parent)
@@ -774,6 +775,46 @@ void Ventoy2DiskWindow::on_actionClear_Ventoy_triggered()
     }
 
     FillDeviceList(disk_name);
+}
+
+void Ventoy2DiskWindow::on_actionCheck_Boot_Files_triggered()
+{
+    int ret;
+    int index;
+    char *report;
+    QString title_warn, msg;
+
+    if (m_thread->m_running || ventoy_code_is_busy())
+    {
+        lang_string("STR_WARNING", title_warn);
+        lang_string("STR_WAIT_PROCESS", msg);
+        QMessageBox::warning(NULL, title_warn, msg);
+        return;
+    }
+
+    index = ui->comboBoxDevice->currentIndex();
+    if (index < 0 || index >= g_disk_num)
+    {
+        vlog("Invalid combobox current index %d\n", index);
+        return;
+    }
+
+    report = (char *)malloc(VTOY_CHECK_REPORT_LEN);
+    if (!report)
+    {
+        return;
+    }
+
+    ret = ventoy_stick_check(g_disk_list[index].disk_path, report, VTOY_CHECK_REPORT_LEN);
+    if (ret == 0)
+    {
+        QMessageBox::information(NULL, STICKCHECK_TITLE, report);
+    }
+    else
+    {
+        QMessageBox::warning(NULL, STICKCHECK_TITLE, report);
+    }
+    free(report);
 }
 
 void Ventoy2DiskWindow::on_actionShow_All_Devices_toggled(bool arg1)

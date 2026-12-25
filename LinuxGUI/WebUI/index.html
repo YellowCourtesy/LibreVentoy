@@ -243,6 +243,7 @@
               </li>              
               <li role="presentation"><a role="menuitem" onclick="on_config_partition()"><span class="fa fa-check select"></span><span id='vtoy_menu_part_config'>分区设置</span><span class="fa fa-check select"></span></a></li>              
               <li role="presentation"><a role="menuitem" onclick="on_clean_ventoy()"><span class="fa fa-check select"></span><span id='vtoy_menu_clean_ventoy'>清除 LibreVentoy</span><span class="fa fa-check select"></span></a></li>              
+              <li role="presentation"><a role="menuitem" onclick="on_check_stick()"><span class="fa fa-check select"></span><span id='vtoy_menu_check_stick'>Check Boot Files</span><span class="fa fa-check select"></span></a></li>              
               <li role="presentation"><a role="menuitem" onclick="on_show_all_device()"><span id='vtoy_check_show_all_dev' class="fa fa-check select"></span><span id='vtoy_menu_show_all_device'>显示所有设备</span><span class="fa fa-check select"></span></a></li>              
             </ul>
           </li>
@@ -866,6 +867,33 @@
             if (e) {
                 update_ventoy(index);
             }
+        });
+    }
+    
+    function on_check_stick() {
+        var index = $("#vtoy_dev_list").val();
+        
+        if (vtoy_cur_dev_list.length <= 0 || index < 0 || index >= vtoy_cur_dev_list.length) {
+            return;
+        }
+        
+        if (vtoy_in_progress) {
+            return;
+        }
+        
+        callVtoy({
+            method : 'check',
+            token : vtoy_current_token,
+            disk : vtoy_cur_dev_list[index].name
+        }, function(data) {
+            var icon = (data.check === 0) ? 'fa-check-circle" style="color:green;' : 'fa-warning" style="color:#f39c12;';
+            var report = data.report ? data.report : 'The boot files could not be checked.';
+            
+            Modal.alert({
+                title:'<span class="fa ' + icon + ' font-weight:bold;"> Check Boot Files</span>', 
+                msg:'<div style="font-size:14px; max-height:400px; overflow:auto;">' + report.replace(/\|/g, "<br/>") + '</div>', 
+                btnok:vtoy_cur_language.STR_BTN_OK
+            });
         });
     }
     
