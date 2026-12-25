@@ -4,9 +4,10 @@ The files in this folder replace prebuilt binaries that upstream Ventoy keeps in
 
 - `components.tsv` lists the components, their recipe and the repository folders they use.
 - `sources.tsv` lists the official source archives with their SHA-256.
-- `Dockerfile` is the build environment: Debian 10 by image digest, with packages from a dated Debian archive.
+- `Dockerfile` is the build environment for the boot files: Debian 10 by image digest, with packages from a dated Debian archive. `Dockerfile.tools` is the one for Linux programs, as amd64 and i386. `image.sh` builds either.
 - `recipes/` holds one script per project.
 - `build.sh` builds a component twice, without network access, and stops if the two results differ.
+- `pack-cpio.sh` packs the Linux programs into the archives Ventoy adds to a Linux initramfs.
 - `key.sh` prints the cache key: a hash of the recipe, the sources and the build environment.
 
 The workflow `ci.yml` is started by hand. It stores results in the `build-cache` release under their cache key and signs a record of where each was built. A result is used again only if its key matches and that record checks out.
@@ -17,10 +18,13 @@ The workflow `ci.yml` is started by hand. It stores results in the `build-cache`
 - iPXE: the archive in `IPXE/` is identical to the official commit.
 - EDK2 and wimboot: downloaded from the projects' GitHub pages. Only the SHA-256 is checked.
 - EfiFs: downloaded from GitHub at a fixed commit. Its GRUB copy is identical to the official Git commit.
+- BusyBox, device-mapper, cryptsetup, libfuse, zlib and zstd 1.6.0: the signatures by their maintainers are good.
+- The archives in `SQUASHFS/SRC`: zstd 1.4.4 and lz4 are identical to the official files. `liblzma-master.zip` is XZ Utils 5.0.4 with every source file identical to the official release. lzo 2.08 has three small edits that are not marked: one word in `configure` and `configure.ac`, and a setting for GCC 6 in `lzodefs.h`.
+- squashfs-tools 4.4, vblade and XZ Embedded: Ventoy changed these. The differences to the official source were listed and match what Ventoy needs them for.
 - Syslinux 6.03: downloaded from kernel.org. Its signature has not been checked, because the signing key could not be found.
 
 ## Building one component by hand
 
-    docker build -t libreventoy-build build
+    build/image.sh boot
     build/fetch-sources.sh sources grub-x86_64-efi
     build/build.sh grub-x86_64-efi sources out

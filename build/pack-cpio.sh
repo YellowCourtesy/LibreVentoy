@@ -1,0 +1,58 @@
+#!/bin/bash
+# Pack ventoy.cpio and ventoy_x86.cpio, the files Ventoy adds to the initramfs
+# of a Linux ISO. Same content as IMG/mkcpio.sh, but the result depends only on
+# the input: fixed order, fixed times, no inode numbers.
+# Usage: pack-cpio.sh TREE
+# TREE is a copy of this repository with the build results copied over it.
+# The archives are written to TREE/INSTALL/ventoy.
+set -euo pipefail
+: "${SOURCE_DATE_EPOCH:?}"
+export LC_ALL=C TZ=UTC
+umask 022
+root=$(cd "$1" && pwd)
+img=$root/IMG
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+pack() { # pack FOLDER ARCHIVE
+    find "$1" -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
+    find "$1" | sort | cpio -o -H newc --owner=0:0 --reproducible --quiet > "$2"
+}
+compress() { xz --check=crc32 "$@"; }
+
+# ventoy.cpio: scripts only
+cp -r "$img/cpio" "$work/all"
+cd "$work/all"
+ln -sf sbin/init init
+ln -sf sbin/init linuxrc
+chmod -R 777 sbin ventoy
+cd ventoy
+for d in loop hook; do
+    pack "./$d" "$work/$d.cpio"
+    compress "$work/$d.cpio"
+    rm -r "$work/all/ventoy/$d"
+    mv "$work/$d.cpio.xz" .
+done
+compress ventoy_chain.sh ventoy_loop.sh
+cd ..
+pack . "$work/ventoy.cpio"
+
+# ventoy_x86.cpio: programs for i386 and x86_64
+cp -r "$img/cpio_x86" "$work/x86"
+cd "$work/x86/ventoy"
+cp "$root"/DMSETUP/dmsetup{32,64} "$root"/SQUASHFS/unsquashfs_{32,64} \
+   "$root"/FUSEISO/vtoy_fuse_iso_{32,64} "$root"/VBLADE/vblade-master/vblade_{32,64} \
+   "$root"/LZIP/lunzip{32,64} "$root"/ZSTD/zstdcat{,64} \
+   "$root"/cryptsetup/veritysetup{32,64} tool/
+mkdir -p tool/vtoytool/00
+cp "$root"/VtoyTool/vtoytool/00/vtoytool_{32,64} tool/vtoytool/00/
+chmod -R 777 .
+pack ./tool "$work/tool.cpio"
+compress "$work/tool.cpio"
+rm -r "$work/x86/ventoy/tool"
+mv "$work/tool.cpio.xz" .
+cd ..
+pack . "$work/ventoy_x86.cpio"
+
+mkdir -p "$root/INSTALL/ventoy"
+cp "$work/ventoy.cpio" "$work/ventoy_x86.cpio" "$root/INSTALL/ventoy/"

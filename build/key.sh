@@ -5,11 +5,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 line=$(grep -P "^$1\t" build/components.tsv) || { echo "unknown component $1" >&2; exit 1; }
-IFS=$'\t' read -r _ recipe paths <<<"$line"
+IFS=$'\t' read -r _ env recipe paths <<<"$line"
 {
     echo "$line"
+    case $env in boot) dockerfile=Dockerfile ;; *) dockerfile=Dockerfile.tools ;; esac
     # Git's own hashes of the committed files.
-    git rev-parse "HEAD:build/Dockerfile" "HEAD:build/build.sh" "HEAD:build/in-container.sh" \
+    git rev-parse "HEAD:build/$dockerfile" "HEAD:build/image.sh" "HEAD:build/build.sh" "HEAD:build/date.sh" "HEAD:build/in-container.sh" \
         "HEAD:build/recipes/${recipe%% *}.sh"
     # Name and hash only, so that a new download address changes nothing.
     build/sources-of.sh "$1" | cut -f1,2

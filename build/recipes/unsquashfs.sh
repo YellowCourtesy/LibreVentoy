@@ -1,0 +1,37 @@
+# Usage: unsquashfs.sh 64|32
+# squashfs-tools 4.4 with Ventoy's changes. The libraries it uses are the
+# archives in SQUASHFS/SRC plus zlib. build/README.md says how they were checked.
+bits=$1
+S=$PWD/SQUASHFS
+mkdir -p "$S/LIB" "$OUT/SQUASHFS"
+cp -r /src/SQUASHFS/. "$S/"
+cd "$S/SRC"
+export CC=musl-gcc
+host=$([ "$bits" = 64 ] && echo x86_64 || echo i686)-linux-gnu
+
+tar xf lz4-1.8.1.2.tar.gz
+make -C lz4-1.8.1.2/lib install PREFIX="$S/LIB/LZ4" BUILD_SHARED=no
+
+unzip -q liblzma-master.zip
+(cd liblzma-master && ./configure --build=$host --prefix="$S/LIB/LZMA" --disable-xz --disable-xzdec \
+    --disable-lzmadec --disable-lzmainfo --disable-shared --enable-small && make && make install)
+
+tar xf lzo-2.08.tar.gz
+(cd lzo-2.08 && ./configure --build=$host --prefix="$S/LIB/LZO" --disable-shared && make && make install)
+
+tar xf zstd-1.4.4.tar.gz
+make -C zstd-1.4.4/lib libzstd.a ZSTD_LIB_COMPRESSION=0
+mkdir -p "$S/LIB/ZSTD/lib" "$S/LIB/ZSTD/include"
+cp zstd-1.4.4/lib/libzstd.a "$S/LIB/ZSTD/lib/"
+cp zstd-1.4.4/lib/zstd.h zstd-1.4.4/lib/common/zstd_errors.h "$S/LIB/ZSTD/include/"
+
+tar xf /dl/zlib-1.3.1.tar.gz
+(cd zlib-1.3.1 && ./configure --static --prefix="$S/LIB/ZLIB" && make && make install)
+
+cd "$S/squashfs-tools-4.4/squashfs-tools"
+# musl has these types already, with another spelling on x86_64.
+sed -i '/^typedef unsigned long long uint64_t;/d; /^typedef unsigned int    uint32_t;/d' unsquashfs.c
+make unsquashfs LZMA_LIBDIR="$S/LIB/LZMA" LZ4_LIBDIR="$S/LIB/LZ4" ZSTD_LIBDIR="$S/LIB/ZSTD" \
+    LZO_LIBDIR="$S/LIB/LZO" VTZLIB="$S/LIB/ZLIB/lib/libz.a" \
+    EXTRA_CFLAGS="-I$S/LIB/ZLIB/include" LDFLAGS=-static
+strip --strip-all -o "$OUT/SQUASHFS/unsquashfs_$bits" unsquashfs

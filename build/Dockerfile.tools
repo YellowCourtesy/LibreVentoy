@@ -1,0 +1,24 @@
+# Build environment for the programs that run on Linux. It is Debian 10 as in
+# Dockerfile, once as amd64 and once as i386. The programs are linked
+# statically with musl, so they run on any distribution, whatever its C library.
+ARG BASE
+FROM $BASE
+
+ARG SNAPSHOT=20240701T000000Z
+ARG MIRROR=http://snapshot.debian.org
+RUN printf 'deb %s/archive/debian/%s buster main\ndeb %s/archive/debian-security/%s buster/updates main\n' "$MIRROR" "$SNAPSHOT" "$MIRROR" "$SNAPSHOT" > /etc/apt/sources.list \
+ && rm -f /etc/apt/sources.list.d/* \
+ && apt-get -o Acquire::Check-Valid-Until=false -o Acquire::Retries=5 update \
+ && apt-get install -y --no-install-recommends \
+        autoconf automake autopoint bc build-essential cpio file gettext \
+        libtool musl-tools patch pkg-config python3 unzip xz-utils \
+        libgcrypt20-dev libgpg-error-dev libpopt-dev uuid-dev \
+ && rm -rf /var/lib/apt/lists/*
+
+# musl comes without the kernel's headers. Link Debian's into its folder.
+RUN for m in /usr/include/*-linux-musl; do \
+        t=/usr/include/$(gcc -print-multiarch); \
+        ln -s /usr/include/linux /usr/include/asm-generic /usr/include/mtd "$m/" && ln -s "$t/asm" "$m/asm"; \
+    done
+
+ENV LC_ALL=C TZ=UTC

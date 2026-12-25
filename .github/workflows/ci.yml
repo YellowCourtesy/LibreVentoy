@@ -69,7 +69,7 @@ jobs:
     - name: Build twice and compare
       if: steps.cache.outputs.hit == 'false'
       run: |
-        docker build -t libreventoy-build build
+        build/image.sh "$(grep -P "^$NAME\t" build/components.tsv | cut -f2)"
         build/fetch-sources.sh sources "$NAME"
         build/build.sh "$NAME" sources out
         tar --sort=name --owner=0 --group=0 --numeric-owner --mtime=@0 -cJf "${{ steps.cache.outputs.file }}" -C out .
@@ -85,6 +85,34 @@ jobs:
       with:
         name: ${{ matrix.name }}
         path: ${{ steps.cache.outputs.file }}
+
+  pack:
+    needs: component
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      with:
+        path: parts
+        merge-multiple: true
+    - name: Pack the files Ventoy adds to a Linux initramfs
+      run: |
+        build/image.sh tools64
+        mkdir tree
+        cp -r IMG tree/
+        for f in parts/*.tar.xz; do tar xJf "$f" -C tree; done
+        # shellcheck source=build/date.sh
+        . build/date.sh
+        docker run --rm --network none -e SOURCE_DATE_EPOCH -v "$PWD:/src:ro" -v "$PWD/tree:/tree" \
+          libreventoy-tools64 bash /src/build/pack-cpio.sh /tree
+        sha256sum tree/INSTALL/ventoy/*
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      with:
+        name: boot-files
+        path: tree/INSTALL
 
   microsoft:
     runs-on: ubuntu-24.04

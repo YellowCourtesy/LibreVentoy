@@ -1,19 +1,17 @@
 #!/bin/bash
 # Build one component twice and compare the results.
 # Usage: build.sh COMPONENT SOURCES_FOLDER OUTPUT_FOLDER
-# Needs docker and the image "libreventoy-build", made from build/Dockerfile.
+# Needs docker and the image of the component's environment, made by image.sh.
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/.." && pwd)
 name=$1 dl=$(realpath "$2") out=$(realpath -m "$3")
 line=$(grep -P "^$name\t" "$repo/build/components.tsv") || { echo "unknown component $name" >&2; exit 1; }
-IFS=$'\t' read -r _ recipe _ <<<"$line"
+IFS=$'\t' read -r _ env recipe _ <<<"$line"
 
-# 7 December 2026, the date of the upstream commit this fork started from. It
-# is fixed so that a cached result and a new build of the same source match.
-export SOURCE_DATE_EPOCH=1796638070
+. "$repo/build/date.sh"
 
 tmp=$(mktemp -d)
-trap 'docker run --rm -v "$tmp:/t" libreventoy-build rm -rf /t/one /t/two; rm -rf "$tmp"' EXIT
+trap 'docker run --rm -v "$tmp:/t" "libreventoy-$env" rm -rf /t/one /t/two; rm -rf "$tmp"' EXIT
 for pass in one two; do
     mkdir -p "$tmp/$pass"
     echo "== $name, pass $pass"
@@ -21,7 +19,7 @@ for pass in one two; do
     # shellcheck disable=SC2086
     if ! docker run --rm --network none --hostname "$pass" -e SOURCE_DATE_EPOCH \
             -v "$repo:/src:ro" -v "$dl:/dl:ro" -v "$tmp/$pass:/out" \
-            libreventoy-build bash /src/build/in-container.sh $recipe > "$tmp/log" 2>&1; then
+            "libreventoy-$env" bash /src/build/in-container.sh $recipe > "$tmp/log" 2>&1; then
         tail -n 60 "$tmp/log"
         exit 1
     fi

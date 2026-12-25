@@ -1,11 +1,23 @@
-# name	recipe and arguments	repository files it uses
-grub-x86_64-efi	grub x86_64-efi	GRUB2/MOD_SRC
-grub-i386-efi	grub i386-efi	GRUB2/MOD_SRC
-grub-i386-pc	grub i386-pc	GRUB2/MOD_SRC
-edk2-x64	edk2 x64	EDK2
-edk2-ia32	edk2 ia32	EDK2
-ipxe	ipxe	IPXE
-wimboot	wimboot	wimboot
-memdisk	memdisk	
-efifs-x64	efifs x64	EDK2/efiffs
-efifs-ia32	efifs ia32	EDK2/efiffs
+# name	environment	recipe and arguments	repository files it uses
+grub-x86_64-efi	boot	grub x86_64-efi	GRUB2/MOD_SRC
+grub-i386-efi	boot	grub i386-efi	GRUB2/MOD_SRC
+grub-i386-pc	boot	grub i386-pc	GRUB2/MOD_SRC
+edk2-x64	boot	edk2 x64	EDK2
+edk2-ia32	boot	edk2 ia32	EDK2
+efifs-x64	boot	efifs x64	EDK2/efiffs
+efifs-ia32	boot	efifs ia32	EDK2/efiffs
+ipxe	boot	ipxe	IPXE
+wimboot	boot	wimboot	wimboot
+memdisk	boot	memdisk	
+busybox-64	tools64	busybox 64	BUSYBOX
+busybox-32	tools32	busybox 32	BUSYBOX
+small-tools-64	tools64	small-tools 64	BUSYBOX/chmod Ventoy2Disk/Ventoy2Disk/xz-embedded-20130513 LZIP VtoyTool VBLADE ZSTD
+small-tools-32	tools32	small-tools 32	BUSYBOX/chmod Ventoy2Disk/Ventoy2Disk/xz-embedded-20130513 LZIP VtoyTool VBLADE ZSTD
+dmsetup-64	tools64	dmsetup 64	
+dmsetup-32	tools32	dmsetup 32	
+unsquashfs-64	tools64	unsquashfs 64	SQUASHFS
+unsquashfs-32	tools32	unsquashfs 32	SQUASHFS
+fuseiso-64	tools64	fuseiso 64	FUSEISO
+fuseiso-32	tools32	fuseiso 32	FUSEISO
+veritysetup-64	tools64	veritysetup 64	
+veritysetup-32	tools32	veritysetup 32	

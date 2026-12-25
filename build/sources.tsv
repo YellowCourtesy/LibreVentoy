@@ -7,3 +7,16 @@ syslinux-6.03.tar.xz	26d3986d2bea109d5dc0e4f8c4822a459276cf021125e8c9f23c3cca5d8
 # efifs: the EfiFs commit and the GRUB commit it names as submodule. See recipes/efifs.sh.
 efifs-6e00f7e.tar.gz	e3207e120fc77232f4af55bd919f2f5aff793cc95fe676fc534161b4adb3b7d1	https://github.com/pbatard/efifs/archive/6e00f7ebe3472446a705b7ae706fff83e448fa0d.tar.gz
 grub-4dd4ceec.tar.gz	f8b7985259c5d69cf14169dce4890cb5f43435c85426f6137c6278c7606260e0	https://gitlab.freedesktop.org/gnu-grub/grub/-/archive/4dd4ceec023111a4ccf69f8de6fa0885c6847a35/grub-4dd4ceec023111a4ccf69f8de6fa0885c6847a35.tar.gz
+# Signed releases, signature checked when the line was added:
+# busybox: Denis Vlasenko, C9E9416F76E610DBD09D040F47B70C55ACC9965B
+# device-mapper: Alasdair G Kergon, 88437EF5C077BD113D3B7224228191C1567E2C17
+# cryptsetup: Milan Broz, 2A2918243FDE46648D0686F9D9B0577BD93E98FC
+# fuse: Nikolaus Rath, ED31791B2C5C1613AF388B8AD113FCAC3C4E599F
+# zlib: Mark Adler, 5ED46A6721D365587791E2AA783FCD8E58BCAFBA
+# zstd: Zstandard Release Signing Key, 4EF4AC63455FC9F4545D9B7DEF8FE99528B52FFD
+busybox-1.32.0.tar.bz2	c35d87f1d04b2b153d33c275c2632e40d388a88f19a9e71727e0bbbff51fe689	https://busybox.net/downloads/busybox-1.32.0.tar.bz2
+device-mapper.1.02.28.tgz	24c7887fe896325a6cdc86b8beeb0d9c2de8b1c4cb20f53c2dc8f90963fc39bf	https://sourceware.org/pub/dm/device-mapper.1.02.28.tgz
+cryptsetup-1.7.5.tar.xz	2b30cd1d0dd606a53ac77b406e1d37798d4b0762fa89de6ea546201906a251bd	https://mirrors.edge.kernel.org/pub/linux/utils/cryptsetup/v1.7/cryptsetup-1.7.5.tar.xz
+fuse-2.9.9.tar.gz	d0e69d5d608cc22ff4843791ad097f554dd32540ddc9bed7638cc6fea7c1b4b5	https://github.com/libfuse/libfuse/releases/download/fuse-2.9.9/fuse-2.9.9.tar.gz
+zlib-1.3.1.tar.gz	9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23	https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz
+zstd-1.6.0.tar.gz	2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8	https://github.com/facebook/zstd/releases/download/v1.6.0/zstd-1.6.0.tar.gz
