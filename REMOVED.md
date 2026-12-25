@@ -19,7 +19,7 @@ Microsoft's boot manager is no longer stored here either. The build downloads it
 | Editor caches and Flash files | 4 | for good | None known. No page in the repository loads the Flash files. |
 | 64-bit Secure Boot loader | 2 | until checked | No Secure Boot. The package installs Ventoy's own GRUB as BOOTX64.EFI instead. |
 | Windows boot configuration | 1 | rebuilt | Nothing. It is generated from [common_bcd.txt](build/bcd/common_bcd.txt). |
-| Modules for small Linux distributions | 9 | until rebuilt | Affects LibreELEC, CRUX, Dragora, Lakka and Vine ISOs. |
+| Modules for small Linux distributions | 9 | 8 rebuilt, 1 not needed | Nothing. They are for one release each of LibreELEC (two), Lakka (two), CRUX, Dragora and Vine. |
 | BSD files | 22 | 19 rebuilt, 3 to do | The modules for FreeBSD 9 to 15, pfSense, ClonOS and MidnightBSD 1 and 2 are back. MidnightBSD 3 and 4 have one too, which upstream does not. DragonFly ISOs do not boot. |
 | MIPS files | 20 | until rebuilt | No support for MIPS64 machines. |
 | Windows programs | 9 | 8 rebuilt, 1 not planned | `Ventoy2Disk_ARM.exe` is only for Windows on 32-bit ARM (Windows RT), which Microsoft no longer supports. The rebuilt programs are not signed, so Windows shows a warning when they start. |
@@ -169,7 +169,7 @@ Now generated from [build/bcd/common_bcd.txt](build/bcd/common_bcd.txt) with the
 
 ### Modules for small Linux distributions
 
-Removed until rebuilt. Device-mapper modules with no recorded origin.
+Rebuilt from the official kernel sources with the configuration of each release. The old files had no recorded origin. The `dax.ko` for Lakka is not needed, because the rebuilt `dm-mod.ko` does not use it.
 
 | File | SHA-256 |
 |---|---|

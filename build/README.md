@@ -6,11 +6,12 @@ The files in this folder replace prebuilt binaries that upstream Ventoy keeps in
 - `sources.tsv` lists the official source archives with their SHA-256.
 - `Dockerfile` is the build environment for the boot files: Debian 10 by image digest, with packages from a dated Debian archive. `Dockerfile.boot-arm64` adds Debian's cross compiler for ARM64, and `Dockerfile.freebsd` adds Clang, which can compile for FreeBSD. `Dockerfile.tools` is the one for Linux programs, as amd64, i386 and arm64. The arm64 one runs on an ARM64 machine or through QEMU. `Dockerfile.gui` adds GTK and Qt to them for the desktop installers. `LinuxGUI/build_gtk.sh`, `build_qt.sh`, `EXLIB/` and `Ventoy2Disk/QT/build/` are upstream's and are not used. `Dockerfile.pack` has the tools for packing. `image.sh` builds any of them.
 - `recipes/` holds one script per project.
+- `kernel-configs/` holds the kernel configurations of small distributions that cannot be downloaded as a single file.
 - `build-windows.sh` does the same as `build.sh` for Windows programs, on a GitHub runner with Visual Studio 2022. Microsoft's compiler cannot be pinned, so its version is stored with the result.
 - `bcd/` holds the boot configuration for WinPE as text, and the script that turns it into the format Windows reads.
 - `build.sh` builds a component twice, without network access, and stops if the two results differ.
 - `../test/` makes a virtual USB stick with the finished installer, starts it in QEMU and takes pictures. The workflow does this with Windows when `test_windows` is ticked. With `test_windows_installer` it installs with the Windows package on a virtual disk and starts that.
-- `pack-cpio.sh` packs the Linux programs into the archives Ventoy adds to a Linux initramfs.
+- `pack-cpio.sh` packs the Linux programs and the kernel modules into the archives Ventoy uses at boot.
 - `pack.sh` packs the installers: `ventoy-VERSION-linux.tar.gz` and `ventoy-VERSION-windows.zip`. The workflow packs them twice and compares. The result is the `installer` artifact of the run.
 - `key.sh` prints the cache key: a hash of the recipe, the sources and the build environment.
 
@@ -32,6 +33,9 @@ The workflow `ci.yml` is started by hand. It stores results in the `build-cache`
 - The Windows installer also contains FatFs 0.14, compared with the official release. Ventoy changed its settings, the position and label of the partition it formats, and two places where a number could overflow. Its FAT library and XZ Embedded match the copies above, apart from logging and one string function.
 - FreeBSD: the source archives of seven releases, from FreeBSD's archive server. Their SHA-256 is the one in the `MANIFEST` file of each release. The server has no HTTPS. All seven hashes were confirmed with FreeBSD's own list in its ports repository on GitHub (`misc/freebsd-release-manifests`, in the branches of that time).
 - `geom_ventoy.ko`: every rebuilt module asks for the same FreeBSD version as upstream's, and uses the same kernel functions. The only difference is `memcpy` in the 32-bit module for FreeBSD 9, which a different compiler version adds. pfSense and ClonOS are built on development versions of FreeBSD. Their modules are compiled from the sources of the next release, with the version number changed. They have not been tried.
+- MidnightBSD: the source archives of four releases. Their SHA-256 is the one in the `MANIFEST` file of each release, which its server has over HTTPS. The modules for versions 1 and 2 ask for the same version as upstream's or an earlier one of the same series. They use three or four kernel functions more, because upstream's were compiled from older code.
+- Linux kernels for `dm-mod.ko`: the seven hashes are the ones in kernel.org's `sha256sums.asc`, and so is the one of the real-time patch. The configurations of LibreELEC and Lakka come from their repositories, at the tag of the release. Those in `kernel-configs/` come from `crux/kernel/` in crux-3.5.iso, `isolinux/config` in dragora-3.0-x86_64-beta1-live.iso and `kernel-devel-4.4.52-2vl6.x86_64.rpm` of Vine Linux 6.5. `vine-6.5.symvers` holds the 233 lines of `Module.symvers` in that package that the module uses.
+- `dm-mod.ko`: every rebuilt module is for the same kernel as upstream's. The kernel functions they use are the same, except for some that depend on the compiler, and except for Lakka 3.1. Upstream's module for it also needs `dax.ko`, which Lakka's own configuration turns off.
 - Syslinux 6.03: downloaded from kernel.org. Its signature has not been checked, because the signing key could not be found.
 
 ## Building one component by hand

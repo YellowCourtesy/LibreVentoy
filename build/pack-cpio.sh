@@ -1,8 +1,9 @@
 #!/bin/bash
 # Pack ventoy.cpio, ventoy_x86.cpio and ventoy_arm64.cpio, the files Ventoy adds
-# to the initramfs of a Linux ISO, and ventoy_unix.cpio, the kernel modules for
-# BSD ISOs. Same content as IMG/mkcpio.sh and Unix/pack_unix.sh make, but the
-# result depends only on the input: fixed order, fixed times, no inode numbers.
+# to the initramfs of a Linux ISO, ventoy_unix.cpio, the kernel modules for BSD
+# ISOs, and vtloopex.cpio, the kernel modules for small Linux distributions.
+# Same content as IMG/mkcpio.sh, Unix/pack_unix.sh and IMG/mkloopex.sh make, but
+# the result depends only on the input: fixed order and times, no inode numbers.
 # Usage: pack-cpio.sh TREE
 # TREE is a copy of this repository with the build results copied over it.
 # The archives are written to TREE/INSTALL/ventoy.
@@ -77,5 +78,16 @@ rm -r "$work/unix/ventoy_unix/DragonFly"
 cd "$work/unix"
 pack ./ventoy_unix "$work/ventoy_unix.cpio"
 
+# vtloopex.cpio: one archive for each distribution
+mkdir "$work/loopex"
+cd "$img/vtloopex"
+for d in *; do
+    mkdir "$work/loopex/$d"
+    tar --format=gnu --sort=name --owner=0 --group=0 --numeric-owner --mode=u=rwX,go=rX \
+        --mtime="@$SOURCE_DATE_EPOCH" -C "$d" -cf - vtloopex | compress -c > "$work/loopex/$d/vtloopex.tar.xz"
+done
+cd "$work/loopex"
+pack . "$work/vtloopex.cpio"
+
 mkdir -p "$root/INSTALL/ventoy"
-cp "$work"/ventoy{,_x86,_arm64,_unix}.cpio "$root/INSTALL/ventoy/"
+cp "$work"/ventoy{,_x86,_arm64,_unix}.cpio "$work/vtloopex.cpio" "$root/INSTALL/ventoy/"
