@@ -37,10 +37,15 @@ chmod -R 755 disk
 # GRUB writes the position of the ISO between the two marks in dmtable.
 mark=/src/Unix/ventoy_unix/DragonFly/dmtable
 { cat $mark; head -c 8M /dev/zero; cat $mark; } > disk/dmtable
-find disk -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
+# makefs takes the files in the order the folder lists them. On a disk that is
+# different on every computer. In memory it follows the order they were made in.
+ready=/dev/shm/disk
+mkdir "$ready"
+tar -C disk --sort=name -c . | tar -C "$ready" -x
+find "$ready" -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
 # Same layout as "newfs -i 131072 -m 0" on 12 MB makes.
 makefs -t ffs -B little -T "$SOURCE_DATE_EPOCH" -s 12m \
-    -o version=1,bsize=16384,fsize=2048,density=131072,minfree=0,optimization=space dragonfly.mfs disk
+    -o version=1,bsize=16384,fsize=2048,density=131072,minfree=0,optimization=space dragonfly.mfs "$ready"
 # makefs leaves two of its own memory addresses in both copies of the superblock
 # (fs_contigdirs and fs_csp in ffs/fs.h). The kernel replaces them when it mounts.
 for position in $((0x2340)) $((0x4340)); do
