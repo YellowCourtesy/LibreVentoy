@@ -7,6 +7,7 @@ param([string]$Package, [string]$Iso, [string]$Out)
 $ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force $Out | Out-Null
 $Out = (Resolve-Path $Out).Path
+$Iso = (Resolve-Path $Iso).Path
 $work = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid())
 Expand-Archive $Package $work
 $dir = (Get-ChildItem $work -Directory)[0].FullName

@@ -23,7 +23,7 @@ kvm = not arm and os.access('/dev/kvm', os.W_OK)
 if arm:
     # Files of Ubuntu's qemu-efi-aarch64 package, without Secure Boot.
     code, variables = '/usr/share/AAVMF/AAVMF_CODE.no-secboot.fd', '/usr/share/AAVMF/AAVMF_VARS.fd'
-    cmd = ['qemu-system-aarch64', '-M', 'virt', '-cpu', 'cortex-a57', '-accel', 'tcg', '-device', 'virtio-gpu-pci']
+    cmd = ['qemu-system-aarch64', '-M', 'virt', '-cpu', 'cortex-a57', '-accel', 'tcg', '-device', 'ramfb']
 else:
     # Files of Ubuntu's ovmf package, without Secure Boot.
     code, variables = '/usr/share/OVMF/OVMF_CODE_4M.fd', '/usr/share/OVMF/OVMF_VARS_4M.fd'
