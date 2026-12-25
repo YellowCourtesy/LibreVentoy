@@ -1,4 +1,4 @@
-> **This is a fork of [Ventoy](https://github.com/ventoy/Ventoy) being rebuilt without unverified binaries. It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and boots Linux, Windows and BSD ISOs with Secure Boot off.**
+> **This is a fork of [Ventoy](https://github.com/ventoy/Ventoy) being rebuilt without unverified binaries. It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and boots Linux, Windows and BSD ISOs. Secure Boot works on 64-bit x86.**
 > [REMOVED.md](REMOVED.md) lists every file taken out and what that breaks. [MICROSOFT.md](MICROSOFT.md) covers the Microsoft file that the build downloads from Microsoft.
 
 <h1 align="center">
@@ -61,7 +61,7 @@ A GUI Ventoy plugin configurator. [VentoyPlugson](https://www.ventoy.net/en/plug
 * No need to be continuous in disk for ISO/WIM/IMG/VHD(x)/EFI files
 * MBR and GPT partition style supported (1.0.15+)
 * x86 Legacy BIOS, IA32 UEFI, x86_64 UEFI, ARM64 UEFI, MIPS64EL UEFI supported
-* IA32/x86_64 UEFI Secure Boot supported (1.0.07+)
+* x86_64 UEFI Secure Boot supported, see [SecureBoot.md](SecureBoot.md)
 * Linux Persistence supported (1.0.11+)
 * Windows auto installation supported (1.0.09+)
 * Linux auto installation supported (1.0.09+)
@@ -99,7 +99,7 @@ Title | Link
 -|-
 **Install & Update** | [https://www.ventoy.net/en/doc_start.html](https://www.ventoy.net/en/doc_start.html)
 **Browse/Boot Files In Local Disk** | [https://www.ventoy.net/en/doc_browser.html](https://www.ventoy.net/en/doc_browser.html)
-**Secure Boot** | [https://www.ventoy.net/en/doc_secure.html](https://www.ventoy.net/en/doc_secure.html)
+**Secure Boot** | [SecureBoot.md](SecureBoot.md)
 **Customize Theme** | [https://www.ventoy.net/en/plugin_theme.html](https://www.ventoy.net/en/plugin_theme.html)  
 **Global Control** | [https://www.ventoy.net/en/plugin_control.html](https://www.ventoy.net/en/plugin_control.html)  
 **Image List** | [https://www.ventoy.net/en/plugin_imagelist.html](https://www.ventoy.net/en/plugin_imagelist.html)  

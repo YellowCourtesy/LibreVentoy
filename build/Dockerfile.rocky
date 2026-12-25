@@ -1,0 +1,19 @@
+# Build environment for Rocky Linux's Secure Boot loader (shim): Rocky Linux
+# 9.7, the release it was built on. Rocky keeps old releases unchanged in its
+# vault.
+# rockylinux/rockylinux:9 on 25 December 2026
+FROM rockylinux/rockylinux:9@sha256:bb5755f96bec05ff26165e779ec843d7167544be9e50770508f307019a6d05c4
+
+ARG MIRROR=https://dl.rockylinux.org
+# The packages are the BuildRequires of shim-unsigned-x64.spec. --setopt,
+# because the update writes the normal repositories back.
+RUN mkdir /vault \
+ && for r in BaseOS AppStream CRB; do \
+        printf '[%s]\nname=%s\nbaseurl=%s/vault/rocky/9.7/%s/x86_64/os/\ngpgcheck=1\ngpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-Rocky-9\n' "$r" "$r" "$MIRROR" "$r"; \
+    done > /vault/vault.repo \
+ && dnf -y --setopt=reposdir=/vault --allowerasing distro-sync \
+ && dnf -y --setopt=reposdir=/vault install gcc make elfutils-libelf-devel git openssl-devel openssl \
+        pesign dos2unix findutils system-sb-certs bzip2 cpio python3 rpm-build \
+ && dnf clean all
+
+ENV LC_ALL=C TZ=UTC

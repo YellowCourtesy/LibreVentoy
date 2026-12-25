@@ -181,6 +181,7 @@ int getsec(int fd, uchar *place, vlong lba, int nsec)
             lseek(fd, last_sector * 512, SEEK_SET);
             read(fd, place, count * 512);
 
+            place += count * 512;
             last_sector = sector;
             count = 1;
         }

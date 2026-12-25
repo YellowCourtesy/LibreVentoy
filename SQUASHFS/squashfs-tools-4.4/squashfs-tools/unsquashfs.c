@@ -672,16 +672,15 @@ int read_fs_sectors(int fd, uint32_t sector, uint32_t count, char *buf)
             left = region->count - offset;
             readcnt = (count <= left) ? count : left;
             
-            lseek(fd, (uint64_t)(offset + region->sector) * 512ULL, SEEK_SET);
+            lseek(fd, ((uint64_t)offset + region->sector) * 512ULL, SEEK_SET);
             read(fd, buf, (uint64_t)readcnt * 512ULL);
 
             buf += (uint64_t)readcnt * 512ULL;
             count -= readcnt;
+            sector += readcnt;
         }
-        else
-        {
-            total += region->count;
-        }
+
+        total += region->count;
     }
 
     return 0;

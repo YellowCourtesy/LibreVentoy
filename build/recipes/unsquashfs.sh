@@ -1,26 +1,28 @@
 # Usage: unsquashfs.sh 64|32|aa64
-# squashfs-tools 4.4 with Ventoy's changes. The libraries it uses are the
-# archives in SQUASHFS/SRC plus zlib. build/README.md says how they were checked.
+# squashfs-tools 4.4 with Ventoy's changes, and the official archives of the
+# libraries it uses. Upstream keeps edited copies of two of them. LZO 2.10 has
+# the GCC 6 fix that upstream added to 2.08.
 bits=$1
 case $bits in 64) machine=x86_64 ;; 32) machine=i686 ;; aa64) machine=aarch64 ;; esac
 S=$PWD/SQUASHFS
 mkdir -p "$S/LIB" "$OUT/SQUASHFS"
 cp -r /src/SQUASHFS/. "$S/"
+mkdir -p "$S/SRC"
 cd "$S/SRC"
 export CC=musl-gcc
 host=$machine-linux-gnu
 
-tar xf lz4-1.8.1.2.tar.gz
+tar xf /dl/lz4-1.8.1.2.tar.gz
 make -C lz4-1.8.1.2/lib install PREFIX="$S/LIB/LZ4" BUILD_SHARED=no
 
-unzip -q liblzma-master.zip
-(cd liblzma-master && ./configure --build=$host --prefix="$S/LIB/LZMA" --disable-xz --disable-xzdec \
+tar xf /dl/xz-5.0.4.tar.gz
+(cd xz-5.0.4 && ./configure --build=$host --prefix="$S/LIB/LZMA" --disable-xz --disable-xzdec \
     --disable-lzmadec --disable-lzmainfo --disable-shared --enable-small && make && make install)
 
-tar xf lzo-2.08.tar.gz
-(cd lzo-2.08 && ./configure --build=$host --prefix="$S/LIB/LZO" --disable-shared && make && make install)
+tar xf /dl/lzo-2.10.tar.gz
+(cd lzo-2.10 && ./configure --build=$host --prefix="$S/LIB/LZO" --disable-shared && make && make install)
 
-tar xf zstd-1.4.4.tar.gz
+tar xf /dl/zstd-1.4.4.tar.gz
 make -C zstd-1.4.4/lib libzstd.a ZSTD_LIB_COMPRESSION=0
 mkdir -p "$S/LIB/ZSTD/lib" "$S/LIB/ZSTD/include"
 cp zstd-1.4.4/lib/libzstd.a "$S/LIB/ZSTD/lib/"

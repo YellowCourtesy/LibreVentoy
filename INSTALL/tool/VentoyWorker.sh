@@ -13,7 +13,7 @@ print_usage() {
     echo ''
     echo '  OPTION: (optional)'
     echo '   -r SIZE_MiB preserve some space (MiB) at the bottom of the disk (only for install)'
-    echo '   -S          accepted and ignored: this build has no secure boot support'
+    echo '   -s/-S       enable/disable secure boot support (default is enabled)'
     echo '   -g          use GPT partition style, default is MBR (only for install)'
     echo '   -L          Label of the 1st exfat partition (default is Ventoy)'
     echo '   -n          try non-destructive installation (only for install)'
@@ -21,7 +21,7 @@ print_usage() {
 }
 
 
-SECUREBOOT="NO"
+SECUREBOOT="YES"
 VTNEW_LABEL='Ventoy'
 RESERVE_SIZE_MB=0
 while [ -n "$1" ]; do
@@ -37,8 +37,7 @@ while [ -n "$1" ]; do
     elif [ "$1" = "-l" ]; then
         MODE="list"
     elif [ "$1" = "-s" ]; then
-        vterr "This build has no secure boot support. Turn Secure Boot off in the firmware settings."
-        exit 1
+        SECUREBOOT="YES"
     elif [ "$1" = "-S" ]; then
         SECUREBOOT="NO"
     elif [ "$1" = "-g" ]; then

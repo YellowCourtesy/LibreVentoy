@@ -1,8 +1,8 @@
 # Removed files
 
-This fork ships only binaries that it can build from source or that Microsoft signed. 231 files from upstream commit `a54d7d29` (1.1.19) did not meet that and were removed.
+This fork ships only binaries that it can build from source or that Microsoft signed. 235 files from upstream commit `a54d7d29` (1.1.19) did not meet that and were removed.
 
-**This branch builds an installer for Windows and for Linux on x86, ARM64 and MIPS64 that makes a USB stick which boots Linux, Windows and BSD ISOs, with Secure Boot off.** All 17 boot files and 83 of the 86 Linux tools can be built from source again, along with GRUB, the BSD files, the modules for small distributions and the MIPS64 programs. The scripts are in [build/](build/README.md). Files marked "until rebuilt" come back as build output. They will not be committed again.
+**This branch builds an installer for Windows and for Linux on x86, ARM64 and MIPS64 that makes a USB stick that boots Linux, Windows and BSD ISOs. Secure Boot works on 64-bit x86.** All 17 boot files and 83 of the 86 Linux tools can be built from source again, along with GRUB, the BSD files, the modules for small distributions and the MIPS64 programs. The scripts are in [build/](build/README.md). Files marked "until rebuilt" come back as build output. They will not be committed again.
 
 Microsoft's boot manager is no longer stored here either. The build downloads it from Microsoft and puts it in the package, as described in [MICROSOFT.md](MICROSOFT.md).
 
@@ -14,10 +14,12 @@ Microsoft's boot manager is no longer stored here either. The build downloads it
 | Kerio Control module | 1 | for good | Kerio Control ISOs are not expected to boot. |
 | 32-bit Secure Boot files | 3 | for good | No Secure Boot on 32-bit UEFI machines. The package installs Ventoy's own GRUB as BOOTIA32.EFI instead. |
 | ImDisk driver | 6 | for good | Mounting the ISO fails where Windows cannot mount it itself: Windows 7 and older, and some WinPE ISOs. |
-| Ventoy Secure Boot certificate | 1 | for good | No Secure Boot until this project has its own key. |
+| Ventoy Secure Boot certificate | 1 | for good | Nothing. You accept one file by its hash instead of a key, see [SecureBoot.md](SecureBoot.md). |
 | OpenWrt placeholder | 1 | for good | None known. |
 | Editor caches and Flash files | 4 | for good | None known. No page in the repository loads the Flash files. |
-| 64-bit Secure Boot loader | 2 | until checked | No Secure Boot. The package installs Ventoy's own GRUB as BOOTX64.EFI instead. |
+| 64-bit Secure Boot loader | 2 | checked | Nothing. The build gets both files from Rocky Linux and compares them with a rebuild from source. |
+| Archives of lzo and liblzma | 2 | replaced | Nothing. The official releases are used. |
+| Menu fonts | 2 | rebuilt | Nothing. They come from a newer version of the same font, so some characters look slightly different. |
 | Windows boot configuration | 1 | rebuilt | Nothing. It is generated from [common_bcd.txt](build/bcd/common_bcd.txt). |
 | Modules for small Linux distributions | 9 | 8 rebuilt, 1 not needed | Nothing. They are for one release each of LibreELEC (two), Lakka (two), CRUX, Dragora and Vine. |
 | BSD files | 22 | rebuilt | The modules for FreeBSD 9 to 15, pfSense, ClonOS and MidnightBSD 1 and 2 are back. MidnightBSD 3 and 4 have one too, which upstream does not. DragonFly is back too. |
@@ -26,11 +28,9 @@ Microsoft's boot manager is no longer stored here either. The build downloads it
 | Boot files | 17 | rebuilt | Nothing. |
 | Linux tools | 86 | 83 rebuilt, 3 not needed | Nothing. The programs that Linux ISOs need, all installers, Plugson and vlnk are back for x86 and ARM64. |
 
-## Still here, to be replaced
+## Replaced scripts
 
-- `SQUASHFS/SRC/lzo-2.08.tar.gz` has three small unlabelled edits compared with the official release, and contains compiled test objects. So does `liblzma-master.zip`, which has compiled test files. Official source plus readable patches will replace them.
-- `INSTALL/grub/fonts/*.pf2` are generated font data. They will be regenerated.
-- `INSTALL/docker_ci_build.sh` still downloads prebuilt compilers and `7za.exe`. Nothing here runs it automatically.
+`INSTALL/docker_ci_build.sh`, `INSTALL/all_in_one.sh` and the scripts and Docker files around them downloaded prebuilt compilers and `7za.exe`. [build/all.sh](build/all.sh) replaces them. `7za.exe` is now built from the official 7-Zip source.
 
 ## Every removed file
 
@@ -152,12 +152,30 @@ Removed for good. Visual Studio resource caches and two compiled Flash files for
 
 ### 64-bit Secure Boot loader
 
-Removed until checked. Rocky Linux builds these. Microsoft signed BOOTX64.EFI but did not make it. They come back only if a rebuild from Rocky's source matches everything except the signatures.
+Rocky Linux builds these. Microsoft signed BOOTX64.EFI but did not make it. A rebuild from Rocky's source package gives the same files, apart from the signatures. The build repeats that check and takes the signed files from Rocky's own package. They are the same as the ones listed here.
 
 | File | SHA-256 |
 |---|---|
 | `INSTALL/EFI/BOOT/BOOTX64.EFI` | `1ff3f223c2fcf5b11615d042fcb5674c4651bbbc8505b5b2987d60da0cb65d1a` |
 | `INSTALL/EFI/BOOT/mmx64.efi` | `1a3687f923d077080fe49feb470e3932c2b1d3fd4c6439123aa0226246a24522` |
+
+### Archives of lzo and liblzma
+
+Replaced with lzo 2.10 and XZ Utils 5.0.4 from their projects. Upstream's lzo 2.08 had three small edits without a note, which 2.10 makes unnecessary. Both archives also contained compiled test files. The archives of lz4 and zstd in the same folder were identical to the official ones, and are now downloaded too.
+
+| File | SHA-256 |
+|---|---|
+| `SQUASHFS/SRC/liblzma-master.zip` | `a7e6a896d64ee2afb75b86cb373089ed8ec32173d61465b3e429e0fe12726ede` |
+| `SQUASHFS/SRC/lzo-2.08.tar.gz` | `73c8fc1640ddf65d4b7c446d0bb107d8a05f97fad289ff3015191a0edef28a27` |
+
+### Menu fonts
+
+Generated from GNU Unifont 17.0.05 with GRUB's font program. Upstream's files were made from a much older version. They also held 6,400 empty boxes for private characters, which are left out.
+
+| File | SHA-256 |
+|---|---|
+| `INSTALL/grub/fonts/ascii.pf2` | `eb7af6f81f7ee39de47de799769be8eb92785d87fe0ea8226f280cece7370d5b` |
+| `INSTALL/grub/fonts/unicode.pf2` | `8e424812a7ac52e48af1ae249e0b754349e8b66837796418d754feb8f183e231` |
 
 ### Windows boot configuration
 

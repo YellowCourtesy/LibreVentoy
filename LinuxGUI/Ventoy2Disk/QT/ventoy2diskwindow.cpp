@@ -472,8 +472,7 @@ void Ventoy2DiskWindow::OnInitWindow(void)
     ui->labelVentoyDeviceVer->setText("");
     ui->labelVentoyDevicePartStyle->setText("");
 
-    /* this build has no Secure Boot support */
-    ui->actionSecure_Boot_Support->setEnabled(false);
+    ui->actionSecure_Boot_Support->trigger();
 
     ui->actionShow_All_Devices->setChecked(ventoy_code_get_cur_show_all());
 
@@ -664,9 +663,21 @@ void Ventoy2DiskWindow::on_comboBoxDevice_currentIndexChanged(int index)
             ui->labelVentoyDeviceSecure->setHidden(true);
         }
 
+        if ((int)(ui->actionSecure_Boot_Support->isChecked()) != cur->vtoydata.secure_boot_flag)
+        {
+            ui->actionSecure_Boot_Support->trigger();
+        }
+
         snprintf(ver, sizeof(ver), VERSION_FMT, cur->vtoydata.ventoy_ver);
         ui->labelVentoyDeviceVer->setText(QApplication::translate("Ventoy2DiskWindow", ver, nullptr));
         ui->labelVentoyDevicePartStyle->setText(cur->vtoydata.partition_style ? "GPT" : "MBR");
+    }
+    else
+    {
+        if (!(ui->actionSecure_Boot_Support->isChecked()))
+        {
+            ui->actionSecure_Boot_Support->trigger();
+        }
     }
 }
 

@@ -35,12 +35,17 @@
 
 #define CUR_SBAT_VER    1
 
-STATIC UINT8 gVtoyGrubSha256Hash[32] __attribute__((aligned(32)))  = {
-    0x26, 0x26, 0x26, 0x26, 0x26, 0x26, 0x26, 0x26,
-    0x26, 0x26, 0x26, 0x26, 0x26, 0x26, 0x26, 0x26,
-    0x26, 0x26, 0x26, 0x26, 0x26, 0x26, 0x26, 0x26,
-    0x26, 0x26, 0x26, 0x26, 0x26, 0x26, 0x26, 0x26
-};
+/*
+ * SHA-256 of Ventoy's own EFI files. build/shim-hashes.py finds the start mark
+ * in the finished program and writes the hashes after it. The first one is the
+ * hash of grubx64_real.efi. Unused entries stay zero.
+ */
+#define VTOY_HASH_NUM   16
+STATIC volatile struct
+{
+    CHAR8 Mark[32];
+    UINT8 Hash[VTOY_HASH_NUM][32];
+} gVtoyHashTable = { "LibreVentoy SHA-256 hash table:", { { 0 } } };
 
 STATIC BOOLEAN gGrubLaunched = FALSE;
 STATIC EFI_GUID gShimLockGUID = SHIM_LOCK_GUID;
@@ -215,6 +220,22 @@ END:
 }
 
 
+/* Is this file, byte for byte, the entry Index of the hash table? */
+STATIC BOOLEAN EFIAPI IsVtoyFile(CONST UINT8 *Sha256Hash, UINTN Index)
+{
+    UINTN i;
+    UINT8 Used = 0;
+    UINT8 Diff = 0;
+
+    for (i = 0; i < 32; i++)
+    {
+        Used |= gVtoyHashTable.Hash[Index][i];
+        Diff |= gVtoyHashTable.Hash[Index][i] ^ Sha256Hash[i];
+    }
+
+    return (Used != 0 && Diff == 0) ? TRUE : FALSE;
+}
+
 STATIC EFI_STATUS EFIAPI CheckVtoyGrub
 (
     VOID *FileBuffer,
@@ -232,7 +253,7 @@ STATIC EFI_STATUS EFIAPI CheckVtoyGrub
     ZeroMem(Sha256Hash, sizeof(Sha256Hash));
     calc_sha256(FileBuffer, (UINT64)FileSize, Sha256Hash);
 
-    if (CompareMem(Sha256Hash, gVtoyGrubSha256Hash, 32) != 0)
+    if (!IsVtoyFile(Sha256Hash, 0))
     {
         vErr(L"Ventoy hash check failed.");
         gRT->ResetSystem(EfiResetWarm, EFI_SECURITY_VIOLATION, 0, NULL);
@@ -272,6 +293,8 @@ STATIC EFI_STATUS EFIAPI Security2PolicyAuth
 )
 {
     EFI_STATUS Status;
+    UINT8 Sha256Hash[64];
+    UINTN i;
 
     /* Just return OK if the user choose to bypass SB */
     if (gVtoyByPassSB)
@@ -301,8 +324,25 @@ STATIC EFI_STATUS EFIAPI Security2PolicyAuth
 
     /*
      * Step 2:
+     * Ventoy's own EFI files are not signed. Their hashes are in this program,
+     * and the user has accepted the hash of this program.
+     */
+    if (FileBuffer && FileSize > 0)
+    {
+        calc_sha256(FileBuffer, (UINT64)FileSize, Sha256Hash);
+        for (i = 0; i < VTOY_HASH_NUM; i++)
+        {
+            if (IsVtoyFile(Sha256Hash, i))
+            {
+                return EFI_SUCCESS;
+            }
+        }
+    }
+
+    /*
+     * Step 3:
      * Use shim verify API.
-     * If it's OK, it may be signed with a MOK key. (e.g. Ventoy EFI files)
+     * If it's OK, it is signed with a key or has a hash that the user enrolled.
      */
     if (gShimLock.Verify)
     {
@@ -629,6 +669,28 @@ EFI_STATUS EFIAPI VtoyGetVariable
     BOOLEAN bChk = FALSE;
     EFI_STATUS Status;
 
+    /*
+     * MokSBState = 1 tells GRUB and Linux that the user turned the checks off.
+     * The variable normally does not exist, so answer for it. Without this, a
+     * GRUB that is not started by a shim refuses to load any kernel.
+     */
+    if (gVtoyByPassSB && VariableName && VendorGuid && DataSize && EFI_VAR_MATCH(&gShimLockGUID, L"MokSBState"))
+    {
+        if (*DataSize < 1 || !Data)
+        {
+            *DataSize = 1;
+            return EFI_BUFFER_TOO_SMALL;
+        }
+
+        *(UINT8 *)Data = 1;
+        *DataSize = 1;
+        if (Attributes)
+        {
+            *Attributes = EFI_VARIABLE_NON_VOLATILE | EFI_VARIABLE_BOOTSERVICE_ACCESS;
+        }
+        return EFI_SUCCESS;
+    }
+
     if (gVtoyByPassSB && VariableName && VendorGuid && DataSize && Data)
     {
         bChk = TRUE;
@@ -637,11 +699,7 @@ EFI_STATUS EFIAPI VtoyGetVariable
     Status = gSysGetVariable(VariableName, VendorGuid, Attributes, DataSize, Data);
     if (bChk && EFI_SUCCESS == Status)
     {
-        if (EFI_VAR_MATCH(&gShimLockGUID, L"MokSBState"))
-        {
-            *(UINT8 *)Data = 1;
-        }
-        else if (EFI_VAR_MATCH(&gEfiImageSecurityDatabaseGuid, L"dbx"))
+        if (EFI_VAR_MATCH(&gEfiImageSecurityDatabaseGuid, L"dbx"))
         {
             VtoyHookDBX(*DataSize, Data);
         }

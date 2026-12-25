@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Start a disk image in QEMU, press keys and take pictures.
 
-Usage: boot.py IMAGE bios|uefi|arm64 OUTPUT_FOLDER STEP...
+Usage: boot.py IMAGE bios|uefi|secureboot|arm64 OUTPUT_FOLDER STEP...
 
 A step is SECONDS:KEYS. It waits that long, takes a picture and then presses
 the keys, which are separated by commas and named as in QEMU's sendkey. "-"
@@ -27,15 +27,22 @@ if arm:
 else:
     # Files of Ubuntu's ovmf package, without Secure Boot.
     code, variables = '/usr/share/OVMF/OVMF_CODE_4M.fd', '/usr/share/OVMF/OVMF_VARS_4M.fd'
+    machine = 'q35'
+    if firmware == 'secureboot':
+        # With Secure Boot on and Microsoft's certificates.
+        code, variables = '/usr/share/OVMF/OVMF_CODE_4M.ms.fd', '/usr/share/OVMF/OVMF_VARS_4M.ms.fd'
+        machine = 'q35,smm=on'
     # Five-level paging is off because few real computers have it.
-    cmd = ['qemu-system-x86_64', '-M', 'q35', '-accel', 'kvm' if kvm else 'tcg',
+    cmd = ['qemu-system-x86_64', '-M', machine, '-accel', 'kvm' if kvm else 'tcg',
            '-cpu', 'host' if kvm else 'max,la57=off',
            # QEMU's standard card gives distorted pictures of Windows on UEFI.
-           '-vga', 'virtio' if firmware == 'uefi' else 'std']
+           '-vga', 'std' if firmware == 'bios' else 'virtio']
 cmd += ['-m', '4096', '-smp', '2', '-nic', 'none', '-display', 'none',
         '-drive', f'file={image},format=raw,if=none,id=stick,snapshot=on',
         '-device', 'qemu-xhci', '-device', 'usb-storage,drive=stick', '-device', 'usb-kbd',
         '-serial', f'file:{out}/serial.txt', '-qmp', f'unix:{sock},server,wait=off']
+if firmware == 'secureboot':
+    cmd += ['-global', 'driver=cfi.pflash01,property=secure,value=on', '-global', 'ICH9-LPC.disable_s3=1']
 if firmware != 'bios':
     shutil.copy(variables, f'{out}/vars.fd')
     cmd += ['-drive', f'if=pflash,format=raw,readonly=on,file={code}',

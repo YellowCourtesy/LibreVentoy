@@ -1,34 +1,40 @@
+# Secure Boot
 
-# Ventoy Secure Boot Policy
+This works on 64-bit x86 computers. On 32-bit UEFI and on ARM64, turn Secure Boot off.
 
-## Why shim
-Ventoy is based on grub2 which is in GPL license, so it will not directly get signed with UEFI Certificate.  
-Like most Linux distros, Ventoy grub2 must be launched by shim when Secure Boot is enabled.  
-Different is that, Ventoy does not have its own shim and must make use of a third-part shim.  
-When boot Ventoy with Secure Boot enabled, the shim will not directly boot Ventoy grub because Ventoy grub is not signed with the shim embedded Certificate.
-The shim will open the MokManager and we must enroll Ventoy's Secure Boot Key and reboot, then the shim will accept Ventoy grub and boot it.
+## The first start
 
-## Which shim
-I choose a shim file from Rocky Linux because it was signed with both UEFI CA 2011 and UEFI CA 2023.
+With Secure Boot on, the computer shows "Verification failed: Security Violation" the first time. This is expected. You have to tell it once that you accept this version:
+
+1. Press Enter on "OK". Then press any key within 10 seconds.
+2. Choose "Enroll hash from disk", then "VTOYEFI", "EFI/", "BOOT/" and "fbx64.efi".
+3. Choose "Continue", then "Yes", then "Reboot".
+
+A new version of the stick has a new `fbx64.efi`, so after an update you do this again. To avoid it, turn Secure Boot off, or install with `Ventoy2Disk.sh -S`, which leaves these files out. The other installers have the option "Secure Boot Support".
+
+Upstream Ventoy asks you to enroll its key instead ("Enroll key from disk"). Your computer then accepts everything the owner of that key signs, now and later. A hash accepts one file. This project has no key.
+
+## What starts what
+
+| File in `EFI/BOOT` | What it is | Who vouches for it |
+|---|---|---|
+| `BOOTX64.EFI` | shim 16.1 from Rocky Linux 9 | Signed by Microsoft, which the firmware trusts. |
+| `mmx64.efi` | MokManager, the blue menu above, from the same package | Signed by Rocky Linux, which shim trusts. |
+| `fbx64.efi` | VtoyShim, Ventoy's own loader | You, by enrolling its hash. |
+| `grubx64_real.efi` | Ventoy's GRUB | `fbx64.efi` has its SHA-256. |
+
+`fbx64.efi` also has the SHA-256 of the other 64-bit EFI files of Ventoy. [build/shim-hashes.py](build/shim-hashes.py) writes them in when the installers are packed.
+
+The first two files cannot be built here with their signatures. The build compiles Rocky Linux's source package, checks that the result is the same as the signed files apart from the signatures, and then uses the signed files from Rocky Linux's own server. See [build/recipes/shim.sh](build/recipes/shim.sh).
 
 ## Policy
-Now you can boot into Ventoy after you enroll Ventoy Secure Boot Key.  
-Ventoy provides two secure boot policies.  
-1. Fully bypass secure boot.  
-   This mode will bypass secure boot which means it will boot any EFI files without check.
-   This mode enables all features of Ventoy and is the most convenient to use.
-   However, it also carries certain risks, as the Secure Boot mechanism is effectively bypassed.
-   You must therefore be fully aware of the risks involved and decide whether to use this mode according to your actual circumstances.
-  
-3. Follow UEFI firmware secure boot policy.  
-   This mode will use the original UEFI secure boot policy to check every EFI file before boot it.  
-   This means you can only boot these EFI files which are signed with UEFI CA (e.g. Windows bootmgr, another shim).
-   In this mode, certain features of Ventoy are disabled (such as grub2boot mode, insmod, etc.), but this mode is the most secure.
 
-Policy 1 is the default policy by now.  
+Once you have accepted `fbx64.efi`, there are two ways it can treat what you start from the menu.
 
-If you want to use policy 2, you can set `VTOY_SECURE_BOOT_POLICY` to `1` in Ventoy global control plugin as follows:  
-(PS: `VTOY_SECURE_BOOT_POLICY` value `0` and `1` correspond to Policy 1 and Policy 2 respectively)
+1. **Bypass** (default, as in upstream Ventoy). Every EFI file starts without a check. All features work, but Secure Boot no longer protects what you start from this stick. Anyone who has the stick can also start anything on a computer where its hash is enrolled.
+2. **Follow the firmware.** Only files start that the firmware or shim accepts, such as Windows and the loaders of large Linux distributions. GRUB does not load modules or Linux kernels itself then, so some features of Ventoy do not work.
+
+For the second one, put this in `ventoy/ventoy.json` on the first partition:
 
 ```
 {
@@ -37,5 +43,3 @@ If you want to use policy 2, you can set `VTOY_SECURE_BOOT_POLICY` to `1` in Ven
     ]
 }
 ```
-
-

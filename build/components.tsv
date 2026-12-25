@@ -2,6 +2,8 @@
 grub-x86_64-efi	boot	grub x86_64-efi	GRUB2/MOD_SRC
 grub-i386-efi	boot	grub i386-efi	GRUB2/MOD_SRC
 grub-i386-pc	boot	grub i386-pc	GRUB2/MOD_SRC
+fonts	boot	fonts
+shim-x64	rocky	shim	EDK2/edk2_mod/edk2-edk2-stable201911/MdeModulePkg/Application/VtoyShim/VtoyShim.h
 edk2-x64	boot	edk2 x64	EDK2
 edk2-ia32	boot	edk2 ia32	EDK2
 efifs-x64	boot	efifs x64	EDK2/efiffs
@@ -28,6 +30,8 @@ vtoycli-64	tools64	vtoycli 64	vtoycli
 vtoycli-32	tools32	vtoycli 32	vtoycli
 vtoyjump-64	windows	vtoyjump 64	vtoyjump/vtoyjump
 vtoyjump-32	windows	vtoyjump 32	vtoyjump/vtoyjump
+7za-64	windows	7za 64
+7za-32	windows	7za 32
 grub-arm64-efi	boot-arm64	grub arm64-efi	GRUB2/MOD_SRC
 edk2-aa64	boot-arm64	edk2 aa64	EDK2
 efifs-aa64	boot-arm64	efifs aa64	EDK2/efiffs

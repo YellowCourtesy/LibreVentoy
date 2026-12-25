@@ -47,3 +47,11 @@ lakka-3.1.conf	91d08a378ac161bc136e43c8960b33f5aa788cdcd24430608b6f526f29aa01c4	
 lakka-2.3.2.conf	df5baf0a4fb1152ec76777b9b86102df0a98ebe94363d4c3a9b2efaf7821adb0	https://raw.githubusercontent.com/libretro/Lakka-LibreELEC/v2.3.2/projects/Generic/linux/linux.x86_64.conf
 dfly-x86_64-6.4.2_REL.iso	972edc4ce9421cba501fbeb2f41dbc7236526441beb113d6204aa62ef0a5d63c	https://avalon.dragonflybsd.org/iso-images/dfly-x86_64-6.4.2_REL.iso
 dragonfly-6.4.2.tar.gz	26c450b87a38f2611191896051340b77245bf356d29b1cd67a02d423cc178d41	https://codeload.github.com/DragonFlyBSD/DragonFlyBSD/tar.gz/refs/tags/v6.4.2
+lz4-1.8.1.2.tar.gz	12f3a9e776a923275b2dc78ae138b4967ad6280863b77ff733028ce89b8123f9	https://github.com/lz4/lz4/archive/refs/tags/v1.8.1.2.tar.gz
+xz-5.0.4.tar.gz	d67405798dad645965fe51cf4e40c23d1201fb234378d3c44f5a3787142b83b6	https://downloads.sourceforge.net/project/lzmautils/xz-5.0.4.tar.gz
+lzo-2.10.tar.gz	c0f892943208266f9b6543b3ae308fab6284c5c90e627931446fb49b4221a072	https://www.oberhumer.com/opensource/lzo/download/lzo-2.10.tar.gz
+zstd-1.4.4.tar.gz	59ef70ebb757ffe74a7b3fe9c305e2ba3350021a918d168a046c6300aeea9315	https://github.com/facebook/zstd/releases/download/v1.4.4/zstd-1.4.4.tar.gz
+7z2605-src.tar.xz	0b6080b8c3e7a579161d2d495224c0e51c467576cb4c7048b0ab485ef44cc22e	https://github.com/ip7z/7zip/releases/download/26.05/7z2605-src.tar.xz
+shim-unsigned-x64-16.1-1.el9.src.rpm	37ceec38ad2e3d80f7ea62c5329b8270ce9a14045c487e3910c292a2f18291ac	https://dl.rockylinux.org/vault/rocky/9.8/devel/source/tree/Packages/s/shim-unsigned-x64-16.1-1.el9.src.rpm
+shim-x64-16.1-2.el9.x86_64.rpm	9c30b368dbfb8c73c4c38b61e6a9e11e51eb74094c9953d4dfecf8133e562b2b	https://dl.rockylinux.org/vault/rocky/9.8/BaseOS/x86_64/os/Packages/s/shim-x64-16.1-2.el9.x86_64.rpm
+unifont-17.0.05.tar.gz	f287cffb26e22723aa36e6684869b0f3ff3bfb822c4b01008bd847911ec1b631	https://ftp.gnu.org/gnu/unifont/unifont-17.0.05/unifont-17.0.05.tar.gz https://ftpmirror.gnu.org/unifont/unifont-17.0.05/unifont-17.0.05.tar.gz

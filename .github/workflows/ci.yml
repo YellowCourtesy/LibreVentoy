@@ -83,7 +83,11 @@ jobs:
         fi
     - name: Build twice and compare (Windows)
       if: steps.cache.outputs.hit == 'false' && runner.os == 'Windows'
-      run: build/build-windows.sh "$NAME" out
+      run: |
+        DOWNLOADS=$(cygpath -u "$RUNNER_TEMP")
+        export DOWNLOADS
+        build/fetch-sources.sh "$DOWNLOADS/dl" "$NAME"
+        build/build-windows.sh "$NAME" out
     - name: Build twice and compare
       if: steps.cache.outputs.hit == 'false' && runner.os == 'Linux'
       run: |
@@ -123,25 +127,14 @@ jobs:
       with:
         path: parts
         merge-multiple: true
-    - name: Download the Microsoft file and check its signature
-      run: sudo apt-get update && sudo apt-get install -y osslsigncode && bash microsoft/fetch.sh
     - name: Pack the installers twice and compare
       run: |
-        build/image.sh pack
-        mkdir tree
-        cp -r INSTALL IMG COPYING LANGUAGES LinuxGUI Plugson Unix Vlnk tree/
-        for f in parts/*.tar.xz; do tar xJf "$f" -C tree; done
-        # shellcheck source=build/date.sh
-        . build/date.sh
-        for i in 1 2; do
-          docker run --rm --network none --hostname "pack$i" -e SOURCE_DATE_EPOCH -v "$PWD:/src:ro" \
-            -v "$PWD/tree:/tree" -v "$PWD/package$i:/out" libreventoy-pack bash /src/build/pack.sh /tree /out
-        done
-        diff -r package1 package2
+        sudo apt-get update && sudo apt-get install -y osslsigncode
+        build/pack-twice.sh parts package
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
       with:
         name: installer
-        path: package1
+        path: package
 
   # Uses the runner's hardware virtualization. The result is a set of pictures
   # to look at. The job does not judge them.

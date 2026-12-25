@@ -249,11 +249,23 @@ void on_devlist_changed(GtkWidget *widget, gpointer data)
             gtk_widget_hide((GtkWidget *)g_image_secure_device);
         }
 
+        if (g_secure_boot_support != cur->vtoydata.secure_boot_flag)
+        {
+            gtk_check_menu_item_set_active(g_menu_item_secure_boot, 1 - g_secure_boot_support);
+        }
+
         g_snprintf(version, sizeof(version), VTOY_VER_FMT, cur->vtoydata.ventoy_ver);
         gtk_label_set_markup(g_label_disk_ver, version);
         gtk_label_set_text(g_label_dev_part_style, cur->vtoydata.partition_style ? "GPT" : "MBR");
 
         gtk_widget_set_sensitive(GTK_WIDGET(g_update_button), TRUE);
+    }
+    else
+    {
+        if (!g_secure_boot_support)
+        {
+            gtk_check_menu_item_set_active(g_menu_item_secure_boot, 1 - g_secure_boot_support);
+        }
     }
 }
 
@@ -1105,8 +1117,7 @@ void on_init_window(GtkBuilder *pBuilder)
     add_accelerator(agMain, g_update_button,  "clicked", GDK_KEY_u);
     add_accelerator(agMain, g_refresh_button, "clicked", GDK_KEY_r);
 
-    /* this build has no Secure Boot support */
-    gtk_widget_set_sensitive(GTK_WIDGET(g_menu_item_secure_boot), FALSE);
+    gtk_check_menu_item_set_active(g_menu_item_secure_boot, 1 - g_secure_boot_support);
 
     fill_dev_list(NULL);
 

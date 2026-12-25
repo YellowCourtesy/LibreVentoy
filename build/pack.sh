@@ -61,6 +61,11 @@ for f in dragonfly.mfs.xz ipxe.krn iso9660_{aa64,ia32,x64}.efi memdisk udf_{aa64
     cp "$inst/ventoy/$f" "$esp/ventoy/"
 done
 
+for b in 64 32; do
+    mkdir -p "$esp/ventoy/7z/$b"
+    xz32 "$inst/ventoy/7z/$b/7za.exe" > "$esp/ventoy/7z/$b/7za.xz"
+done
+
 # The boot configuration for WinPE ISOs.
 python3 "$here/bcd/make-bcd.py" "$here/bcd/common_bcd.txt" "$work/common_bcd"
 xz32 "$work/common_bcd" > "$esp/ventoy/common_bcd.xz"
@@ -69,9 +74,15 @@ xz32 "$work/common_bcd" > "$esp/ventoy/common_bcd.xz"
 xz -dc "$inst/ventoy/common_bootmgr.xz" > "$work/common_bootmgr"
 xz32 "$work/common_bootmgr" > "$esp/ventoy/common_bootmgr.xz"
 
-# Upstream starts GRUB through other people's signed loaders, for Secure Boot.
-# Here the firmware starts GRUB itself, so Secure Boot has to be off.
-cp "$inst/EFI/BOOT/grubx64_real.efi" "$esp/EFI/BOOT/BOOTX64.EFI"
+# Secure Boot, see SecureBoot.md. BOOTX64.EFI is Rocky Linux's shim, signed by
+# Microsoft. It starts fbx64.efi, which starts GRUB. The user accepts the hash
+# of fbx64.efi once, with mmx64.efi. fbx64.efi has the hashes of all other EFI
+# files in it. The 32-bit and ARM64 files have no Secure Boot support, so there
+# the firmware starts GRUB itself.
+cp "$inst"/EFI/BOOT/{BOOTX64.EFI,mmx64.efi,fbx64.efi,grubx64_real.efi} "$esp/EFI/BOOT/"
+xz -dc "$esp/ventoy/wimboot.x86_64.xz" > "$work/wimboot.x86_64"
+python3 "$here/shim-hashes.py" "$esp/EFI/BOOT/fbx64.efi" "$esp/EFI/BOOT/grubx64_real.efi" \
+    "$esp"/ventoy/{iso9660,udf,ventoy,vtoyutil}_x64.efi "$work/wimboot.x86_64"
 cp "$inst/EFI/BOOT/grubia32_real.efi" "$esp/EFI/BOOT/BOOTIA32.EFI"
 cp "$inst/EFI/BOOT/BOOTAA64.EFI" "$esp/EFI/BOOT/BOOTAA64.EFI"
 cp "$inst/EFI/BOOT/BOOTMIPS.EFI" "$esp/EFI/BOOT/BOOTMIPS.EFI"

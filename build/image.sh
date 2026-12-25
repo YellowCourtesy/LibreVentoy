@@ -1,7 +1,7 @@
 #!/bin/bash
 # Build the container image of an environment from components.tsv.
-# Usage: image.sh boot|boot-arm64|boot-mips64|freebsd|dragonfly|tools64|tools32|toolsaa64|toolsmips64|gui64|gui32|guiaa64|guimips64|pack
-# A different Debian mirror can be set in MIRROR.
+# Usage: image.sh boot|boot-arm64|boot-mips64|freebsd|dragonfly|tools64|tools32|toolsaa64|toolsmips64|gui64|gui32|guiaa64|guimips64|rocky|pack
+# A different mirror (Debian, or Rocky Linux for rocky) can be set in MIRROR.
 set -euo pipefail
 cd "$(dirname "$0")"
 args=(${MIRROR:+--build-arg MIRROR="$MIRROR" --network host} -t "libreventoy-$1")
@@ -10,6 +10,7 @@ case $1 in
     boot-arm64|freebsd) "./$(basename "$0")" boot && docker build "${args[@]}" -f "Dockerfile.$1" . ;;
     boot-mips64) "./$(basename "$0")" boot && docker build "${args[@]}" -f Dockerfile.boot-mips64 . ;;
     dragonfly) "./$(basename "$0")" freebsd && docker build "${args[@]}" -f Dockerfile.dragonfly . ;;
+    rocky) docker build "${args[@]}" -f Dockerfile.rocky . ;;
     pack) docker build "${args[@]}" -f Dockerfile.pack . ;;
     # Debian 10 as in Dockerfile, for amd64, i386, arm64 and mips64el. The last
     # two need such a computer, or QEMU for running their programs.
