@@ -24,6 +24,8 @@ cmd = ['qemu-system-x86_64', '-M', 'q35', '-m', '4096', '-smp', '2', '-nic', 'no
        '-accel', 'kvm' if kvm else 'tcg', '-cpu', 'host' if kvm else 'max,la57=off',
        '-drive', f'file={image},format=raw,if=none,id=stick,snapshot=on',
        '-device', 'qemu-xhci', '-device', 'usb-storage,drive=stick', '-device', 'usb-kbd',
+       # QEMU's standard card gives distorted pictures of Windows on UEFI.
+       '-vga', 'virtio' if firmware == 'uefi' else 'std',
        '-serial', f'file:{out}/serial.txt', '-qmp', f'unix:{sock},server,wait=off']
 if firmware == 'uefi':
     # Files of Ubuntu's ovmf package, without Secure Boot.
