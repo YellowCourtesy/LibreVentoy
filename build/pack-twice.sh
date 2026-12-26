@@ -22,7 +22,7 @@ while IFS=$'\t' read -r name _; do
     tar xJf "$parts/$name-$("$repo/build/key.sh" "$name").tar.xz" -C "$tmp/tree"
 done < <(grep -v '^#' "$repo/build/components.tsv")
 if [ -n "${3:-}" ]; then cp "$3" "$tmp/tree/fbx64.sig"; fi
-editions=('' NoClosedBlobs Ultraparanoia)
+editions=('' MicrosoftBootmgr Ultraparanoia)
 # The first two have the same EFI files, and the third has no Secure Boot.
 [ -z "${LIST_ONLY:-}" ] || editions=('')
 for i in 1 2; do for EDITION in "${editions[@]}"; do

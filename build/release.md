@@ -9,7 +9,7 @@ You need one file. All of them make the same kind of stick, and none needs the i
 | Windows | `LibreVentoy-@VERSION@-windows.zip` |
 | Linux (x86, ARM64 or MIPS64) | `LibreVentoy-@VERSION@-linux.tar.gz` |
 
-`NoClosedBlobs` and `Ultraparanoia` leave some files out, see the end of this page. `sha256.txt` has the checksums. GitHub adds "Source code" to every release.
+Most people need the files without an extra name. `MicrosoftBootmgr` and `Ultraparanoia` are for special cases, see the end of this page. `sha256.txt` has the checksums. GitHub adds "Source code" to every release.
 
 **Secure Boot:** the first start shows "Verification failed". You accept one file, once for each computer. [SecureBoot.md](https://github.com/YellowCourtesy/LibreVentoy/blob/v@VERSION@/SecureBoot.md) shows how.
 
@@ -21,9 +21,9 @@ gh attestation verify FILE -R YellowCourtesy/LibreVentoy
 
 ## The three editions
 
-1. **LibreVentoy:** everything.
-2. **LibreVentoy-NoClosedBlobs:** without Microsoft's `bootmgr`, the only file here whose source is closed. Some WinPE ISOs no longer start on old BIOS computers. The Windows programs are still made with Microsoft's compiler, which puts some of Microsoft's own code into them.
-3. **LibreVentoy-Ultraparanoia:** also without the files that others signed or compiled.
+1. **LibreVentoy:** the normal one. It has no file whose source is closed. The Windows programs are still made with Microsoft's compiler, which puts some of Microsoft's own code into them.
+2. **LibreVentoy-MicrosoftBootmgr:** also has Microsoft's `bootmgr`, whose source is closed. Only some WinPE ISOs on old BIOS computers need it. Normal Windows ISOs do not.
+3. **LibreVentoy-Ultraparanoia:** the normal one without the files that others signed or compiled.
    - No boot files from Rocky Linux, so Secure Boot must be off.
    - No programs made with Microsoft's compiler. So there is only a Linux installer, and normal Windows ISOs cannot install from the stick.
    - No DragonFly BSD ISOs, because their start disk needs libraries that DragonFly compiled.

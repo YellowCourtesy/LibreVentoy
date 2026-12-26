@@ -16,7 +16,7 @@ The files in this folder replace prebuilt binaries that upstream Ventoy keeps in
 - `theme.py` makes the pictures of the boot menu theme, in the colours of [Catppuccin Mocha](https://github.com/catppuccin/palette). They are committed, so builds do not run it.
 - `rename.py` changes the name that people see from Ventoy to LibreVentoy. `check-updates.sh` reports what is new in Ventoy. Both are for [UPDATING.md](../UPDATING.md). `ventoy-base` has the version of Ventoy that this fork is based on.
 - `pack-cpio.sh` packs the Linux programs and the kernel modules into the archives Ventoy uses at boot.
-- `pack.sh` packs the installers: `LibreVentoy-VERSION-linux.tar.gz` and `LibreVentoy-VERSION-windows.zip`. The editions `NoClosedBlobs` and `Ultraparanoia` have their name in front of the version. `pack-twice.sh` runs it twice for each edition and compares. `../test/editions.sh` checks which files each edition leaves out. The result is the `installer` artifact of the run.
+- `pack.sh` packs the installers: `LibreVentoy-VERSION-linux.tar.gz` and `LibreVentoy-VERSION-windows.zip`. The editions `MicrosoftBootmgr` and `Ultraparanoia` have their name in front of the version. `pack-twice.sh` runs it twice for each edition and compares. `../test/editions.sh` checks which files each edition adds or leaves out. The result is the `installer` artifact of the run.
 - `shim-hashes.py`, `sign-list.py`, `fbx64.sha256` and `same-except-signature.py` are for Secure Boot, see [SecureBoot.md](../SecureBoot.md). `../test/bootlist.py` tests the check of the signed list.
 - `key.sh` prints the cache key: a hash of the recipe, the sources and the build environment.
 

@@ -8,7 +8,7 @@ fi
 
 if [ -f ./ventoy/version ]; then
     curver=$(cat ./ventoy/version) 
-    # Only in the editions NoClosedBlobs and Ultraparanoia
+    # Only in the editions MicrosoftBootmgr and Ultraparanoia
     [ -f ./ventoy/edition ] && edition=" $(cat ./ventoy/edition)"
 fi
 

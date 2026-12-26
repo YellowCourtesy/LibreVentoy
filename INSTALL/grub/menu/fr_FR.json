@@ -95,7 +95,7 @@
     "VTLANG_UEFI_RES_LOCK_BE1024_768": "At least 1024 x 768",
 
 
-    "VTLANG_LEFT_OUT_BOOTMGR": "Cette édition de LibreVentoy ne contient pas le gestionnaire de démarrage de Microsoft, dont ce fichier ISO a besoin en mode WIMBOOT. Il démarre en mode normal.",
+    "VTLANG_LEFT_OUT_BOOTMGR": "Cette édition de LibreVentoy ne contient pas le gestionnaire de démarrage de Microsoft, dont ce fichier ISO a besoin en mode WIMBOOT. Il démarre en mode normal. L'édition LibreVentoy-MicrosoftBootmgr le contient.",
     "VTLANG_LEFT_OUT_WINDOWS": "Cette édition de LibreVentoy ne prend pas en charge les fichiers ISO de Windows. L'installation de Windows peut démarrer, mais ne trouvera pas ses fichiers. Utilisez une autre édition de LibreVentoy.",
     "VTLANG_LEFT_OUT_DRAGONFLY": "Cette édition de LibreVentoy ne prend pas en charge les fichiers ISO de DragonFly. Le système risque de ne pas démarrer complètement. Utilisez une autre édition de LibreVentoy.",
 

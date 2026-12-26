@@ -4,7 +4,7 @@ This fork ships only binaries that it can build from source or that Microsoft si
 
 **This branch builds an installer for Windows and for Linux on x86, ARM64 and MIPS64 that makes a USB stick that boots Linux, Windows and BSD ISOs. Secure Boot works on 64-bit x86.** All 17 boot files and 83 of the 86 Linux tools can be built from source again, along with GRUB, the BSD files, the modules for small distributions and the MIPS64 programs. The scripts are in [build/](build/README.md). Rebuilt files are build output and are not committed.
 
-Microsoft's boot manager is no longer stored here either. The build downloads it from Microsoft and puts it in the package, as described in [MICROSOFT.md](MICROSOFT.md).
+Microsoft's boot manager is no longer stored here either. The build downloads it from Microsoft and puts it only in the edition LibreVentoy-MicrosoftBootmgr, as described in [MICROSOFT.md](MICROSOFT.md).
 
 ## Removed
 

@@ -40,7 +40,7 @@ Ventoy asks you to enroll its key. Your computer then accepts everything that th
 - **Sources:** every downloaded source has a fixed SHA-256 in [build/sources.tsv](build/sources.tsv). If a file differs, the build stops. [build/README.md](build/README.md) says for each project what else was checked, such as the signature of its developers or a comparison with the official code.
 - **Built twice:** every component is compiled twice, and the packages are put together twice. If the two results are not identical, nothing is kept. Linux, BSD and boot programs are built in fixed containers without network access. Windows programs are built with Microsoft's compiler on GitHub's computers, where neither is possible.
 - **Stored results:** a finished component is used again until its source, recipe or build environment changes. GitHub signs a record of where it was built, and the build checks that record each time.
-- **Files signed by others:** a signature cannot be built from source, so two boot files come from Rocky Linux. The build compiles Rocky's source and checks that the result is the same apart from the signatures. One file comes from Microsoft, whose source is not public. Its hash and signature are checked, see [MICROSOFT.md](MICROSOFT.md).
+- **Files signed by others:** a signature cannot be built from source, so two boot files come from Rocky Linux. The build compiles Rocky's source and checks that the result is the same apart from the signatures. One file, only in the edition LibreVentoy-MicrosoftBootmgr, comes from Microsoft, whose source is not public. Its hash and signature are checked, see [MICROSOFT.md](MICROSOFT.md).
 - **Removed files:** see [REMOVED.md](REMOVED.md).
 
 The compilers come from Debian, Rocky Linux and Microsoft, and are trusted as they are.
@@ -51,9 +51,9 @@ The compilers come from Debian, Rocky Linux and Microsoft, and are trusted as th
 
 ## Editions
 
-- **LibreVentoy:** everything.
-- **LibreVentoy-NoClosedBlobs:** without Microsoft's `bootmgr`, the only file whose source is closed. Some WinPE ISOs no longer start on old BIOS computers.
-- **LibreVentoy-Ultraparanoia:** also without the files that others signed or compiled. No Secure Boot, no Windows installer, and no Windows or DragonFly BSD ISOs.
+- **LibreVentoy:** the normal one. It has no file whose source is closed.
+- **LibreVentoy-MicrosoftBootmgr:** also has Microsoft's `bootmgr`, whose source is closed. Only some WinPE ISOs on old BIOS computers need it.
+- **LibreVentoy-Ultraparanoia:** the normal one without the files that others signed or compiled. No Secure Boot, no Windows installer, and no Windows or DragonFly BSD ISOs.
 
 # LibreVentoy Browser
 With LibreVentoy, you can also browse ISO/WIM/IMG/VHD(x)/EFI files in local disk and boot them. [Notes](https://www.ventoy.net/en/doc_browser.html)
@@ -76,7 +76,7 @@ A GUI LibreVentoy plugin configurator. [LibreVentoyPlugson](https://www.ventoy.n
 
 **From Ventoy**
 
-* Open source, apart from one file from Microsoft, see [MICROSOFT.md](MICROSOFT.md)
+* Open source. Only the edition LibreVentoy-MicrosoftBootmgr has one closed file, see [MICROSOFT.md](MICROSOFT.md)
 * Simple to use
 * Fast (limited only by the speed of copying iso file)
 * Can be installed in USB/Local Disk/SSD/NVMe/SD Card

@@ -306,14 +306,15 @@ jobs:
         xorriso -as mkisofs -quiet -iso-level 3 -J -R -V WINPE -b boot/etfsboot.com -no-emul-boot -boot-load-size 8 \
           -eltorito-alt-boot -e efi/microsoft/boot/efisys_noprompt.bin -no-emul-boot -o pe.iso pe
         sudo test/make-stick.sh installer/LibreVentoy-[0-9]*.tar.gz windows.img MBR windows.iso
-        sudo test/make-stick.sh installer/LibreVentoy-[0-9]*.tar.gz pe.img GPT pe.iso
+        # On BIOS this needs Microsoft's boot manager, which only this edition has.
+        sudo test/make-stick.sh installer/LibreVentoy-MicrosoftBootmgr-*.tar.gz pe.img GPT pe.iso
         sudo chown "$USER" ./*.img
     - name: Start both
       run: |
         # Menu: first ISO, normal mode. Windows: Next, Install now, and wait
         # for the list of editions, which comes from the ISO.
         test/boot.py windows.img ${{ matrix.firmware }} pictures/windows 25:ret 8:ret \
-          30:- 30:- 30:- 30:alt-n 10:alt-i 20:- 20:- 20:- 20:-
+          30:- 30:- 30:- 30:alt-n 10:alt-i 20:- 40:- 60:- 90:- 90:-
         # Menu: first ISO, wimboot mode, first WIM file.
         test/boot.py pe.img ${{ matrix.firmware }} pictures/pe 25:ret 8:down,ret 10:ret \
           30:- 30:- 30:- 30:- 30:-

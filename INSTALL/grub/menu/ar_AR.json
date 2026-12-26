@@ -94,7 +94,7 @@
     "VTLANG_UEFI_RES_LOCK_1024_768": "Fixed 1024 x 768",
     "VTLANG_UEFI_RES_LOCK_BE1024_768": "At least 1024 x 768",
 
-    "VTLANG_LEFT_OUT_BOOTMGR": "لا تتضمن هذه النسخة من LibreVentoy مدير الإقلاع من مايكروسوفت، الذي يحتاجه ملف ISO هذا في وضع WIMBOOT. سيبدأ في الوضع العادي.",
+    "VTLANG_LEFT_OUT_BOOTMGR": "لا تتضمن هذه النسخة من LibreVentoy مدير الإقلاع من مايكروسوفت، الذي يحتاجه ملف ISO هذا في وضع WIMBOOT. سيبدأ في الوضع العادي. النسخة LibreVentoy-MicrosoftBootmgr تتضمنه.",
     "VTLANG_LEFT_OUT_WINDOWS": "لا تدعم هذه النسخة من LibreVentoy ملفات ISO الخاصة بويندوز. قد يبدأ برنامج تثبيت ويندوز، لكنه لن يجد ملفاته. استخدم نسخة أخرى من LibreVentoy.",
     "VTLANG_LEFT_OUT_DRAGONFLY": "لا تدعم هذه النسخة من LibreVentoy ملفات ISO الخاصة بنظام DragonFly. قد لا يبدأ النظام بالكامل. استخدم نسخة أخرى من LibreVentoy.",
 
