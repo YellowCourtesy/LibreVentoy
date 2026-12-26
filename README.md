@@ -15,27 +15,39 @@ It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and bo
 
 Settings files and folders on the stick keep Ventoy's names, such as `ventoy/ventoy.json`. So Ventoy's documentation applies here too.
 
-The lists below are from Ventoy. The systems tested with this fork are in [build/README.md](build/README.md).
+The systems tested with this fork are in [build/README.md](build/README.md).
 
-# Tested OS
-**Windows**  
-Windows 7, Windows 8, Windows 8.1, Windows 10, Windows 11, Windows Server 2012, Windows Server 2012 R2, Windows Server 2016, Windows Server 2019, Windows Server 2022, Windows Server 2025, WinPE
+## How everything is verified
 
-**Linux**  
-Debian, Ubuntu, CentOS(6/7/8/9/10), RHEL(6/7/8/9/10), Deepin, Fedora, Rocky Linux, AlmaLinux, EuroLinux(6/7/8/9), openEuler, OpenAnolis, SLES, openSUSE, MX Linux, Manjaro, Linux Mint, Endless OS, Elementary OS, Solus, Linx, Zorin, antiX, PClinuxOS, Arch, ArcoLinux, ArchLabs, BlackArch, Obarun, Artix Linux, Puppy Linux, Tails, Slax, Kali, Mageia, Slackware, Q4OS, Archman, Gentoo, Pentoo, NixOS, Kylin, openKylin, Ubuntu Kylin, KylinSec, Lubuntu, Xubuntu, Kubuntu, Ubuntu MATE, Ubuntu Budgie, Ubuntu Studio, Bluestar, OpenMandriva, ExTiX, Netrunner, ALT Linux, Nitrux, Peppermint, KDE neon, Linux Lite, Parrot OS, Qubes, Pop OS, ROSA, Void Linux, Star Linux, EndeavourOS, MakuluLinux, Voyager, Feren, ArchBang, LXLE, Knoppix, Calculate Linux, Clear Linux, Pure OS, Oracle Linux, Trident, Septor, Porteus, Devuan, GoboLinux, 4MLinux, Simplicity Linux, Zeroshell, Android-x86, netboot.xyz, Slitaz, SuperGrub2Disk, Proxmox VE, Kaspersky Rescue, SystemRescueCD, MemTest86, MemTest86+, MiniTool Partition Wizard, Parted Magic, veket, Sabayon, Scientific, alpine, ClearOS, CloneZilla, Berry Linux, Trisquel, Ataraxia Linux, Minimal Linux Live, BackBox Linux, Emmabuntüs, ESET SysRescue Live,Nova Linux, AV Linux, RoboLinux, NuTyX, IPFire, SELKS, ZStack, Enso Linux, Security Onion, Network Security Toolkit, Absolute Linux, TinyCore, Springdale Linux, Frost Linux, Shark Linux, LinuxFX, Snail Linux, Astra Linux, Namib Linux, Resilient Linux, Virage Linux, Blackweb Security OS, R-DriveImage, O-O.DiskImage, Macrium, ToOpPy LINUX, GNU Guix, YunoHost, foxclone, siduction, Adelie Linux, Elive, Pardus, CDlinux, AcademiX, Austrumi, Zenwalk, Anarchy, DuZeru, BigLinux, OpenMediaVault, Ubuntu DP, Exe GNU/Linux, 3CX Phone System, KANOTIX, Grml, Karoshi, PrimTux, ArchStrike, CAELinux, Cucumber, Fatdog, ForLEx, Hanthana, Kwort, MiniNo, Redcore, Runtu, Asianux, Clu Linux Live, Uruk, OB2D, BlueOnyx, Finnix, HamoniKR, Parabola, LinHES, LinuxConsole, BEE free, Untangle, Pearl, Thinstation, TurnKey, tuxtrans, Neptune, HefftorLinux, GeckoLinux, Mabox Linux, Zentyal, Maui, Reborn OS, SereneLinux , SkyWave Linux, Kaisen Linux, Regata OS, TROM-Jaro, DRBL Linux, Chalet OS, Chapeau, Desa OS, BlankOn, OpenMamba, Frugalware, Kibojoe Linux, Revenge OS, Tsurugi Linux, Drauger OS, Hash Linux, gNewSense, Ikki Boot, SteamOS, Hyperbola, VyOS, EasyNAS, SuperGamer, Live Raizo, Swift Linux, RebeccaBlackOS, Daphile, CRUX, Univention, Ufficio Zero, Rescuezilla, Phoenix OS, Garuda Linux, Mll, NethServer, OSGeoLive, Easy OS, Volumio, FreedomBox, paldo, UBOS, Recalbox, batocera, Lakka, LibreELEC, Pardus Topluluk, Pinguy, KolibriOS, Elastix, Arya, Omoikane, Omarine, Endian Firewall, Hamara, Rocks Cluster, MorpheusArch, Redo, Slackel, SME Server, APODIO, Smoothwall, Dragora, Linspire, Secure-K OS, Peach OSI, Photon, Plamo, SuperX, Bicom, Ploplinux, HP SPP, LliureX, Freespire, DietPi, BOSS, Webconverger, Lunar, TENS, Source Mage, RancherOS, T2, Vine, Pisi, blackPanther, mAid, Acronis, Active.Boot, AOMEI, Boot.Repair, CAINE, DaRT, EasyUEFI, R-Drive, PrimeOS, Avira Rescue System, bitdefender, Checkra1n Linux, Lenovo Diagnostics, Clover, Bliss-OS, Lenovo BIOS Update, Arcabit Rescue Disk, MiyoLinux, TeLOS, Kerio Control, RED OS, OpenWrt, MocaccinoOS, EasyStartup, Pyabr, Refracta, Eset SysRescue, Linpack Xtreme, Archcraft, NHVBOOT, pearOS, SeaTools, Easy Recovery Essentional, iKuai, StorageCraft SCRE, ZFSBootMenu, TROMjaro, BunsenLabs, Todo en Uno, ChallengerOS, Nobara, Holo, CachyOS, Peux OS, Vanilla OS, ShredOS, paladin, Palen1x, dban, ReviOS, HelenOS, XeroLinux, Tiny 11, chimera linux, CuteFish, DragonOs, Rhino Linux, vanilladpup, crystal, IGELOS, MiniOS, gnoppix, PikaOS, UwUntu, Noble, PocketHandyBox, DiskGenius, Commodore, Talos, Shebang Linux, hrmpf, Bazzite, ManualLinux, nyarchlinux, ultramarine, TempleOS, bluefin, Damn Small Linux, Kicksecure, SerentiyOS, AerynOS, ......
+### The Secure Boot signature
 
-**Unix**  
-DragonFly, FreeBSD, pfSense, OPNsense, GhostBSD, FreeNAS, TrueNAS, XigmaNAS, FuryBSD, HardenedBSD, MidnightBSD, ClonOS, EmergencyBootKit, helloSystem
+Ventoy asks you to enroll its key. Your computer then accepts everything that the owner of that key signs, now and later. LibreVentoy has no such key, so there is nothing that its owner could use for another project:
 
-**ChromeOS**  
-FydeOS, CloudReady, ChromeOS Flex, ThoriumOS
+1. **You accept one file, not a key.** With Secure Boot on, you enroll the hash of `fbx64.efi` once on each computer. It is LibreVentoy's own loader, and the hash fits nothing else.
+2. **That file only starts the boot files of this repository.** They must be in a signed list, `fbx64.lst`. If GRUB or the list was changed or is missing, it does not start.
+3. **Each signature has its own key, which is thrown away.** The build makes a new key, signs the list with it and deletes it when the job ends. Nobody gets to keep it, the owner included.
+4. **The signature says where it was made.** GitHub confirms to [Sigstore](https://www.sigstore.dev), an independent signing service, which repository and workflow is running. Sigstore writes that into a certificate for the key. `fbx64.efi` compares it with values that are fixed inside it:
+   - the number of this repository, which a new repository with the same name does not get
+   - the workflow [ci.yml](.github/workflows/ci.yml), on a computer of GitHub
+   - the approval step "signing", which the owner has to confirm by hand for each version
 
-**Other**  
-VMware ESXi, Citrix XenServer, Xen XCP-ng
+**Why the owner cannot use it elsewhere:** a signature made for another project names another repository, so `fbx64.efi` refuses it. Changing these values in `fbx64.efi` changes its hash, and your computer refuses the file until you accept it yourself. The certificate means nothing to the computer's firmware or to other programs.
 
+**What it does not prevent:** the owner can still put bad code into this repository and sign that, or change the build so that it keeps a key. Even then the key would only work with this `fbx64.efi`. It cannot be hidden either, because every certificate names the exact commit and is listed in a public log. You also have to trust GitHub and Sigstore. And once LibreVentoy has started, it starts any ISO without a Secure Boot check by default, as Ventoy does. [SecureBoot.md](SecureBoot.md) has the details and the setting that changes this.
 
-# Tested Image Report
-[【How to report a successfully tested image file】](https://github.com/ventoy/Ventoy/issues/1195)
+### The programs
+
+- **Sources:** every downloaded source has a fixed SHA-256 in [build/sources.tsv](build/sources.tsv). If a file differs, the build stops. [build/README.md](build/README.md) says for each project what else was checked, such as the signature of its developers or a comparison with the official code.
+- **Built twice:** every component is compiled twice, and the packages are put together twice. If the two results are not identical, nothing is kept. Linux, BSD and boot programs are built in fixed containers without network access. Windows programs are built with Microsoft's compiler on GitHub's computers, where neither is possible.
+- **Stored results:** a finished component is used again until its source, recipe or build environment changes. GitHub signs a record of where it was built, and the build checks that record each time.
+- **Files signed by others:** a signature cannot be built from source, so two boot files come from Rocky Linux. The build compiles Rocky's source and checks that the result is the same apart from the signatures. One file comes from Microsoft, whose source is not public. Its hash and signature are checked, see [MICROSOFT.md](MICROSOFT.md).
+- **Removed files:** see [REMOVED.md](REMOVED.md).
+
+The compilers come from Debian, Rocky Linux and Microsoft, and are trusted as they are.
+
+### Your USB stick
+
+"Check Boot Files", described above, compares the stick with the package. To check the package itself, build the same commit with [build/all.sh](build/all.sh) and compare the result. That script takes the Windows programs from the stored results, because Microsoft's compiler does not run on Linux.
 
 # LibreVentoy Browser
 With LibreVentoy, you can also browse ISO/WIM/IMG/VHD(x)/EFI files in local disk and boot them. [Notes](https://www.ventoy.net/en/doc_browser.html)
@@ -44,7 +56,21 @@ With LibreVentoy, you can also browse ISO/WIM/IMG/VHD(x)/EFI files in local disk
 A GUI LibreVentoy plugin configurator. [LibreVentoyPlugson](https://www.ventoy.net/en/plugin_plugson.html)
 
 # Features
-* 100% open source
+
+**New in LibreVentoy**
+
+* Every program built from source, or checked against the signature of Microsoft or Rocky Linux
+* Secure Boot without a permanent key: you accept one file, once for each computer
+* "Check Boot Files" finds changes to the boot files on a stick, in all installers
+* Dark menu theme in the colours of [Catppuccin Mocha](https://github.com/catppuccin/catppuccin), without a background image
+* MidnightBSD 3 and 4 supported
+* The "virt" edition of Alpine Linux starts
+* Fixed: some systems failed to start from an ISO file stored in several pieces on the stick
+* Fixed: LibreELEC and Lakka did not get the module they need
+
+**From Ventoy**
+
+* Open source, apart from one file from Microsoft, see [MICROSOFT.md](MICROSOFT.md)
 * Simple to use
 * Fast (limited only by the speed of copying iso file)
 * Can be installed in USB/Local Disk/SSD/NVMe/SD Card
@@ -63,7 +89,7 @@ A GUI LibreVentoy plugin configurator. [LibreVentoyPlugson](https://www.ventoy.n
 * Menu alias, Menu tip message supported
 * Password protect supported
 * Native boot menu style for Legacy & UEFI
-* Most types of OS supported, 1300+ iso files tested
+* Most types of OS supported
 * Linux vDisk boot supported
 * Not only boot but also complete installation process
 * Menu dynamically switchable between List/TreeView mode
@@ -77,7 +103,7 @@ A GUI LibreVentoy plugin configurator. [LibreVentoyPlugson](https://www.ventoy.n
 * Data nondestructive during version upgrade
 * No need to update LibreVentoy when a new distro is released
 
-![avatar](https://www.ventoy.net/static/img/screen/screen_uefi.png)
+![The boot menu of LibreVentoy](DOC/img/menu.png)
 
 
 # Installation Instructions
@@ -122,7 +148,14 @@ See [https://www.ventoy.net/en/faq.html](https://www.ventoy.net/en/faq.html) for
 [https://forums.ventoy.net](https://forums.ventoy.net)
 
 # Donation
-It would be much appreciated if you want to make a small donation to support my work!  
+
+## LibreVentoy
+
+<!-- Details of LibreVentoy go here -->
+
+## Ventoy
+
+It would be much appreciated if you want to make a small donation to support the work of longpanda, the author of Ventoy!  
 Alipay, WeChat Pay, PayPal and Bitcoin are available for donation. You can choose any of them.  
 
 Alipay | WeChat Pay
@@ -130,15 +163,7 @@ Alipay | WeChat Pay
 <img src="https://www.ventoy.net/static/img/AliPay.png" width="250" height="250">|<img src="https://www.ventoy.net/static/img/WeChatPay.png" width="250" height="250">
 
 **PayPal**  
-You can transfer to my paypal account `admin@ventoy.net` or just click [https://www.paypal.me/ventoy](https://www.paypal.me/ventoy)  
+You can transfer to the PayPal account `admin@ventoy.net` or just click [https://www.paypal.me/ventoy](https://www.paypal.me/ventoy)  
 
 **Bitcoin**  
 Bitcoin Address `19mZDWzZgzkHCi9YX9H3fYCUuCHq3W6wfT`
-
-
-
-
-
-
-
-
