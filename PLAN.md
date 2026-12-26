@@ -1,9 +1,30 @@
 # Plan
 
-Features that are wanted, but not started. Two rules apply to all of them:
+What is wanted, but not started. Two rules apply to all new features:
 
 - The installers and the stick never need the internet. Anything that does is optional and runs only when the user asks.
 - New code goes into its own files where possible, so that new versions of Ventoy stay easy to take over.
+
+## Next build
+
+### Rename the editions
+
+The package without closed files becomes the normal one. Few people need the extra file: it is only for some WinPE ISOs on old BIOS computers.
+
+| Now (1.15.0) | Next build |
+|---|---|
+| LibreVentoy-NoClosedBlobs | **LibreVentoy** |
+| LibreVentoy | **LibreVentoy-PlusMicrosoftBlobs** (working name) |
+| LibreVentoy-Ultraparanoia | LibreVentoy-Ultraparanoia |
+
+- The menu shows no edition name for the normal package, and "PlusMicrosoftBlobs" for the other.
+- The message for WinPE ISOs that need `bootmgr` names the package that has it.
+- Change the names in the packing scripts, the tests, the release text, the README, `MICROSOFT.md` and `build/README.md`.
+- The Windows tests use the new normal package.
+
+### Repeat the Windows test with UEFI
+
+In the 1.15.0 run, Windows Setup still showed "Setup is starting" with UEFI when the test ended. Six earlier runs reached the list of editions, and so did the 1.15.0 run with BIOS. Let the test wait longer, to see if it was slow or stuck.
 
 ## 1. ISO checker: is this ISO the original?
 
