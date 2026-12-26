@@ -579,6 +579,48 @@ static u32 find_part2(const u8 *head, int gpt)
     return first;
 }
 
+/* Add the letters, digits and "-" that text starts with to name. */
+static void add_word(char *name, const char *text)
+{
+    size_t len = strlen(name);
+
+    while (len < STICKCHECK_NAME_LEN - 1 && ((*text >= '0' && *text <= '9') || (*text >= 'A' && *text <= 'Z') ||
+        (*text >= 'a' && *text <= 'z') || *text == '-'))
+    {
+        name[len++] = *text++;
+    }
+    name[len] = 0;
+}
+
+void stickcheck_product(char *name, const char *grub_cfg)
+{
+    /* INSTALL/grub/grub.cfg: set VTOY_TEXT_MENU_VER="LibreVentoy $VENTOY_VERSION BIOS".
+       build/pack.sh adds the edition to the name. Ventoy's own file has "Ventoy". */
+    static const char key[] = "VTOY_TEXT_MENU_VER=\"";
+    const char *pos = strstr(grub_cfg, key);
+
+    name[0] = 0;
+    if (pos)
+    {
+        add_word(name, pos + sizeof(key) - 1);
+    }
+    if (name[0] == 0)
+    {
+        add_word(name, "Ventoy");   /* versions before this setting */
+    }
+}
+
+void stickcheck_package(char *name, const char *edition)
+{
+    name[0] = 0;
+    add_word(name, "LibreVentoy");
+    if ((edition[0] >= 'A' && edition[0] <= 'Z') || (edition[0] >= 'a' && edition[0] <= 'z'))
+    {
+        add_word(name, "-");
+        add_word(name, edition);
+    }
+}
+
 stickcheck_text stickcheck_verdict(int result, int line)
 {
     switch (result)

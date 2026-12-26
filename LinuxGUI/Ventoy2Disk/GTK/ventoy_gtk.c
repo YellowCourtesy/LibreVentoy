@@ -57,6 +57,8 @@ GtkLabel *g_label_local_part_style = NULL;
 GtkLabel *g_label_dev_part_style = NULL;
 GtkLabel *g_label_local_ver = NULL;
 GtkLabel *g_label_disk_ver = NULL;
+GtkLabel *g_label_local_name = NULL;
+GtkLabel *g_label_disk_name = NULL;
 GtkLabel *g_label_status = NULL;
 GtkImage *g_image_secure_local = NULL;
 GtkImage *g_image_secure_device = NULL;
@@ -110,6 +112,28 @@ int msgbox(GtkMessageType type, GtkButtonsType buttons, const char *strid)
     return ret;
 }
 
+
+/* The title of the box about the disk. It says "Ventoy" if the disk has the original one. */
+static void update_disk_title(void)
+{
+    const char *title = language_string("STR_DISK_VER");
+    const char *libre = title ? strstr(title, "LibreVentoy") : NULL;
+    char *text = NULL;
+
+    if (title == NULL)
+    {
+        return;
+    }
+
+    if (libre && strcmp(gtk_label_get_text(g_label_disk_name), "Ventoy") == 0)
+    {
+        text = g_strdup_printf("%.*s%s", (int)(libre - title), title, libre + strlen("Libre"));
+        title = text;
+    }
+
+    gtk_label_set_text(BUILDER_ITEM(GtkLabel, "label_device_ver"), title);
+    g_free(text);
+}
 
 static void set_item_visible(const char *id, int visible)
 {
@@ -170,7 +194,7 @@ static void select_language(const char *lang)
     }
     
     LANG_LABEL_TEXT("label_local_ver", "STR_LOCAL_VER");
-    LANG_LABEL_TEXT("label_device_ver", "STR_DISK_VER");
+    update_disk_title();
     
     LANG_LABEL_TEXT("label_status", "STR_STATUS");
     
@@ -230,7 +254,9 @@ void on_devlist_changed(GtkWidget *widget, gpointer data)
 
     gtk_widget_hide((GtkWidget *)g_image_secure_device);
     gtk_label_set_markup(g_label_disk_ver, "");
+    gtk_label_set_text(g_label_disk_name, "");
     gtk_label_set_text(g_label_dev_part_style, "");
+    update_disk_title();
 
     active = gtk_combo_box_get_active((GtkComboBox *)g_dev_combobox);
     if (active < 0 || active >= g_disk_num)
@@ -258,6 +284,8 @@ void on_devlist_changed(GtkWidget *widget, gpointer data)
 
         g_snprintf(version, sizeof(version), VTOY_VER_FMT, cur->vtoydata.ventoy_ver);
         gtk_label_set_markup(g_label_disk_ver, version);
+        gtk_label_set_text(g_label_disk_name, cur->vtoydata.ventoy_name);
+        update_disk_title();
         gtk_label_set_text(g_label_dev_part_style, cur->vtoydata.partition_style ? "GPT" : "MBR");
 
         gtk_widget_set_sensitive(GTK_WIDGET(g_update_button), TRUE);
@@ -529,7 +557,7 @@ void on_clear_ventoy(GtkMenuItem *menuItem, gpointer data)
     }
     else
     {
-        ret = 1;
+        ret = strstr(out, "inuse") ? VTOY_RESULT_INUSE : 1;
     }
 
     if (ret == 0)
@@ -538,7 +566,7 @@ void on_clear_ventoy(GtkMenuItem *menuItem, gpointer data)
     }
     else
     {
-        msgbox(GTK_MESSAGE_ERROR, GTK_BUTTONS_OK, "STR_CLEAR_FAILED");
+        msgbox(GTK_MESSAGE_ERROR, GTK_BUTTONS_OK, (ret == VTOY_RESULT_INUSE) ? "STR_DISK_IN_USE" : "STR_CLEAR_FAILED");
     }
 
     set_progress_bar_percent(0);
@@ -686,12 +714,12 @@ static int install_proc(ventoy_disk *cur)
     }
     else
     {
-        ret = 1;
+        ret = strstr(out, "inuse") ? VTOY_RESULT_INUSE : 1;
     }
 
     if (ret)
     {
-        msgbox(GTK_MESSAGE_ERROR, GTK_BUTTONS_OK, "STR_INSTALL_FAILED");
+        msgbox(GTK_MESSAGE_ERROR, GTK_BUTTONS_OK, (ret == VTOY_RESULT_INUSE) ? "STR_DISK_IN_USE" : "STR_INSTALL_FAILED");
     }
     else
     {   
@@ -816,12 +844,12 @@ static int update_proc(ventoy_disk *cur)
     }
     else
     {
-        ret = 1;
+        ret = strstr(out, "inuse") ? VTOY_RESULT_INUSE : 1;
     }
 
     if (ret)
     {
-        msgbox(GTK_MESSAGE_ERROR, GTK_BUTTONS_OK, "STR_UPDATE_FAILED");
+        msgbox(GTK_MESSAGE_ERROR, GTK_BUTTONS_OK, (ret == VTOY_RESULT_INUSE) ? "STR_DISK_IN_USE" : "STR_UPDATE_FAILED");
     }
     else
     {   
@@ -1132,6 +1160,8 @@ void on_init_window(GtkBuilder *pBuilder)
     
     g_label_local_ver = BUILDER_ITEM(GtkLabel, "label_local_ver_value");
     g_label_disk_ver = BUILDER_ITEM(GtkLabel, "label_dev_ver_value");
+    g_label_local_name = BUILDER_ITEM(GtkLabel, "label_local_name");
+    g_label_disk_name = BUILDER_ITEM(GtkLabel, "label_dev_name");
     
     g_label_status = BUILDER_ITEM(GtkLabel, "label_status");
     
@@ -1161,6 +1191,7 @@ void on_init_window(GtkBuilder *pBuilder)
 
     g_snprintf(version, sizeof(version), VTOY_VER_FMT, ventoy_get_local_version());
     gtk_label_set_markup(g_label_local_ver, version);
+    gtk_label_set_text(g_label_local_name, ventoy_get_local_name());
 
     init_part_style_menu();
     gtk_check_menu_item_set_active(g_menu_item_show_all, ventoy_code_get_cur_show_all());

@@ -210,6 +210,20 @@ get_disk_ventoy_version() {
     ventoy_false
 }
 
+# Whose files are on the disk: Ventoy, LibreVentoy, LibreVentoy-MicrosoftBootmgr or LibreVentoy-Ultraparanoia
+get_disk_ventoy_name() {
+    vtoycli fat -n $(get_disk_part_name $1 2) || echo "LibreVentoy"
+}
+
+# The same for this package. build/pack.sh writes ventoy/edition.
+get_package_ventoy_name() {
+    if [ -f ./ventoy/edition ]; then
+        echo "LibreVentoy-$(cat ./ventoy/edition)"
+    else
+        echo "LibreVentoy"
+    fi
+}
+
 wait_and_create_part() {
     vPART1=$1
     vPART2=$2

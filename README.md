@@ -68,6 +68,8 @@ A GUI LibreVentoy plugin configurator. [LibreVentoyPlugson](https://www.ventoy.n
 * Every program built from source, or checked against the signature of Microsoft or Rocky Linux
 * Secure Boot without a permanent key: you accept one file, once for each computer
 * "Check Boot Files" finds changes to the boot files on a stick, in all installers
+* The installers show whether a stick has Ventoy or LibreVentoy, and which edition
+* Windows 11 can be set up without a Microsoft account. LibreVentoy sets `BypassNRO` and hides the sign-in screen, in the registry and with an answer file, unless you use your own. You can still add an account later in Settings. To turn this off, set `VTOY_WIN11_BYPASS_NRO` to `0` in the global control plugin.
 * Dark menu theme in the colours of [Catppuccin Mocha](https://github.com/catppuccin/catppuccin), without a background image
 * MidnightBSD 3 and 4 supported
 * The "virt" edition of Alpine Linux starts

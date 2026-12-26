@@ -77,6 +77,16 @@ int stickcheck
     const unsigned char *part, unsigned int part_len
 );
 
+/*
+ * Whose files these are: "Ventoy", "LibreVentoy" or "LibreVentoy-" and the name
+ * of the edition. grub_cfg is the text of grub/grub.cfg from partition 2.
+ */
+#define STICKCHECK_NAME_LEN 48
+void stickcheck_product(char *name, const char *grub_cfg);
+
+/* The same for this package. edition is the text of ventoy/edition, or "" without that file. */
+void stickcheck_package(char *name, const char *edition);
+
 /* What the result means. Line 0 is always there, line 1 maybe. SC_MAX if not. */
 stickcheck_text stickcheck_verdict(int result, int line);
 

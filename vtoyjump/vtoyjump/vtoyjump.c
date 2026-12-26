@@ -2229,6 +2229,19 @@ End:
     return bRet;
 }
 
+// Does Setup get an answer file already? From the user's auto install plugin, or from the ISO file.
+static BOOL HasAnswerFile(const char MntLetter)
+{
+    if (g_windows_data.auto_install_script[0])
+    {
+        return TRUE;
+    }
+
+    // Where Setup looks on a medium, and what it copies from there to Windows\Panther
+    return IsFileExist("%C:\\autounattend.xml", MntLetter) ||
+        IsFileExist("%C:\\sources\\$OEM$\\$$\\Panther\\unattend.xml", MntLetter);
+}
+
 static int Windows11Bypass(const char *isofile, const char MntLetter, UINT8 Check, UINT8 NRO)
 {
     int Ret = 1;
@@ -2296,7 +2309,7 @@ static int Windows11Bypass(const char *isofile, const char MntLetter, UINT8 Chec
         Status += RegSetValueExA(hSubKey, "BypassNRO", 0, REG_DWORD, (LPBYTE)&dwValue, sizeof(DWORD));
         Log("Create BypassNRO registry %s %u", (Status == ERROR_SUCCESS) ? "SUCCESS" : "FAILED", Status);
 
-        SetupMonNroStart(isofile);
+        SetupMonNroStart(isofile, !HasAnswerFile(MntLetter));
     }
 
 

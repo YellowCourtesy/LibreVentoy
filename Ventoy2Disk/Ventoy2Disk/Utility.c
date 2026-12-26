@@ -283,6 +283,31 @@ const CHAR* GetLocalVentoyVersion(void)
     return LocalVersion;
 }
 
+// LibreVentoy, and the edition if it is one of the special ones: build/pack.sh writes ventoy/edition
+const CHAR* GetLocalVentoyName(void)
+{
+    int FileSize = 0;
+    CHAR *Buf = NULL;
+    static CHAR LocalName[STICKCHECK_NAME_LEN] = { 0 };
+
+    if (LocalName[0] == 0)
+    {
+        if (IsFileExist(VENTOY_FILE_EDITION) &&
+            ReadWholeFileToBuf(VENTOY_FILE_EDITION, 1, (void **)&Buf, &FileSize) == 0)
+        {
+            Buf[FileSize] = 0;
+            stickcheck_package(LocalName, Buf);
+            free(Buf);
+        }
+        else
+        {
+            stickcheck_package(LocalName, "");
+        }
+    }
+
+    return LocalName;
+}
+
 const CHAR* ParseVentoyVersionFromString(CHAR *Buf)
 {
     CHAR *Pos = NULL;

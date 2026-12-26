@@ -740,7 +740,7 @@ out:
 
 static HANDLE g_FatPhyDrive;
 static UINT64 g_Part2StartSec;
-static int GetVentoyVersionFromFatFile(CHAR *VerBuf, size_t BufLen)
+static int GetVentoyVersionFromFatFile(CHAR *VerBuf, size_t BufLen, CHAR *NameBuf)
 {
     int rc = 1;
     int size = 0;
@@ -762,6 +762,8 @@ static int GetVentoyVersionFromFatFile(CHAR *VerBuf, size_t BufLen)
             buf[size] = 0;
 
             rc = 0;
+            // First, because ParseVentoyVersionFromString puts a 0 after the version.
+            stickcheck_product(NameBuf, buf);
             sprintf_s(VerBuf, BufLen, "%s", ParseVentoyVersionFromString(buf));
             free(buf);
         }
@@ -795,7 +797,7 @@ static int VentoyFatDiskRead(uint32 Sector, uint8 *Buffer, uint32 SectorCount)
 }
 
 
-int GetVentoyVerInPhyDrive(const PHY_DRIVE_INFO *pDriveInfo, UINT64 Part2StartSector, CHAR *VerBuf, size_t BufLen, BOOL *pSecureBoot)
+int GetVentoyVerInPhyDrive(const PHY_DRIVE_INFO *pDriveInfo, UINT64 Part2StartSector, CHAR *VerBuf, size_t BufLen, CHAR *NameBuf, BOOL *pSecureBoot)
 {
     int rc = 0;
     HANDLE hDrive;
@@ -817,7 +819,7 @@ int GetVentoyVerInPhyDrive(const PHY_DRIVE_INFO *pDriveInfo, UINT64 Part2StartSe
     if (0 == fl_attach_media(VentoyFatDiskRead, NULL))
     {
         Log("attach media success...");
-        rc = GetVentoyVersionFromFatFile(VerBuf, BufLen);
+        rc = GetVentoyVersionFromFatFile(VerBuf, BufLen, NameBuf);
     }
     else
     {
@@ -828,7 +830,7 @@ int GetVentoyVerInPhyDrive(const PHY_DRIVE_INFO *pDriveInfo, UINT64 Part2StartSe
     Log("GetVentoyVerInPhyDrive rc=%d...", rc);
     if (rc == 0)
     {
-        Log("VentoyVerInPhyDrive %d is <%s>...", pDriveInfo->PhyDrive, VerBuf);
+        Log("VentoyVerInPhyDrive %d is <%s> <%s>...", pDriveInfo->PhyDrive, NameBuf, VerBuf);
 
         flfile = fl_fopen("/EFI/BOOT/grubx64_real.efi", "rb");
         if (flfile)

@@ -98,7 +98,9 @@ typedef enum STR_ID
 
 	STR_4KN_UNSUPPORTED, //55
 
-	/* STR_CHECK_TITLE and so on, from 56 */
+	STR_DISK_IN_USE, //56, only in the Linux programs
+
+	/* STR_CHECK_TITLE and so on, from 57 */
 #define STICKCHECK_X(Name, Text) STR_CHECK_##Name,
 	STICKCHECK_TEXTS(STICKCHECK_X)
 #undef STICKCHECK_X

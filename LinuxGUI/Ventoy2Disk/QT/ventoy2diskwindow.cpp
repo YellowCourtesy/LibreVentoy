@@ -70,7 +70,7 @@ void MyQThread::install_run()
     }
     else
     {
-        ret = 1;
+        ret = strstr(out, "inuse") ? VTOY_RESULT_INUSE : 1;
     }
 
     emit thread_event(THREAD_MSG_INSTALL_FINISH, ret);
@@ -111,7 +111,7 @@ void MyQThread::update_run()
     }
     else
     {
-        ret = 1;
+        ret = strstr(out, "inuse") ? VTOY_RESULT_INUSE : 1;
     }
 
     emit thread_event(THREAD_MSG_UPDATE_FINISH, ret);
@@ -225,12 +225,25 @@ void Ventoy2DiskWindow::update_ui_language()
     }
 
     ui->groupBoxVentoyLocal->setTitle(_LANG_STR("STR_LOCAL_VER"));
-    ui->groupBoxVentoyDevice->setTitle(_LANG_STR("STR_DISK_VER"));
+    update_disk_title();
     ui->groupBoxStatus->setTitle(_LANG_STR("STR_STATUS"));
     ui->ButtonInstall->setText(_LANG_STR("STR_INSTALL"));
     ui->ButtonUpdate->setText(_LANG_STR("STR_UPDATE"));
     m_partcfg->update_language_ui(obj);
     m_partcfg->setWindowTitle(_LANG_STR("STR_MENU_PART_CFG"));
+}
+
+/* The title of the box about the disk. It says "Ventoy" if the disk has the original one. */
+void Ventoy2DiskWindow::update_disk_title()
+{
+    QString title;
+
+    lang_string("STR_DISK_VER", title);
+    if (ui->labelVentoyDeviceName->text() == "Ventoy")
+    {
+        title.replace("LibreVentoy", "Ventoy");
+    }
+    ui->groupBoxVentoyDevice->setTitle(title);
 }
 
 void Ventoy2DiskWindow::lang_check_action(QAction *act)
@@ -457,6 +470,7 @@ void Ventoy2DiskWindow::OnInitWindow(void)
 
     snprintf(ver, sizeof(ver), VERSION_FMT, ventoy_get_local_version());
     ui->labelVentoyLocalVer->setText(QApplication::translate("Ventoy2DiskWindow", ver, nullptr));
+    ui->labelVentoyLocalName->setText(ventoy_get_local_name());
 
     LoadLanguages();
 
@@ -472,7 +486,9 @@ void Ventoy2DiskWindow::OnInitWindow(void)
 
     ui->labelVentoyDeviceSecure->setHidden(true);
     ui->labelVentoyDeviceVer->setText("");
+    ui->labelVentoyDeviceName->setText("");
     ui->labelVentoyDevicePartStyle->setText("");
+    update_disk_title();
 
     ui->actionSecure_Boot_Support->trigger();
 
@@ -645,7 +661,9 @@ void Ventoy2DiskWindow::on_comboBoxDevice_currentIndexChanged(int index)
 
     ui->labelVentoyDeviceSecure->setHidden(true);
     ui->labelVentoyDeviceVer->setText("");
+    ui->labelVentoyDeviceName->setText("");
     ui->labelVentoyDevicePartStyle->setText("");
+    update_disk_title();
 
     if (index < 0 || index > g_disk_num)
     {
@@ -672,6 +690,8 @@ void Ventoy2DiskWindow::on_comboBoxDevice_currentIndexChanged(int index)
 
         snprintf(ver, sizeof(ver), VERSION_FMT, cur->vtoydata.ventoy_ver);
         ui->labelVentoyDeviceVer->setText(QApplication::translate("Ventoy2DiskWindow", ver, nullptr));
+        ui->labelVentoyDeviceName->setText(cur->vtoydata.ventoy_name);
+        update_disk_title();
         ui->labelVentoyDevicePartStyle->setText(cur->vtoydata.partition_style ? "GPT" : "MBR");
     }
     else
@@ -761,7 +781,7 @@ void Ventoy2DiskWindow::on_actionClear_Ventoy_triggered()
     }
     else
     {
-        ret = 1;
+        ret = strstr(out, "inuse") ? VTOY_RESULT_INUSE : 1;
     }
 
     if (ret == 0)
@@ -771,7 +791,7 @@ void Ventoy2DiskWindow::on_actionClear_Ventoy_triggered()
     }
     else
     {
-        lang_string("STR_CLEAR_FAILED", msg);
+        lang_string((ret == VTOY_RESULT_INUSE) ? "STR_DISK_IN_USE" : "STR_CLEAR_FAILED", msg);
         QMessageBox::critical(NULL, title_err, msg);
     }
 
@@ -912,7 +932,7 @@ void Ventoy2DiskWindow::thread_event(int msg, int data)
         }
         else
         {
-            lang_string("STR_INSTALL_FAILED", tipmsg);
+            lang_string((data == VTOY_RESULT_INUSE) ? "STR_DISK_IN_USE" : "STR_INSTALL_FAILED", tipmsg);
             QMessageBox::critical(NULL, title_err, tipmsg);
         }
 
@@ -936,7 +956,7 @@ void Ventoy2DiskWindow::thread_event(int msg, int data)
         }
         else
         {
-            lang_string("STR_UPDATE_FAILED", tipmsg);
+            lang_string((data == VTOY_RESULT_INUSE) ? "STR_DISK_IN_USE" : "STR_UPDATE_FAILED", tipmsg);
             QMessageBox::critical(NULL, title_err, tipmsg);
         }
 

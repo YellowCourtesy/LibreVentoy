@@ -117,6 +117,7 @@ if [ "$MODE" = "list" ]; then
     version=$(get_disk_ventoy_version $DISK)
     if [ $? -eq 0 ]; then
         echo "LibreVentoy Version in Disk: $version"
+        echo "Edition in Disk       : $(get_disk_ventoy_name $DISK)"
 
         vtPart1Type=$(dd if=$DISK bs=1 count=1 skip=450 status=none | hexdump -n1 -e  '1/1 "%02X"')
         if [ "$vtPart1Type" = "EE" ]; then
@@ -220,7 +221,7 @@ if [ "$MODE" = "install" -a -z "$NONDESTRUCTIVE" ]; then
     version=$(get_disk_ventoy_version $DISK)
     if [ $? -eq 0 ]; then
         if [ -z "$FORCE" ]; then
-            vtwarn "$DISK already contains a LibreVentoy with version $version"
+            vtwarn "$DISK already contains $(get_disk_ventoy_name $DISK) $version"
             vtwarn "Use -u option to do a safe upgrade operation."
             vtwarn "OR if you really want to reinstall LibreVentoy to $DISK, please use -I option."
             vtwarn ""
@@ -386,7 +387,7 @@ elif [ "$MODE" = "install" -a -n "$NONDESTRUCTIVE" ]; then
     version=$(get_disk_ventoy_version $DISK)
     if [ $? -eq 0 ]; then
         if [ -z "$FORCE" ]; then
-            vtwarn "$DISK already contains a LibreVentoy with version $version."
+            vtwarn "$DISK already contains $(get_disk_ventoy_name $DISK) $version."
             vtwarn "You can not do and don not need non-destructive installation."
             vtwarn ""
             exit 1
@@ -553,6 +554,7 @@ else
     if [ $? -ne 0 ]; then
         if is_disk_contains_ventoy $DISK; then
             oldver="Unknown"
+            oldname="LibreVentoy"
         else
             vtwarn "$DISK does not contain LibreVentoy or data corrupted"
             echo ""
@@ -560,6 +562,8 @@ else
             echo ""
             exit 1
         fi
+    else
+        oldname=$(get_disk_ventoy_name $DISK)
     fi
 
     #reserve secure boot option
@@ -576,7 +580,7 @@ else
     vtinfo "Upgrade operation is safe, all the data in the 1st partition (iso files and other) will be unchanged!"
     echo ""
 
-    read -p "Update LibreVentoy  $oldver ===> $curver   Continue? (y/n) "  Answer
+    read -p "Update  $oldname $oldver ===> $(get_package_ventoy_name) $curver   Continue? (y/n) "  Answer
     if [ "$Answer" != "y" ]; then
         if [ "$Answer" != "Y" ]; then
             exit 0

@@ -286,6 +286,7 @@ static int ventoy_api_sysinfo(struct mg_connection *conn, VTOY_JSON *json)
     VTOY_JSON_FMT_STRN("token", g_cur_server_token);
     VTOY_JSON_FMT_STRN("language", g_cur_language);
     VTOY_JSON_FMT_STRN("ventoy_ver", ventoy_get_local_version());
+    VTOY_JSON_FMT_STRN("ventoy_name", ventoy_get_local_name());
     VTOY_JSON_FMT_UINT("partstyle", g_cur_part_style);
     VTOY_JSON_FMT_BOOL("busy", busy);
     VTOY_JSON_FMT_STRN("process_disk", g_cur_process_diskname);
@@ -311,7 +312,7 @@ static int ventoy_api_get_percent(struct mg_connection *conn, VTOY_JSON *json)
     buflen = sizeof(buf) - 1;
     VTOY_JSON_FMT_BEGIN(pos, buf, buflen);
     VTOY_JSON_FMT_OBJ_BEGIN();
-    VTOY_JSON_FMT_STRN("result", g_cur_process_result ? "failed" : "success");
+    VTOY_JSON_FMT_STRN("result", g_cur_process_result == VTOY_RESULT_INUSE ? "inuse" : (g_cur_process_result ? "failed" : "success"));
     VTOY_JSON_FMT_STRN("process_disk", g_cur_process_diskname);
     VTOY_JSON_FMT_STRN("process_type", g_cur_process_type);
     VTOY_JSON_FMT_UINT("percent", percent);
@@ -747,6 +748,7 @@ static void * ventoy_update_thread(void *data)
     if (ventoy_is_disk_mounted(disk->disk_path))
     {
         vlog("%s is mounted and can't umount!\n", disk->disk_path);
+        g_cur_process_result = VTOY_RESULT_INUSE;
         goto err;
     }
     else
@@ -837,7 +839,10 @@ static void * ventoy_update_thread(void *data)
     goto end;
 
 err:
-    g_cur_process_result = 1;
+    if (g_cur_process_result == 0)
+    {
+        g_cur_process_result = 1;
+    }
     vtoy_safe_close_fd(fd);        
 
 end:
@@ -877,6 +882,7 @@ static void * ventoy_install_thread(void *data)
     if (ventoy_is_disk_mounted(disk->disk_path))
     {
         vlog("%s is mounted and can't umount!\n", disk->disk_path);
+        g_cur_process_result = VTOY_RESULT_INUSE;
         goto err;
     }
     else
@@ -1009,7 +1015,10 @@ static void * ventoy_install_thread(void *data)
     goto end;
 
 err:
-    g_cur_process_result = 1;
+    if (g_cur_process_result == 0)
+    {
+        g_cur_process_result = 1;
+    }
     vtoy_safe_close_fd(fd);        
 
 end:
@@ -1070,6 +1079,8 @@ static int ventoy_api_clean(struct mg_connection *conn, VTOY_JSON *json)
     vlog("===== ventoy clean %s =====\n", disk->disk_path);
     vlog("==================================\n");
 
+    g_cur_process_result = 0;
+
     if (ventoy_is_disk_mounted(disk->disk_path))
     {
         vlog("disk is mounted, now try to unmount it ...\n");
@@ -1079,7 +1090,7 @@ static int ventoy_api_clean(struct mg_connection *conn, VTOY_JSON *json)
     if (ventoy_is_disk_mounted(disk->disk_path))
     {
         vlog("%s is mounted and can't umount!\n", disk->disk_path);
-        ventoy_json_result(conn, VTOY_JSON_FAILED_RET);
+        ventoy_json_result(conn, VTOY_JSON_INUSE_RET);
         return 0;
     }
     else
@@ -1198,7 +1209,7 @@ static int ventoy_api_install(struct mg_connection *conn, VTOY_JSON *json)
     if (ventoy_is_disk_mounted(disk->disk_path))
     {
         vlog("%s is mounted and can't umount!\n", disk->disk_path);
-        ventoy_json_result(conn, VTOY_JSON_FAILED_RET);
+        ventoy_json_result(conn, VTOY_JSON_INUSE_RET);
         return 0;
     }
     else
@@ -1318,7 +1329,7 @@ static int ventoy_api_update(struct mg_connection *conn, VTOY_JSON *json)
     if (ventoy_is_disk_mounted(disk->disk_path))
     {
         vlog("%s is mounted and can't umount!\n", disk->disk_path);
-        ventoy_json_result(conn, VTOY_JSON_FAILED_RET);
+        ventoy_json_result(conn, VTOY_JSON_INUSE_RET);
         return 0;
     }
     else
@@ -1476,6 +1487,7 @@ static int ventoy_api_get_dev_list(struct mg_connection *conn, VTOY_JSON *json)
         VTOY_JSON_FMT_STRN("size", cur->human_readable_size);
         VTOY_JSON_FMT_UINT("vtoy_valid", cur->vtoydata.ventoy_valid);
         VTOY_JSON_FMT_STRN("vtoy_ver", cur->vtoydata.ventoy_ver);
+        VTOY_JSON_FMT_STRN("vtoy_name", cur->vtoydata.ventoy_name);
         VTOY_JSON_FMT_UINT("vtoy_secure_boot", cur->vtoydata.secure_boot_flag);
         VTOY_JSON_FMT_UINT("vtoy_partstyle", cur->vtoydata.partition_style);
         VTOY_JSON_FMT_OBJ_ENDEX();

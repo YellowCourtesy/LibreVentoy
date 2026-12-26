@@ -53,6 +53,11 @@
         width:60%; 
         text-align:center;
     }
+    div.vtoy_name {
+        font-size:13px;
+        text-align:center;
+        clear:both;
+    }
     span.vtoy_part {
         display:inline-block;
         font-size:14px;
@@ -276,10 +281,11 @@
                 <div class="box-header with-border" style="text-align:center;">
                   <h3 class="box-title" id="vtoy_local_ver_title" style="font-size: 14px;font-weight: bold;" >安装包内 LibreVentoy 版本</h3>              
                 </div>
-                <div class="box-body no-padding" style="height:40px;">
+                <div class="box-body no-padding" style="height:60px;">
                 <span class="vtoy_secure fa fa-lock" id="vtoy_select_secure_icon"></span>
                     <span class="vtoy_ver" id="vtoy_local_ver"></span>
                     <span class="vtoy_part" id="vtoy_local_part_style"></span>
+                    <div class="vtoy_name" id="vtoy_local_name"></div>
                 </div>
               </div>
               
@@ -287,10 +293,11 @@
                 <div class="box-header with-border" style="text-align:center;">
                   <h3 class="box-title" id="vtoy_dev_ver_title" style="font-size: 14px;font-weight: bold;" >设备内部 LibreVentoy 版本</h3>              
                 </div>
-                <div class="box-body no-padding" style="height:40px;">
+                <div class="box-body no-padding" style="height:60px;">
                     <span class="vtoy_secure fa fa-lock" id="vtoy_dev_secure_icon"></span>
                     <span class="vtoy_ver" id="vtoy_dev_ver"></span>
                     <span class="vtoy_part" id="vtoy_dev_part_style"></span>
+                    <div class="vtoy_name" id="vtoy_dev_name"></div>
                 </div>
               </div>
         </div>
@@ -365,6 +372,13 @@
         }
     }
 
+    // The title of the box says "Ventoy" if the disk has the original one.
+    function show_dev_name(name) {
+        var title = vtoy_cur_language.STR_DISK_VER;
+        $('div#vtoy_dev_name').text(name);
+        $('h3#vtoy_dev_ver_title').text(name === 'Ventoy' ? title.replace('LibreVentoy', name) : title);
+    }
+
     function update_language(lastIndex, newIndex) {
         if (lastIndex >= 0) {
             $('span#vtoy_check_' + lastIndex).css("visibility","hidden");
@@ -375,7 +389,7 @@
         
         $('a#vtoy_option').html(vtoy_cur_language.STR_MENU_OPTION + ' <span class="caret"></span>');
         $('h3#vtoy_local_ver_title').text(vtoy_cur_language.STR_LOCAL_VER);
-        $('h3#vtoy_dev_ver_title').text(vtoy_cur_language.STR_DISK_VER);
+        show_dev_name($('div#vtoy_dev_name').text());
         $('span#vtoy_status_title').text(vtoy_cur_language.STR_STATUS);
         
         if ($('#vtoy_preserve_space_checkbox').is(':checked')) {
@@ -611,6 +625,7 @@
         
         if (vtoy_cur_dev_list[index].vtoy_valid > 0) {
             $('span#vtoy_dev_ver').text(vtoy_cur_dev_list[index].vtoy_ver);
+            show_dev_name(vtoy_cur_dev_list[index].vtoy_name);
             $('span#vtoy_dev_part_style').text(vtoy_cur_dev_list[index].vtoy_partstyle ? 'GPT' : 'MBR');
             if (vtoy_cur_dev_list[index].vtoy_secure_boot) {
                 $('span#vtoy_dev_secure_icon').css("visibility","visible");
@@ -622,6 +637,7 @@
             
         } else {
             $('span#vtoy_dev_ver').text('');
+            show_dev_name('');
             $('span#vtoy_dev_part_style').text('');
             $('button#VtoyBtnUpdate').prop("disabled", true);
         }
@@ -721,7 +737,7 @@
                 } else if (data.result === 'reserve_invalid') {
                     ventoy_display_alert('error', vtoy_cur_language.STR_SPACE_VAL_INVALID);
                 } else {
-                    ventoy_display_alert('error', (op === 1) ? vtoy_cur_language.STR_INSTALL_FAILED : vtoy_cur_language.STR_UPDATE_FAILED);
+                    ventoy_display_alert('error', (data.result === 'inuse') ? vtoy_cur_language.STR_DISK_IN_USE : (op === 1) ? vtoy_cur_language.STR_INSTALL_FAILED : vtoy_cur_language.STR_UPDATE_FAILED);
                 }
                 
                 vtoy_in_progress = false;
@@ -760,7 +776,7 @@
             }else if (data.result === '4kn') {
                 ventoy_display_alert('error', vtoy_cur_language.STR_4KN_UNSUPPORTED);
             } else {
-                ventoy_display_alert('error', vtoy_cur_language.STR_INSTALL_FAILED);
+                ventoy_display_alert('error', (data.result === 'inuse') ? vtoy_cur_language.STR_DISK_IN_USE : vtoy_cur_language.STR_INSTALL_FAILED);
             }
         });
     }
@@ -840,7 +856,7 @@
                 progressDisableItem(vtoy_in_progress);
                 queryProgress(2);
             } else {
-                ventoy_display_alert('error', vtoy_cur_language.STR_UPDATE_FAILED);
+                ventoy_display_alert('error', (data.result === 'inuse') ? vtoy_cur_language.STR_DISK_IN_USE : vtoy_cur_language.STR_UPDATE_FAILED);
             }
         });
     }
@@ -953,7 +969,7 @@
                                 });
                                 
                             } else {
-                                ventoy_display_alert('error', vtoy_cur_language.STR_CLEAR_FAILED);
+                                ventoy_display_alert('error', (data.result === 'inuse') ? vtoy_cur_language.STR_DISK_IN_USE : vtoy_cur_language.STR_CLEAR_FAILED);
                             }
                         });
                     }
@@ -975,11 +991,13 @@
         }
         
         $('span#vtoy_dev_ver').text('');
+        show_dev_name('');
         $('span#vtoy_dev_part_style').text('');
         
         if (vtoy_cur_dev_list.length > 0) {
             if (vtoy_cur_dev_list[0].vtoy_valid > 0) {
                 $('span#vtoy_dev_ver').text(vtoy_cur_dev_list[0].vtoy_ver);
+                show_dev_name(vtoy_cur_dev_list[0].vtoy_name);
                 $('span#vtoy_dev_part_style').text(vtoy_cur_dev_list[0].vtoy_partstyle ? 'GPT' : 'MBR');
                 if (vtoy_cur_dev_list[0].vtoy_secure_boot) {
                     $('span#vtoy_dev_secure_icon').css("visibility","visible");
@@ -1100,6 +1118,7 @@
         }
         
         $('span#vtoy_local_ver').text(data.ventoy_ver);
+        $('div#vtoy_local_name').text(data.ventoy_name);
         
         callVtoySync({
             method : 'refresh_device',

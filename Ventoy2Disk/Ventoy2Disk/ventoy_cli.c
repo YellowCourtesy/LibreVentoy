@@ -272,7 +272,7 @@ static int CLI_CheckParam(int argc, char** argv, PHY_DRIVE_INFO* pDrvInfo, CLI_C
         memcpy(&(pDrvInfo->MBR), &MBR, sizeof(MBR));
         pDrvInfo->PartStyle = (MBR.PartTbl[0].FsFlag == 0xEE) ? 1 : 0;
         pDrvInfo->Part2GPTAttr = Part2GPTAttr;
-        GetVentoyVerInPhyDrive(pDrvInfo, Part2StartSector, pDrvInfo->VentoyVersion, sizeof(pDrvInfo->VentoyVersion), &(pDrvInfo->SecureBootSupport));
+        GetVentoyVerInPhyDrive(pDrvInfo, Part2StartSector, pDrvInfo->VentoyVersion, sizeof(pDrvInfo->VentoyVersion), pDrvInfo->VentoyName, &(pDrvInfo->SecureBootSupport));
         Log("PhyDrive %d is LibreVentoy Disk ver:%s SecureBoot:%u", pDrvInfo->PhyDrive, pDrvInfo->VentoyVersion, pDrvInfo->SecureBootSupport);
 
         GetVentoyFsNameInPhyDrive(pDrvInfo);

@@ -22,6 +22,7 @@
 #define __VENTOY2DISK_H__
 
 #include <stdio.h>
+#include "stickcheck.h"
 
 typedef enum VTOY_FS
 {
@@ -50,6 +51,7 @@ typedef enum VTOY_FS
 #define VENTOY_FILE_DISK_IMG    "ventoy\\ventoy.disk.img.xz"
 #define VENTOY_FILE_LOG         "log.txt"
 #define VENTOY_FILE_VERSION     "ventoy\\version"
+#define VENTOY_FILE_EDITION     "ventoy\\edition"
 
 #define VENTOY_CLI_LOG          "cli_log.txt"
 #define VENTOY_CLI_PERCENT      "cli_percent.txt"
@@ -187,6 +189,7 @@ typedef struct PHY_DRIVE_INFO
     int  VentoyFsClusterSize;
     CHAR VentoyFsType[16];
     CHAR VentoyVersion[32];
+    CHAR VentoyName[STICKCHECK_NAME_LEN];  // Ventoy, LibreVentoy, LibreVentoy-Ultraparanoia ...
 
     BOOL SecureBootSupport;
     MBR_HEAD MBR;
@@ -245,6 +248,7 @@ void LogFlush(void);
 BOOL IsPathExist(BOOL Dir, const char *Fmt, ...);
 void DumpWindowsVersion(void);
 const CHAR* GetLocalVentoyVersion(void);
+const CHAR* GetLocalVentoyName(void);
 const CHAR* ParseVentoyVersionFromString(CHAR *Buf);
 CHAR GetFirstUnusedDriveLetter(void);
 const CHAR * GetBusTypeString(STORAGE_BUS_TYPE Type);
@@ -259,7 +263,7 @@ int GetPhysicalDriveCount(void);
 BOOL VentoyPhydriveMatch(PHY_DRIVE_INFO* pPhyDrive);
 int GetAllPhysicalDriveInfo(PHY_DRIVE_INFO *pDriveList, DWORD *pDriveCount);
 int GetPhyDriveByLogicalDrive(int DriveLetter, UINT64*Offset);
-int GetVentoyVerInPhyDrive(const PHY_DRIVE_INFO *pDriveInfo, UINT64 Part2StartSector, CHAR *VerBuf, size_t BufLen, BOOL *pSecureBoot);
+int GetVentoyVerInPhyDrive(const PHY_DRIVE_INFO *pDriveInfo, UINT64 Part2StartSector, CHAR *VerBuf, size_t BufLen, CHAR *NameBuf, BOOL *pSecureBoot);
 int Ventoy2DiskInit(void);
 int Ventoy2DiskDestroy(void);
 PHY_DRIVE_INFO * GetPhyDriveInfoById(int Id);

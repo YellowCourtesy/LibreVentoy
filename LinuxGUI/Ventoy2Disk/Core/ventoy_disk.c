@@ -375,7 +375,7 @@ static int fatlib_is_secure_boot_enable(void)
     return 0;
 }
 
-static int fatlib_get_ventoy_version(char *verbuf, int bufsize)
+static int fatlib_get_ventoy_version(char *verbuf, int bufsize, char *name)
 {
     int rc = 1;
     int size = 0;
@@ -397,6 +397,9 @@ static int fatlib_get_ventoy_version(char *verbuf, int bufsize)
         {
             fl_fread(buf, 1, size, flfile);
             buf[size] = 0;
+
+            /* First, because the next lines put a 0 after the version. */
+            stickcheck_product(name, buf);
 
             pos = strstr(buf, "VENTOY_VERSION=");
             if (pos)
@@ -551,7 +554,7 @@ int ventoy_get_vtoy_data(ventoy_disk *info, int *ppartstyle)
 
     if (0 == fl_attach_media(fatlib_media_sector_read, NULL))
     {
-        ret = fatlib_get_ventoy_version(vtoy->ventoy_ver, sizeof(vtoy->ventoy_ver));
+        ret = fatlib_get_ventoy_version(vtoy->ventoy_ver, sizeof(vtoy->ventoy_ver), vtoy->ventoy_name);
         if (ret == 0 && vtoy->ventoy_ver[0])
         {
             vtoy->secure_boot_flag = fatlib_is_secure_boot_enable();            

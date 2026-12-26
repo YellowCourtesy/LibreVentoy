@@ -5,9 +5,12 @@ What is wanted, but not started. Two rules apply to all new features:
 - The installers and the stick never need the internet. Anything that does is optional and runs only when the user asks.
 - New code goes into its own files where possible, so that new versions of Ventoy stay easy to take over.
 
-## Next build: look at the Windows test with UEFI
+## Next build: check what 1.17.0 changed
 
-In the 1.15.0 run, Windows Setup still showed "Setup is starting" with UEFI when the test ended. Six earlier runs reached the list of editions, and so did the 1.15.0 run with BIOS. The test now waits up to 5 minutes. If the last picture still shows no list of editions, Setup is stuck and not only slow.
+1.17.0 was written without a compiler. To check after the build:
+
+- All installers show Ventoy or LibreVentoy and the edition, for a stick of each kind. Look at the window on Windows most of all, because only the ones on Linux could be drawn before the build.
+- Windows 11 without an online account. Setup of 24H2 and later is new, and the place and time of the answer file come from documentation and not from a test. Needs a real Windows 11 ISO. `X:\Windows\system32\ventoy.log` must say "Write answer file".
 
 ## 1. ISO checker: is this ISO the original?
 

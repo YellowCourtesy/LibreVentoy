@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>441</width>
-    <height>367</height>
+    <height>385</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -66,7 +66,7 @@
       <x>10</x>
       <y>100</y>
       <width>205</width>
-      <height>80</height>
+      <height>98</height>
      </rect>
     </property>
     <property name="title">
@@ -75,6 +75,27 @@
     <property name="alignment">
      <set>Qt::AlignCenter</set>
     </property>
+    <widget class="QLabel" name="labelVentoyLocalName">
+     <property name="geometry">
+      <rect>
+       <x>2</x>
+       <y>78</y>
+       <width>201</width>
+       <height>17</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>8</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
     <widget class="QLabel" name="labelVentoyLocalVer">
      <property name="geometry">
       <rect>
@@ -127,7 +148,7 @@
       <x>225</x>
       <y>100</y>
       <width>205</width>
-      <height>80</height>
+      <height>98</height>
      </rect>
     </property>
     <property name="title">
@@ -136,6 +157,27 @@
     <property name="alignment">
      <set>Qt::AlignCenter</set>
     </property>
+    <widget class="QLabel" name="labelVentoyDeviceName">
+     <property name="geometry">
+      <rect>
+       <x>2</x>
+       <y>78</y>
+       <width>201</width>
+       <height>17</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>8</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
     <widget class="QLabel" name="labelVentoyDeviceVer">
      <property name="geometry">
       <rect>
@@ -186,7 +228,7 @@
     <property name="geometry">
      <rect>
       <x>10</x>
-      <y>190</y>
+      <y>208</y>
       <width>421</width>
       <height>61</height>
      </rect>
@@ -218,7 +260,7 @@
     <property name="geometry">
      <rect>
       <x>90</x>
-      <y>275</y>
+      <y>293</y>
       <width>101</width>
       <height>41</height>
      </rect>
@@ -231,7 +273,7 @@
     <property name="geometry">
      <rect>
       <x>250</x>
-      <y>275</y>
+      <y>293</y>
       <width>101</width>
       <height>41</height>
      </rect>

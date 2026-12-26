@@ -66,6 +66,7 @@ public:
     void LoadLanguages();
     int lang_string(const QString &id, QString &str);
     void update_ui_language();
+    void update_disk_title();
     void set_percent(int percent);
 protected:
     void showEvent(QShowEvent *ev);

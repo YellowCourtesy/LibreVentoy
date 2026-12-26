@@ -138,6 +138,7 @@ fi
 version=$(get_disk_ventoy_version $DISK)
 if [ $? -eq 0 ]; then
     echo "LibreVentoy version in Disk: $version"
+    echo "Edition in Disk       : $(get_disk_ventoy_name $DISK)"
     
     vtPart1Type=$(dd if=$DISK bs=1 count=1 skip=450 status=none | hexdump -n1 -e  '1/1 "%02X"')
     if [ "$vtPart1Type" = "EE" ]; then            
