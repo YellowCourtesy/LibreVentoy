@@ -60,5 +60,5 @@ g++ -std=gnu++11 $flags -DQT_CHECK_EUID -DQT_NO_DEBUG -Wno-deprecated-declaratio
     -s -o "$inst/Ventoy2Disk.qt5"
 
 # shellcheck disable=SC2086
-gcc $flags -I"$S/Core" -DVTOY_GUI_ARCH="\"$arch\"" \
+gcc $flags -I"$S/Core" -I/src/StickCheck -DVTOY_GUI_ARCH="\"$arch\"" \
     "$S/ventoy_gui.c" "$S/Core/ventoy_json.c" -s -o "$OUT/INSTALL/VentoyGUI.$arch"
