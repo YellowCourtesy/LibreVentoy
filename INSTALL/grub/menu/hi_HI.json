@@ -95,5 +95,9 @@
     "VTLANG_UEFI_RES_LOCK_BE1024_768": "At least 1024 x 768",
 
 
+    "VTLANG_LEFT_OUT_BOOTMGR": "LibreVentoy के इस संस्करण में Microsoft का बूट मैनेजर नहीं है, जिसकी इस ISO फ़ाइल को WIMBOOT मोड में ज़रूरत है। इसे सामान्य मोड में शुरू किया जाएगा।",
+    "VTLANG_LEFT_OUT_WINDOWS": "LibreVentoy का यह संस्करण Windows ISO फ़ाइलों का समर्थन नहीं करता। Windows सेटअप शुरू हो सकता है, पर उसे अपनी फ़ाइलें नहीं मिलेंगी। LibreVentoy का दूसरा संस्करण इस्तेमाल करें।",
+    "VTLANG_LEFT_OUT_DRAGONFLY": "LibreVentoy का यह संस्करण DragonFly ISO फ़ाइलों का समर्थन नहीं करता। सिस्टम शायद पूरी तरह शुरू न हो। LibreVentoy का दूसरा संस्करण इस्तेमाल करें।",
+
     "MENU_STR_XXX": ""
 }

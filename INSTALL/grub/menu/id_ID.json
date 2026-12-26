@@ -95,5 +95,9 @@
     "VTLANG_UEFI_RES_LOCK_BE1024_768": "At least 1024 x 768",
 
 
+    "VTLANG_LEFT_OUT_BOOTMGR": "Edisi LibreVentoy ini tidak menyertakan boot manager Microsoft, yang dibutuhkan berkas ISO ini dalam mode WIMBOOT. Berkas ini dijalankan dalam mode normal.",
+    "VTLANG_LEFT_OUT_WINDOWS": "Edisi LibreVentoy ini tidak mendukung berkas ISO Windows. Penyiapan Windows mungkin berjalan, tetapi tidak akan menemukan berkasnya. Gunakan edisi LibreVentoy lain.",
+    "VTLANG_LEFT_OUT_DRAGONFLY": "Edisi LibreVentoy ini tidak mendukung berkas ISO DragonFly. Sistem mungkin tidak berjalan sepenuhnya. Gunakan edisi LibreVentoy lain.",
+
     "MENU_STR_XXX": ""
 }

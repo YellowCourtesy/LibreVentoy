@@ -10,7 +10,7 @@ work=$(mktemp -d)
 loop=$(losetup -P -f --show "$image")
 trap 'umount "$work/mnt" 2>/dev/null || true; losetup -d "$loop"; rm -rf "$work"' EXIT
 tar xzf "$installer" -C "$work"
-pkg=$(echo "$work"/libreventoy-*)
+pkg=$(echo "$work"/LibreVentoy-*)
 option=; [ "$style" = GPT ] && option=-g
 (cd "$pkg" && printf 'y\ny\n' | sh LibreVentoy2Disk.sh -i $option "$loop")
 udevadm settle

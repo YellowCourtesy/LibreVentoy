@@ -30,6 +30,10 @@ on:
         description: Make a signed package for users. Waits until the owner approves it
         type: boolean
         default: false
+      release:
+        description: Make a signed package of every edition and a draft release with them. Waits until the owner approves the signing
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -59,6 +63,17 @@ jobs:
       components: ${{ steps.list.outputs.components }}
     steps:
     - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - name: Stop early if this version already has a release
+      if: inputs.release
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        version=$(sed -n 's/^set VENTOY_VERSION="\(.*\)"$/\1/p' INSTALL/grub/grub.cfg)
+        # Drafts have no tag yet, so they only show up in the list.
+        if gh release list -R "$GITHUB_REPOSITORY" --limit 1000 --json tagName -q '.[].tagName' | grep -qxF "v$version"; then
+          echo "There is already a release or a draft for v$version. Raise the version, or delete the draft." >&2
+          exit 1
+        fi
     - id: list
       run: |
         echo "components=$(grep -v '^#' build/components.tsv | cut -f1,2 | jq -Rnc \
@@ -138,7 +153,7 @@ jobs:
 
   # What the owner is asked to sign, see SecureBoot.md.
   boot-files:
-    if: inputs.sign
+    if: inputs.sign || inputs.release
     needs: component
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -190,7 +205,7 @@ jobs:
   # GitHub then skips all later ones too, unless they have such a condition.
   pack:
     needs: [component, sign]
-    if: ${{ !cancelled() && needs.component.result == 'success' && (needs.sign.result == 'success' || !inputs.sign) }}
+    if: ${{ !cancelled() && needs.component.result == 'success' && (needs.sign.result == 'success' || !(inputs.sign || inputs.release)) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -204,7 +219,7 @@ jobs:
     - name: Pack the installers twice and compare
       run: |
         sudo apt-get update && sudo apt-get install -y osslsigncode
-        build/pack-twice.sh parts package ${{ inputs.sign && 'parts/fbx64.sig' || '' }}
+        build/pack-twice.sh parts package ${{ (inputs.sign || inputs.release) && 'parts/fbx64.sig' || '' }}
     - name: Test the check of the signed list
       run: |
         IFS=$'\t' read -r file hash address < <(grep '^bearssl' build/sources.tsv)
@@ -215,14 +230,50 @@ jobs:
       run: |
         sudo apt-get install -y mtools
         mkdir test-package
-        tar xzf package/libreventoy-*-linux.tar.gz -C test-package --strip-components=1
+        tar xzf package/LibreVentoy-[0-9]*-linux.tar.gz -C test-package --strip-components=1
         unxz test-package/tool/x86_64/vtoycli.xz
         chmod +x test-package/tool/x86_64/vtoycli
         test/stickcheck.py test-package test-package/tool/x86_64/vtoycli 200
+        # The edition without Secure Boot has other files.
+        mkdir test-ultraparanoia
+        tar xzf package/LibreVentoy-Ultraparanoia-*-linux.tar.gz -C test-ultraparanoia --strip-components=1
+        test/stickcheck.py test-ultraparanoia test-package/tool/x86_64/vtoycli 50
+    - name: Test what is in each edition
+      run: test/editions.sh package
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: installer
         path: package
+
+  # Only a draft, which nobody else can see. The owner publishes it on GitHub.
+  release:
+    if: ${{ !cancelled() && needs.pack.result == 'success' && inputs.release }}
+    needs: pack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: installer
+        path: package
+    - name: Record where the packages were built
+      uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
+      with:
+        subject-path: package/LibreVentoy-*
+    - name: Make the draft
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        version=$(sed -n 's/^set VENTOY_VERSION="\(.*\)"$/\1/p' INSTALL/grub/grub.cfg)
+        (cd package && sha256sum -c sha256.txt)
+        sed "s/@VERSION@/$version/g" build/release.md > release.md
+        gh release create "v$version" package/* -R "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" \
+          --title "LibreVentoy $version" --notes-file release.md
 
   # Uses the runner's hardware virtualization. The result is a set of pictures
   # to look at. The job does not judge them.
@@ -254,8 +305,8 @@ jobs:
         7z x -y -ope windows.iso boot efi bootmgr bootmgr.efi sources/boot.wim > /dev/null
         xorriso -as mkisofs -quiet -iso-level 3 -J -R -V WINPE -b boot/etfsboot.com -no-emul-boot -boot-load-size 8 \
           -eltorito-alt-boot -e efi/microsoft/boot/efisys_noprompt.bin -no-emul-boot -o pe.iso pe
-        sudo test/make-stick.sh installer/libreventoy-*.tar.gz windows.img MBR windows.iso
-        sudo test/make-stick.sh installer/libreventoy-*.tar.gz pe.img GPT pe.iso
+        sudo test/make-stick.sh installer/LibreVentoy-[0-9]*.tar.gz windows.img MBR windows.iso
+        sudo test/make-stick.sh installer/LibreVentoy-[0-9]*.tar.gz pe.img GPT pe.iso
         sudo chown "$USER" ./*.img
     - name: Start both
       run: |
@@ -293,7 +344,7 @@ jobs:
         curl.exe -fsSL --retry 3 -O "https://dl-cdn.alpinelinux.org/alpine/v3.20/releases/x86_64/$iso"
         # From the .sha256 file next to it.
         if ((Get-FileHash $iso).Hash -ne 'c66fc1e0470781f8ecbab8eb9cc8d906066171a5e0c6c1ab20aedc7061836d27') { throw 'wrong hash' }
-        test/windows-installer.ps1 (Get-Item installer/libreventoy-*-windows.zip).FullName $iso result
+        test/windows-installer.ps1 (Get-Item installer/LibreVentoy-[0-9]*-windows.zip).FullName $iso result
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       if: always()
       with:

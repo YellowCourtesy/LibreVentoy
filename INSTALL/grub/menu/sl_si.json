@@ -95,5 +95,9 @@
     "VTLANG_UEFI_RES_LOCK_BE1024_768": "At least 1024 x 768",
 
 
+    "VTLANG_LEFT_OUT_BOOTMGR": "This edition of LibreVentoy does not include Microsoft's boot manager, which this ISO file needs in WIMBOOT mode. It starts in normal mode instead.",
+    "VTLANG_LEFT_OUT_WINDOWS": "This edition of LibreVentoy does not support Windows ISO files. Windows Setup may start, but will not find its files. Use another edition of LibreVentoy.",
+    "VTLANG_LEFT_OUT_DRAGONFLY": "This edition of LibreVentoy does not support DragonFly ISO files. The system may not start completely. Use another edition of LibreVentoy.",
+
   "MENU_STR_XXX": ""
 }

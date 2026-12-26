@@ -75,17 +75,19 @@ def patch(d, at, data=None):
 other = work.name + '/other'
 open(other, 'wb').write(b'something else')
 P2 = START * 512
-expect('unchanged, MBR', disk(), 0)
+# The edition Ultraparanoia has no Secure Boot.
+secure = 'Secure Boot support: ' + ('no' if '-Ultraparanoia' in part.decode('latin1') else 'yes')
+expect('unchanged, MBR', disk(), 0, secure)
 expect('unchanged, GPT', disk(True), 0)
 expect('mounted before', patch(disk(), P2 + 37), 0)
 expect('boot sector', patch(disk(), 100), 1, 'CHANGED: boot sector')
 expect('BIOS boot loader', patch(disk(), 512 + len(core) - 1), 1, 'CHANGED: BIOS boot loader')
 expect('BIOS boot loader, GPT', patch(disk(True), 34 * 512 + 5000), 1, 'CHANGED: BIOS boot loader')
 expect('partition boot sector', patch(disk(), P2 + 70), 1, 'CHANGED: first sector')
-expect('replaced file', mtools(disk(), 'mcopy', '-o', other, '::/EFI/BOOT/fbx64.efi'), 1, 'CHANGED: EFI/BOOT/fbx64.efi')
+expect('replaced file', mtools(disk(), 'mcopy', '-o', other, '::/EFI/BOOT/BOOTAA64.EFI'), 1, 'CHANGED: EFI/BOOT/BOOTAA64.EFI')
 at = part.index(b'set VENTOY_VERSION="') - 1000
 expect('one byte in grub.cfg', patch(disk(), P2 + at), 1, 'CHANGED: grub/grub.cfg')
-expect('missing file', mtools(disk(), 'mdel', '::/EFI/BOOT/mmx64.efi'), 1, 'MISSING: EFI/BOOT/mmx64.efi')
+expect('missing file', mtools(disk(), 'mdel', '::/EFI/BOOT/BOOTAA64.EFI'), 1, 'MISSING: EFI/BOOT/BOOTAA64.EFI')
 expect('added file', mtools(disk(), 'mcopy', other, '::/grub/new file.cfg'), 1, 'ADDED: grub/new file.cfg')
 d = mtools(disk(), 'mmd', '::/System Volume Information')
 expect('Windows folder', mtools(d, 'mcopy', other, '::/System Volume Information/IndexerVolumeGuid'), 0, 'Made by an operating system and without effect: 2')

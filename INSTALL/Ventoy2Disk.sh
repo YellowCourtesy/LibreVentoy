@@ -8,6 +8,8 @@ fi
 
 if [ -f ./ventoy/version ]; then
     curver=$(cat ./ventoy/version) 
+    # Only in the editions NoClosedBlobs and Ultraparanoia
+    [ -f ./ventoy/edition ] && edition=" $(cat ./ventoy/edition)"
 fi
 
 if uname -m | grep -E -q 'aarch64|arm64'; then
@@ -24,7 +26,7 @@ export PATH="$(pwd)/tool/$TOOLDIR:$PATH"
 
 echo ''
 echo '**********************************************'
-echo "      LibreVentoy: $curver  $TOOLDIR"
+echo "      LibreVentoy: $curver$edition  $TOOLDIR"
 echo "      A fork of Ventoy without unverified files"
 echo "      https://github.com/YellowCourtesy/LibreVentoy"
 echo '**********************************************'
@@ -40,7 +42,7 @@ if ! [ -f ./boot/boot.img ]; then
     exit 1
 fi
 
-echo "LibreVentoy $curver, $(uname -srm)" >> ./log.txt
+echo "LibreVentoy $curver$edition, $(uname -srm)" >> ./log.txt
 echo "############# LibreVentoy2Disk $* [$TOOLDIR] ################" >> ./log.txt
 date >> ./log.txt
 

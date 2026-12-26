@@ -477,17 +477,18 @@ static int is_system_file(const char *path)
 
 static void compare_files(sc_report *r, sc_fs *good, sc_fs *disk)
 {
-    int i, j, secureboot, ignored = 0;
+    int i, j, stripped, ignored = 0;
     sc_file *want, *have, *real, *content;
 
     real = fs_find(good, "EFI/BOOT/grubx64_real.efi");
-    secureboot = !real || fs_find(disk, "EFI/BOOT/grubx64_real.efi") != NULL;
+    /* Did the installer leave Secure Boot out? The edition Ultraparanoia never has it. */
+    stripped = real && !fs_find(disk, "EFI/BOOT/grubx64_real.efi");
 
     for (i = 0; i < good->count; i++)
     {
         want = good->file + i;
         content = want;
-        if (!secureboot && same_name(want->path, "EFI/BOOT/BOOTX64.EFI"))
+        if (stripped && same_name(want->path, "EFI/BOOT/BOOTX64.EFI"))
         {
             content = real;     /* the installers put GRUB itself in its place */
         }
@@ -510,7 +511,7 @@ static void compare_files(sc_report *r, sc_fs *good, sc_fs *disk)
                 differs(r, SC_CHANGED, want->path);
             }
         }
-        else if (secureboot || !is_secureboot_file(want->path))
+        else if (!stripped || !is_secureboot_file(want->path))
         {
             differs(r, SC_MISSING, want->path);
         }
@@ -538,7 +539,7 @@ static void compare_files(sc_report *r, sc_fs *good, sc_fs *disk)
     {
         say_number(r, SC_SYSTEM_FILES, ignored);
     }
-    say(r, secureboot ? SC_SECURE_BOOT_YES : SC_SECURE_BOOT_NO, "");
+    say(r, real && !stripped ? SC_SECURE_BOOT_YES : SC_SECURE_BOOT_NO, "");
 }
 
 /* Where partition 2 starts, or 0 if this is not the layout that the installers make. */

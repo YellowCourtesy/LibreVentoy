@@ -95,5 +95,9 @@
     "VTLANG_UEFI_RES_LOCK_BE1024_768": "At least 1024 x 768",
 
 
+    "VTLANG_LEFT_OUT_BOOTMGR": "В этой редакции LibreVentoy нет загрузчика Microsoft, который нужен этому ISO-файлу в режиме WIMBOOT. Он запустится в обычном режиме.",
+    "VTLANG_LEFT_OUT_WINDOWS": "Эта редакция LibreVentoy не поддерживает ISO-файлы Windows. Программа установки Windows может запуститься, но не найдёт свои файлы. Используйте другую редакцию LibreVentoy.",
+    "VTLANG_LEFT_OUT_DRAGONFLY": "Эта редакция LibreVentoy не поддерживает ISO-файлы DragonFly. Система может запуститься не полностью. Используйте другую редакцию LibreVentoy.",
+
     "MENU_STR_XXX": ""
 }

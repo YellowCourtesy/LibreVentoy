@@ -1,10 +1,12 @@
 #!/bin/bash
-# Pack the installers: libreventoy-VERSION-linux.tar.gz and
-# libreventoy-VERSION-windows.zip. The programs get their names here. In the
+# Pack the installers: LibreVentoy-VERSION-linux.tar.gz and
+# LibreVentoy-VERSION-windows.zip. The programs get their names here. In the
 # repository they have the names that Ventoy gave them.
 # Usage: pack.sh TREE OUTPUT_FOLDER
 # TREE is a copy of this repository with the build results copied over it. If
 # it has fbx64.sig, the proof from sign-list.py, the package is a signed one.
+# With EDITION=NoClosedBlobs or EDITION=Ultraparanoia it leaves files out, see
+# "Editions" in README.md, and the name of the edition is in the file names.
 # With LIST_ONLY=1 the only output is fbx64.list, which is what to sign.
 # Runs in the "pack" container. It does the same as INSTALL/ventoy_pack.sh for
 # the parts that can be built from source, but needs no root and no loop device,
@@ -20,6 +22,10 @@ out=$(cd "$2" && pwd)
 inst=$tree/INSTALL
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
+
+edition=${EDITION:-}
+case $edition in ''|NoClosedBlobs|Ultraparanoia) ;; *) echo "unknown edition: $edition" >&2; exit 1 ;; esac
+paranoid=; [ "$edition" != Ultraparanoia ] || paranoid=1
 
 xz32() { xz --check=crc32 -c "$1"; }
 tarball() { # tarball FILE FOLDER_TO_START_IN NAME
@@ -37,6 +43,13 @@ esp=$work/esp
 mkdir -p "$esp/grub" "$esp/ventoy" "$esp/EFI/BOOT" "$esp/tool"
 cp -r "$inst/grub/." "$esp/grub/"
 rm -r "$esp/grub/help" "$esp/grub/menu"
+if [ -n "$edition" ]; then
+    # The menu shows the edition, below the name and in text mode.
+    sed -i "s/VTOY_TEXT_MENU_VER=\"LibreVentoy /VTOY_TEXT_MENU_VER=\"LibreVentoy-$edition /" "$esp/grub/grub.cfg"
+    [ "$(grep -c "LibreVentoy-$edition " "$esp/grub/grub.cfg")" = 5 ]
+    printf '\n+ label {\n  left = 0\n  top = 22%%\n  width = 100%%\n  align = "center"\n  text = "%s"\n  color = "#cdd6f4"\n}\n' \
+        "$edition" >> "$esp/grub/themes/ventoy/theme.txt"
+fi
 rm -f "$esp"/grub/i386-pc/*.img
 tarball "$esp/grub/help.tar.gz" "$inst/grub" ./help
 tarball "$esp/grub/menu.tar.gz" "$inst/grub" ./menu
@@ -58,24 +71,32 @@ lang_entry() {
 } >> "$esp/grub/menulang.cfg"
 
 # Named one by one, so that a missing file stops the script.
-for f in dragonfly.mfs.xz ipxe.krn iso9660_{aa64,ia32,x64}.efi memdisk udf_{aa64,ia32,x64}.efi \
+for f in ipxe.krn iso9660_{aa64,ia32,x64}.efi memdisk udf_{aa64,ia32,x64}.efi \
          ventoy.cpio ventoy_unix.cpio ventoy_efiboot.img.xz ventoy_{aa64,ia32,x64}.efi ventoy_{arm64,mips64,x86}.cpio \
-         vtoyjump32.exe vtoyjump64.exe vtoyutil_{aa64,ia32,x64}.efi vtloopex.cpio wimboot.i386.efi.xz wimboot.x86_64.xz; do
+         vtoyutil_{aa64,ia32,x64}.efi vtloopex.cpio wimboot.i386.efi.xz wimboot.x86_64.xz; do
     cp "$inst/ventoy/$f" "$esp/ventoy/"
 done
 
-for b in 64 32; do
-    mkdir -p "$esp/ventoy/7z/$b"
-    xz32 "$inst/ventoy/7z/$b/7za.exe" > "$esp/ventoy/7z/$b/7za.xz"
-done
+# Ultraparanoia has nothing from Microsoft's compiler, which adds parts of its
+# own library, and not DragonFly's start disk, which has libraries of its ISO.
+# grub.cfg looks for these files and says so when one is missing.
+if [ -z "$paranoid" ]; then
+    cp "$inst"/ventoy/{dragonfly.mfs.xz,vtoyjump32.exe,vtoyjump64.exe} "$esp/ventoy/"
+    for b in 64 32; do
+        mkdir -p "$esp/ventoy/7z/$b"
+        xz32 "$inst/ventoy/7z/$b/7za.exe" > "$esp/ventoy/7z/$b/7za.xz"
+    done
+fi
 
 # The boot configuration for WinPE ISOs.
 python3 "$here/bcd/make-bcd.py" "$here/bcd/common_bcd.txt" "$work/common_bcd"
 xz32 "$work/common_bcd" > "$esp/ventoy/common_bcd.xz"
 # Microsoft's boot manager, from microsoft/fetch.sh. Compressed again here, so
 # that the result does not depend on the xz version of the computer it ran on.
-xz -dc "$inst/ventoy/common_bootmgr.xz" > "$work/common_bootmgr"
-xz32 "$work/common_bootmgr" > "$esp/ventoy/common_bootmgr.xz"
+if [ -z "$edition" ]; then
+    xz -dc "$inst/ventoy/common_bootmgr.xz" > "$work/common_bootmgr"
+    xz32 "$work/common_bootmgr" > "$esp/ventoy/common_bootmgr.xz"
+fi
 
 # Secure Boot, see SecureBoot.md. BOOTX64.EFI is Rocky Linux's shim, signed by
 # Microsoft. It starts fbx64.efi, which starts GRUB. The user accepts the hash
@@ -83,19 +104,24 @@ xz32 "$work/common_bootmgr" > "$esp/ventoy/common_bootmgr.xz"
 # fbx64.lst, with the proof that LibreVentoy's workflow made it. In a package
 # that is not signed they are in fbx64.efi itself. The 32-bit and ARM64 files
 # have no Secure Boot support, so there the firmware starts GRUB itself.
-cp "$inst"/EFI/BOOT/{BOOTX64.EFI,mmx64.efi,fbx64.efi,grubx64_real.efi} "$esp/EFI/BOOT/"
-xz -dc "$esp/ventoy/wimboot.x86_64.xz" > "$work/wimboot.x86_64"
-python3 "$here/shim-hashes.py" list "$work/fbx64.list" "$esp/EFI/BOOT/grubx64_real.efi" \
-    "$esp"/ventoy/{iso9660,udf,ventoy,vtoyutil}_x64.efi "$work/wimboot.x86_64"
-if [ -n "${LIST_ONLY:-}" ] || [ -f "$tree/fbx64.sig" ]; then
-    python3 "$here/shim-hashes.py" same "$esp/EFI/BOOT/fbx64.efi" "$here/fbx64.sha256"
-    if [ -n "${LIST_ONLY:-}" ]; then
-        cp "$work/fbx64.list" "$out/"
-        exit 0
-    fi
-    python3 "$here/shim-hashes.py" signed "$work/fbx64.list" "$tree/fbx64.sig" "$esp/EFI/BOOT/fbx64.lst"
+# Ultraparanoia does the same on x86-64, without the files from Rocky Linux.
+if [ -n "$paranoid" ]; then
+    cp "$inst/EFI/BOOT/grubx64_real.efi" "$esp/EFI/BOOT/BOOTX64.EFI"
 else
-    python3 "$here/shim-hashes.py" unsigned "$esp/EFI/BOOT/fbx64.efi" "$work/fbx64.list"
+    cp "$inst"/EFI/BOOT/{BOOTX64.EFI,mmx64.efi,fbx64.efi,grubx64_real.efi} "$esp/EFI/BOOT/"
+    xz -dc "$esp/ventoy/wimboot.x86_64.xz" > "$work/wimboot.x86_64"
+    python3 "$here/shim-hashes.py" list "$work/fbx64.list" "$esp/EFI/BOOT/grubx64_real.efi" \
+        "$esp"/ventoy/{iso9660,udf,ventoy,vtoyutil}_x64.efi "$work/wimboot.x86_64"
+    if [ -n "${LIST_ONLY:-}" ] || [ -f "$tree/fbx64.sig" ]; then
+        python3 "$here/shim-hashes.py" same "$esp/EFI/BOOT/fbx64.efi" "$here/fbx64.sha256"
+        if [ -n "${LIST_ONLY:-}" ]; then
+            cp "$work/fbx64.list" "$out/"
+            exit 0
+        fi
+        python3 "$here/shim-hashes.py" signed "$work/fbx64.list" "$tree/fbx64.sig" "$esp/EFI/BOOT/fbx64.lst"
+    else
+        python3 "$here/shim-hashes.py" unsigned "$esp/EFI/BOOT/fbx64.efi" "$work/fbx64.list"
+    fi
 fi
 cp "$inst/EFI/BOOT/grubia32_real.efi" "$esp/EFI/BOOT/BOOTIA32.EFI"
 cp "$inst/EFI/BOOT/BOOTAA64.EFI" "$esp/EFI/BOOT/BOOTAA64.EFI"
@@ -126,10 +152,11 @@ mcopy -m -i "$img" "$esp/grub/grub.cfg" ::/grub/
 done
 
 ### The installer ###
-dir=libreventoy-$version
+dir=LibreVentoy-${edition:+$edition-}$version
 pkg=$work/$dir
 mkdir -p "$pkg/boot" "$pkg/ventoy" "$pkg/tool"
 echo "$version" > "$pkg/ventoy/version"
+[ -z "$edition" ] || echo "$edition" > "$pkg/ventoy/edition"
 xz32 "$img" > "$pkg/ventoy/ventoy.disk.img.xz"
 
 # boot.img and core.img, as grub-bios-setup writes them to a hard disk. The two
@@ -198,6 +225,8 @@ chmod 755 "$pkg"/*.sh "$pkg"/LibreVentoyGUI.* "$pkg"/tool/*.sh "$pkg"/tool/*/{xz
 
 tarball "$out/$dir-linux.tar.gz" "$work" "$dir"
 
+[ -z "$paranoid" ] || exit 0
+
 ### The installer for Windows ###
 # LibreVentoy2Disk.exe runs on every x86 PC. The programs in altexe/ are for the
 # other machines.
@@ -209,5 +238,3 @@ cp "$inst/FOR_X64_ARM.txt" "$pkg/"
 for f in Ventoy2Disk VentoyPlugson VentoyVlnk; do cp "$inst/$f.exe" "$pkg/Libre$f.exe"; done
 for f in Ventoy2Disk_X64 Ventoy2Disk_ARM64 VentoyPlugson_X64; do cp "$inst/$f.exe" "$pkg/altexe/Libre$f.exe"; done
 python3 "$here/make-zip.py" "$pkg" "$out/$dir-windows.zip"
-
-(cd "$out" && sha256sum "$dir-linux.tar.gz" "$dir-windows.zip" | tee sha256.txt)

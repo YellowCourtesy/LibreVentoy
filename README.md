@@ -47,7 +47,13 @@ The compilers come from Debian, Rocky Linux and Microsoft, and are trusted as th
 
 ### Your USB stick
 
-"Check Boot Files", described above, compares the stick with the package. To check the package itself, build the same commit with [build/all.sh](build/all.sh) and compare the result. That script takes the Windows programs from the stored results, because Microsoft's compiler does not run on Linux.
+"Check Boot Files", described above, compares the stick with the package. GitHub signs a record of where the packages of a release were built, which `gh attestation verify` checks. To check a package yourself, build the same commit with [build/all.sh](build/all.sh) and compare the result. That script takes the Windows programs from the stored results, because Microsoft's compiler does not run on Linux.
+
+## Editions
+
+- **LibreVentoy:** everything.
+- **LibreVentoy-NoClosedBlobs:** without Microsoft's `bootmgr`, the only file whose source is closed. Some WinPE ISOs no longer start on old BIOS computers.
+- **LibreVentoy-Ultraparanoia:** also without the files that others signed or compiled. No Secure Boot, no Windows installer, and no Windows or DragonFly BSD ISOs.
 
 # LibreVentoy Browser
 With LibreVentoy, you can also browse ISO/WIM/IMG/VHD(x)/EFI files in local disk and boot them. [Notes](https://www.ventoy.net/en/doc_browser.html)

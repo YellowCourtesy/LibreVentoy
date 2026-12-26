@@ -1,6 +1,6 @@
 # Secure Boot
 
-This works on 64-bit x86 computers. On 32-bit UEFI and on ARM64, turn Secure Boot off.
+This works on 64-bit x86 computers. On 32-bit UEFI and on ARM64, and with the edition Ultraparanoia, turn Secure Boot off.
 
 ## The first start
 
