@@ -2,33 +2,42 @@
 
 This fork ships only binaries that it can build from source or that Microsoft signed. 235 files from upstream commit `a54d7d29` (1.1.19) did not meet that and were removed.
 
-**This branch builds an installer for Windows and for Linux on x86, ARM64 and MIPS64 that makes a USB stick that boots Linux, Windows and BSD ISOs. Secure Boot works on 64-bit x86.** All 17 boot files and 83 of the 86 Linux tools can be built from source again, along with GRUB, the BSD files, the modules for small distributions and the MIPS64 programs. The scripts are in [build/](build/README.md). Files marked "until rebuilt" come back as build output. They will not be committed again.
+**This branch builds an installer for Windows and for Linux on x86, ARM64 and MIPS64 that makes a USB stick that boots Linux, Windows and BSD ISOs. Secure Boot works on 64-bit x86.** All 17 boot files and 83 of the 86 Linux tools can be built from source again, along with GRUB, the BSD files, the modules for small distributions and the MIPS64 programs. The scripts are in [build/](build/README.md). Rebuilt files are build output and are not committed.
 
 Microsoft's boot manager is no longer stored here either. The build downloads it from Microsoft and puts it in the package, as described in [MICROSOFT.md](MICROSOFT.md).
 
-## Summary
+## Removed
 
-| Group | Files | Removed | What stops working |
+The last three groups are mixed: most of their files are replaced, the ones named here are not.
+
+| Group | Files | Not replaced | What stops working |
 |---|---|---|---|
-| LiveCD | 49 | for good | No Ventoy LiveCD ISO. The USB stick does not use it. |
-| Kerio Control module | 1 | for good | Kerio Control ISOs are not expected to boot. |
-| 32-bit Secure Boot files | 3 | for good | No Secure Boot on 32-bit UEFI machines. The package installs Ventoy's own GRUB as BOOTIA32.EFI instead. |
-| ImDisk driver | 6 | for good | Mounting the ISO fails where Windows cannot mount it itself: Windows 7 and older, and some WinPE ISOs. |
-| Ventoy Secure Boot certificate | 1 | for good | Nothing. You accept one file by its hash instead of a key, see [SecureBoot.md](SecureBoot.md). |
-| OpenWrt placeholder | 1 | for good | None known. |
-| Editor caches and Flash files | 4 | for good | None known. No page in the repository loads the Flash files. |
+| LiveCD | 49 | all | No Ventoy LiveCD ISO. The USB stick does not use it. |
+| Kerio Control module | 1 | all | Kerio Control ISOs are not expected to boot. |
+| 32-bit Secure Boot files | 3 | all | No Secure Boot on 32-bit UEFI machines. The package installs Ventoy's own GRUB as BOOTIA32.EFI instead. |
+| ImDisk driver | 6 | all | Mounting the ISO fails where Windows cannot mount it itself: Windows 7 and older, and some WinPE ISOs. |
+| Ventoy Secure Boot certificate | 1 | all | Nothing. You accept one file by its hash instead of a key, see [SecureBoot.md](SecureBoot.md). |
+| OpenWrt placeholder | 1 | all | None known. |
+| Editor caches and Flash files | 4 | all | None known. No page in the repository loads the Flash files. |
+| Modules for small Linux distributions | 9 | 1 | Nothing. `dax.ko` for Lakka 5.10.35 is not needed. The other 8 are rebuilt, for one release each of LibreELEC (two), Lakka (two), CRUX, Dragora and Vine. |
+| Windows programs | 9 | 1 | `Ventoy2Disk_ARM.exe` is only for Windows on 32-bit ARM (Windows RT), which Microsoft no longer supports. The other 8 are rebuilt. They are not signed, so Windows shows a warning when they start. |
+| Linux tools | 86 | 3 | Nothing. `LZIP/lz4cat64` and the `vtoytool_64` in `vtoytool/01` and `vtoytool/02` were extra copies. The other 83, with everything Linux ISOs need, all installers, Plugson and vlnk, are rebuilt for x86 and ARM64. |
+
+## Replaced
+
+Every file in these groups is back, from source or from the official project.
+
+| Group | Files | How | What changes |
+|---|---|---|---|
 | 64-bit Secure Boot loader | 2 | checked | Nothing. The build gets both files from Rocky Linux and compares them with a rebuild from source. |
 | Archives of lzo and liblzma | 2 | replaced | Nothing. The official releases are used. |
 | Menu fonts | 2 | rebuilt | Nothing. They come from a newer version of the same font, so some characters look slightly different. |
 | Windows boot configuration | 1 | rebuilt | Nothing. It is generated from [common_bcd.txt](build/bcd/common_bcd.txt). |
-| Modules for small Linux distributions | 9 | 8 rebuilt, 1 not needed | Nothing. They are for one release each of LibreELEC (two), Lakka (two), CRUX, Dragora and Vine. |
 | BSD files | 22 | rebuilt | The modules for FreeBSD 9 to 15, pfSense, ClonOS and MidnightBSD 1 and 2 are back. MidnightBSD 3 and 4 have one too, which upstream does not. DragonFly is back too. |
 | MIPS files | 20 | rebuilt | Nothing known. They have not been tried on a MIPS64 machine. |
-| Windows programs | 9 | 8 rebuilt, 1 not planned | `Ventoy2Disk_ARM.exe` is only for Windows on 32-bit ARM (Windows RT), which Microsoft no longer supports. The rebuilt programs are not signed, so Windows shows a warning when they start. |
 | Boot files | 17 | rebuilt | Nothing. |
-| Linux tools | 86 | 83 rebuilt, 3 not needed | Nothing. The programs that Linux ISOs need, all installers, Plugson and vlnk are back for x86 and ARM64. |
 
-## Replaced scripts
+### Replaced scripts
 
 `INSTALL/docker_ci_build.sh`, `INSTALL/all_in_one.sh` and the scripts and Docker files around them downloaded prebuilt compilers and `7za.exe`. [build/all.sh](build/all.sh) replaces them. `7za.exe` is now built from the official 7-Zip source.
 
@@ -36,7 +45,9 @@ Microsoft's boot manager is no longer stored here either. The build downloads it
 
 SHA-256 is of the file as upstream committed it.
 
-### LiveCD
+### Removed for good
+
+#### LiveCD
 
 Removed for good. 30 drivers have no recorded origin. The build also downloads a Porteus Kiosk ISO, whose licence restricts reuse and which contains vendor firmware. Both folders were deleted, scripts included.
 
@@ -92,7 +103,7 @@ Removed for good. 30 drivers have no recorded origin. The build also downloads a
 | `LiveCDGUI/GRUB/bootx64.efi` | `24ec8ccc506572f0907dc7f044d5df19b6c380b508516c6b516b16ada85c1f0f` |
 | `LiveCDGUI/GRUB/cdrom.img` | `9f3c410ddc275b7abcfd4ad312ab6f8f1aaa0b115bbc3b2b209316af723ed399` |
 
-### Kerio Control module
+#### Kerio Control module
 
 Removed for good. A Linux device-mapper module with no recorded origin. The kernel configuration needed to rebuild it was not found.
 
@@ -100,7 +111,7 @@ Removed for good. A Linux device-mapper module with no recorded origin. The kern
 |---|---|
 | `IMG/vtloopex/kerio/vtloopex/dm-mod/3.16.0-k5-kerio-amd64/64/dm-mod.ko.xz` | `f8f138ae83a86a9d1e2ea7d6663fba3e0e8ab8e158198cce3fe730ea4ea49ff5` |
 
-### 32-bit Secure Boot files
+#### 32-bit Secure Boot files
 
 Removed for good. Copied from the Super-UEFIinSecureBoot-Disk project. BOOTIA32.EFI has no signature; the other two are signed by "grub" and "Fedora Secure Boot Signer". No recorded way to reproduce them.
 
@@ -110,7 +121,7 @@ Removed for good. Copied from the Super-UEFIinSecureBoot-Disk project. BOOTIA32.
 | `INSTALL/EFI/BOOT/grubia32.efi` | `0b8ad9d23e56a0171760a69bfbb0d9dd5706b302ff995be32385b49af64ce423` |
 | `INSTALL/EFI/BOOT/mmia32.efi` | `94aaf994f7404629d2ae5d193e74a4ed1e57636a5e7fd3b37a72ccde3544dac7` |
 
-### ImDisk driver
+#### ImDisk driver
 
 Removed for good. Open source, but 64-bit Windows only loads the author's signed copy, so a rebuild cannot replace it.
 
@@ -123,7 +134,7 @@ Removed for good. Open source, but 64-bit Windows only loads the author's signed
 | `INSTALL/ventoy/imdisk/64/imdisk.exe` | `9759175380af836869443e5f21ce2e33022125d154bc6b3d1c04dc36b190de04` |
 | `INSTALL/ventoy/imdisk/64/imdisk.sys` | `6702202220268787e361f5a82dae53362c8e6c6dcd240bb01b44dd77ae0788da` |
 
-### Ventoy Secure Boot certificate
+#### Ventoy Secure Boot certificate
 
 Removed for good. Enrolling it makes a computer trust anything signed with the upstream developer's private key.
 
@@ -131,7 +142,7 @@ Removed for good. Enrolling it makes a computer trust anything signed with the u
 |---|---|
 | `INSTALL/tool/ENROLL_THIS_KEY_IN_MOKMANAGER.cer` | `8072e285ed57ffd63421beb52d5c27cb5ad70a8d7377b67b358f816f97012e27` |
 
-### OpenWrt placeholder
+#### OpenWrt placeholder
 
 Removed for good. Decompresses to the text 121212121212. It is not a module.
 
@@ -139,7 +150,7 @@ Removed for good. Decompresses to the text 121212121212. It is not a module.
 |---|---|
 | `IMG/vtloopex/openwrt/vtloopex/dm-mod/4.14.180/64/dm-mod.ko.xz` | `23409a829499c0d528a68b3a71f09cc823941edad265e197ad294e1efad9e33c` |
 
-### Editor caches and Flash files
+#### Editor caches and Flash files
 
 Removed for good. Visual Studio resource caches and two compiled Flash files for old table export buttons.
 
@@ -150,42 +161,9 @@ Removed for good. Visual Studio resource caches and two compiled Flash files for
 | `Ventoy2Disk/Ventoy2Disk/Ventoy2Disk.aps` | `1c6d6d77c9ed574c8553fd61a0593d6120e41a23bd5ce4c56c290b936530a151` |
 | `Vlnk/vs/VentoyVlnk/VentoyVlnk/VentoyVlnk.aps` | `f0dc7fbe11b795a9f6620e8b6bd2df45b3713e0792978257fb0876e6841623d3` |
 
-### 64-bit Secure Boot loader
+### Partly replaced
 
-Rocky Linux builds these. Microsoft signed BOOTX64.EFI but did not make it. A rebuild from Rocky's source package gives the same files, apart from the signatures. The build repeats that check and takes the signed files from Rocky's own package. They are the same as the ones listed here.
-
-| File | SHA-256 |
-|---|---|
-| `INSTALL/EFI/BOOT/BOOTX64.EFI` | `1ff3f223c2fcf5b11615d042fcb5674c4651bbbc8505b5b2987d60da0cb65d1a` |
-| `INSTALL/EFI/BOOT/mmx64.efi` | `1a3687f923d077080fe49feb470e3932c2b1d3fd4c6439123aa0226246a24522` |
-
-### Archives of lzo and liblzma
-
-Replaced with lzo 2.10 and XZ Utils 5.0.4 from their projects. Upstream's lzo 2.08 had three small edits without a note, which 2.10 makes unnecessary. Both archives also contained compiled test files. The archives of lz4 and zstd in the same folder were identical to the official ones, and are now downloaded too.
-
-| File | SHA-256 |
-|---|---|
-| `SQUASHFS/SRC/liblzma-master.zip` | `a7e6a896d64ee2afb75b86cb373089ed8ec32173d61465b3e429e0fe12726ede` |
-| `SQUASHFS/SRC/lzo-2.08.tar.gz` | `73c8fc1640ddf65d4b7c446d0bb107d8a05f97fad289ff3015191a0edef28a27` |
-
-### Menu fonts
-
-Generated from GNU Unifont 17.0.05 with GRUB's font program. Upstream's files were made from a much older version. They also held 6,400 empty boxes for private characters, which are left out.
-
-| File | SHA-256 |
-|---|---|
-| `INSTALL/grub/fonts/ascii.pf2` | `eb7af6f81f7ee39de47de799769be8eb92785d87fe0ea8226f280cece7370d5b` |
-| `INSTALL/grub/fonts/unicode.pf2` | `8e424812a7ac52e48af1ae249e0b754349e8b66837796418d754feb8f183e231` |
-
-### Windows boot configuration
-
-Now generated from [build/bcd/common_bcd.txt](build/bcd/common_bcd.txt) with the same entries. It was not a Microsoft file: it had no signature and contains an entry named "VentoyWim". It asks Windows to skip signature checks while it starts (DISABLE_INTEGRITY_CHECKS). That setting is kept, because modified WinPE ISOs may depend on it.
-
-| File | SHA-256 |
-|---|---|
-| `INSTALL/ventoy/common_bcd.xz` | `08eb11ca075348836674f6f8d8fc213a5e7a777990b6faba34a66764696716dd` |
-
-### Modules for small Linux distributions
+#### Modules for small Linux distributions
 
 Rebuilt from the official kernel sources with the configuration of each release. The old files had no recorded origin. The `dax.ko` for Lakka is not needed, because the rebuilt `dm-mod.ko` does not use it.
 
@@ -201,65 +179,9 @@ Rebuilt from the official kernel sources with the configuration of each release.
 | `IMG/vtloopex/lakka/vtloopex/dm-mod/5.10.35/64/dm-mod.ko.xz` | `d7d4a7ad8dc911bf2d76ea204f1a98f291c6695f9b02e99659b7a346c4f64ae8` |
 | `IMG/vtloopex/vine/vtloopex/dm-mod/4.4.52-2vl6/64/dm-mod.ko.xz` | `a6a8f833eebbfdfe87f3d04b6e8bcbdd733efd5dacadbaf60b782b1c05aa549b` |
 
-### BSD files
+#### Windows programs
 
-The FreeBSD and MidnightBSD modules are rebuilt. They turned out to compile on Linux. So does the DragonFly start disk with its two programs. Upstream took dmsetup from a DragonFly ISO, here it is compiled from source.
-
-| File | SHA-256 |
-|---|---|
-| `INSTALL/ventoy/dragonfly.mfs.xz` | `d02197f53b502644518745fa83621564fe29a26ba202ae2a42b393979dedd131` |
-| `Unix/ventoy_unix/ClonOS/geom_ventoy_ko/13.x/64/geom_ventoy.ko.xz` | `11d486e63f15ecc5df3e497eaec644303a39c6a76be1ce54dbb73f5a68ab8bcc` |
-| `Unix/ventoy_unix/DragonFly/sbin/dmsetup` | `bedcf26650e87edfe961e33bae20d832bce73efd4b6239f9a6a5785661e4e698` |
-| `Unix/ventoy_unix/DragonFly/sbin/init` | `26f323882cf70f5342c993d55f77c6d805855a3d03bd72e8e62215a2c21508bd` |
-| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/10.x/32/geom_ventoy.ko.xz` | `77f93acb85a207f230bcd0f84494823e95bbd13c93993db8fb45cd5b03d382f8` |
-| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/10.x/64/geom_ventoy.ko.xz` | `77943f4ca9c043d5d37cd8bdfd26b2f4bda02464f36cba6b3177577a35a848c5` |
-| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/11.x/32/geom_ventoy.ko.xz` | `de27222522e1c0d448004859f17e5a8b198fb068390e4336635985a429d90f13` |
-| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/11.x/64/geom_ventoy.ko.xz` | `1eaf1c4a67ebb15e4798a36a5879ca22e3c523c5d0773320749938e7cb7b163b` |
-| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/12.x/32/geom_ventoy.ko.xz` | `6232f53171752d7eb6e5b8b02751fb103d26ecbe157b51992f9c041fe85a2aa5` |
-| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/12.x/64/geom_ventoy.ko.xz` | `b5d9b142298cdb36735aea1cc2946eb9ac3ad20f3e6d7a3297e86908614b1674` |
-| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/13.x/32/geom_ventoy.ko.xz` | `ea5654ff49783f39631ae6b5dfffef9a4ed6851b1f580940f59276806f8a3e36` |
-| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/13.x/64/geom_ventoy.ko.xz` | `131e54bf90fea1832089a0ea4c53fa5f80a05747be5dcb973c82a6a7c8f3e9fd` |
-| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/14.x/32/geom_ventoy.ko.xz` | `fb5aa5f5a85bdb56493e3f6bae548a8741978590acaa81a812e44d5258910391` |
-| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/14.x/64/geom_ventoy.ko.xz` | `3dae3bd73e79c32c8dc1279e5b0295d27302d786040a687d1a5f63f3a89df5c7` |
-| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/15.x/64/geom_ventoy.ko.xz` | `392ac5d2a3dab6d410ecc5a95608a559e4fefd396a3b96dfedc27c32a3e0bce5` |
-| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/9.x/32/geom_ventoy.ko.xz` | `18af5bdb884cfeb438c427577b080f0c6bf70ccd6967cb842b4433b3abf397ff` |
-| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/9.x/64/geom_ventoy.ko.xz` | `7e305cd2f77bfff745a7682e67c0e2b9205b05c6b107bf73d042dd22328a4944` |
-| `Unix/ventoy_unix/MidnightBSD/geom_ventoy_ko/11.x/32/geom_ventoy.ko.xz` | `eb1ae2ce1d8e23725c1b3f6c59a020f10faec019638e3ca05c6c667d6295337f` |
-| `Unix/ventoy_unix/MidnightBSD/geom_ventoy_ko/11.x/64/geom_ventoy.ko.xz` | `6d3e0eac4830e9c56c8b96bd55c17dfcd9751b6e72efffc3d4a7f590fffc4781` |
-| `Unix/ventoy_unix/MidnightBSD/geom_ventoy_ko/2.x/32/geom_ventoy.ko.xz` | `28ad21d2f023fb1510f6b4850ae4ccdb2cd39af5b56f8383f5d51becfb20383c` |
-| `Unix/ventoy_unix/MidnightBSD/geom_ventoy_ko/2.x/64/geom_ventoy.ko.xz` | `9d2edd6e3123090f599a757ec50fc2ddb0ace1c1be726ad0b2ef4e361387981e` |
-| `Unix/ventoy_unix/pfSense/geom_ventoy_ko/14.x/64/geom_ventoy.ko.xz` | `15bb90c737d4f00c68a319cdb2b5d26993b1357efeb7527ef053428c04c912d9` |
-
-### MIPS files
-
-Rebuilt from source. Upstream used two prebuilt compilers, here it is Debian 10's own.
-
-| File | SHA-256 |
-|---|---|
-| `DMSETUP/dmsetupm64e` | `24a181a118457d2af1c6016e258d796f2bfdac8fefdc75bc35e3da3c9ddd8ea6` |
-| `IMG/cpio_mips64/ventoy/busybox/busyboxm64e.xz` | `4bbfe6a05c9871eb31376208a0e910edcb5783cc414111c50c4e0b71863e77e3` |
-| `IMG/cpio_mips64/ventoy/busybox/m64` | `1f4cc2b5495e3bec91433eb6478f725046624b1bc22777ad66fb78bd7b9a952f` |
-| `IMG/cpio_mips64/ventoy/busybox/xzminidecm64e` | `6c419886f03bb6937bbc41ee3fbcf664c44ad7effcb59f3edd39ab00c5afb0ee` |
-| `IMG/cpio_mips64/ventoy/tool/lz4catm64e` | `df270eb72ae3c7bbe48bb70e965a8656e7e7d2cb36fb150d4e84a8b85c68dc41` |
-| `INSTALL/VentoyGUI.mips64el` | `84f596c7cd8fbf40d8bf12e345f9d94d138e47684ab819fed8c2eaea2418374e` |
-| `INSTALL/tool/mips64el/Plugson` | `512c47b9a39abc285659458342b8a40309ce58c9ac4824adc9b495f2280ae4e8` |
-| `INSTALL/tool/mips64el/V2DServer` | `06c9c10351ac3b22e40c79b55ec5b0b9c2af601d9710bc36542cc29a3ba3804e` |
-| `INSTALL/tool/mips64el/Ventoy2Disk.gtk3` | `449ac7ebb64394f364be684943e2f443070a2f23f6d838728024c4db2e3bb705` |
-| `INSTALL/tool/mips64el/Ventoy2Disk.qt5` | `af750dcc14d7862ca3fc746d06a6a57b912d08b0a6b8208844920ac23d716b30` |
-| `INSTALL/tool/mips64el/ash` | `1f4cc2b5495e3bec91433eb6478f725046624b1bc22777ad66fb78bd7b9a952f` |
-| `INSTALL/tool/mips64el/hexdump` | `1414504e76c26de57e534b3247ca5b722d1feeecf640a64af1f7a25ebbff8f69` |
-| `INSTALL/tool/mips64el/mkexfatfs` | `07b003a933cd752e387e59e5821679c5168088c3e7076c3663eede088b427cf8` |
-| `INSTALL/tool/mips64el/mount.exfat-fuse` | `813dd9a7f9e270688ad387ac753a09ffaebe7686a2c8c512c37eb7366d41af3c` |
-| `INSTALL/tool/mips64el/vlnk` | `3689f74224090c5d85341b8d6ee9e2536666476489191211628aa0dd054ae90a` |
-| `INSTALL/tool/mips64el/vtoycli` | `0fe3a18f190eb07530a7adee4bdc47629d71b328121dbc2f2e87b87840535bca` |
-| `INSTALL/tool/mips64el/xzcat` | `8f29d48d3392ced33168df3be226f7cac7b3c1d73d54d96d49ccc051ebca762a` |
-| `LZIP/lz4catm64e` | `df270eb72ae3c7bbe48bb70e965a8656e7e7d2cb36fb150d4e84a8b85c68dc41` |
-| `VtoyTool/vtoytool/00/vtoytool_m64e` | `c11782101be5539acb0dad73a23c069c6eac726a0ec6e00dd442dc816ebf941b` |
-| `vtoycli/fat_io_lib/lib/libfat_io_m64e.a` | `98f1f05126df3571450999599035f8dec3a2c9f32a61b0a206ade9822b82d4cd` |
-
-### Windows programs
-
-Removed until rebuilt. Source is here. To be built with Microsoft's compiler.
+Eight are rebuilt from the source here. `Ventoy2Disk_ARM.exe` will not come back.
 
 | File | SHA-256 |
 |---|---|
@@ -273,31 +195,7 @@ Removed until rebuilt. Source is here. To be built with Microsoft's compiler.
 | `Plugson/vs/VentoyPlugson/x64/Release/VentoyPlugson_X64.exe` | `cc50e92dfacbbab0d436c6f7c283c5ce7cab0e4578f137d8306237bdd4fd5f25` |
 | `Vlnk/vs/VentoyVlnk/Release/VentoyVlnk.exe` | `fcfaa10af53eebef4a986b002006a7acf7af9c2465caed7e37edab9626bcfc4d` |
 
-### Boot files
-
-Removed until rebuilt. Source is here or at the original project. wimboot in this repository lacks prefix.S, startup.S and callback.S, so the official 2.7.3 source is needed.
-
-| File | SHA-256 |
-|---|---|
-| `INSTALL/ventoy/ipxe.krn` | `11521fae429b7f07f2bfc3c0f7392c73067b2c294ad158f5b2f47702f25aa99e` |
-| `INSTALL/ventoy/iso9660_aa64.efi` | `05ecca562794bc026d76685f8e2c486447542792e60d0f7b1d94318f3c841876` |
-| `INSTALL/ventoy/iso9660_ia32.efi` | `f40fc38642c6093506af003ce4bd534dd4ebc6c96de3705ebf21cebc516604b6` |
-| `INSTALL/ventoy/iso9660_x64.efi` | `e3412168c2750fc81ca3a546261cf7cbfbf8b7b0212ccd6e8a7b26a40c1f8e22` |
-| `INSTALL/ventoy/memdisk` | `3f6cd656b8a14109cd3f906fee2dd2e75418f983a5e1bfdb64f44f7765588cbb` |
-| `INSTALL/ventoy/udf_aa64.efi` | `eed0b89f583b17fe7761fee970cbe7d2f1d81bb38591c8b5c35aa406cbaa15ff` |
-| `INSTALL/ventoy/udf_ia32.efi` | `085b513680f713b326cb4a03e6cafdb443458cf3fd8f13e4d1748e098a5a4e89` |
-| `INSTALL/ventoy/udf_x64.efi` | `64b39735f98129451373ff36b281cd93f678f96dc173eb4dea78104a161622c4` |
-| `INSTALL/ventoy/ventoy_aa64.efi` | `5da3b95898a99802ac96f1564a4b38ab8719f10d34c61c398fd1eb892eecf65c` |
-| `INSTALL/ventoy/ventoy_efiboot.img.xz` | `0ec2814f803ce593cc43a9c393f9a092d2ebc10ebda36a462237c699c043082a` |
-| `INSTALL/ventoy/ventoy_ia32.efi` | `bdfaf703f38d901fabd81d1201cab21f587be2ccdbce6089b17e09f0681c50b5` |
-| `INSTALL/ventoy/ventoy_x64.efi` | `d3eccecdbee18db4bc0a2091057f2fb894982ed3217335dddb51e5cffbf8a985` |
-| `INSTALL/ventoy/vtoyutil_aa64.efi` | `a3f870c350b8fc871797abd0cf64bccc1d9f83e148aa6cce7d3f46712caecb85` |
-| `INSTALL/ventoy/vtoyutil_ia32.efi` | `13ab062dd66f40bb766299954a05eac6422c617b9a32ffb16c383de562326906` |
-| `INSTALL/ventoy/vtoyutil_x64.efi` | `23b3aacc6a8583350727fc8a33418ec22c36cc9d09dc3bd4e6d9de4cf04c51e2` |
-| `INSTALL/ventoy/wimboot.i386.efi.xz` | `b057ffa8525cfabd38db1479e754d8ab8961f0e20a9c134f52c61ec5e78ea842` |
-| `INSTALL/ventoy/wimboot.x86_64.xz` | `f2a7ac2828a157536cdafd8c28578ba86b96f023a24cd6c8c15e58fd159a6200` |
-
-### Linux tools
+#### Linux tools
 
 Rebuilt. Source is here or at the original project.
 
@@ -395,3 +293,120 @@ The desktop installers (`VentoyGUI` and `Ventoy2Disk.gtk2`, `.gtk3` and `.qt5`) 
 | `vtoycli/fat_io_lib/lib/libfat_io_32.a` | `77da28479ded11de4666dba1843bf260957f720fa6233572acb7a869fbfa5cbc` |
 | `vtoycli/fat_io_lib/lib/libfat_io_64.a` | `261acd8689aec5f566e274a5657bd1608951e6c0c6f217c8cf97fbcc3db7452c` |
 | `vtoycli/fat_io_lib/lib/libfat_io_aa64.a` | `44ff91e8a6be83ede8401a83d0b0af993c8648845b40db4de8ddde44eb86cff6` |
+
+### Fully replaced
+
+#### 64-bit Secure Boot loader
+
+Rocky Linux builds these. Microsoft signed BOOTX64.EFI but did not make it. A rebuild from Rocky's source package gives the same files, apart from the signatures. The build repeats that check and takes the signed files from Rocky's own package. They are the same as the ones listed here.
+
+| File | SHA-256 |
+|---|---|
+| `INSTALL/EFI/BOOT/BOOTX64.EFI` | `1ff3f223c2fcf5b11615d042fcb5674c4651bbbc8505b5b2987d60da0cb65d1a` |
+| `INSTALL/EFI/BOOT/mmx64.efi` | `1a3687f923d077080fe49feb470e3932c2b1d3fd4c6439123aa0226246a24522` |
+
+#### Archives of lzo and liblzma
+
+Replaced with lzo 2.10 and XZ Utils 5.0.4 from their projects. Upstream's lzo 2.08 had three small edits without a note, which 2.10 makes unnecessary. Both archives also contained compiled test files. The archives of lz4 and zstd in the same folder were identical to the official ones, and are now downloaded too.
+
+| File | SHA-256 |
+|---|---|
+| `SQUASHFS/SRC/liblzma-master.zip` | `a7e6a896d64ee2afb75b86cb373089ed8ec32173d61465b3e429e0fe12726ede` |
+| `SQUASHFS/SRC/lzo-2.08.tar.gz` | `73c8fc1640ddf65d4b7c446d0bb107d8a05f97fad289ff3015191a0edef28a27` |
+
+#### Menu fonts
+
+Generated from GNU Unifont 17.0.05 with GRUB's font program. Upstream's files were made from a much older version. They also held 6,400 empty boxes for private characters, which are left out.
+
+| File | SHA-256 |
+|---|---|
+| `INSTALL/grub/fonts/ascii.pf2` | `eb7af6f81f7ee39de47de799769be8eb92785d87fe0ea8226f280cece7370d5b` |
+| `INSTALL/grub/fonts/unicode.pf2` | `8e424812a7ac52e48af1ae249e0b754349e8b66837796418d754feb8f183e231` |
+
+#### Windows boot configuration
+
+Now generated from [build/bcd/common_bcd.txt](build/bcd/common_bcd.txt) with the same entries. It was not a Microsoft file: it had no signature and contains an entry named "VentoyWim". It asks Windows to skip signature checks while it starts (DISABLE_INTEGRITY_CHECKS). That setting is kept, because modified WinPE ISOs may depend on it.
+
+| File | SHA-256 |
+|---|---|
+| `INSTALL/ventoy/common_bcd.xz` | `08eb11ca075348836674f6f8d8fc213a5e7a777990b6faba34a66764696716dd` |
+
+#### BSD files
+
+The FreeBSD and MidnightBSD modules are rebuilt. They turned out to compile on Linux. So does the DragonFly start disk with its two programs. Upstream took dmsetup from a DragonFly ISO, here it is compiled from source.
+
+| File | SHA-256 |
+|---|---|
+| `INSTALL/ventoy/dragonfly.mfs.xz` | `d02197f53b502644518745fa83621564fe29a26ba202ae2a42b393979dedd131` |
+| `Unix/ventoy_unix/ClonOS/geom_ventoy_ko/13.x/64/geom_ventoy.ko.xz` | `11d486e63f15ecc5df3e497eaec644303a39c6a76be1ce54dbb73f5a68ab8bcc` |
+| `Unix/ventoy_unix/DragonFly/sbin/dmsetup` | `bedcf26650e87edfe961e33bae20d832bce73efd4b6239f9a6a5785661e4e698` |
+| `Unix/ventoy_unix/DragonFly/sbin/init` | `26f323882cf70f5342c993d55f77c6d805855a3d03bd72e8e62215a2c21508bd` |
+| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/10.x/32/geom_ventoy.ko.xz` | `77f93acb85a207f230bcd0f84494823e95bbd13c93993db8fb45cd5b03d382f8` |
+| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/10.x/64/geom_ventoy.ko.xz` | `77943f4ca9c043d5d37cd8bdfd26b2f4bda02464f36cba6b3177577a35a848c5` |
+| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/11.x/32/geom_ventoy.ko.xz` | `de27222522e1c0d448004859f17e5a8b198fb068390e4336635985a429d90f13` |
+| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/11.x/64/geom_ventoy.ko.xz` | `1eaf1c4a67ebb15e4798a36a5879ca22e3c523c5d0773320749938e7cb7b163b` |
+| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/12.x/32/geom_ventoy.ko.xz` | `6232f53171752d7eb6e5b8b02751fb103d26ecbe157b51992f9c041fe85a2aa5` |
+| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/12.x/64/geom_ventoy.ko.xz` | `b5d9b142298cdb36735aea1cc2946eb9ac3ad20f3e6d7a3297e86908614b1674` |
+| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/13.x/32/geom_ventoy.ko.xz` | `ea5654ff49783f39631ae6b5dfffef9a4ed6851b1f580940f59276806f8a3e36` |
+| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/13.x/64/geom_ventoy.ko.xz` | `131e54bf90fea1832089a0ea4c53fa5f80a05747be5dcb973c82a6a7c8f3e9fd` |
+| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/14.x/32/geom_ventoy.ko.xz` | `fb5aa5f5a85bdb56493e3f6bae548a8741978590acaa81a812e44d5258910391` |
+| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/14.x/64/geom_ventoy.ko.xz` | `3dae3bd73e79c32c8dc1279e5b0295d27302d786040a687d1a5f63f3a89df5c7` |
+| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/15.x/64/geom_ventoy.ko.xz` | `392ac5d2a3dab6d410ecc5a95608a559e4fefd396a3b96dfedc27c32a3e0bce5` |
+| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/9.x/32/geom_ventoy.ko.xz` | `18af5bdb884cfeb438c427577b080f0c6bf70ccd6967cb842b4433b3abf397ff` |
+| `Unix/ventoy_unix/FreeBSD/geom_ventoy_ko/9.x/64/geom_ventoy.ko.xz` | `7e305cd2f77bfff745a7682e67c0e2b9205b05c6b107bf73d042dd22328a4944` |
+| `Unix/ventoy_unix/MidnightBSD/geom_ventoy_ko/11.x/32/geom_ventoy.ko.xz` | `eb1ae2ce1d8e23725c1b3f6c59a020f10faec019638e3ca05c6c667d6295337f` |
+| `Unix/ventoy_unix/MidnightBSD/geom_ventoy_ko/11.x/64/geom_ventoy.ko.xz` | `6d3e0eac4830e9c56c8b96bd55c17dfcd9751b6e72efffc3d4a7f590fffc4781` |
+| `Unix/ventoy_unix/MidnightBSD/geom_ventoy_ko/2.x/32/geom_ventoy.ko.xz` | `28ad21d2f023fb1510f6b4850ae4ccdb2cd39af5b56f8383f5d51becfb20383c` |
+| `Unix/ventoy_unix/MidnightBSD/geom_ventoy_ko/2.x/64/geom_ventoy.ko.xz` | `9d2edd6e3123090f599a757ec50fc2ddb0ace1c1be726ad0b2ef4e361387981e` |
+| `Unix/ventoy_unix/pfSense/geom_ventoy_ko/14.x/64/geom_ventoy.ko.xz` | `15bb90c737d4f00c68a319cdb2b5d26993b1357efeb7527ef053428c04c912d9` |
+
+#### MIPS files
+
+Rebuilt from source. Upstream used two prebuilt compilers, here it is Debian 10's own.
+
+| File | SHA-256 |
+|---|---|
+| `DMSETUP/dmsetupm64e` | `24a181a118457d2af1c6016e258d796f2bfdac8fefdc75bc35e3da3c9ddd8ea6` |
+| `IMG/cpio_mips64/ventoy/busybox/busyboxm64e.xz` | `4bbfe6a05c9871eb31376208a0e910edcb5783cc414111c50c4e0b71863e77e3` |
+| `IMG/cpio_mips64/ventoy/busybox/m64` | `1f4cc2b5495e3bec91433eb6478f725046624b1bc22777ad66fb78bd7b9a952f` |
+| `IMG/cpio_mips64/ventoy/busybox/xzminidecm64e` | `6c419886f03bb6937bbc41ee3fbcf664c44ad7effcb59f3edd39ab00c5afb0ee` |
+| `IMG/cpio_mips64/ventoy/tool/lz4catm64e` | `df270eb72ae3c7bbe48bb70e965a8656e7e7d2cb36fb150d4e84a8b85c68dc41` |
+| `INSTALL/VentoyGUI.mips64el` | `84f596c7cd8fbf40d8bf12e345f9d94d138e47684ab819fed8c2eaea2418374e` |
+| `INSTALL/tool/mips64el/Plugson` | `512c47b9a39abc285659458342b8a40309ce58c9ac4824adc9b495f2280ae4e8` |
+| `INSTALL/tool/mips64el/V2DServer` | `06c9c10351ac3b22e40c79b55ec5b0b9c2af601d9710bc36542cc29a3ba3804e` |
+| `INSTALL/tool/mips64el/Ventoy2Disk.gtk3` | `449ac7ebb64394f364be684943e2f443070a2f23f6d838728024c4db2e3bb705` |
+| `INSTALL/tool/mips64el/Ventoy2Disk.qt5` | `af750dcc14d7862ca3fc746d06a6a57b912d08b0a6b8208844920ac23d716b30` |
+| `INSTALL/tool/mips64el/ash` | `1f4cc2b5495e3bec91433eb6478f725046624b1bc22777ad66fb78bd7b9a952f` |
+| `INSTALL/tool/mips64el/hexdump` | `1414504e76c26de57e534b3247ca5b722d1feeecf640a64af1f7a25ebbff8f69` |
+| `INSTALL/tool/mips64el/mkexfatfs` | `07b003a933cd752e387e59e5821679c5168088c3e7076c3663eede088b427cf8` |
+| `INSTALL/tool/mips64el/mount.exfat-fuse` | `813dd9a7f9e270688ad387ac753a09ffaebe7686a2c8c512c37eb7366d41af3c` |
+| `INSTALL/tool/mips64el/vlnk` | `3689f74224090c5d85341b8d6ee9e2536666476489191211628aa0dd054ae90a` |
+| `INSTALL/tool/mips64el/vtoycli` | `0fe3a18f190eb07530a7adee4bdc47629d71b328121dbc2f2e87b87840535bca` |
+| `INSTALL/tool/mips64el/xzcat` | `8f29d48d3392ced33168df3be226f7cac7b3c1d73d54d96d49ccc051ebca762a` |
+| `LZIP/lz4catm64e` | `df270eb72ae3c7bbe48bb70e965a8656e7e7d2cb36fb150d4e84a8b85c68dc41` |
+| `VtoyTool/vtoytool/00/vtoytool_m64e` | `c11782101be5539acb0dad73a23c069c6eac726a0ec6e00dd442dc816ebf941b` |
+| `vtoycli/fat_io_lib/lib/libfat_io_m64e.a` | `98f1f05126df3571450999599035f8dec3a2c9f32a61b0a206ade9822b82d4cd` |
+
+#### Boot files
+
+Rebuilt from the source here or from the original project. wimboot in this repository lacks prefix.S, startup.S and callback.S, so the official 2.7.3 source is used.
+
+| File | SHA-256 |
+|---|---|
+| `INSTALL/ventoy/ipxe.krn` | `11521fae429b7f07f2bfc3c0f7392c73067b2c294ad158f5b2f47702f25aa99e` |
+| `INSTALL/ventoy/iso9660_aa64.efi` | `05ecca562794bc026d76685f8e2c486447542792e60d0f7b1d94318f3c841876` |
+| `INSTALL/ventoy/iso9660_ia32.efi` | `f40fc38642c6093506af003ce4bd534dd4ebc6c96de3705ebf21cebc516604b6` |
+| `INSTALL/ventoy/iso9660_x64.efi` | `e3412168c2750fc81ca3a546261cf7cbfbf8b7b0212ccd6e8a7b26a40c1f8e22` |
+| `INSTALL/ventoy/memdisk` | `3f6cd656b8a14109cd3f906fee2dd2e75418f983a5e1bfdb64f44f7765588cbb` |
+| `INSTALL/ventoy/udf_aa64.efi` | `eed0b89f583b17fe7761fee970cbe7d2f1d81bb38591c8b5c35aa406cbaa15ff` |
+| `INSTALL/ventoy/udf_ia32.efi` | `085b513680f713b326cb4a03e6cafdb443458cf3fd8f13e4d1748e098a5a4e89` |
+| `INSTALL/ventoy/udf_x64.efi` | `64b39735f98129451373ff36b281cd93f678f96dc173eb4dea78104a161622c4` |
+| `INSTALL/ventoy/ventoy_aa64.efi` | `5da3b95898a99802ac96f1564a4b38ab8719f10d34c61c398fd1eb892eecf65c` |
+| `INSTALL/ventoy/ventoy_efiboot.img.xz` | `0ec2814f803ce593cc43a9c393f9a092d2ebc10ebda36a462237c699c043082a` |
+| `INSTALL/ventoy/ventoy_ia32.efi` | `bdfaf703f38d901fabd81d1201cab21f587be2ccdbce6089b17e09f0681c50b5` |
+| `INSTALL/ventoy/ventoy_x64.efi` | `d3eccecdbee18db4bc0a2091057f2fb894982ed3217335dddb51e5cffbf8a985` |
+| `INSTALL/ventoy/vtoyutil_aa64.efi` | `a3f870c350b8fc871797abd0cf64bccc1d9f83e148aa6cce7d3f46712caecb85` |
+| `INSTALL/ventoy/vtoyutil_ia32.efi` | `13ab062dd66f40bb766299954a05eac6422c617b9a32ffb16c383de562326906` |
+| `INSTALL/ventoy/vtoyutil_x64.efi` | `23b3aacc6a8583350727fc8a33418ec22c36cc9d09dc3bd4e6d9de4cf04c51e2` |
+| `INSTALL/ventoy/wimboot.i386.efi.xz` | `b057ffa8525cfabd38db1479e754d8ab8961f0e20a9c134f52c61ec5e78ea842` |
+| `INSTALL/ventoy/wimboot.x86_64.xz` | `f2a7ac2828a157536cdafd8c28578ba86b96f023a24cd6c8c15e58fd159a6200` |
