@@ -49,7 +49,9 @@ SKIP_LINE = re.compile(
     r'Copyright|FF_VOLUME_STRS'
     r'|PrivateProfile|"\[Ventoy\]'                 # section name in the settings file
     r'|Table\[0\]\.Name|ventoy_fill_gpt_partname'  # GPT partition name
-    r'|mkpart Ventoy|A fork of Ventoy')
+    r'|mkpart Ventoy|A fork of Ventoy'
+    # The installers tell a stick with the original Ventoy from one with LibreVentoy.
+    r'|has the original one|"Ventoy"\) == 0|\(\) == "Ventoy"|name === \'Ventoy\'|title\.replace\("LibreVentoy"')
 
 PROGRAM = re.compile(r'(?<!Libre)(?<![A-Za-z0-9])Ventoy(2Disk|Plugson|Vlnk|GUI|Web|Worker|GTK)(?![A-Za-z0-9])')
 NAME = re.compile(r'(?<!Libre)(?:(?<![A-Za-z0-9_])|(?<=\\[nrt]))Ventoy(?![A-Za-z0-9])')
