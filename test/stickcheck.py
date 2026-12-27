@@ -93,6 +93,9 @@ d = mtools(disk(), 'mmd', '::/System Volume Information')
 expect('Windows folder', mtools(d, 'mcopy', other, '::/System Volume Information/IndexerVolumeGuid'), 0, 'Made by an operating system and without effect: 2')
 version = part.index(b'set VENTOY_VERSION="') + 20
 expect('other version', patch(disk(), P2 + version, b'9'), 2, 'Nothing was compared')
+# The mark at the end of a file's list of clusters: the content is the same, but not every program reads it.
+last = max(i for i in range(2, 248 * 256) if part[512 + 2 * i:514 + 2 * i] == b'\xff\xff')
+expect('damaged end of a file', patch(disk(), P2 + 512 + 2 * last, b'\xa7'), 1, 'CHANGED: ')
 expect('empty disk', bytearray(40 << 20), 2, 'no LibreVentoy')
 expect('no file system', disk()[:P2] + bytearray(32 << 20), 1, 'damaged')
 expect('disk too short', disk()[:-512], 2, 'cannot be read')

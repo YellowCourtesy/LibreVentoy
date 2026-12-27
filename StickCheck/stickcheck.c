@@ -33,6 +33,7 @@ typedef unsigned int u32;
 #define MAX_DEPTH    16
 #define MAX_PATH_LEN 512
 #define MAX_REPORT   40
+#define CLUSTER_END  0xFFF8                    /* from here on: the last cluster of a file (FAT16) */
 
 typedef struct sc_file
 {
@@ -337,14 +338,18 @@ static int fs_scan(sc_fs *fs, const char *base, u32 cluster, int depth)
         return fs_scan_piece(fs, base, fs->img + fs->root, fs->root_entries, depth, lname, &lsum) < 0 ? -1 : 0;
     }
 
-    while (rc == 0 && cluster < 0xFFF8)
+    /* Also go through the clusters after the end mark, to see if the list is damaged. */
+    while (rc >= 0 && cluster < CLUSTER_END)
     {
         data = fs_cluster(fs, cluster);
         if (!data || fs->budget-- == 0)
         {
             return -1;
         }
-        rc = fs_scan_piece(fs, base, data, fs->cluster_size / 32, depth, lname, &lsum);
+        if (rc == 0)
+        {
+            rc = fs_scan_piece(fs, base, data, fs->cluster_size / 32, depth, lname, &lsum);
+        }
         cluster = fs_next(fs, cluster);
     }
     return rc < 0 ? -1 : 0;
@@ -408,7 +413,14 @@ static int same_file(const sc_fs *fa, const sc_file *a, const sc_fs *fb, const s
             cb = fs_next(fb, cb);
         }
     }
-    return 1;
+
+    /* The list of clusters has to end where the file ends. Not every program
+       reads a file with a damaged list. b is the one on the stick. */
+    if (ob > 0)
+    {
+        cb = fs_next(fb, cb);
+    }
+    return b->size == 0 || cb >= CLUSTER_END;
 }
 
 /* The version in grub/grub.cfg, or an empty string */
