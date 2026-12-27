@@ -27,7 +27,7 @@ The workflow `ci.yml` is started by hand. It stores results in the `build-cache`
 1. Raise `VENTOY_VERSION` in `INSTALL/grub/grub.cfg` and push.
 2. Start `ci.yml` by hand on the branch, with "release" ticked.
 3. Approve the step "signing" when GitHub asks.
-4. The run makes a draft release with all packages and the text of `release.md`. Add what is new and publish it on GitHub.
+4. The run makes a draft release with all packages. Its text is `release.md` with the part of [CHANGELOG.md](../CHANGELOG.md) about this version, so write that part first. Without it the run stops at the start. Then publish the draft on GitHub.
 
 The run stops at the start if this version already has a release or a draft.
 

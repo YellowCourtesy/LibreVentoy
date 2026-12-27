@@ -1,5 +1,11 @@
 LibreVentoy makes a USB stick that starts the ISO files you copy to it. It is a fork of [Ventoy](https://github.com/ventoy/Ventoy) without unverified files. The [README](https://github.com/YellowCourtesy/LibreVentoy/blob/v@VERSION@/README.md#features) lists what is new compared with Ventoy and how everything is verified.
 
+## What is new in @VERSION@
+
+@CHANGES@
+
+[CHANGELOG.md](https://github.com/YellowCourtesy/LibreVentoy/blob/v@VERSION@/CHANGELOG.md) has all versions.
+
 ## Which file do I need?
 
 You need one file. All of them make the same kind of stick, and none needs the internet to install.

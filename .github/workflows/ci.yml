@@ -74,6 +74,8 @@ jobs:
           echo "There is already a release or a draft for v$version. Raise the version, or delete the draft." >&2
           exit 1
         fi
+        # Stops here if the changelog has nothing about this version.
+        build/release-notes.sh "$version"
     - id: list
       run: |
         echo "components=$(grep -v '^#' build/components.tsv | cut -f1,2 | jq -Rnc \
@@ -271,7 +273,7 @@ jobs:
       run: |
         version=$(sed -n 's/^set VENTOY_VERSION="\(.*\)"$/\1/p' INSTALL/grub/grub.cfg)
         (cd package && sha256sum -c sha256.txt)
-        sed "s/@VERSION@/$version/g" build/release.md > release.md
+        build/release-notes.sh "$version" > release.md
         gh release create "v$version" package/* -R "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" \
           --title "LibreVentoy $version" --notes-file release.md
 
