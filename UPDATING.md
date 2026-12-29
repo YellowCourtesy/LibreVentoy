@@ -35,7 +35,7 @@ Rename first, then merge. Otherwise every text with the name is a conflict.
 1. Make a branch from the version of Ventoy that this fork has now, which is in `build/ventoy-base`. Run `build/rename.py` on it and commit.
 2. Put the files of the new version on top, run `build/rename.py` again and commit. This second commit has only Ventoy's changes, with the new name.
 3. Cherry-pick the second commit into `Testing`. Delete the binary files that the merge brings back.
-4. Write the new release and commit into `build/ventoy-base`, and raise the version in `INSTALL/grub/grub.cfg`.
+4. Write the new release and commit into `build/ventoy-base`, and set both parts of the version in `INSTALL/grub/grub.cfg`: the version of Ventoy, `-`, and the next version of LibreVentoy. `build/pack.sh` stops if the first part is not the one in `build/ventoy-base`.
 
 If `build/rename.py` stops with a message, Ventoy has moved or changed something that it renames. Correct the script.
 

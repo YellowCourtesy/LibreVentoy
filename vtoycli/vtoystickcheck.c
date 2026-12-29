@@ -95,6 +95,10 @@ int stickcheck_main(int argc, char **argv)
 
     rc = stickcheck(check_read, check_print, &fd, in, in + BOOT_LEN, (unsigned int)(len - BOOT_LEN - PART_LEN),
                     in + len - PART_LEN, PART_LEN);
+    if (stickcheck_save_log(check_read, &fd, STICKCHECK_LOG_NAME) == 0)
+    {
+        check_print(NULL, SC_LOG_SAVED, STICKCHECK_LOG_NAME);
+    }
     printf("\n");
     for (i = 0; stickcheck_verdict(rc, i) != SC_MAX; i++)
     {

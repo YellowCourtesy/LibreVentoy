@@ -102,6 +102,6 @@ private:
 };
 
 #define _LANG_STR(id) obj.value(id).toString()
-#define VERSION_FMT "<html><head/><body><p><span style=\" font-size:20pt; font-weight:600; color:#ff0000;\">%s</span></p></body></html>"
+#define VERSION_FMT "<html><head/><body><p><span style=\" font-size:13pt; font-weight:600; color:#ff0000;\">%s</span></p></body></html>"
 
 #endif // VENTOY2DISKWINDOW_H

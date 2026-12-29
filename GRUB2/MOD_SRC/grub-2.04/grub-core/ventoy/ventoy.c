@@ -62,7 +62,14 @@ void ventoy_debug(const char *fmt, ...)
     va_list args;
 
     va_start (args, fmt);
-    grub_vprintf (fmt, args);
+    if (g_ventoy_debug)
+    {
+        grub_vprintf (fmt, args);   /* also goes into the boot log */
+    }
+    else
+    {
+        ventoy_log_debug (fmt, args);
+    }
     va_end (args);
 }
 
@@ -617,6 +624,7 @@ static ctrl_var_cfg g_ctrl_vars[] =
     { "VTOY_LINUX_REMOUNT",       "0" },
     { "VTOY_SECONDARY_BOOT_MENU", "1" },
     { "VTOY_WIN_UEFI_RES_LOCK",   "3" },
+    { "VTOY_BOOT_LOG",            "1" },     /* 0: off  1: on  2: on, with details */
     { NULL, "" }
 };
 
@@ -684,10 +692,12 @@ GRUB_MOD_INIT(ventoy)
 #endif
 
     ventoy_register_all_cmd();
+    ventoy_log_init();
 }
 
 GRUB_MOD_FINI(ventoy)
 {
+    ventoy_log_fini();
     ventoy_unregister_all_cmd();
 }
 

@@ -94,6 +94,7 @@
     "VTLANG_UEFI_RES_LOCK_1024_768": "锁定 1024 x 768",
     "VTLANG_UEFI_RES_LOCK_BE1024_768": "锁定 1024 x 768 及以上",
     
+    "VTLANG_BOOT_LOG_DETAIL": "在 U 盘上记录详细启动日志",
     "VTLANG_LEFT_OUT_BOOTMGR": "此版本的 LibreVentoy 不包含微软的启动管理器，而该 ISO 文件在 WIMBOOT 模式下需要它。将改用正常模式启动。LibreVentoy-MicrosoftBootmgr 版本包含它。",
     "VTLANG_LEFT_OUT_WINDOWS": "此版本的 LibreVentoy 不支持 Windows ISO 文件。Windows 安装程序可能会启动，但找不到所需文件。请使用其他版本的 LibreVentoy。",
     "VTLANG_LEFT_OUT_DRAGONFLY": "此版本的 LibreVentoy 不支持 DragonFly ISO 文件。系统可能无法完全启动。请使用其他版本的 LibreVentoy。",

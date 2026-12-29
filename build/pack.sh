@@ -35,7 +35,9 @@ tarball() { # tarball FILE FOLDER_TO_START_IN NAME
 }
 
 version=$(sed -n 's/^set VENTOY_VERSION="\(.*\)"$/\1/p' "$inst/grub/grub.cfg")
-[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "bad version: $version" >&2; exit 1; }
+# The release of Ventoy, "-" and the version of LibreVentoy
+read -r base _ < "$here/ventoy-base"
+[[ $version =~ ^[0-9.]+-[0-9]+\.[0-9]+$ && ${version%-*} = "${base#v}" ]] || { echo "bad version: $version" >&2; exit 1; }
 
 bash "$here/pack-cpio.sh" "$tree"
 
@@ -137,6 +139,10 @@ for a in i386 x86_64 aarch64; do
 done
 cp "$inst/tool/create_ventoy_iso_part_dm.sh" "$esp/tool/"
 
+# The log of the last 16 starts, 32 KB for each. GRUB can only write into a file
+# that exists, in one piece: GRUB2/MOD_SRC/grub-2.04/grub-core/ventoy/ventoy_bootlog.c
+head -c 524288 /dev/zero | tr '\0' '\n' > "$esp/boot_log.txt"
+
 find "$esp" -exec touch -d "@$SOURCE_DATE_EPOCH" {} +
 img=$work/ventoy.disk.img
 truncate -s 32M "$img"
@@ -152,13 +158,15 @@ mcopy -m -i "$img" "$esp/grub/grub.cfg" ::/grub/
     case $p in grub|grub/grub.cfg) continue ;; esac
     if [ -d "$esp/$p" ]; then mmd -i "$img" "::/$p"; else mcopy -m -i "$img" "$esp/$p" "::/$p"; fi
 done
+[ "$(mshowfat -i "$img" ::/boot_log.txt | grep -o '<[0-9]*-[0-9]*>' | wc -l)" = 1 ]
 
 ### The installer ###
 dir=LibreVentoy-${edition:+$edition-}$version
 pkg=$work/$dir
 mkdir -p "$pkg/boot" "$pkg/ventoy" "$pkg/tool"
 echo "$version" > "$pkg/ventoy/version"
-[ -z "$edition" ] || echo "$edition" > "$pkg/ventoy/edition"
+# Only the installers show the name "Standard".
+echo "${edition:-Standard}" > "$pkg/ventoy/edition"
 xz32 "$img" > "$pkg/ventoy/ventoy.disk.img.xz"
 
 # boot.img and core.img, as grub-bios-setup writes them to a hard disk. The two

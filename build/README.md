@@ -24,10 +24,10 @@ The workflow `ci.yml` is started by hand. It stores results in the `build-cache`
 
 ## Making a release
 
-1. Raise `VENTOY_VERSION` in `INSTALL/grub/grub.cfg` and push.
+1. Raise the second part of `VENTOY_VERSION` in `INSTALL/grub/grub.cfg` and push. 1.1.19-1.18 is version 1.18 of LibreVentoy, based on Ventoy 1.1.19.
 2. Start `ci.yml` by hand on the branch, with "release" ticked.
 3. Approve the step "signing" when GitHub asks.
-4. The run makes a draft release with all packages. Its text is `release.md` with the part of [CHANGELOG.md](../CHANGELOG.md) about this version, so write that part first. Without it the run stops at the start. Then publish the draft on GitHub.
+4. The run makes a draft release with all packages. Its text is `release.md` with the part of [CHANGELOG.md](../CHANGELOG.md) about this version, so write that part first. Without it the run stops at the start. Then publish the draft on GitHub, with "Set as the latest release" ticked: by number alone, GitHub may take an older version such as 1.17.1 for the latest.
 
 The run stops at the start if this version already has a release or a draft.
 

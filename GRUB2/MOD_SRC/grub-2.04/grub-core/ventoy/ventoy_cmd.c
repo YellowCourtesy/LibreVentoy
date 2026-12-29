@@ -2540,7 +2540,7 @@ static int ventoy_dynamic_tree_menu(img_iterator_node *node)
         {
             vtoy_ssprintf(g_tree_script_buf, g_tree_script_pos,
                           "menuentry \"%-10s %s%s\" --class=\"%s\" --id=\"VID_%p\" {\n"
-                          "  %s_%s \n"
+                          "  ventoy_log_start\n  %s_%s \n  vt_boot_log stop\n"
                           "}\n",
                           grub_get_human_size(img->size, GRUB_HUMAN_SIZE_SHORT),
                           img->unsupport ? "[***********] " : "",
@@ -2552,7 +2552,7 @@ static int ventoy_dynamic_tree_menu(img_iterator_node *node)
         {
             vtoy_ssprintf(g_tree_script_buf, g_tree_script_pos,
                           "menuentry \"%s%s\" --class=\"%s\" --id=\"VID_%p\" {\n"
-                          "  %s_%s \n"
+                          "  ventoy_log_start\n  %s_%s \n  vt_boot_log stop\n"
                           "}\n",
                           img->unsupport ? "[***********] " : "",
                           img->alias ? img->alias : img->name, img->class, img,
@@ -3056,7 +3056,7 @@ static grub_err_t ventoy_cmd_list_img(grub_extcmd_context_t ctxt, int argc, char
     {
         vtoy_ssprintf(g_list_script_buf, g_list_script_pos,
                   "menuentry \"%s%s\" --class=\"%s\" --id=\"VID_%p\" {\n"
-                  "  %s_%s \n"
+                  "  ventoy_log_start\n  %s_%s \n  vt_boot_log stop\n"
                   "}\n",
                   cur->unsupport ? "[***********] " : "",
                   cur->alias ? cur->alias : cur->name, cur->class, cur,
@@ -3294,6 +3294,8 @@ void ventoy_fill_os_param(grub_file_t file, ventoy_os_param *param)
         }
     }
 
+
+    ventoy_log_fill_os_param(param);
 
     /* calculate checksum */
     for (i = 0; i < sizeof(ventoy_os_param); i++)
@@ -7013,6 +7015,7 @@ static cmd_para ventoy_cmds[] =
     { "vt_str_casebegin",  ventoy_cmd_strcasebegin,  0, NULL, "",   "",    NULL },
     { "vt_debug", ventoy_cmd_debug, 0, NULL, "{on|off}",   "turn debug on/off",    NULL },
     { "vtdebug", ventoy_cmd_debug, 0, NULL, "{on|off}",   "turn debug on/off",    NULL },
+    { "vt_boot_log", ventoy_cmd_boot_log, 0, NULL, "{start|add|stop}",   "log on the stick",    NULL },
     { "vtbreak", ventoy_cmd_break, 0, NULL, "{level}",   "set debug break",    NULL },
     { "vt_cmp",   ventoy_cmd_cmp, 0, NULL, "{Int1} { eq|ne|gt|lt|ge|le } {Int2}", "Comare two integers", NULL },
     { "vt_device", ventoy_cmd_device, 0, NULL, "path var", "", NULL },

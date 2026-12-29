@@ -33,6 +33,9 @@ typedef unsigned int u32;
 #define MAX_DEPTH    16
 #define MAX_PATH_LEN 512
 #define MAX_REPORT   40
+#define LOG_SLOTS    16                        /* these three as in ventoy_bootlog.c */
+#define LOG_SLOT_LEN 32768
+#define LOG_MARK     "=== LibreVentoy start "
 #define CLUSTER_END  0xFFF8                    /* from here on: the last cluster of a file (FAT16) */
 
 typedef struct sc_file
@@ -369,8 +372,8 @@ static sc_file *fs_find(sc_fs *fs, const char *path)
     return NULL;
 }
 
-/* 1 if both files have the same size and content */
-static int same_file(const sc_fs *fa, const sc_file *a, const sc_fs *fb, const sc_file *b)
+/* 1 if both files have the same size and content. any_content is for the boot log, which changes with each start. */
+static int same_file(const sc_fs *fa, const sc_file *a, const sc_fs *fb, const sc_file *b, int any_content)
 {
     u32 ca = a->cluster, cb = b->cluster, oa = 0, ob = 0, left = a->size, n;
     const u8 *da, *db;
@@ -395,7 +398,7 @@ static int same_file(const sc_fs *fa, const sc_file *a, const sc_fs *fb, const s
         n = left;
         n = n < fa->cluster_size - oa ? n : fa->cluster_size - oa;
         n = n < fb->cluster_size - ob ? n : fb->cluster_size - ob;
-        if (memcmp(da + oa, db + ob, n))
+        if (!any_content && memcmp(da + oa, db + ob, n))
         {
             return 0;
         }
@@ -445,7 +448,7 @@ static void fs_version(sc_fs *fs, char *version, u32 max)
             {
                 k = (data[i] == (u8)key[k]) ? k + 1 : (data[i] == (u8)key[0] ? 1 : 0);
             }
-            else if (((data[i] >= '0' && data[i] <= '9') || data[i] == '.') && len + 1 < max)
+            else if (((data[i] >= '0' && data[i] <= '9') || data[i] == '.' || data[i] == '-') && len + 1 < max)
             {
                 version[len++] = (char)data[i];
                 version[len] = 0;
@@ -518,7 +521,7 @@ static void compare_files(sc_report *r, sc_fs *good, sc_fs *disk)
         if (have)
         {
             have->match = 1;
-            if (!same_file(good, content, disk, have))
+            if (!same_file(good, content, disk, have, same_name(want->path, STICKCHECK_LOG_NAME)))
             {
                 differs(r, SC_CHANGED, want->path);
             }
@@ -620,6 +623,16 @@ void stickcheck_product(char *name, const char *grub_cfg)
     {
         add_word(name, "Ventoy");   /* versions before this setting */
     }
+    else if (strcmp(name, "LibreVentoy") == 0)
+    {
+        /* The normal edition does not name itself. Since 1.1.19-1.18 the version
+           begins with that of Ventoy, before that it was 1.17.1 and so on. */
+        pos = strstr(grub_cfg, "VENTOY_VERSION=\"1.");
+        if (pos && (strcspn(pos, "-") < strcspn(pos, "\r\n") || atoi(pos + 18) >= 16))
+        {
+            add_word(name, "-Standard");
+        }
+    }
 }
 
 void stickcheck_package(char *name, const char *edition)
@@ -675,6 +688,115 @@ void stickcheck_english(char *out, stickcheck_text id, const char *arg)
     {
         strcat(out, place + 2);
     }
+}
+
+static unsigned long log_number(const char *slot)
+{
+    unsigned long number = 0;
+    const char *p = slot + sizeof(LOG_MARK) - 1;
+    int i;
+
+    if (memcmp(slot, LOG_MARK, sizeof(LOG_MARK) - 1) == 0)
+    {
+        for (i = 0; i < 9 && p[i] >= '0' && p[i] <= '9'; i++)
+        {
+            number = number * 10 + (unsigned long)(p[i] - '0');
+        }
+    }
+    return number;
+}
+
+int stickcheck_save_log(stickcheck_read_pf read_disk, void *ctx, const char *path)
+{
+    int i, next, rc = 1;
+    u32 start, cluster, n, pos = 0;
+    unsigned long number, last = 0;
+    u8 *head = NULL, *data = NULL;
+    const u8 *from;
+    char *text = NULL, *p, *end;
+    sc_file *file;
+    sc_fs disk;
+    FILE *out = NULL;
+
+    memset(&disk, 0, sizeof(disk));
+    head = (u8 *)malloc(HEAD_SIZE);
+    data = (u8 *)malloc(PART_SIZE);
+    text = (char *)malloc(LOG_SLOTS * LOG_SLOT_LEN);
+    if (!head || !data || !text || read_disk(ctx, 0, head, HEAD_SIZE))
+    {
+        goto end;
+    }
+    start = find_part2(head, head[450] == 0xEE);
+    if (start < 2048 || read_disk(ctx, (unsigned long long)start * SECTOR, data, PART_SIZE) ||
+        fs_open(&disk, data) || fs_scan(&disk, "", 0, 0))
+    {
+        goto end;
+    }
+    file = fs_find(&disk, STICKCHECK_LOG_NAME);
+    if (!file || file->dir || file->size != LOG_SLOTS * LOG_SLOT_LEN)
+    {
+        goto end;
+    }
+    for (cluster = file->cluster; pos < file->size; cluster = fs_next(&disk, cluster))
+    {
+        from = fs_cluster(&disk, cluster);
+        if (!from)
+        {
+            goto end;
+        }
+        n = file->size - pos < disk.cluster_size ? file->size - pos : disk.cluster_size;
+        memcpy(text + pos, from, n);
+        pos += n;
+    }
+
+    /* From the oldest start to the newest one, without the empty rest of each place. */
+    for (;;)
+    {
+        next = -1;
+        for (i = 0; i < LOG_SLOTS; i++)
+        {
+            number = log_number(text + i * LOG_SLOT_LEN);
+            if (number > last && (next < 0 || number < log_number(text + next * LOG_SLOT_LEN)))
+            {
+                next = i;
+            }
+        }
+        if (next < 0)
+        {
+            break;
+        }
+        last = log_number(text + next * LOG_SLOT_LEN);
+
+        if (!out)
+        {
+            out = fopen(path, "wb");
+            if (!out)
+            {
+                goto end;
+            }
+        }
+        p = text + next * LOG_SLOT_LEN;
+        for (end = p + LOG_SLOT_LEN; p < end; p++)
+        {
+            /* no control characters, and no more than one empty line */
+            if (*p == '\n' ? (p + 2 >= end || p[1] != '\n' || p[2] != '\n') : (*p == '\t' || (u8)*p >= ' '))
+            {
+                fputc(*p, out);
+            }
+        }
+    }
+    if (out)
+    {
+        rc = ferror(out) ? 1 : 0;
+        rc = fclose(out) ? 1 : rc;
+    }
+
+end:
+    fs_close(&disk);
+    free(head);
+    free(data);
+    free(text);
+    return rc;
 }
 
 int stickcheck

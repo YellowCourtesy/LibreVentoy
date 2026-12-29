@@ -89,6 +89,7 @@
         "STR_CHECK_SYSTEM_FILES":"أنشأها نظام تشغيل وليس لها تأثير: %s",
         "STR_CHECK_SECURE_BOOT_YES":"دعم التمهيد الآمن: نعم",
         "STR_CHECK_SECURE_BOOT_NO":"دعم التمهيد الآمن: لا",
+        "STR_CHECK_LOG_SAVED":"تم حفظ سجل إقلاع الوحدة باسم %s",
 
         "STRXXX":""
     },
@@ -182,6 +183,7 @@
         "STR_CHECK_SYSTEM_FILES":"آپریٹنگ سسٹم کے بنائے ہوئے، بے اثر: %s",
         "STR_CHECK_SECURE_BOOT_YES":"سکیور بوٹ سپورٹ: ہاں",
         "STR_CHECK_SECURE_BOOT_NO":"سکیور بوٹ سپورٹ: نہیں",
+        "STR_CHECK_LOG_SAVED":"اسٹک کا بوٹ لاگ اس نام سے محفوظ ہوا: %s",
 
         "STRXXX": ""
     },
@@ -275,6 +277,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -368,6 +371,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -461,6 +465,7 @@
         "STR_CHECK_SYSTEM_FILES":"由操作系统创建且没有影响的数量：%s",
         "STR_CHECK_SECURE_BOOT_YES":"安全启动支持：是",
         "STR_CHECK_SECURE_BOOT_NO":"安全启动支持：否",
+        "STR_CHECK_LOG_SAVED":"U 盘的启动日志已保存为 %s",
 
         "STRXXX":""
     },
@@ -554,6 +559,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -647,6 +653,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -740,6 +747,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX": ""
     },
@@ -833,6 +841,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -926,6 +935,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -1019,6 +1029,7 @@
         "STR_CHECK_SYSTEM_FILES":"Criados por um sistema operacional e sem efeito: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Suporte ao Boot Seguro: sim",
         "STR_CHECK_SECURE_BOOT_NO":"Suporte ao Boot Seguro: não",
+        "STR_CHECK_LOG_SAVED":"Log de inicialização do pendrive salvo como %s",
 
         "STRXXX":""
     },
@@ -1112,6 +1123,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -1205,6 +1217,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -1298,6 +1311,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -1391,6 +1405,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -1484,6 +1499,7 @@
         "STR_CHECK_SYSTEM_FILES":"Créés par un système d'exploitation et sans effet : %s",
         "STR_CHECK_SECURE_BOOT_YES":"Prise en charge de Secure Boot : oui",
         "STR_CHECK_SECURE_BOOT_NO":"Prise en charge de Secure Boot : non",
+        "STR_CHECK_LOG_SAVED":"Journal de démarrage de la clé enregistré sous %s",
 
         "STRXXX":""
     },
@@ -1577,6 +1593,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -1670,6 +1687,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -1763,6 +1781,7 @@
         "STR_CHECK_SYSTEM_FILES":"Creados por un sistema operativo y sin efecto: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Soporte de arranque seguro: sí",
         "STR_CHECK_SECURE_BOOT_NO":"Soporte de arranque seguro: no",
+        "STR_CHECK_LOG_SAVED":"Registro de arranque de la memoria guardado como %s",
 
         "STRXXX":""
     },
@@ -1856,6 +1875,7 @@
         "STR_CHECK_SYSTEM_FILES":"Creados por un sistema operativo y sin efecto: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Soporte de arranque seguro: sí",
         "STR_CHECK_SECURE_BOOT_NO":"Soporte de arranque seguro: no",
+        "STR_CHECK_LOG_SAVED":"Registro de arranque de la memoria guardado como %s",
 
         "STRXXX":""
     },
@@ -1949,6 +1969,7 @@
         "STR_CHECK_SYSTEM_FILES":"Созданы операционной системой и ни на что не влияют: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Поддержка Secure Boot: да",
         "STR_CHECK_SECURE_BOOT_NO":"Поддержка Secure Boot: нет",
+        "STR_CHECK_LOG_SAVED":"Журнал загрузки флешки сохранён как %s",
 
         "STRXXX":""
     },
@@ -2042,6 +2063,7 @@
         "STR_CHECK_SYSTEM_FILES":"অপারেটিং সিস্টেমের তৈরি, কোনো প্রভাব নেই: %s",
         "STR_CHECK_SECURE_BOOT_YES":"নিরাপদ বুট সমর্থন: হ্যাঁ",
         "STR_CHECK_SECURE_BOOT_NO":"নিরাপদ বুট সমর্থন: না",
+        "STR_CHECK_LOG_SAVED":"স্টিকের বুট লগ এই নামে সংরক্ষিত হয়েছে: %s",
 
         "STRXXX":""
     },
@@ -2135,6 +2157,7 @@
         "STR_CHECK_SYSTEM_FILES":"ऑपरेटिंग सिस्टम के बनाए हुए, जिनका कोई असर नहीं: %s",
         "STR_CHECK_SECURE_BOOT_YES":"सुरक्षित बूट समर्थन: हाँ",
         "STR_CHECK_SECURE_BOOT_NO":"सुरक्षित बूट समर्थन: नहीं",
+        "STR_CHECK_LOG_SAVED":"स्टिक का बूट लॉग इस नाम से सहेजा गया: %s",
 
         "STRXXX":""
     },
@@ -2228,6 +2251,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -2321,6 +2345,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -2414,6 +2439,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -2507,6 +2533,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -2600,6 +2627,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -2693,6 +2721,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -2786,6 +2815,7 @@
         "STR_CHECK_SYSTEM_FILES":"由作業系統建立且沒有影響的數量：%s",
         "STR_CHECK_SECURE_BOOT_YES":"安全開機支援：是",
         "STR_CHECK_SECURE_BOOT_NO":"安全開機支援：否",
+        "STR_CHECK_LOG_SAVED":"隨身碟的啟動日誌已儲存為 %s",
 
         "STRXXX":""
     },
@@ -2879,6 +2909,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -2972,6 +3003,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -3065,6 +3097,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -3158,6 +3191,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -3251,6 +3285,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -3344,6 +3379,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -3437,6 +3473,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -3530,6 +3567,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -3623,6 +3661,7 @@
         "STR_CHECK_SYSTEM_FILES":"Criados por um sistema operativo e sem efeito: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Suporte de arranque seguro: sim",
         "STR_CHECK_SECURE_BOOT_NO":"Suporte de arranque seguro: não",
+        "STR_CHECK_LOG_SAVED":"Registo de arranque da pen guardado como %s",
 
         "STRXXX":""
     },
@@ -3716,6 +3755,7 @@
         "STR_CHECK_SYSTEM_FILES":"Dibuat oleh sistem operasi dan tidak berpengaruh: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Dukungan Secure Boot: ya",
         "STR_CHECK_SECURE_BOOT_NO":"Dukungan Secure Boot: tidak",
+        "STR_CHECK_LOG_SAVED":"Log boot flashdisk disimpan sebagai %s",
 
         "STRXXX":""
     },
@@ -3809,6 +3849,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -3902,6 +3943,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -3995,6 +4037,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -4089,6 +4132,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },    
@@ -4182,6 +4226,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -4275,6 +4320,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -4368,6 +4414,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -4461,6 +4508,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -4554,6 +4602,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -4648,6 +4697,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -4741,6 +4791,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -4834,6 +4885,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     },
@@ -4927,6 +4979,7 @@
         "STR_CHECK_SYSTEM_FILES":"Made by an operating system and without effect: %s",
         "STR_CHECK_SECURE_BOOT_YES":"Secure Boot support: yes",
         "STR_CHECK_SECURE_BOOT_NO":"Secure Boot support: no",
+        "STR_CHECK_LOG_SAVED":"Boot log of the stick saved as %s",
 
         "STRXXX":""
     }

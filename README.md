@@ -69,6 +69,7 @@ A GUI LibreVentoy plugin configurator. [LibreVentoyPlugson](https://www.ventoy.n
 * Secure Boot without a permanent key: you accept one file, once for each computer
 * "Check Boot Files" finds changes to the boot files on a stick, in all installers
 * The installers show whether a stick has Ventoy or LibreVentoy, and which edition
+* A boot log on the stick shows why something does not start, see [below](#if-something-does-not-start)
 * Windows 11 can be set up without a Microsoft account. LibreVentoy sets `BypassNRO` and hides the sign-in screen, in the registry and with an answer file, unless you use your own. You can still add an account later in Settings. To turn this off, set `VTOY_WIN11_BYPASS_NRO` to `0` in the global control plugin.
 * Dark menu theme in the colours of [Catppuccin Mocha](https://github.com/catppuccin/catppuccin), without a background image
 * MidnightBSD 3 and 4 supported
@@ -116,6 +117,17 @@ A GUI LibreVentoy plugin configurator. [LibreVentoyPlugson](https://www.ventoy.n
 
 # Installation Instructions
 See [https://www.ventoy.net/en/doc_start.html](https://www.ventoy.net/en/doc_start.html) for detailed instructions. 
+
+# If something does not start
+
+The stick records its last 16 starts in `boot_log.txt`, in its small second partition. Start the ISO again, then plug the stick into a computer that works:
+
+* **Windows:** in LibreVentoy2Disk, choose "Option", "Check Boot Files". It saves `boot_log.txt` next to the program.
+* **Linux:** the same in the window, or `sudo sh LibreVentoy2Disk.sh -c /dev/sdX`, where `/dev/sdX` is your stick. You can also copy the file from the partition `VTOYEFI`.
+
+For more details, press F5 in the menu, choose "Temporary Control Settings" and turn on "Detailed boot log on the stick" before you start the ISO. It is off again after a restart.
+
+A record has the computer model, the firmware, the name of the ISO, the messages of the menu, and the log of LibreVentoy's part inside Linux or Windows. If that last part is missing, the system stopped before it found the stick. BSD and other systems only have the part of the menu. LibreVentoy sends the log nowhere. To turn it off, set `VTOY_BOOT_LOG` to `0` in the global control plugin. An update of the stick empties it.
 
 # Compile Instructions
 Please refer to [BuildVentoyFromSource.txt](DOC/BuildVentoyFromSource.txt)

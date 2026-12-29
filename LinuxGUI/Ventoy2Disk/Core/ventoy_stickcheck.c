@@ -161,6 +161,10 @@ int ventoy_stick_check(const char *devpath, char *report, int len)
         goto end;
     }
     rc = stickcheck(check_read, check_print, &ctx, boot, core, corelen, part, partlen);
+    if (stickcheck_save_log(check_read, &ctx, STICKCHECK_LOG_NAME) == 0)
+    {
+        check_print(&ctx, SC_LOG_SAVED, STICKCHECK_LOG_NAME);
+    }
 
 end:
     ctx.pos = 0;

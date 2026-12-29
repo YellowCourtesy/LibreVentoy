@@ -192,6 +192,10 @@ int StickCheckPhyDrive(int PhyDrive, WCHAR *Report, int Len)
         goto end;
     }
     rc = stickcheck(CheckRead, CheckPrint, &Ctx, (BYTE *)Boot, Core, CoreLen, Part, PartLen);
+    if (stickcheck_save_log(CheckRead, &Ctx, STICKCHECK_LOG_NAME) == 0)
+    {
+        CheckPrint(&Ctx, SC_LOG_SAVED, STICKCHECK_LOG_NAME);
+    }
 
 end:
     Ctx.Pos = 0;

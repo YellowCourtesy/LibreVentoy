@@ -283,7 +283,7 @@ const CHAR* GetLocalVentoyVersion(void)
     return LocalVersion;
 }
 
-// LibreVentoy, and the edition if it is one of the special ones: build/pack.sh writes ventoy/edition
+// LibreVentoy- and the edition: build/pack.sh writes ventoy/edition
 const CHAR* GetLocalVentoyName(void)
 {
     int FileSize = 0;

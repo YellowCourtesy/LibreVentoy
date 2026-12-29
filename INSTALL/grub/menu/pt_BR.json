@@ -94,6 +94,7 @@
     "VTLANG_UEFI_RES_LOCK_1024_768": "Fixa em 1024 x 768",
     "VTLANG_UEFI_RES_LOCK_BE1024_768": "No minimo 1024 x 768",
 
+    "VTLANG_BOOT_LOG_DETAIL": "Log de inicialização detalhado no pendrive",
     "VTLANG_LEFT_OUT_BOOTMGR": "Esta edição do LibreVentoy não inclui o gerenciador de inicialização da Microsoft, de que este arquivo ISO precisa no modo WIMBOOT. Ele será iniciado no modo normal. A edição LibreVentoy-MicrosoftBootmgr o inclui.",
     "VTLANG_LEFT_OUT_WINDOWS": "Esta edição do LibreVentoy não oferece suporte a arquivos ISO do Windows. O instalador do Windows pode iniciar, mas não encontrará seus arquivos. Use outra edição do LibreVentoy.",
     "VTLANG_LEFT_OUT_DRAGONFLY": "Esta edição do LibreVentoy não oferece suporte a arquivos ISO do DragonFly. O sistema pode não iniciar por completo. Use outra edição do LibreVentoy.",

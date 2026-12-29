@@ -45,7 +45,7 @@ for kind in linux windows; do
     open_package MicrosoftBootmgr $kind
     compare $kind MicrosoftBootmgr <<'END'
 added stick/ventoy/common_bootmgr.xz
-added ventoy/edition
+changed ventoy/edition
 changed stick/grub/grub.cfg
 changed stick/grub/themes/ventoy/theme.txt
 END
@@ -56,7 +56,7 @@ open_package Ultraparanoia linux
     # Only a signed package has this list.
     [ ! -e linux.Normal/stick/EFI/BOOT/fbx64.lst ] || echo 'missing stick/EFI/BOOT/fbx64.lst'
     cat <<'END'
-added ventoy/edition
+changed ventoy/edition
 changed stick/EFI/BOOT/BOOTX64.EFI
 changed stick/grub/grub.cfg
 changed stick/grub/themes/ventoy/theme.txt

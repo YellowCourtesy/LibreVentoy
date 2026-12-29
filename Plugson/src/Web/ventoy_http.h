@@ -76,6 +76,7 @@ typedef struct data_control
     int filter_vtoy;
     int win11_bypass_check;
     int win11_bypass_nro;
+    int boot_log;
     int menu_timeout;
     int secondary_menu_timeout;
     int linux_remount;
@@ -415,6 +416,9 @@ else\
 
 #define CONTROL_PARSE_INT_DEF_3(node, val) \
     if (node->unData.pcStrVal[0] >= '0' && node->unData.pcStrVal[0] < '3') val = node->unData.pcStrVal[0] - '0'
+
+#define CONTROL_PARSE_INT_0_TO_2(node, val) \
+    if (node->unData.pcStrVal[0] >= '0' && node->unData.pcStrVal[0] <= '2') val = node->unData.pcStrVal[0] - '0'
 
 #define VTOY_JSON_INT(key, val) vtoy_json_get_int(json, key, &val)
 #define VTOY_JSON_STR(key, buf) vtoy_json_get_string(json, key, sizeof(buf), buf)

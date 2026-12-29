@@ -292,6 +292,55 @@
         </div><!-- /.box -->
 
 
+        <div class="box box-primary box-solid">
+          <div class="box-header with-border">
+            <h3 class="box-title" style="font-size: 14px;font-weight: bold;">VTOY_BOOT_LOG
+              <span id="id_span_desc_cn"> —— 启动日志</span></h3>
+            <div class="box-tools pull-right">
+              <button class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
+            </div><!-- /.box-tools -->
+          </div><!-- /.box-header -->
+          <div class="box-body no-padding">
+              <table class="table table-bordered  no-padding">
+                  <tr style="font-weight:bold;">
+                    <td class="td_ctrl_col" id="td_title_setting">选项设置</td>
+                    <td>
+                      <label class="radio-inline">
+                          <input type="radio" id="id_ctrl_boot_log_radio0" name="id_ctrl_boot_log_radio" data-type="0" value="0"/>
+                          <span id="id_span_desc_cn">关闭</span>
+                          <span id="id_span_desc_en">Off</span>
+                      </label>
+                      <label class="radio-inline label-rt">
+                          <input type="radio" id="id_ctrl_boot_log_radio1" name="id_ctrl_boot_log_radio" data-type="1" value="1"/>
+                          <span id="id_span_desc_cn">普通日志</span>
+                          <span id="id_span_desc_en">Normal log</span>
+                      </label>
+                      <label class="radio-inline label-rt">
+                          <input type="radio" id="id_ctrl_boot_log_radio2" name="id_ctrl_boot_log_radio" data-type="2" value="2"/>
+                          <span id="id_span_desc_cn">详细日志</span>
+                          <span id="id_span_desc_en">Detailed log</span>
+                      </label>
+                    </td>
+                  </tr>
+                  <tr id="tr_title_desc_cn">
+                    <td class="td_ctrl_col" id="td_title_desc">选项说明</td>
+                    <td>
+                      LibreVentoy 会把最近 16 次启动记录到 U 盘第二个分区的 <code>boot_log.txt</code> 中，用于诊断启动问题。日志包含 ISO 文件名和电脑型号。<br/>
+                      安装程序的“检查启动文件”功能会把日志另存为文件。
+                    </td>
+                  </tr>
+                  <tr id="tr_title_desc_en">
+                    <td class="td_ctrl_col" id="td_title_desc">Option Description</td>
+                    <td>
+                      LibreVentoy records the last 16 starts in <code>boot_log.txt</code> in the second partition of the stick, to find out why something does not start. The log has the names of the ISO files and the model of the computer.<br/>
+                      "Check Boot Files" in the installers also saves the log as a file.
+                    </td>
+                  </tr>
+              </table>
+          </div><!-- /.box-body -->
+        </div><!-- /.box -->
+
+
 
 
 
@@ -1097,6 +1146,7 @@
 
     data.win11_bypass_check = parseInt($('input:radio[name=id_ctrl_bypass_win11_radio]:checked').val());
     data.win11_bypass_nro = parseInt($('input:radio[name=id_ctrl_bypass_nro_radio]:checked').val());
+    data.boot_log = parseInt($('input:radio[name=id_ctrl_boot_log_radio]:checked').val());
     data.linux_remount = 0;
     data.secondary_menu = parseInt($('input:radio[name=id_ctrl_secondary_radio]:checked').val());
     data.uefi_res_lock = parseInt($('input:radio[name=id_ctrl_uefi_res_lock_radio]:checked').val());
@@ -1137,6 +1187,8 @@
     $('input:radio[name=id_ctrl_bypass_win11_radio]')[data.win11_bypass_check].checked = true;
     //VTOY_WIN11_BYPASS_NRO
     $('input:radio[name=id_ctrl_bypass_nro_radio]')[data.win11_bypass_nro].checked = true;
+    //VTOY_BOOT_LOG
+    $('input:radio[name=id_ctrl_boot_log_radio]')[data.boot_log].checked = true;
     $('input:radio[name=id_ctrl_secondary_radio]')[data.secondary_menu].checked = true;
     $('input:radio[name=id_ctrl_uefi_res_lock_radio]')[data.uefi_res_lock].checked = true;
     $('input:radio[name=id_ctrl_uefi_sb_policy_radio]')[data.uefi_sb_policy].checked = true;
@@ -1245,6 +1297,7 @@
       index: current_tab_index,
       win11_bypass_check: data.win11_bypass_check,
       win11_bypass_nro: data.win11_bypass_nro,
+      boot_log: data.boot_log,
       linux_remount:data.linux_remount,
       uefi_res_lock:data.uefi_res_lock,
       uefi_sb_policy:data.uefi_sb_policy,

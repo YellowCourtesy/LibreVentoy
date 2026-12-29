@@ -46,7 +46,7 @@ def disk(gpt=False):
 
 def check(d):
     open(image, 'wb').write(d)
-    r = subprocess.run([vtoycli, 'check', image], stdin=open(files, 'rb'), capture_output=True, text=True, timeout=60)
+    r = subprocess.run([vtoycli, 'check', image], stdin=open(files, 'rb'), capture_output=True, text=True, timeout=60, cwd=work.name)
     return r.returncode, r.stdout + r.stderr
 
 
@@ -96,6 +96,18 @@ expect('other version', patch(disk(), P2 + version, b'9'), 2, 'Nothing was compa
 # The mark at the end of a file's list of clusters: the content is the same, but not every program reads it.
 last = max(i for i in range(2, 248 * 256) if part[512 + 2 * i:514 + 2 * i] == b'\xff\xff')
 expect('damaged end of a file', patch(disk(), P2 + 512 + 2 * last, b'\xa7'), 1, 'CHANGED: ')
+# The boot log changes with each start. Its two newest places here are 1 (start 17) and 2 (start 2).
+log = part.index(b'\n' * 524288)
+d = disk()
+for place, line in (1, b'=== LibreVentoy start 17 === newer'), (2, b'=== LibreVentoy start 2 === older'):
+    at = P2 + log + place * 32768
+    d[at:at + len(line)] = line
+saved = work.name + '/boot_log.txt'
+expect('boot log', d, 0, 'Boot log of the stick saved as boot_log.txt')
+text = open(saved).read() if os.path.exists(saved) else ''
+if not (0 <= text.find('start 2 === older') < text.find('start 17 === newer')) or len(text) > 200:
+    failed += 1
+    print('FAILED boot log: not the expected text', repr(text[:300]))
 expect('empty disk', bytearray(40 << 20), 2, 'no LibreVentoy')
 expect('no file system', disk()[:P2] + bytearray(32 << 20), 1, 'damaged')
 expect('disk too short', disk()[:-512], 2, 'cannot be read')
@@ -114,7 +126,7 @@ def unpack(name, d):
 
 
 def same_tree(a, b):
-    c = filecmp.dircmp(a, b, ignore=[])
+    c = filecmp.dircmp(a, b, ignore=['boot_log.txt'])
     _, changed, errors = filecmp.cmpfiles(a, b, c.common_files, shallow=False)
     return not (c.left_only or c.right_only or changed or errors or c.common_funny) and \
         all(same_tree(f'{a}/{n}', f'{b}/{n}') for n in c.common_dirs)

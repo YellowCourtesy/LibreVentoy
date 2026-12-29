@@ -2936,6 +2936,127 @@ static BOOL is_exe_need_recover(const char *prog_name)
     return FALSE;
 }
 
+/*
+ * The boot log on the stick: GRUB2/MOD_SRC/grub-2.04/grub-core/ventoy/ventoy_bootlog.c
+ * writes the first part of a place in boot_log.txt, and this the second part.
+ * The numbers are the same as there.
+ */
+#define BOOT_LOG_SLOT_LEN   32768
+#define BOOT_LOG_FILE_LEN   (16 * BOOT_LOG_SLOT_LEN)
+#define BOOT_LOG_MENU_LEN   12288
+#define BOOT_LOG_PART_LEN   (BOOT_LOG_SLOT_LEN - BOOT_LOG_MENU_LEN)
+#define BOOT_LOG_MARK       "=== LibreVentoy start "
+
+/* Offset is where the place begins. Returns 0 if the text was written. */
+static int WriteBootLog(HANDLE hFile, UINT64 Offset, const CHAR *Text)
+{
+    DWORD dwSize = 0;
+    LARGE_INTEGER Pos;
+    CHAR Head[512];
+
+    Pos.QuadPart = (LONGLONG)Offset;
+    if (!SetFilePointerEx(hFile, Pos, NULL, FILE_BEGIN) ||
+        !ReadFile(hFile, Head, sizeof(Head), &dwSize, NULL) || dwSize != sizeof(Head) ||
+        memcmp(Head, BOOT_LOG_MARK, sizeof(BOOT_LOG_MARK) - 1))
+    {
+        return 1;
+    }
+
+    Pos.QuadPart = (LONGLONG)(Offset + BOOT_LOG_MENU_LEN);
+    if (!SetFilePointerEx(hFile, Pos, NULL, FILE_BEGIN) ||
+        !WriteFile(hFile, Text, BOOT_LOG_PART_LEN, &dwSize, NULL) || dwSize != BOOT_LOG_PART_LEN)
+    {
+        Log("Failed to write the boot log %u", LASTERR);
+        return 1;
+    }
+
+    FlushFileBuffers(hFile);
+    return 0;
+}
+
+static void SaveBootLog(void)
+{
+    int i;
+    int rc = 1;
+    int Len;
+    long Size;
+    UINT32 Sector;
+    UINT64 Part2Start;
+    CHAR *Text;
+    FILE *File = NULL;
+    HANDLE hFind;
+    HANDLE hFile;
+    LARGE_INTEGER FileSize;
+    CHAR Volume[MAX_PATH];
+    CHAR Path[MAX_PATH + 16];
+    static const CHAR Title[] = "\n--- Windows of the ISO, log of vtoyjump\n";
+
+    if (g_os_param_reserved[12] != 1 || g_os_param_reserved[14] >= 16)
+    {
+        return;
+    }
+
+    Text = malloc(BOOT_LOG_PART_LEN);
+    if (!Text)
+    {
+        return;
+    }
+    memset(Text, '\n', BOOT_LOG_PART_LEN);
+    Len = (int)sizeof(Title) - 1;
+    memcpy(Text, Title, Len);
+
+    /* The end of the log, if it is longer than the place. */
+    fopen_s(&File, LOG_FILE, "rb");
+    if (File)
+    {
+        fseek(File, 0, SEEK_END);
+        Size = ftell(File);
+        fseek(File, Size > BOOT_LOG_PART_LEN - Len ? Size - (BOOT_LOG_PART_LEN - Len) : 0, SEEK_SET);
+        fread(Text + Len, 1, BOOT_LOG_PART_LEN - Len, File);
+        fclose(File);
+    }
+
+    /* As a file, if Windows shows partition 2 of the stick as a volume. */
+    hFind = FindFirstVolumeA(Volume, sizeof(Volume));
+    if (hFind != INVALID_HANDLE_VALUE)
+    {
+        do
+        {
+            sprintf_s(Path, sizeof(Path), "%sboot_log.txt", Volume);
+            hFile = CreateFileA(Path, GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_EXISTING, 0, NULL);
+            if (hFile != INVALID_HANDLE_VALUE)
+            {
+                if (GetFileSizeEx(hFile, &FileSize) && FileSize.QuadPart == BOOT_LOG_FILE_LEN)
+                {
+                    rc = WriteBootLog(hFile, (UINT64)g_os_param_reserved[14] * BOOT_LOG_SLOT_LEN, Text);
+                }
+                CloseHandle(hFile);
+            }
+        } while (rc && FindNextVolumeA(hFind, Volume, sizeof(Volume)));
+        FindVolumeClose(hFind);
+    }
+
+    /* Older versions of Windows only show the first partition of a USB stick. */
+    memcpy(&Sector, g_os_param_reserved + 16, 4);
+    for (i = 0; rc && i < 16 && Sector > BOOT_LOG_MENU_LEN / 512; i++)
+    {
+        sprintf_s(Path, sizeof(Path), "\\\\.\\PhysicalDrive%d", i);
+        hFile = CreateFileA(Path, GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_EXISTING, 0, NULL);
+        if (hFile != INVALID_HANDLE_VALUE)
+        {
+            Part2Start = GetVentoyEfiPartStartSector(hFile);
+            if (Part2Start >= 2048)
+            {
+                rc = WriteBootLog(hFile, (Part2Start + Sector) * 512 - BOOT_LOG_MENU_LEN, Text);
+            }
+            CloseHandle(hFile);
+        }
+    }
+
+    Log("Save the boot log on the stick: %s", rc ? "failed" : "OK");
+    free(Text);
+}
+
 int real_main(int argc, char **argv)
 {
     int i = 0;
@@ -3020,6 +3141,7 @@ int real_main(int argc, char **argv)
 
     Log("Backup log at this point");
     CopyFileA(LOG_FILE, "X:\\Windows\\ventoy.backup", TRUE);
+    SaveBootLog();
 
     CreateProcessA(NULL, LunchFile, NULL, NULL, FALSE, 0, NULL, NULL, &Si, &Pi);
 
@@ -3028,6 +3150,10 @@ int real_main(int argc, char **argv)
         Log("LibreVentoy hook failed, now wait and retry ...");
         Sleep(1000);
         rc = VentoyHook(&g_os_param);
+        if (rc == 0 || i == 30)
+        {
+            SaveBootLog();
+        }
     }
 
     Log("Wait process...");

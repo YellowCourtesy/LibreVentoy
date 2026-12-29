@@ -434,7 +434,9 @@ static int ventoy_browser_iterate_dir(const char *filename, const struct grub_di
             grub_snprintf(node->menuentry, sizeof(node->menuentry),
                 "menuentry \"%-10s %s\" --class=%s {\n"
                 "  vt_set_fake_vlnk \"(%s)%s/%s\" %s %llu\n"
+                "  ventoy_log_start\n"
                 "  %s_common_menuentry\n"
+                "  vt_boot_log stop\n"
                 "  vt_reset_fake_vlnk\n"
                 "}\n",
                 grub_get_human_size(fsize, GRUB_HUMAN_SIZE_SHORT), filename, g_menu_class[type],
@@ -446,7 +448,9 @@ static int ventoy_browser_iterate_dir(const char *filename, const struct grub_di
             grub_snprintf(node->menuentry, sizeof(node->menuentry),
                 "menuentry \"%s\" --class=%s {\n"
                 "  vt_set_fake_vlnk \"(%s)%s/%s\" %s %llu\n"
+                "  ventoy_log_start\n"
                 "  %s_common_menuentry\n"
+                "  vt_boot_log stop\n"
                 "  vt_reset_fake_vlnk\n"
                 "}\n",
                 filename, g_menu_class[type],

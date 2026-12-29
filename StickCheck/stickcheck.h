@@ -46,7 +46,8 @@ typedef int (*stickcheck_read_pf)(void *ctx, unsigned long long offset, void *bu
     X(STICK_FILES,      "Files and folders on the stick: %s") \
     X(SYSTEM_FILES,     "Made by an operating system and without effect: %s") \
     X(SECURE_BOOT_YES,  "Secure Boot support: yes") \
-    X(SECURE_BOOT_NO,   "Secure Boot support: no")
+    X(SECURE_BOOT_NO,   "Secure Boot support: no") \
+    X(LOG_SAVED,        "Boot log of the stick saved as %s")
 
 typedef enum
 {
@@ -78,13 +79,22 @@ int stickcheck
 );
 
 /*
- * Whose files these are: "Ventoy", "LibreVentoy" or "LibreVentoy-" and the name
- * of the edition. grub_cfg is the text of grub/grub.cfg from partition 2.
+ * Save the log of the last starts (boot_log.txt in partition 2, see
+ * ventoy_bootlog.c) as a file, the newest start last. Returns 0 if there was
+ * something to save. It does not need the package, so any version is fine.
+ */
+#define STICKCHECK_LOG_NAME "boot_log.txt"
+int stickcheck_save_log(stickcheck_read_pf read_disk, void *ctx, const char *path);
+
+/*
+ * Whose files these are: "Ventoy", or "LibreVentoy-" and the name of the edition.
+ * Only the installers call the normal edition "Standard". "LibreVentoy" alone is
+ * from before 1.16.0, when the editions were others. grub_cfg is the text of grub/grub.cfg from partition 2.
  */
 #define STICKCHECK_NAME_LEN 48
 void stickcheck_product(char *name, const char *grub_cfg);
 
-/* The same for this package. edition is the text of ventoy/edition, or "" without that file. */
+/* The same for this package. edition is the text of ventoy/edition, or "" if it cannot be read. */
 void stickcheck_package(char *name, const char *edition);
 
 /* What the result means. Line 0 is always there, line 1 maybe. SC_MAX if not. */

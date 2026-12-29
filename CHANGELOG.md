@@ -1,6 +1,14 @@
 # Changelog
 
-What changed in each version of LibreVentoy. LibreVentoy starts from Ventoy 1.1.19 and has its own version numbers. `build/release-notes.sh` puts the part of a version into the text of its release.
+What changed in each version of LibreVentoy. A version has two parts: 1.1.19-1.18 is version 1.18 of LibreVentoy, based on Ventoy 1.1.19. Up to 1.17.2 only the second part was there. `build/release-notes.sh` puts the part of a version into the text of its release.
+
+## 1.1.19-1.18
+
+- **Version numbers** now begin with the version of Ventoy that LibreVentoy is based on: 1.1.19-1.18 comes after 1.17.2.
+- **Boot log:** the stick records its last 16 starts: computer, firmware, Secure Boot, ISO, mode, the messages of the menu, and the log of the Linux or Windows that starts. "Check Boot Files" saves it as `boot_log.txt`. See "If something does not start" in the README. An update of the stick empties it. To turn it off, set `VTOY_BOOT_LOG` to `0` in the `control` part of `ventoy.json`.
+- **Detailed boot log,** off by default: F5, "Temporary Control Settings". It adds the debug messages of the menu and the messages of the Linux kernel.
+- **LibreVentoy-Standard** is the name of the normal edition in the installers. Everywhere else it stays LibreVentoy.
+- **Log of the Linux installers** (1.17.2, which was never packed): it names what is on each stick, Ventoy or LibreVentoy and the edition.
 
 ## 1.17.2
 
