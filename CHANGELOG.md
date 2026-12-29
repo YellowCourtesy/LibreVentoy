@@ -2,6 +2,10 @@
 
 What changed in each version of LibreVentoy. LibreVentoy starts from Ventoy 1.1.19 and has its own version numbers. `build/release-notes.sh` puts the part of a version into the text of its release.
 
+## 1.17.2
+
+- **Log of the Linux installers:** it names what is on each stick, Ventoy or LibreVentoy and the edition. Before, it said LibreVentoy for both.
+
 ## 1.17.1
 
 1.17.0 was never packed, so its changes are here too.

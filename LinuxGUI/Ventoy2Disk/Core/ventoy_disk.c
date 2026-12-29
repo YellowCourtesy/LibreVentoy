@@ -639,7 +639,8 @@ int ventoy_get_disk_info(const char *name, ventoy_disk *info)
 
     if (info->vtoydata.ventoy_valid)
     {
-        vdebug("%s LibreVentoy:<%s> %s secureboot:%d preserve:%llu\n", info->disk_path, info->vtoydata.ventoy_ver, 
+        vdebug("%s has <%s> <%s> %s secureboot:%d preserve:%llu\n", info->disk_path,
+            info->vtoydata.ventoy_name, info->vtoydata.ventoy_ver,
             info->vtoydata.partition_style == MBR_PART_STYLE ? "MBR" : "GPT",
             info->vtoydata.secure_boot_flag, (_ull)(info->vtoydata.preserved_space));
     }
@@ -734,9 +735,10 @@ void ventoy_disk_dump(ventoy_disk *cur)
 {
     if (cur->vtoydata.ventoy_valid)
     {
-        vdebug("%s [%s] %s\tLibreVentoy: %s %s secureboot:%d preserve:%llu\n", 
+        vdebug("%s [%s] %s\t%s: %s %s secureboot:%d preserve:%llu\n", 
             cur->disk_path, cur->human_readable_size, cur->disk_model,
-            cur->vtoydata.ventoy_ver, cur->vtoydata.partition_style == MBR_PART_STYLE ? "MBR" : "GPT",
+            cur->vtoydata.ventoy_name, cur->vtoydata.ventoy_ver,
+            cur->vtoydata.partition_style == MBR_PART_STYLE ? "MBR" : "GPT",
             cur->vtoydata.secure_boot_flag, (_ull)(cur->vtoydata.preserved_space));
     }
     else
