@@ -105,9 +105,42 @@ for place, line in (1, b'=== LibreVentoy start 17 === newer'), (2, b'=== LibreVe
 saved = work.name + '/boot_log.txt'
 expect('boot log', d, 0, 'Boot log of the stick saved as boot_log.txt')
 text = open(saved).read() if os.path.exists(saved) else ''
-if not (0 <= text.find('start 2 === older') < text.find('start 17 === newer')) or len(text) > 200:
+if not (0 <= text.find('start 2 === older') < text.find('start 17 === newer')) or len(text) > 600:
     failed += 1
     print('FAILED boot log: not the expected text', repr(text[:300]))
+# Serial numbers and network addresses, all made up. The first line of the kernel's part is cut.
+private = [b'ZX81QL48', b'QQ12345678', b'02:00:5e:10:20:30', b'FXB9912345', b'FYZ8812345', b'5000c500a1b2c3d4', b'02-00-5E-10-20-30']
+public = [b'New USB device strings: Mfr=1, Product=2, SerialNumber=3', b'serial: 8250/16550 driver, 4 ports',
+          b'root=UUID=1234abcd-12ab-34cd-56ef-1234567890ab', b'0000:10:00.0', b'2026-12-30 19:18:24']
+lines = b'\n'.join([b'=== LibreVentoy start 3 === 2026-12-30 19:18:24', b'BOOTIF=01-02-00-5E-10-20-30 androidboot.serialno=ZX81QL48',
+                    b'--- Messages of the kernel', b'alNumber: CUT7777777', b'[ 1.0] usb 1-2: SerialNumber: QQ12345678',
+                    b'[ 1.1] disk usb-Vendor_Stick_QQ12345678-0:0', b'[ 1.2] r8169 0000:10:00.0 eth0: 02:00:5e:10:20:30, XID 641',
+                    b"[ 1.3] Steam Controller 'FXB9912345' connected",
+                    b"[ 1.3] Steam Deck 'FYZ8812345' connected", b'[ 1.4] wwn-0x5000c500a1b2c3d4', *public]) + b'\n'
+at = P2 + log + 3 * 32768
+d[at:at + len(lines)] = lines
+expect('serial numbers', d, 0, 'LibreVentoy censored')
+text = open(saved, 'rb').read()
+if any(x in text for x in private + [b'CUT7777777']) or not all(x in text for x in public) or \
+        not text.startswith(b'*** CENSORED BY LIBREVENTOY') or b'Removed: 6 x serial number, 2 x MAC address' not in text:
+    failed += 1
+    print('FAILED serial numbers: not the expected text\n' + text.decode())
+# An update keeps the log and the checksums, or the one of them that is there.
+sums = part.find(b'\n' * 262144)
+if sums == log:
+    sums = part.index(b'\n' * 262144, log + 524288)
+d[P2 + sums:P2 + sums + 5] = b'sums\n'
+for name, old in ('both files', d), ('only the log', mtools(d, 'mdel', '::/iso_sums.txt')), ('only the checksums', mtools(d, 'mdel', '::/boot_log.txt')):
+    want = bytearray(part)
+    if name != 'only the checksums':
+        want[log:log + 524288] = d[P2 + log:P2 + log + 524288]
+    if name != 'only the log':
+        want[sums:sums + 262144] = d[P2 + sums:P2 + sums + 262144]
+    open(image, 'wb').write(old)
+    r = subprocess.run([vtoycli, 'keepsums', image], input=part, capture_output=True, timeout=60)
+    ok = r.returncode == 0 and r.stdout == want
+    failed += not ok
+    print('ok    ' if ok else 'FAILED', 'update keeps', name)
 expect('empty disk', bytearray(40 << 20), 2, 'no LibreVentoy')
 expect('no file system', disk()[:P2] + bytearray(32 << 20), 1, 'damaged')
 d = disk()

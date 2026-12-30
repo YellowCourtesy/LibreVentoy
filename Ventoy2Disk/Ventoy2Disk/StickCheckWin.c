@@ -250,7 +250,7 @@ void KeepSumsLoad(HANDLE hDrive, int TryId)
     Ctx.Bounce = (BYTE *)VirtualAlloc(NULL, SIZE_1MB, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
     if (Ctx.Bounce)
     {
-        Sums = stickcheck_load_sums(CheckRead, &Ctx);
+        Sums = stickcheck_load_kept(CheckRead, &Ctx);
         if (Sums)
         {
             free(g_KeepSums);
@@ -258,7 +258,7 @@ void KeepSumsLoad(HANDLE hDrive, int TryId)
         }
         VirtualFree(Ctx.Bounce, 0, MEM_RELEASE);
     }
-    Log("Saved checksums of ISO files: %s", g_KeepSums ? "found" : "none");
+    Log("Saved checksums and boot log: %s", g_KeepSums ? "found" : "none");
 }
 
 /* Part is the new partition 2, 32 MB */
@@ -266,7 +266,7 @@ void KeepSumsPut(BYTE *Part)
 {
     if (g_KeepSums)
     {
-        Log("Keep the saved checksums of ISO files, ret:%d", stickcheck_put_sums(Part, g_KeepSums));
+        Log("Keep the saved checksums and the boot log, ret:%d", stickcheck_put_kept(Part, g_KeepSums));
     }
 }
 

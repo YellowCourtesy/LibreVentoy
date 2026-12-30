@@ -713,118 +713,375 @@ static unsigned long log_number(const char *slot)
     return number;
 }
 
-/* The content of a file in partition 2 of a stick. NULL if it is not there or has another size. */
-static u8 *read_part2_file(stickcheck_read_pf read_disk, void *ctx, const char *name, u32 size)
+/* Partition 2 of a stick in memory, to free even after an error. 0 if disk can be used. */
+static int read_part2(stickcheck_read_pf read_disk, void *ctx, u8 **data, sc_fs *disk)
 {
     int rc = 1;
-    u32 start, cluster, n, pos = 0;
-    u8 *head = NULL, *data = NULL, *content = NULL;
-    const u8 *from;
-    sc_file *file;
-    sc_fs disk;
+    u32 start;
+    u8 *head;
 
-    memset(&disk, 0, sizeof(disk));
+    memset(disk, 0, sizeof(*disk));
     head = (u8 *)malloc(HEAD_SIZE);
-    data = (u8 *)malloc(PART_SIZE);
-    content = (u8 *)malloc(size);
-    if (!head || !data || !content || read_disk(ctx, 0, head, HEAD_SIZE))
+    *data = (u8 *)malloc(PART_SIZE);
+    if (head && *data && !read_disk(ctx, 0, head, HEAD_SIZE))
     {
-        goto end;
+        start = find_part2(head, head[450] == 0xEE);
+        rc = start < 2048 || read_disk(ctx, (unsigned long long)start * SECTOR, *data, PART_SIZE) ||
+             fs_open(disk, *data) || fs_scan(disk, "", 0, 0);
     }
-    start = find_part2(head, head[450] == 0xEE);
-    if (start < 2048 || read_disk(ctx, (unsigned long long)start * SECTOR, data, PART_SIZE) ||
-        fs_open(&disk, data) || fs_scan(&disk, "", 0, 0))
-    {
-        goto end;
-    }
-    file = fs_find(&disk, name);
+    free(head);
+    return rc;
+}
+
+/* Copy a file out of a partition, or to into it if part is not NULL. 0 if it is there with this size. */
+static int copy_file(sc_fs *fs, const char *name, u8 *content, u32 size, u8 *part)
+{
+    int step;
+    u32 cluster, n, pos;
+    const u8 *at;
+    sc_file *file = fs_find(fs, name);
+
     if (!file || file->dir || file->size != size)
     {
-        goto end;
+        return 1;
     }
-    for (cluster = file->cluster; pos < size; cluster = fs_next(&disk, cluster))
+    /* First only look if all of the file is there, then copy. */
+    for (step = 0; step < 2; step++)
     {
-        from = fs_cluster(&disk, cluster);
-        if (!from)
+        for (cluster = file->cluster, pos = 0; pos < size; cluster = fs_next(fs, cluster), pos += n)
         {
-            goto end;
+            at = fs_cluster(fs, cluster);
+            if (!at)
+            {
+                return 1;
+            }
+            n = size - pos < fs->cluster_size ? size - pos : fs->cluster_size;
+            if (step && part)
+            {
+                memcpy(part + (at - part), content + pos, n);
+            }
+            else if (step)
+            {
+                memcpy(content + pos, at, n);
+            }
         }
-        n = size - pos < disk.cluster_size ? size - pos : disk.cluster_size;
-        memcpy(content + pos, from, n);
-        pos += n;
     }
-    rc = 0;
+    return 0;
+}
 
-end:
-    fs_close(&disk);
-    free(head);
-    free(data);
-    if (rc)
+/* What an update keeps: one byte for each file that says if it is there, then the files. */
+static const struct
+{
+    const char *name;
+    u32 size;
+} g_kept[] =
+{
+    { STICKCHECK_SUMS_NAME, SUMS_SIZE },
+    { STICKCHECK_LOG_NAME, LOG_SLOTS * LOG_SLOT_LEN }
+};
+#define KEPT_FILES (int)(sizeof(g_kept) / sizeof(g_kept[0]))
+
+unsigned char *stickcheck_load_kept(stickcheck_read_pf read_disk, void *ctx)
+{
+    int i, found = 0;
+    u32 pos = KEPT_FILES;
+    u8 *data = NULL, *kept;
+    sc_fs disk;
+
+    kept = (u8 *)calloc(1, KEPT_FILES + SUMS_SIZE + LOG_SLOTS * LOG_SLOT_LEN);
+    if (kept && !read_part2(read_disk, ctx, &data, &disk))
     {
-        free(content);
-        content = NULL;
+        for (i = 0; i < KEPT_FILES; pos += g_kept[i++].size)
+        {
+            kept[i] = !copy_file(&disk, g_kept[i].name, kept + pos, g_kept[i].size, NULL);
+            found += kept[i];
+        }
     }
-    return content;
+    if (kept)
+    {
+        fs_close(&disk);
+    }
+    free(data);
+    if (!found)
+    {
+        free(kept);
+        kept = NULL;
+    }
+    return kept;
 }
 
-unsigned char *stickcheck_load_sums(stickcheck_read_pf read_disk, void *ctx)
+int stickcheck_put_kept(unsigned char *part, const unsigned char *kept)
 {
-    return read_part2_file(read_disk, ctx, STICKCHECK_SUMS_NAME, SUMS_SIZE);
-}
-
-int stickcheck_put_sums(unsigned char *part, const unsigned char *sums)
-{
-    int rc = 1, step;
-    u32 cluster, n, pos;
-    const u8 *to;
-    sc_file *file;
+    int i, done = 0;
+    u32 pos = KEPT_FILES;
     sc_fs fs;
 
     memset(&fs, 0, sizeof(fs));
-    if (fs_open(&fs, part) || fs_scan(&fs, "", 0, 0))
+    if (!fs_open(&fs, part) && !fs_scan(&fs, "", 0, 0))
     {
-        goto end;
-    }
-    file = fs_find(&fs, STICKCHECK_SUMS_NAME);
-    if (!file || file->dir || file->size != SUMS_SIZE)
-    {
-        goto end;
-    }
-    /* First only look if all of the file is there, then write. */
-    for (step = 0; step < 2; step++)
-    {
-        for (cluster = file->cluster, pos = 0; pos < SUMS_SIZE; cluster = fs_next(&fs, cluster), pos += n)
+        for (i = 0; i < KEPT_FILES; pos += g_kept[i++].size)
         {
-            to = fs_cluster(&fs, cluster);
-            if (!to)
+            if (kept[i] && !copy_file(&fs, g_kept[i].name, (u8 *)kept + pos, g_kept[i].size, part))
             {
-                goto end;
-            }
-            n = SUMS_SIZE - pos < fs.cluster_size ? SUMS_SIZE - pos : fs.cluster_size;
-            if (step)
-            {
-                memcpy(part + (to - part), sums + pos, n);
+                done++;
             }
         }
     }
-    rc = 0;
-
-end:
     fs_close(&fs);
-    return rc;
+    return done ? 0 : 1;
+}
+
+/*
+ * The saved log is for showing to others, so it has no serial numbers and no
+ * network addresses. What to look for comes from real logs: the kernel writes
+ * "usb 1-2: SerialNumber: AB12CD34EF56", but also "SerialNumber=3", which is
+ * only an index, and "eth0: RTL8125B, 02:00:...". Start options can have
+ * "serialno=" and "BOOTIF=01-02-00-...".
+ */
+#define CENSOR_SERIAL "[serial number removed by LibreVentoy]"
+#define CENSOR_MAC    "[MAC address removed by LibreVentoy]"
+#define CENSOR_MAX    256
+
+typedef struct sc_censor
+{
+    const char *serial[CENSOR_MAX];     /* found after a word such as "SerialNumber:" */
+    int len[CENSOR_MAX];
+    int count;
+    int serials;                        /* how many places were changed */
+    int macs;
+} sc_censor;
+
+static int is_digit(char c)
+{
+    return c >= '0' && c <= '9';
+}
+
+static int is_hex(char c)
+{
+    return is_digit(c) || ((c | 32) >= 'a' && (c | 32) <= 'f');
+}
+
+static int is_alnum(char c)
+{
+    return is_digit(c) || ((c | 32) >= 'a' && (c | 32) <= 'z');
+}
+
+/* Does the text begin with word? Small and capital letters are the same, word is in small ones. */
+static int has_word(const char *p, const char *end, const char *word)
+{
+    for (; *word; word++, p++)
+    {
+        if (p >= end || (*p >= 'A' && *p <= 'Z' ? *p + 32 : *p) != *word)
+        {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+/* Is the name of a serial number at p? Returns the length of the number, and where it is. end is the end of the line. */
+static int serial_at(const char *p, const char *end, const char **value)
+{
+    static const char *const number[] = { "number", "num", "no", "nr" };
+    int i, sure = 0, digits = 0, len;
+    const char *q, *v;
+
+    /* "Steam Deck 'NUMBER' connected", drivers/hid/hid-steam.c in Linux */
+    i = has_word(p, end, "steam controller '") ? 18 : has_word(p, end, "steam deck '") ? 12 : 0;
+    if (i)
+    {
+        v = p + i;
+        for (q = v; q < end && *q != '\''; q++)
+        {
+        }
+        *value = v;
+        return q < end ? (int)(q - v) : 0;
+    }
+    if (has_word(p, end, "wwn") || has_word(p, end, "naa.") || has_word(p, end, "eui."))
+    {
+        for (q = p + 3; q < end && (*q == '.' || *q == '-' || *q == ':' || *q == '=' || *q == ' '); q++)
+        {
+        }
+        q += has_word(q, end, "0x") ? 2 : 0;
+        for (v = q; q < end && is_hex(*q); q++)
+        {
+        }
+        *value = v;
+        return q - v >= 12 ? (int)(q - v) : 0;
+    }
+    if (!has_word(p, end, "serial"))
+    {
+        return 0;
+    }
+
+    q = p + 6;
+    q += q < end && (*q == ' ' || *q == '_' || *q == '-');
+    for (i = 0; i < 4 && !sure; i++)
+    {
+        if (has_word(q, end, number[i]))
+        {
+            q += strlen(number[i]);
+            sure = 1;
+        }
+    }
+    q += has_word(q, end, "_short") ? 6 : has_word(q, end, "short") ? 5 : 0;      /* ID_SERIAL_SHORT of udev */
+    for (; q < end && *q == ' '; q++)
+    {
+    }
+    if (q >= end || (*q != ':' && *q != '='))
+    {
+        return 0;
+    }
+    sure = sure && *q == ':';       /* then it goes to the end of the line, and can have spaces */
+    for (q++; q < end && (*q == ' ' || *q == '"' || *q == '\'' || *q == '<'); q++)
+    {
+    }
+    for (v = q; q < end && (sure || is_alnum(*q) || *q == '_' || *q == '.' || *q == '-'); q++)
+    {
+    }
+    for (; q > v && q[-1] == ' '; q--)
+    {
+    }
+    len = (int)(q - v);
+    for (i = 0; i < len; i++)
+    {
+        digits += is_digit(v[i]);
+    }
+    *value = v;
+    /* "SerialNumber=3" is an index, and "serial: 8250/16550 driver" is a driver. */
+    if ((digits == len && len <= 3) || (!sure && (digits == 0 || len < 6 || (q < end && *q == '/'))))
+    {
+        return 0;
+    }
+    return len;
+}
+
+/* The length of a network address at p. With 7 or 8 pairs it has a type in front, or is an EUI-64. */
+static int mac_at(const char *p, const char *end)
+{
+    int pairs = 0, plain = 1;
+    char sep = 0;
+    const char *q = p;
+
+    while (end - q >= 2 && is_hex(q[0]) && is_hex(q[1]))
+    {
+        plain = plain && q[0] == q[1] && (q[0] == '0' || (q[0] | 32) == 'f');       /* nobody's address */
+        pairs++;
+        q += 2;
+        if (end - q < 3 || (q[0] != ':' && q[0] != '-') || (sep && q[0] != sep) || !is_hex(q[1]))
+        {
+            break;
+        }
+        sep = *q++;
+    }
+    return pairs >= 6 && pairs <= 8 && !plain && (q >= end || !is_alnum(*q)) ? (int)(q - p) : 0;
+}
+
+/* One of the numbers that are already known, in another place such as "usb-Name_NUMBER-0:0" */
+static int known_serial_at(const sc_censor *c, const char *p, const char *end)
+{
+    int i;
+
+    for (i = 0; i < c->count; i++)
+    {
+        if (end - p >= c->len[i] && memcmp(p, c->serial[i], c->len[i]) == 0 &&
+            (end - p == c->len[i] || !is_alnum(p[c->len[i]])))
+        {
+            return c->len[i];
+        }
+    }
+    return 0;
+}
+
+static void remember_serial(sc_censor *c, const char *value, int len)
+{
+    int i, digits = 0;
+
+    for (i = 0; i < len; i++)
+    {
+        digits += is_digit(value[i]);
+    }
+    if (len >= 6 && digits && c->count < CENSOR_MAX && !known_serial_at(c, value, value + len))
+    {
+        c->serial[c->count] = value;
+        c->len[c->count++] = len;
+    }
+}
+
+/* Without out, only look for serial numbers and count. */
+static void censor(sc_censor *c, const char *text, const char *end, FILE *out)
+{
+    int len;
+    const char *p, *line = text, *value;
+
+    c->serials = c->macs = 0;
+    for (p = text; p < end;)
+    {
+        if (p >= line)
+        {
+            for (line = p; line < end && *line != '\n'; line++)
+            {
+            }
+            line++;     /* the next line */
+        }
+        value = p;
+        len = serial_at(p, line - 1, &value);
+        if (len)
+        {
+            remember_serial(c, value, len);
+        }
+        else if (p == text || !is_alnum(p[-1]))
+        {
+            len = known_serial_at(c, p, line - 1);
+        }
+        if (len)
+        {
+            c->serials++;
+            if (out)
+            {
+                fwrite(p, 1, value - p, out);
+                fputs(CENSOR_SERIAL, out);
+            }
+            p = value + len;
+            continue;
+        }
+        len = p == text || (!is_alnum(p[-1]) && p[-1] != ':' && p[-1] != '-') ? mac_at(p, line - 1) : 0;
+        if (len)
+        {
+            c->macs++;
+            if (out)
+            {
+                fputs(CENSOR_MAC, out);
+            }
+            p += len;
+            continue;
+        }
+        if (out)
+        {
+            fputc(*p, out);
+        }
+        p++;
+    }
 }
 
 int stickcheck_save_log(stickcheck_read_pf read_disk, void *ctx, const char *path)
 {
+    static const char kernel[] = "--- Messages of the kernel\n";
     int i, next, rc = 1;
     unsigned long number, last = 0;
-    char *text, *p, *end;
-    FILE *out = NULL;
+    char *text, *copy, *to, *p, *end;
+    u8 *data = NULL;
+    sc_censor *c;
+    sc_fs disk;
+    FILE *out;
 
-    text = (char *)read_part2_file(read_disk, ctx, STICKCHECK_LOG_NAME, LOG_SLOTS * LOG_SLOT_LEN);
-    if (!text)
+    text = (char *)malloc(LOG_SLOTS * LOG_SLOT_LEN);
+    to = copy = (char *)malloc(LOG_SLOTS * LOG_SLOT_LEN);
+    c = (sc_censor *)calloc(1, sizeof(sc_censor));
+    if (read_part2(read_disk, ctx, &data, &disk) || !text || !copy || !c ||
+        copy_file(&disk, STICKCHECK_LOG_NAME, (u8 *)text, LOG_SLOTS * LOG_SLOT_LEN, NULL))
     {
-        return 1;
+        goto end;
     }
 
     /* From the oldest start to the newest one, without the empty rest of each place. */
@@ -845,32 +1102,50 @@ int stickcheck_save_log(stickcheck_read_pf read_disk, void *ctx, const char *pat
         }
         last = log_number(text + next * LOG_SLOT_LEN);
 
-        if (!out)
-        {
-            out = fopen(path, "wb");
-            if (!out)
-            {
-                goto end;
-            }
-        }
         p = text + next * LOG_SLOT_LEN;
         for (end = p + LOG_SLOT_LEN; p < end; p++)
         {
+            /* The first of these lines is cut, maybe in the word that says what a number is. */
+            if (p - text >= (int)sizeof(kernel) - 1 && end - p > 1 && *p != '[' &&
+                memcmp(p - (sizeof(kernel) - 1), kernel, sizeof(kernel) - 1) == 0)
+            {
+                for (; p < end - 1 && *p != '\n'; p++)
+                {
+                }
+            }
             /* no control characters, and no more than one empty line */
             if (*p == '\n' ? (p + 2 >= end || p[1] != '\n' || p[2] != '\n') : (*p == '\t' || (u8)*p >= ' '))
             {
-                fputc(*p, out);
+                *to++ = *p;
             }
         }
     }
+    if (to == copy)
+    {
+        goto end;
+    }
+
+    /* The first time finds the numbers, the second one counts all places that have them. */
+    censor(c, copy, to, NULL);
+    censor(c, copy, to, NULL);
+    out = fopen(path, "wb");
     if (out)
     {
+        fprintf(out, "*** CENSORED BY LIBREVENTOY: serial numbers and MAC addresses are not in this copy of the boot log. ***\n"
+                     "Removed: %d x serial number, %d x MAC address. Each place says \"removed by LibreVentoy\".\n"
+                     "The log on the stick still has them. The names of your ISO files are still in this copy.\n\n",
+                c->serials, c->macs);
+        censor(c, copy, to, out);
         rc = ferror(out) ? 1 : 0;
         rc = fclose(out) ? 1 : rc;
     }
 
 end:
+    fs_close(&disk);
+    free(data);
     free(text);
+    free(copy);
+    free(c);
     return rc;
 }
 

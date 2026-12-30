@@ -196,7 +196,7 @@ end:
     return rc;
 }
 
-/* Before an update: put the checksums that the menu saved on the stick into the new partition 2. */
+/* Before an update: put the checksums and the boot log on the stick into the new partition 2. */
 void ventoy_keep_sums(int fd, uint8_t *part)
 {
     int rc = 1;
@@ -205,11 +205,11 @@ void ventoy_keep_sums(int fd, uint8_t *part)
 
     memset(&ctx, 0, sizeof(ctx));
     ctx.fd = fd;
-    sums = stickcheck_load_sums(check_read, &ctx);
+    sums = stickcheck_load_kept(check_read, &ctx);
     if (sums)
     {
-        rc = stickcheck_put_sums(part, sums);
+        rc = stickcheck_put_kept(part, sums);
         free(sums);
     }
-    vlog("saved checksums of ISO files: %s\n", rc ? "none" : "kept");
+    vlog("saved checksums and boot log: %s\n", rc ? "none" : "kept");
 }

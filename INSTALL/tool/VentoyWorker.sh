@@ -645,13 +645,13 @@ else
 
     check_umount_disk "$DISK"
     
-    # Keep the checksums of ISO files that the menu saved in this partition.
+    # Keep the checksums of ISO files and the boot log that the menu saved in this partition.
     rm -f ./newpart2.bin
     if xzcat ./ventoy/ventoy.disk.img.xz | vtoycli keepsums $DISK > ./newpart2.bin; then
-        vtdebug "keep the saved checksums of ISO files"
+        vtdebug "keep the saved checksums and the boot log"
         dd status=none iflag=fullblock conv=fsync if=./newpart2.bin of=$DISK bs=512 count=$VENTOY_SECTOR_NUM seek=$part2_start
     else
-        vtdebug "no saved checksums of ISO files"
+        vtdebug "no saved checksums and no boot log"
         xzcat ./ventoy/ventoy.disk.img.xz | dd status=none iflag=fullblock conv=fsync of=$DISK bs=512 count=$VENTOY_SECTOR_NUM seek=$part2_start
     fi
     rm -f ./newpart2.bin

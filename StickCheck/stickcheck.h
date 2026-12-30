@@ -48,7 +48,7 @@ typedef int (*stickcheck_read_pf)(void *ctx, unsigned long long offset, void *bu
     X(SYSTEM_FILES,     "Made by an operating system and without effect: %s") \
     X(SECURE_BOOT_YES,  "Secure Boot support: yes") \
     X(SECURE_BOOT_NO,   "Secure Boot support: no") \
-    X(LOG_SAVED,        "Boot log of the stick saved as %s") \
+    X(LOG_SAVED,        "Boot log of the stick saved as %s - LibreVentoy censored the serial numbers and MAC addresses in it") \
     X(ISO_TITLE_QUICK,  "Check ISOs (quick)") \
     X(ISO_TITLE_FULL,   "Check ISOs (full)") \
     X(ISO_OK,           "No damage was found in your ISO files.") \
@@ -145,6 +145,7 @@ int stickcheck
  * Save the log of the last starts (boot_log.txt in partition 2, see
  * ventoy_bootlog.c) as a file, the newest start last. Returns 0 if there was
  * something to save. It does not need the package, so any version is fine.
+ * Serial numbers and MAC addresses are replaced, and the file says so.
  */
 #define STICKCHECK_LOG_NAME "boot_log.txt"
 int stickcheck_save_log(stickcheck_read_pf read_disk, void *ctx, const char *path);
@@ -153,12 +154,12 @@ int stickcheck_save_log(stickcheck_read_pf read_disk, void *ctx, const char *pat
 #define STICKCHECK_SUMS_NAME "iso_sums.txt"
 
 /*
- * An update writes all of partition 2 again. To keep these checksums, load them
- * from the stick before the first write (NULL if there are none, else free it), and
- * put them into the new partition 2 (32 MB) in memory. put returns 0 if it did.
+ * An update writes all of partition 2 again. To keep both files, load them
+ * from the stick before the first write (NULL if there is none, else free it), and
+ * put them into the new partition 2 (32 MB) in memory. put returns 0 if it kept any.
  */
-unsigned char *stickcheck_load_sums(stickcheck_read_pf read_disk, void *ctx);
-int stickcheck_put_sums(unsigned char *part, const unsigned char *sums);
+unsigned char *stickcheck_load_kept(stickcheck_read_pf read_disk, void *ctx);
+int stickcheck_put_kept(unsigned char *part, const unsigned char *kept);
 
 /*
  * Whose files these are: "Ventoy", or "LibreVentoy-" and the name of the edition.

@@ -111,8 +111,8 @@ int stickcheck_main(int argc, char **argv)
 
 /*
  * vtoycli keepsums /dev/sdb < OLD_IMAGE > NEW_IMAGE
- * Both are ventoy.disk.img. The new one has the checksums that the menu saved on
- * this stick. Returns 0 only if NEW_IMAGE is complete and has them.
+ * Both are ventoy.disk.img. The new one has the checksums and the boot log
+ * of this stick. Returns 0 only if NEW_IMAGE is complete and has one of them.
  */
 int keepsums_main(int argc, char **argv)
 {
@@ -143,8 +143,8 @@ int keepsums_main(int argc, char **argv)
     {
         goto end;
     }
-    sums = stickcheck_load_sums(check_read, &fd);
-    if (!sums || stickcheck_put_sums(part, sums))
+    sums = stickcheck_load_kept(check_read, &fd);
+    if (!sums || stickcheck_put_kept(part, sums))
     {
         goto end;
     }

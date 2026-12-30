@@ -203,11 +203,13 @@ If only one ISO does not start, run "Check ISOs" first, described at the top of 
 The stick records its last 16 starts in `boot_log.txt`, in its small second partition. Start the ISO again, then plug the stick into a computer that works:
 
 * **Windows:** in LibreVentoy2Disk, choose "Option", "Check Boot Files". It saves `boot_log.txt` next to the program.
-* **Linux:** the same in the window, or `sudo sh LibreVentoy2Disk.sh -c /dev/sdX`, where `/dev/sdX` is your stick. You can also copy the file from the partition `VTOYEFI`.
+* **Linux:** the same in the window, or `sudo sh LibreVentoy2Disk.sh -c /dev/sdX`, where `/dev/sdX` is your stick.
+
+LibreVentoy censors this saved file, so that you can show it to others: "[serial number removed by LibreVentoy]" and "[MAC address removed by LibreVentoy]" replace the serial numbers of your devices and the addresses of your network cards. The first lines of the file say how many there were. It finds them by the words and the form that Linux writes them in, so have a look before you publish a log. The names of your ISO files stay. The log on the stick is not censored: if you copy the file from the partition `VTOYEFI` yourself, it has everything.
 
 For more details, press F5 in the menu, choose "Temporary Control Settings" and turn on "Detailed boot log on the stick" before you start the ISO. It is off again after a restart.
 
-A record has the computer model, the firmware, the name of the ISO, the messages of the menu, and the log of LibreVentoy's part inside Linux or Windows. If that last part is missing, the system stopped before it found the stick. BSD and other systems only have the part of the menu. LibreVentoy sends the log nowhere. To turn it off, set `VTOY_BOOT_LOG` to `0` in the global control plugin. An update of the stick empties it.
+A record has the computer model, the firmware, the name of the ISO, the messages of the menu, and the log of LibreVentoy's part inside Linux or Windows. If that last part is missing, the system stopped before it found the stick. BSD and other systems only have the part of the menu. LibreVentoy sends the log nowhere. To turn it off, set `VTOY_BOOT_LOG` to `0` in the global control plugin. An update of the stick keeps it, a new installation does not.
 
 # Compile Instructions
 Please refer to [BuildVentoyFromSource.txt](DOC/BuildVentoyFromSource.txt)

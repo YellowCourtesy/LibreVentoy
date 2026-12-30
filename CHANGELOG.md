@@ -2,10 +2,14 @@
 
 What changed in each version of LibreVentoy. A version has two parts: 1.1.19-1.18 is version 1.18 of LibreVentoy, based on Ventoy 1.1.19. Up to 1.17.2 only the second part was there. `build/release-notes.sh` puts the part of a version into the text of its release.
 
-## 1.1.19-1.38
+## 1.1.19-1.39
+
+1.1.19-1.38 was never released, so its changes are here too.
 
 - **Result before the start:** the boot menu shows the result of the check for 10 seconds, with the reason and the colors of "Check ISOs", and then starts the ISO. Enter starts it at once, Esc goes back. If something is wrong, it still waits for your choice.
 - **Older Windows in the boot menu:** the menu also knows the Windows files from the MVS dump that have a SHA-256. See "Known ISO files" in the README.
+- **The boot log survives an update:** the installers put the log of the last 16 starts back after an update of the stick, as they do with the saved checksums. This works from 1.1.19-1.18 on.
+- **Censored boot log:** "Check Boot Files" replaces serial numbers and MAC addresses in the `boot_log.txt` that it saves, and says in the file that LibreVentoy did it, and how often. The log on the stick itself stays complete. See "If something does not start" in the README.
 
 ## 1.1.19-1.37
 
