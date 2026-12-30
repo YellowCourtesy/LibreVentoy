@@ -17,7 +17,7 @@ It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and bo
 
 * **Quick** takes seconds. It checks if an ISO is shorter than it should be, and if the system image inside it (squashfs or EROFS) is complete.
 * **Full** reads every ISO completely, which can take many minutes. It also checks the checksums that some ISO files contain, such as those of Debian and Fedora. It saves the SHA-256 of each one on the stick in `ventoy/iso_checksums.sha256`. The next full check says if one has changed since then.
-* **Is it the original?** The full check also compares each ISO with the checksums that 40 distributions publish. The list is part of the package, so this works offline. See [Known ISO files](#known-iso-files).
+* **Is it the original?** The full check also compares each ISO with the checksums that Microsoft and more than 40 distributions publish. The list is part of the package, so this works offline. See [Known ISO files](#known-iso-files).
 * **Is there a newer one?** For an ISO in that list, the full check names newer files of the same kind, such as the same edition for the same processor, and says until when its version has updates. If that date has passed, it says END OF LIFE. See [Newer versions](#newer-versions).
 
 > **Two depths of verification:** the list has 12,751 ISO files (30 December 2026). For 9,317 of them, the build workflow verified the signature of the distribution on the checksum. For 3,104 it could not, mostly because the distribution does not sign its checksums. More than half of those are Alpine Linux. Such a checksum is only what the official server had when the list was made. It shows a damaged or exchanged file, but not if the server itself was hacked. There is a third kind between the two: 330 checksums of Rocky Linux without a signature of the distribution are signed by one of its developers, with a personal key. The full check, the warning of the boot menu and the boot log always say which one it is.
@@ -35,16 +35,18 @@ The list has the checksums of more than 12,000 ISO files, old versions included:
 | Color | Answer | Meaning |
 |---|---|---|
 | Green | Original | The checksum is in the list, and the signature of the distribution was verified when the list was made |
-| Yellow | Published, signed by a developer | The checksum is in the list. The distribution did not sign it, but one of its developers did, with a personal key, and that signature was verified. This says less than the key of the distribution, because it depends on one person |
-| Orange | Published | The checksum is in the list, but the distribution did not sign it, or its signature could not be checked, for example because it is on the ISO file and not on the checksum |
+| Yellow | Signed by a developer | The checksum is in the list. The distribution did not sign it, but one of its developers did, with a personal key, and that signature was verified. This says less than the key of the distribution, because it depends on one person |
+| Orange | Matches published hash, not signed | The checksum is in the list, but the distribution did not sign it, or its signature could not be checked, for example because it is on the ISO file and not on the checksum |
 | Red | Not the original | The file has the name of a file in the list, but another checksum. The next line says if the checksum in the list is signed |
-| Grey | Not in the list | Nothing is known about it. It can be newer than the list, or from a distribution that is not in it. The menu says nothing about these |
+| Grey | Origin unknown | It is not in the list, so nothing is known about its origin. It can be newer than the list, or from a distribution that is not in it. The menu says nothing about these |
 
 Red is also for files that are damaged, changed since the last full check, or cannot be read. Green, yellow and orange say who confirms the file, not how old it is. The report shows red files first, then grey, orange, yellow and green, with the number of each at the top. The quick check does not look at the origin, so its answers are only grey or red.
 
 * Some distributions use the same name for each new version, such as `archlinux-x86_64.iso`. With such a name, another checksum is "not in the list" and not "not the original".
 * Someone who changed an ISO can also change its name. Then it is "not in the list".
-* Not in the list: Windows, because Microsoft's download page refuses automatic requests, and ISO files whose distribution does not publish a checksum.
+* ISO files whose maker does not publish a checksum are not in the list.
+* **Windows:** the list has the checksums from Microsoft's download pages for Windows 10, Windows 11 and Windows 11 for Arm, in every language. Microsoft does not sign them, so the answer is orange. The pages only show the current version, so older ones are only in the list if an update of the list saw them. The LTSC, Enterprise and Server versions are not on these pages.
+* **Universal Blue:** Bazzite signs each ISO file with its cosign key, Bluefin signs its checksum with its workflow on GitHub, and Aurora has a proof of its workflow at GitHub (an attestation). The workflow that makes the list verifies all three. Bluefin Classic and Razorfin sign nothing for their ISO files.
 * EndeavourOS and Slackware publish only SHA-512 or MD5. Those are only compared if the file still has its original name.
 
 The main window of the installers and the boot menu show the date of the last update that added something to the list.
@@ -62,7 +64,7 @@ Until when a version has updates is from [endoflife.date](https://endoflife.date
 For an ISO that is newer than the list or not in it: download the checksum file of the distribution and its signature, and put them in the same folder of the stick as the ISO. Then run the full check of "Check ISOs". The boot menu does not use these files.
 
 * **Checksum file:** names like `SHA256SUMS`, `sha256sum.txt`, `...-CHECKSUM`, `....iso.sha512`, `....iso.md5` or `....iso.DIGESTS`, up to 1 MB. SHA-256, SHA-512 and MD5 count, SHA-1 does not.
-* **Signature:** a file with the same name and `.gpg`, `.sign`, `.asc` or `.sig` at the end, or inside the checksum file. The installers have the keys of AlmaLinux, CentOS, Debian, Fedora, Gentoo, Kali Linux, Linux Mint, openSUSE, Oracle Linux, Qubes OS, Rocky Linux and Ubuntu. Only RSA and Ed25519 signatures with SHA-256 or SHA-512 count.
+* **Signature:** a file with the same name and `.gpg`, `.sign`, `.asc` or `.sig` at the end, or inside the checksum file. The installers have the keys of AlmaLinux, CentOS, Clonezilla, Debian, Fedora, Gentoo, GParted Live, Kali Linux, Linux Mint, openSUSE, Oracle Linux, Qubes OS, Rocky Linux, secureblue and Ubuntu. Only RSA and Ed25519 signatures with SHA-256 or SHA-512 count.
 
 | Answer | Meaning |
 |---|---|
@@ -87,7 +89,7 @@ The installers have the keys of Alpine Linux, Arch Linux, Artix Linux, CachyOS, 
 
 ### How the list is made
 
-Only the workflow on GitHub makes the list, from the addresses in `build/iso-sources.tsv`, with the script `build/iso-hashes.py`: Actions, "LibreVentoy CI", "Run workflow", branch `Testing`, and tick "Only update the list of known ISO files". It checks the signatures of the distributions with the keys in `build/iso-keys/`. For Rocky Linux, it also reads [the checksums](https://git.resf.org/rocky-linux/checksums) that a developer signs, see `build/iso-confirm.tsv`. They only confirm checksums that the list already has from the official server. GitHub and Sigstore confirm which run and which commit made the file (an attestation), and no build starts with a list that has no such proof. The dates from endoflife.date have the same proof. `build/iso-proof.sh` checks it on your computer, it needs the program `gh`. The first run reads everything. Later ones skip folders of old releases that they have already read and that have not changed for a year, see `build/iso-done.txt`.
+Only the workflow on GitHub makes the list, from the addresses in `build/iso-sources.tsv`, with the script `build/iso-hashes.py`: Actions, "LibreVentoy CI", "Run workflow", branch `Testing`, and tick "Only update the list of known ISO files". It checks the signatures of the distributions with the keys in `build/iso-keys/`, and those of workflows on GitHub with [cosign](https://github.com/sigstore/cosign). For Rocky Linux, it also reads [the checksums](https://git.resf.org/rocky-linux/checksums) that a developer signs, see `build/iso-confirm.tsv`. They only confirm checksums that the list already has from the official server. GitHub and Sigstore confirm which run and which commit made the file (an attestation), and no build starts with a list that has no such proof. The dates from endoflife.date have the same proof. `build/iso-proof.sh` checks it on your computer, it needs the program `gh`. The first run reads everything. Later ones skip folders of old releases that they have already read and that have not changed for a year, see `build/iso-done.txt`.
 
 The systems tested with this fork are in [build/README.md](build/README.md).
 

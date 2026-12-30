@@ -99,11 +99,11 @@ typedef int (*stickcheck_read_pf)(void *ctx, unsigned long long offset, void *bu
     X(ISO_SUPPORT, "- Updates for this version end on %s (dd/mm/yyyy), according to endoflife.date.") \
     X(ISO_IS_ORIGINAL, "ORIGINAL: %s") \
     X(ISO_IS_DEVELOPER, "SIGNED BY A DEVELOPER: %s") \
-    X(ISO_IS_PUBLISHED, "PUBLISHED, NOT SIGNED: %s") \
-    X(ISO_IS_UNKNOWN, "NO DAMAGE FOUND, ORIGIN UNKNOWN: %s") \
+    X(ISO_IS_PUBLISHED, "MATCHES PUBLISHED HASH, NOT SIGNED: %s") \
+    X(ISO_IS_UNKNOWN, "ORIGIN UNKNOWN: %s") \
     X(ISO_COUNT_BAD, "Damaged, changed, not the original or unreadable: %s") \
-    X(ISO_COUNT_UNKNOWN, "No damage found, origin unknown: %s") \
-    X(ISO_COUNT_PUBLISHED, "Published, not signed: %s") \
+    X(ISO_COUNT_UNKNOWN, "Origin unknown: %s") \
+    X(ISO_COUNT_PUBLISHED, "Matches published hash, not signed: %s") \
     X(ISO_COUNT_DEVELOPER, "Signed by a developer: %s") \
     X(ISO_COUNT_ORIGINAL, "Original: %s") \
     X(ISO_EOL, "- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.")

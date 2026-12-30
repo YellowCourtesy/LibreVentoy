@@ -46,6 +46,8 @@ def kind(distro, name):
         text = re.sub(r'(build|snapshot)\d+(\.\d+)*', '', text)
     if distro == 'NixOS':
         text = re.sub(r'\.[0-9a-f]{10,12}(?=-)', '', text)                          # the commit
+    if distro == 'Microsoft':
+        text = re.sub(r'\b(\d\d)h(\d)\b', r'\1 \2', text)                          # 26H2
     words, version, test, respin = set(), [], False, None
     for pattern, arch in ARCH:
         text, n = pattern.subn('', text)

@@ -2,6 +2,14 @@
 
 What changed in each version of LibreVentoy. A version has two parts: 1.1.19-1.18 is version 1.18 of LibreVentoy, based on Ventoy 1.1.19. Up to 1.17.2 only the second part was there. `build/release-notes.sh` puts the part of a version into the text of its release.
 
+## 1.1.19-1.35
+
+- **Clearer answers in "Check ISOs":** "Origin unknown" and "Matches published hash, not signed" instead of "No damage found, origin unknown" and "Published, not signed".
+- **More known ISO files**, with the next update of the list: Windows 10 and 11 from Microsoft's download pages, secureblue (signed), Rescuezilla, and old versions of GParted Live.
+- **More of them are signed:** the workflow that makes the list now also verifies the signatures of Bazzite, Bluefin, Aurora, Clonezilla and GParted Live. This needs an update of the list too.
+- **Checksum files next to an ISO:** the installers also have the keys of Clonezilla, GParted Live and secureblue.
+- **Fixed:** the list had a BLAKE3 checksum as a second SHA-256 for Clonezilla and GParted Live. So a changed file was "not in the list" and not "not the original". The next update of the list removes them.
+
 ## 1.1.19-1.34
 
 1.1.19-1.29 to 1.1.19-1.33 were never released, so their changes are here too.

@@ -143,7 +143,7 @@ UNKNOWN, OTHER = 'not in the list of known ISO files', 'NOT THE ORIGINAL: '
 expect('original, signed', {'live.iso': live}, 0, FINE, ORIGINAL, without=[PUBLISHED, UNKNOWN])
 expect('original with another name', {'x/my copy.iso': live}, 0, FINE, ORIGINAL)
 expect('original, not signed', {'debian.iso': debian}, 0, FINE, PUBLISHED, without=[ORIGINAL])
-expect('not the original', {'x/FEDORA.iso': fedora}, 1, 'That other checksum is signed', OTHER + 'x/FEDORA.iso', 'The file that Example Linux publishes', without=['NO DAMAGE FOUND'])
+expect('not the original', {'x/FEDORA.iso': fedora}, 1, 'That other checksum is signed', OTHER + 'x/FEDORA.iso', 'The file that Example Linux publishes', without=['ORIGIN UNKNOWN'])
 expect('not the original, second time', None, 1, OTHER)
 expect('not the original, quick', None, 0, FINE, mode='quick', without=[OTHER])
 known('= A', f'{other} U fedora.iso', '= B', f'{other[1:]}1 S fedora.iso')
@@ -203,8 +203,8 @@ newer('> live-2.iso\n! 2026-12-29\nlive.iso\n! 2026-12-30\ndebian.iso\n')
 known('= Example Linux', f'{sha(live)} S live.iso', f'{sha(debian)} D debian.iso', f'{sha(fedora)} U fedora.iso', f'{other} S wrong.iso')
 expect('end of life', {'live.iso': live}, 0, FINE, '\nORIGINAL: live.iso', EOL + '29/12/2026', without=[SUPPORT])
 fill({'1.iso': live, '2.iso': debian, '3.iso': fedora, '4.iso': noise.randbytes(100000), '5.iso': make_iso('new.iso', {'x': b'new'}), 'wrong.iso': make_iso('new2.iso', {'x': b'new2'})})
-LEVELS = [(31, 'NOT THE ORIGINAL: wrong.iso', 'Damaged, changed, not the original or unreadable: 1'), (90, 'Not a kind of ISO that can be checked: 4.iso', 'No damage found, origin unknown: 2'),
-          ('38;5;208', 'PUBLISHED, NOT SIGNED: 3.iso', 'Published, not signed: 1'), (33, 'SIGNED BY A DEVELOPER: 2.iso', 'Signed by a developer: 1'), (32, 'ORIGINAL: 1.iso', 'Original: 1')]
+LEVELS = [(31, 'NOT THE ORIGINAL: wrong.iso', 'Damaged, changed, not the original or unreadable: 1'), (90, 'Not a kind of ISO that can be checked: 4.iso', 'Origin unknown: 2'),
+          ('38;5;208', 'MATCHES PUBLISHED HASH, NOT SIGNED: 3.iso', 'Matches published hash, not signed: 1'), (33, 'SIGNED BY A DEVELOPER: 2.iso', 'Signed by a developer: 1'), (32, 'ORIGINAL: 1.iso', 'Original: 1')]
 parent, child = os.openpty()
 p = subprocess.Popen([vtoycli, 'isocheck', 'full', stick], stdin=subprocess.DEVNULL, stdout=child, stderr=subprocess.DEVNULL, cwd=work.name)
 os.close(child)
@@ -381,14 +381,14 @@ for mode in ('quick', 'full'):
     d = bytearray(live)
     d[in_live:in_live + 4096] = bytes(4096)
     expect('start of the squashfs is empty', {'a.iso': d}, 1, BAD, 'LiveOS/squashfs.img', mode=mode)
-    expect('one bad, one good', {'a.iso': d, 'b.iso': debian}, 1, BAD, 'DAMAGED: a.iso', 'No damage found: b.iso' if mode == 'quick' else 'NO DAMAGE FOUND, ORIGIN UNKNOWN: b.iso', mode=mode)
+    expect('one bad, one good', {'a.iso': d, 'b.iso': debian}, 1, BAD, 'DAMAGED: a.iso', 'No damage found: b.iso' if mode == 'quick' else 'ORIGIN UNKNOWN: b.iso', mode=mode)
 expect('one byte, implanted MD5', {'a.iso': flip(fedora, in_fedora + 999)}, 1, 'A checksum inside the ISO does not fit')
 expect('one byte, md5sum.txt', {'a.iso': flip(debian, in_debian + 999)}, 1, 'does not fit: install/big.deb')
 
 if os.geteuid() != 0:       # root can read it anyway
     fill({'a.iso': live, 'b.iso': debian})
     os.chmod(stick + '/a.iso', 0)
-    expect('unreadable', None, 1, 'UNABLE TO READ: a.iso', 'NO DAMAGE FOUND, ORIGIN UNKNOWN: b.iso', without=['DAMAGED'])
+    expect('unreadable', None, 1, 'UNABLE TO READ: a.iso', 'ORIGIN UNKNOWN: b.iso', without=['DAMAGED'])
 
 # Other things
 expect('no ISO files', {'a.txt': b'x'}, 2, 'There are no ISO files')

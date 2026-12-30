@@ -6,7 +6,13 @@ build/iso-hashes.py [NAME...]    all distributions of build/iso-sources.tsv, or 
 Writes INSTALL/ventoy/iso_known.txt, which "Check ISOs" and the boot menu use
 without internet. Entries that are already there stay, because many mirrors
 delete old versions. It never downloads an ISO. A checksum only counts as
-signed if gpgv accepts its signature with the keys in build/iso-keys/NAME.gpg.
+signed if its signature is right:
+- build/iso-keys/NAME.gpg: gpgv accepts it with these keys.
+- build/iso-keys/NAME.pub: a cosign key that signs the ISO file itself. Such a
+  signature is made of the SHA-256, so the ISO is not needed to check it.
+- build/iso-keys/NAME.sigstore: the first line is a pattern for the workflow on
+  GitHub that signs. Its signature is next to the checksum file, or the second
+  line is where GitHub has the attestation of a SHA-256. This needs cosign.
 All are SHA-256, apart from the distributions that publish only SHA-512 or MD5.
 Those have "other" in the last column of iso-sources.tsv.
 
@@ -25,7 +31,7 @@ proves it, see build/iso-proof.sh. Do not commit the ones of a run elsewhere.
 
 Written by Claude. SPDX-License-Identifier: GPL-3.0-or-later
 """
-import concurrent.futures, datetime, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile, threading, time, traceback, urllib.parse, urllib.request
+import base64, concurrent.futures, datetime, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile, threading, time, traceback, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'INSTALL', 'ventoy', 'iso_known.txt')
@@ -46,7 +52,9 @@ FLAGS = 'UDS'
 limits = {}
 requests = {}       # for the messages about the progress
 running = set()
+not_sha256 = set()  # checksums that are only as long as one
 lock = threading.Lock()
+cosign_lock = threading.Lock()      # cosign saves the keys of Sigstore in the home folder, so one at a time
 
 
 def get(url):
@@ -55,9 +63,12 @@ def get(url):
     with lock:
         limit = limits.setdefault(server, threading.Semaphore(4))
         requests[server] = requests.get(server, 0) + 1
+    headers = {'User-Agent': 'iso-hashes/1.0'}
+    if server == 'api.github.com' and os.environ.get('GH_TOKEN'):       # without it, all runs of GitHub share a small limit
+        headers['Authorization'] = 'Bearer ' + os.environ['GH_TOKEN']
     for wait in (2, 10, 30, 0):
         try:
-            with limit, urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'iso-hashes/1.0'}), timeout=40) as r:
+            with limit, urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=40) as r:
                 data = r.read(MAX_FILE + 1)
                 return data if len(data) <= MAX_FILE else None
         except urllib.error.HTTPError as e:
@@ -150,6 +161,57 @@ def verify(data, signature, key):
         return data if signature is not None else open(os.path.join(d, 'out'), 'rb').read()
 
 
+def cosign(command, bundle, workflow, *more, data=b''):
+    """True if cosign accepts the signature of a workflow on GitHub."""
+    if not shutil.which('cosign'):
+        print('  cosign is missing, so this counts as not signed:', workflow, file=sys.stderr)
+        return False
+    with tempfile.TemporaryDirectory() as d:
+        paths = [os.path.join(d, 'bundle'), os.path.join(d, 'data')]
+        for path, content in zip(paths, (bundle, data)):
+            with open(path, 'wb') as f:
+                f.write(content)
+        with cosign_lock:
+            r = subprocess.run(['cosign', command, '--bundle', paths[0], '--certificate-identity-regexp', workflow, '--certificate-oidc-issuer',
+                                'https://token.actions.githubusercontent.com', *more] + ([paths[1]] if data else []), capture_output=True, timeout=120)
+        if r.returncode:
+            print('  cosign:', r.stderr.decode('utf-8', 'replace').strip()[-300:], file=sys.stderr)
+        return r.returncode == 0
+
+
+def verify_iso(sha, url, key):
+    """True if the distribution signed the ISO with this SHA-256, and url is the address of the ISO. See the start of this file."""
+    if os.path.exists(key + '.pub'):
+        try:
+            signature = base64.b64decode(get(url + '.sig') or b'', validate=True)
+        except ValueError:
+            return False
+        with tempfile.TemporaryDirectory() as d:
+            paths = [os.path.join(d, 'sha'), os.path.join(d, 'sig')]
+            for path, content in zip(paths, (bytes.fromhex(sha), signature)):
+                with open(path, 'wb') as f:
+                    f.write(content)
+            return bool(signature) and subprocess.run(['openssl', 'pkeyutl', '-verify', '-pubin', '-inkey', key + '.pub', '-in', paths[0], '-sigfile', paths[1],
+                                                       '-pkeyopt', 'digest:sha256'], capture_output=True).returncode == 0
+    if os.path.exists(key + '.sigstore'):
+        workflow, *address = open(key + '.sigstore', encoding='ascii').read().split()
+        for a in json.loads(get(address[0] + sha) or b'{}').get('attestations', []) if address else ():
+            if a.get('bundle') and cosign('verify-blob-attestation', json.dumps(a['bundle']).encode(), workflow, '--digest', sha, '--digestAlg', 'sha256', '--type', 'slsaprovenance1'):
+                return True
+    return False
+
+
+def from_microsoft(text, url):
+    """Lines like those of a checksum file, from a download page of Microsoft. Its table has only the languages, so the names are made here."""
+    m = re.search(r'(Windows \d+) \d{4} Update\W+(?:l\W+)?Version (\d\dH\d)', text)
+    rows = re.findall(r'<tr>\s*<td[^>]*>\s*([^<]+?)\s+(64|32)-bit\s*</td>\s*<td[^>]*>\s*([0-9A-Fa-f]{64})\s*</td>', text)
+    if not m or not rows:
+        print('  failed: no version or no checksums on', url, file=sys.stderr)
+        return
+    for language, bits, sha in rows:
+        yield '%s  %s %s %s %s.iso' % (sha, m[1], m[2], html.unescape(language), 'Arm64' if url.endswith('arm64') else {'64': 'x64', '32': 'x86'}[bits])
+
+
 def from_json(node):
     """Lines like those of a checksum file, for each object that has a SHA-256 and the address of an ISO file."""
     values = list(node.values()) if isinstance(node, dict) else node if isinstance(node, list) else []
@@ -167,9 +229,18 @@ def parse(text, source, other=False):
     digits = '[0-9a-fA-F]{64}' + ('|[0-9a-fA-F]{128}|[0-9a-fA-F]{32}' if other else '')
     if text.lstrip().startswith('{'):
         text = '\n'.join(from_json(json.loads(text)))
+    if source.startswith('https://www.microsoft.com/'):
+        text = '\n'.join(from_microsoft(text, source))
     alone = re.sub(r'([.-](sha256(sums?)?(\.txt)?|checksum|sha512(sum)?|md5(sum)?))+$', '', urllib.parse.unquote(source.rsplit('/', 1)[1]), flags=re.I)
+    kind = 'SHA256'
     for line in text.splitlines():
         line = re.sub(r'<[^>]+>', ' ', line).strip()
+        # GParted and Clonezilla have all kinds in one file, and a B3SUM is as long as a SHA-256.
+        head = re.match(r'#+ *(\w+?)SUMS?\b', line)
+        kind = head[1].upper() if head else kind
+        if kind.startswith('B'):
+            not_sha256.update(re.findall(r'^[0-9a-f]{64}(?= )', line))
+            continue
         m = (re.fullmatch(r'(' + digits + r')\s+[* ]?(.+)', line) or
              re.fullmatch(r'SHA256\s*\((?P<n>.+)\)\s*=\s*(?P<h>[0-9a-fA-F]{64})', line))
         if m:
@@ -234,11 +305,18 @@ def one(url, names, key, other=False):
             for sig in (name + end, os.path.splitext(name)[0] + end):
                 if good is None and sig in names and sig != name:
                     content = get(url[:-len(name)] + sig)
-                    complete = complete and content is not None
+                    # names is a set if it is only a guess what is there, see collect
+                    complete = complete and (content is not None or isinstance(names, set))
                     content = content or b''
                     # CentOS signs a copy of the list.
                     good = verify(content, None, key) if b'PGP SIGNED MESSAGE' in content else verify(data, content, key)
-    return [(sha, iso, UNSIGNED if good is None else SIGNED) for sha, iso in parse((data if good is None else good).decode('utf-8', 'replace'), url, other)], complete
+    stem = key[:-len('.gpg')]
+    if good is None and os.path.exists(stem + '.sigstore'):
+        bundle = get(url + '.sigstore.json') if '.sigstore' not in url else None
+        if bundle and cosign('verify-blob', bundle, open(stem + '.sigstore', encoding='ascii').read().split()[0], data=data):
+            good = data
+    return [(sha, iso, SIGNED if good is not None or len(sha) == 64 and verify_iso(sha, url[:-len(name)] + iso, stem) else UNSIGNED)
+            for sha, iso in parse((data if good is None else good).decode('utf-8', 'replace'), url, other)], complete
 
 
 def confirm(name):
@@ -360,15 +438,26 @@ def collect(line, known, all_done):
     name, key, depth, skip, tops, *other = line.rstrip('\n').split('\t')
     with lock:
         running.add(name)
-    key = os.path.join(HERE, 'iso-keys', key + '.gpg')
+    stem = os.path.join(HERE, 'iso-keys', key)
+    key = stem + '.gpg'
     start, entries, files, seen, failed = time.time(), {}, {}, {}, []
-    mark = hashlib.sha256(line.encode() + (open(key, 'rb').read() if os.path.exists(key) else b'')).hexdigest()[:16]
+    mark = hashlib.sha256(line.encode() + b''.join(open(stem + e, 'rb').read() for e in ('.gpg', '.pub', '.sigstore') if os.path.exists(stem + e))).hexdigest()[:16]
     done = all_done[name][1] if name in known and all_done.get(name, ('',))[0] == mark else set()
     with concurrent.futures.ThreadPoolExecutor(8) as walk, concurrent.futures.ThreadPoolExecutor(8) as read:
         tops = [t for top in tops.split() for t in expand(top)]
         for url, names in find(walk, [t for t in tops if t.endswith('/') and not t.startswith('page:')], '' if skip == '-' else skip, int(depth), done, seen, other):
             files[url] = read.submit(one, url, names, key, other)
         for url in tops:
+            if '*' in url:          # stands for the name of each folder on that page
+                folder, rest = url.split('*', 1)
+                names = links(folder)
+                if names is None:
+                    failed.append(url)
+                for n in names or ():
+                    if n.endswith('/'):
+                        u = folder + n[:-1] + rest.replace('*', n[:-1])
+                        files[u] = read.submit(one, u, (), key)
+                continue
             for u in page(url[5:]) if url.startswith('page:') else () if url.endswith('/') else (url,):
                 files[u] = read.submit(one, u, {u.rsplit('/', 1)[1] + e for e in SIGNATURE}, key)
         for url, f in files.items():
@@ -388,8 +477,10 @@ def collect(line, known, all_done):
         new = len(set(entries) - set(old))
         for k, signed in entries.items():
             old[k] = max(old.get(k, UNSIGNED), signed)
-        for k in old:
-            if k[1] in confirmed:
+        for k in list(old):
+            if k[1] in not_sha256:      # from before 1.1.19-1.35
+                del old[k]
+            elif k[1] in confirmed:
                 old[k] = max(old[k], DEVELOPER)
         if not old:
             del known[name]

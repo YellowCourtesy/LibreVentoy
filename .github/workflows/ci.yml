@@ -82,7 +82,16 @@ jobs:
       uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
       with:
         subject-path: build/iso-sources.tsv
+    # From https://github.com/sigstore/cosign/releases, the checksum is the one in its cosign_checksums.txt.
+    - name: Get cosign 3.1.7, for the signatures of Aurora and Bluefin
+      run: |
+        curl -fsSL --retry 5 -o "$RUNNER_TEMP/cosign" https://github.com/sigstore/cosign/releases/download/v3.1.7/cosign-linux-amd64
+        echo "51c91de4d1a42872db0067b48518175e8cb08f6c1d53c21bdc8cb1c552f53afe  $RUNNER_TEMP/cosign" | sha256sum -c
+        chmod +x "$RUNNER_TEMP/cosign"
+        echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
     - name: Collect the checksums
+      env:
+        GH_TOKEN: ${{ github.token }}
       run: |
         # A server that does not answer is no reason to lose the rest. Old entries stay in the list.
         python3 build/iso-hashes.py | tee "$GITHUB_STEP_SUMMARY" || echo "Some distributions had nothing, see above."
