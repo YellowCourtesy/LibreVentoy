@@ -17,7 +17,7 @@ bash "$repo/microsoft/fetch.sh"
 tmp=$(mktemp -d)
 trap 'docker run --rm -v "$tmp:/t" libreventoy-pack rm -rf /t/tree /t/1 /t/2; rm -rf "$tmp"' EXIT
 mkdir "$tmp/tree"
-for f in INSTALL IMG COPYING LANGUAGES LinuxGUI Plugson Unix Vlnk; do cp -r "$repo/$f" "$tmp/tree/"; done
+for f in INSTALL IMG COPYING License LANGUAGES LinuxGUI Plugson Unix Vlnk; do cp -r "$repo/$f" "$tmp/tree/"; done
 while IFS=$'\t' read -r name _; do
     tar xJf "$parts/$name-$("$repo/build/key.sh" "$name").tar.xz" -C "$tmp/tree"
 done < <(grep -v '^#' "$repo/build/components.tsv")

@@ -248,6 +248,10 @@ for f in Ventoy2Disk VentoyWeb VentoyPlugson; do cp "$inst/$f.sh" "$pkg/Libre$f.
 cp "$tree/Vlnk/VentoyVlnk.sh" "$pkg/LibreVentoyVlnk.sh"
 cp -r "$inst/plugin" "$pkg/"
 cp "$tree/COPYING" "$pkg/"
+# Several of the licenses ask for their text in every copy. Without those of the
+# parts that REMOVED.md lists as removed.
+cp -r "$tree/License" "$pkg/"
+rm "$pkg"/License/license-{imdisk,PorteusKiosk,tinycore}.txt
 sed -i 's/\r$//' "$pkg"/*.sh "$pkg"/tool/*.{sh,glade,json}
 find "$pkg" -type d -exec chmod 755 {} +
 find "$pkg" -type f -exec chmod 644 {} +
