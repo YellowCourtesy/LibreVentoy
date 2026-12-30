@@ -8,6 +8,7 @@ and no root.
 """
 import hashlib, importlib.util, os, random, shutil, subprocess, sys, tempfile
 
+sys.dont_write_bytecode = True      # it loads build/iso-keys.py
 vtoycli = os.path.abspath(sys.argv[1])
 rounds = int(sys.argv[2]) if len(sys.argv) > 2 else 200
 work = tempfile.TemporaryDirectory(dir='/dev/shm')
