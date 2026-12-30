@@ -876,6 +876,7 @@ https://old.kali.org/kali-images/kali-1.0.9a/
 https://old.kali.org/kali-images/kali-1.1.0/
 https://old.kali.org/kali-images/kali-1.1.0a/
 https://old.kali.org/kali-images/kali-2.0/
+https://old.kali.org/kali-images/kali-2016.1/
 https://old.kali.org/kali-images/kali-2016.1b/
 https://old.kali.org/kali-images/kali-2016.2/
 https://old.kali.org/kali-images/kali-2017.1/
@@ -890,6 +891,7 @@ https://old.kali.org/kali-images/kali-2019.2/
 https://old.kali.org/kali-images/kali-2019.3/
 https://old.kali.org/kali-images/kali-2019.3a/
 https://old.kali.org/kali-images/kali-2019.4/
+https://old.kali.org/kali-images/kali-2020.1/
 https://old.kali.org/kali-images/kali-2020.1a/
 https://old.kali.org/kali-images/kali-2020.1b/
 https://old.kali.org/kali-images/kali-2020.2/
