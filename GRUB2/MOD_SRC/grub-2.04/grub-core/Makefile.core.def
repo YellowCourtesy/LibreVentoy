@@ -1633,6 +1633,7 @@ module = {
   common = ventoy/ventoy_json.c;
   common = ventoy/ventoy_browser.c;
   common = ventoy/ventoy_bootlog.c;
+  common = ventoy/ventoy_isocheck.c;
   common = ventoy/lzx.c;
   common = ventoy/xpress.c;
   common = ventoy/huffman.c;

@@ -7016,6 +7016,7 @@ static cmd_para ventoy_cmds[] =
     { "vt_debug", ventoy_cmd_debug, 0, NULL, "{on|off}",   "turn debug on/off",    NULL },
     { "vtdebug", ventoy_cmd_debug, 0, NULL, "{on|off}",   "turn debug on/off",    NULL },
     { "vt_boot_log", ventoy_cmd_boot_log, 0, NULL, "{start|add|stop}",   "log on the stick",    NULL },
+    { "vt_iso_check", ventoy_cmd_iso_check, 0, NULL, "{partition} {path}",   "check an ISO before the start",    NULL },
     { "vtbreak", ventoy_cmd_break, 0, NULL, "{level}",   "set debug break",    NULL },
     { "vt_cmp",   ventoy_cmd_cmp, 0, NULL, "{Int1} { eq|ne|gt|lt|ge|le } {Int2}", "Comare two integers", NULL },
     { "vt_device", ventoy_cmd_device, 0, NULL, "path var", "", NULL },

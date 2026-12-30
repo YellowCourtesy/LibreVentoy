@@ -676,6 +676,8 @@ void ventoy_log_debug(const char *fmt, va_list args);
 void ventoy_log_init(void);
 void ventoy_log_fini(void);
 grub_err_t ventoy_cmd_boot_log(grub_extcmd_context_t ctxt, int argc, char **args);
+void ventoy_boot_log_pause(int pause);
+grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **args);
 grub_err_t ventoy_cmd_isolinux_initrd_collect(grub_extcmd_context_t ctxt, int argc, char **args);
 grub_err_t ventoy_cmd_grub_initrd_collect(grub_extcmd_context_t ctxt, int argc, char **args);
 grub_err_t ventoy_cmd_specify_initrd_file(grub_extcmd_context_t ctxt, int argc, char **args);

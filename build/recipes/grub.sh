@@ -17,6 +17,8 @@ esac
 mkdir -p GRUB2/SRC GRUB2/NBP INSTALL/EFI/BOOT INSTALL/grub
 tar -xf /dl/grub-2.04.tar.xz -C GRUB2/SRC
 cp -a /src/GRUB2/MOD_SRC/grub-2.04 GRUB2/SRC/
+# The menu checks an ISO with the same code as the installers, see ventoy_isocheck.c.
+cp /src/StickCheck/{stickcheck.h,isocheck.h,isocheck.c} GRUB2/SRC/grub-2.04/grub-core/ventoy/
 top=$PWD
 cd GRUB2/SRC/grub-2.04
 ./autogen.sh

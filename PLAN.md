@@ -30,6 +30,6 @@ It only says so. It never downloads an ISO, because that would make this project
 
 Needs 1. "Check ISOs" would also write its results to the stick, and the menu marks ISOs that are unknown or not original, and asks before it starts them.
 
-- Reading a whole ISO to see if it changed since then can take minutes. So the menu compares name, size and date by default, and the full comparison is an option.
+- Since 1.1.19-1.22 the menu reads the whole ISO before it starts and compares it with the saved checksum, see `ventoy_isocheck.c`. So only the answer (original, not original, unknown) is missing there. GRUB cannot read the date of a file on exFAT, so the menu compares name, size and, unless the check is off or skipped, the checksum.
 - Someone who can change the ISO can also change the saved results. This protects against damage and mix-ups, not against an attacker who had the stick, unless the results are signed with a key of the user.
 - This changes the menu itself, which makes new versions of Ventoy harder to take over. Keep it as small as possible.

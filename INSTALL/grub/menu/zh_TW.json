@@ -95,6 +95,12 @@
     "VTLANG_UEFI_RES_LOCK_BE1024_768": "At least 1024 x 768",
 
     "VTLANG_BOOT_LOG_DETAIL": "在隨身碟上記錄詳細啟動日誌",
+    "VTLANG_ISO_CHECK": "啟動前檢查 ISO 檔案",
+    "VTLANG_ISO_CHECK_RUNS": "正在檢查 ISO 檔案。按 Esc 略過。",
+    "VTLANG_ISO_CHECK_DAMAGED": "此 ISO 檔案已損壞。請重新複製到隨身碟。",
+    "VTLANG_ISO_CHECK_READ": "無法完整讀取此 ISO 檔案。請重新複製到隨身碟。如果仍然無效，隨身碟可能有故障。",
+    "VTLANG_ISO_CHECK_CHANGED": "此 ISO 檔案與上次完整檢查時不同。如果不是您自己替換的，請重新複製到隨身碟。",
+    "VTLANG_ISO_CHECK_KEYS": "按 Enter 鍵仍然啟動，按 Esc 返回。",
     "VTLANG_LEFT_OUT_BOOTMGR": "此版本的 LibreVentoy 不包含微軟的開機管理程式，而該 ISO 檔案在 WIMBOOT 模式下需要它。將改用正常模式啟動。LibreVentoy-MicrosoftBootmgr 版本包含它。",
     "VTLANG_LEFT_OUT_WINDOWS": "此版本的 LibreVentoy 不支援 Windows ISO 檔案。Windows 安裝程式可能會啟動，但找不到所需檔案。請使用其他版本的 LibreVentoy。",
     "VTLANG_LEFT_OUT_DRAGONFLY": "此版本的 LibreVentoy 不支援 DragonFly ISO 檔案。系統可能無法完全啟動。請使用其他版本的 LibreVentoy。",

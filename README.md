@@ -20,6 +20,8 @@ It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and bo
 
 In the window it is "Option", "Check ISOs". On the command line it is `sudo sh LibreVentoy2Disk.sh -k /dev/sdX` (quick) or `-K` (full) on Linux, where `/dev/sdX` is your stick, and `LibreVentoy2Disk.exe VTOYCLI /ISO /PhyDrive:N` or `/ISOFULL` on Windows, where `N` is the number of the disk. It never changes an ISO file, and does not know if one is the original: for that, compare the SHA-256 with the one that the maker of the ISO publishes. It only looks at files that end in `.iso`.
 
+**Check before the start**: the menu also runs the full check on an ISO each time you start it, and only says something if it finds a problem. You can then start it anyway or go back. It reads the whole file, which can take minutes. Press Esc to skip it. The menu can only read the saved checksums, not add one. So an ISO without a checksum of its own is only compared after "Full" in the installers has saved one. If you replaced an ISO by another one with the same name and size, the menu says that it changed, until you run "Full" again. To turn the check off, set `VTOY_ISO_CHECK` to `0` in the global control plugin.
+
 Settings files and folders on the stick keep Ventoy's names, such as `ventoy/ventoy.json`. So Ventoy's documentation applies here too.
 
 The systems tested with this fork are in [build/README.md](build/README.md).
@@ -75,7 +77,7 @@ A GUI LibreVentoy plugin configurator. [LibreVentoyPlugson](https://www.ventoy.n
 * Every program built from source, or checked against the signature of Microsoft or Rocky Linux
 * Secure Boot without a permanent key: you accept one file, once for each computer
 * "Check Boot Files" finds changes to the boot files on a stick, in all installers
-* "Check ISOs" finds damaged ISO files on a stick, in all installers
+* "Check ISOs" finds damaged ISO files on a stick, in all installers, and the menu checks an ISO before it starts
 * The installers show whether a stick has Ventoy or LibreVentoy, and which edition
 * A boot log on the stick shows why something does not start, see [below](#if-something-does-not-start)
 * Windows 11 can be set up without a Microsoft account. LibreVentoy sets `BypassNRO` and hides the sign-in screen, in the registry and with an answer file, unless you use your own. You can still add an account later in Settings. To turn this off, set `VTOY_WIN11_BYPASS_NRO` to `0` in the global control plugin.

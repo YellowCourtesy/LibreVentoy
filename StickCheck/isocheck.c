@@ -15,7 +15,9 @@
  * What is on the stick may have been made to mislead this program, so nothing
  * in it is trusted.
  */
-#ifdef _WIN32
+#ifdef ISOCHECK_GRUB
+/* The boot menu includes this file, see ventoy_isocheck.c in GRUB2. It has its own functions for files. */
+#elif defined(_WIN32)
 #define _CRT_SECURE_NO_WARNINGS
 #include <Windows.h>
 #else
@@ -25,9 +27,11 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #endif
+#ifndef ISOCHECK_GRUB
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#endif
 
 #include "isocheck.h"
 
@@ -58,7 +62,9 @@ typedef struct hash_ctx
 
 typedef struct iso_file
 {
-#ifdef _WIN32
+#ifdef ISOCHECK_GRUB
+    grub_file_t file;
+#elif defined(_WIN32)
     HANDLE handle;
 #else
     int fd;
@@ -140,6 +146,16 @@ static int ends_with(const char *name, const char *end)
     size_t a = strlen(name), b = strlen(end);
 
     return a >= b && same_name(name + a - b, end);
+}
+
+/* Take the end of a line from Windows away. */
+static void cut_line(char *line)
+{
+    while (*line && *line != '\r')
+    {
+        line++;
+    }
+    *line = 0;
 }
 
 /* ---------- SHA-256 (FIPS 180-4) and MD5 (RFC 1321) ---------- */
@@ -341,6 +357,32 @@ static int from_hex(u8 *out, const char *p, int n)
 
 /* ---------- Files of the stick ---------- */
 
+#ifdef ISOCHECK_GRUB
+static int file_open(iso_file *f, const char *root, const char *path)
+{
+    memset(f, 0, sizeof(iso_file));
+    f->buf_block = NO_BLOCK;
+    f->buf = (u8 *)malloc(BLOCK);
+    f->file = f->buf ? ventoy_grub_file_open(VENTOY_FILE_TYPE, "%s/%s", root, path) : NULL;
+    if (!f->file)
+    {
+        return 1;
+    }
+    f->size = f->file->size;
+    return 0;
+}
+
+static void file_close(iso_file *f)
+{
+    if (f->file)
+    {
+        grub_file_close(f->file);
+    }
+    free(f->buf);
+    f->file = NULL;
+    f->buf = NULL;
+}
+#else
 #ifdef _WIN32
 /* "F:" and "a/b.iso" to \\?\F:\a\b.iso, which may be longer than 260 characters. Free it. */
 static WCHAR *wide_path(const char *root, const char *path)
@@ -442,13 +484,16 @@ static void file_close(iso_file *f)
 #endif
     f->buf = NULL;
 }
+#endif
 
 /* Get a block of the file into f->buf. Returns 0 if all of it that exists could be read. */
 static int file_block(iso_file *f, u64 block)
 {
     u64 off = block * BLOCK;
     u32 want, have = 0;
-#ifdef _WIN32
+#ifdef ISOCHECK_GRUB
+    grub_ssize_t n;
+#elif defined(_WIN32)
     LARGE_INTEGER pos;
     DWORD n = 0;
 #else
@@ -466,7 +511,11 @@ static int file_block(iso_file *f, u64 block)
     }
     want = f->size - off < BLOCK ? (u32)(f->size - off) : BLOCK;
 
-#ifdef _WIN32
+#ifdef ISOCHECK_GRUB
+    grub_file_seek(f->file, off);
+    n = grub_file_read(f->file, f->buf, want);
+    have = n < 0 ? 0 : (u32)n;
+#elif defined(_WIN32)
     /* Always a whole block, because reading without buffering needs whole sectors. */
     pos.QuadPart = (LONGLONG)off;
     if (SetFilePointerEx(f->handle, pos, NULL, FILE_BEGIN) && ReadFile(f->handle, f->buf, BLOCK, &n, NULL))
@@ -522,6 +571,7 @@ static int file_read(iso_file *f, u64 off, void *out, u32 n)
     return 0;
 }
 
+#ifndef ISOCHECK_GRUB
 static iso_entry *list_add(iso_list *list, const char *path)
 {
     iso_entry *entry;
@@ -698,6 +748,7 @@ static int find_isos(iso_list *list, const char *root, const char *dir, int dept
 #endif
     return 0;
 }
+#endif
 
 /* ---------- Output ---------- */
 
@@ -729,8 +780,19 @@ static void say(check_state *s, stickcheck_text id, const char *arg)
 /* Returns 1 if the check has to stop. */
 static int step(check_state *s, u64 bytes)
 {
+    int percent = 0;
+
     s->done += bytes;
-    if (!s->stop && s->progress && s->progress(s->ctx, s->total ? (int)(s->done >= s->total ? 100 : s->done * 100 / s->total) : 0))
+    if (s->total)
+    {
+#ifdef ISOCHECK_GRUB
+        /* GRUB has no 64-bit division on 32-bit computers. */
+        percent = s->done >= s->total ? 100 : (int)grub_divmod64(s->done * 100, s->total, NULL);
+#else
+        percent = s->done >= s->total ? 100 : (int)(s->done * 100 / s->total);
+#endif
+    }
+    if (!s->stop && s->progress && s->progress(s->ctx, percent))
     {
         s->stop = 1;
     }
@@ -825,7 +887,7 @@ static void iso_folder(check_state *s, u64 off, u64 size, const char *dir, int d
             {
                 continue;
             }
-            sprintf(path, "%s%s%s", dir, dir[0] ? "/" : "", name);
+            snprintf(path, MAX_PATH_LEN, "%s%s%s", dir, dir[0] ? "/" : "", name);
 
             if (e[25] & 0x02)
             {
@@ -1164,7 +1226,7 @@ static void read_md5_list(check_state *s)
         {
             *next++ = 0;
         }
-        line[strcspn(line, "\r")] = 0;
+        cut_line(line);
         if (strlen(line) < 35 || from_hex(sum, line, 16) || line[32] != ' ')
         {
             continue;
@@ -1201,7 +1263,7 @@ static void hash_range(hash_ctx *c, const u8 *data, u32 n, u64 off, u64 start, u
     }
 }
 
-/* Read all of the ISO. Returns 0 if everything could be read. The checksums are complete then. */
+/* Read all of the ISO. Returns 0 if everything could be read. The checksums are complete then. sha can be NULL. */
 static int read_all(check_state *s, hash_ctx *sha, hash_ctx *md5)
 {
     static const u8 blank[] = "                                ";     /* 32 spaces */
@@ -1216,7 +1278,10 @@ static int read_all(check_state *s, hash_ctx *sha, hash_ctx *md5)
         {
             return 1;
         }
-        hash_add(sha, f->buf, f->buf_len);
+        if (sha)
+        {
+            hash_add(sha, f->buf, f->buf_len);
+        }
         if (s->has_iso_md5)
         {
             /* The place of the checksum itself counts as 512 spaces. It is in the first block. */
@@ -1266,6 +1331,7 @@ static char *sums_read(const char *root)
     return text;
 }
 
+#ifndef ISOCHECK_GRUB
 /*
  * For each ISO a line "# SIZE TIME" and one that sha256sum reads,
  * "CHECKSUM  PATH". sha256sum leaves out the lines with "#".
@@ -1286,7 +1352,7 @@ static void sums_load(iso_list *list, const char *root)
         {
             *next++ = 0;
         }
-        line[strcspn(line, "\r")] = 0;
+        cut_line(line);
         if (line[0] == '#')
         {
             if (sscanf(line, "# %llu %lld", &size, &mtime) != 2)
@@ -1429,6 +1495,7 @@ static int same_time(long long a, long long b)
 
     return d <= 14 * 3600 + 2 && (d % 900 <= 2 || d % 900 >= 898);
 }
+#endif
 
 /* ---------- One ISO ---------- */
 
@@ -1501,7 +1568,12 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
         read_md5_list(s);
         hash_init(&sha, 1);
         hash_init(&md5, 0);
+#ifdef ISOCHECK_GRUB
+        /* The menu only needs it to compare, and does not wait for it otherwise. */
+        if (read_all(s, saved ? &sha : NULL, &md5))
+#else
         if (read_all(s, &sha, &md5))
+#endif
         {
             if (!s->stop)
             {
@@ -1555,8 +1627,12 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
         }
         iso->sha[64] = 0;
 
-        /* Another size or time means that the user replaced the file. */
+        /* Another size or time means that the user replaced the file. The menu does not know the time. */
+#ifdef ISOCHECK_GRUB
+        if (saved && !same_name(saved->sha, iso->sha))
+#else
         if (saved && saved->size == iso->size && same_time(saved->mtime, iso->mtime) && !same_name(saved->sha, iso->sha))
+#endif
         {
             say(s, SC_ISO_CHANGED, iso->path);
             say(s, SC_ISO_SHA, iso->sha);
@@ -1603,6 +1679,7 @@ end:
     return s->stop ? 2 : rc;
 }
 
+#ifndef ISOCHECK_GRUB
 int isocheck(const char *root, int full, stickcheck_print_pf print, isocheck_progress_pf progress, void *ctx)
 {
     int i, rc, bad = 0;
@@ -1722,3 +1799,4 @@ int isocheck_new_part(stickcheck_text id)
 {
     return isocheck_color(id) || id == SC_ISO_SAVED;
 }
+#endif

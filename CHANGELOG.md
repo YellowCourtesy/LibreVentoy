@@ -2,10 +2,11 @@
 
 What changed in each version of LibreVentoy. A version has two parts: 1.1.19-1.18 is version 1.18 of LibreVentoy, based on Ventoy 1.1.19. Up to 1.17.2 only the second part was there. `build/release-notes.sh` puts the part of a version into the text of its release.
 
-## 1.1.19-1.21
+## 1.1.19-1.22
 
-1.1.19-1.20 was never packed, so its changes are here too.
+1.1.19-1.20 and 1.1.19-1.21 were never packed, so their changes are here too.
 
+- **Check before the start:** the menu now runs the full check of "Check ISOs" on an ISO file each time you start it, and only says something if it is damaged, cannot be read, or is not the same as at the last full check. Then you choose: start it anyway or go back. It reads the whole file, so a large one can take minutes. Esc skips the check. To turn it off, set `VTOY_ISO_CHECK` to `0` in the global control plugin, or until the next restart with F5, "Temporary Control Settings".
 - **Check ISOs** has colors: red for damaged or changed, yellow for what cannot be read or checked, green for no damage found. There is an empty line between the ISO files, and a file that cannot be read is no longer called damaged.
 - **Razorfin starts in normal mode.** Fixed from Ventoy: the menu did not find the start files of an ISO whose `grub.cfg` names them with `($root)` in front, so Linux could not find the ISO.
 - **Start option left in the installed system:** GRUB2 mode adds `rdinit=/vtoy/vtoy` to the start options, and some installers copy them. The installer of openSUSE (Agama) no longer gets it. The existing workaround for Proxmox had no effect when the ISO's shell is `dash`, that is fixed. Not yet tested with an installation.

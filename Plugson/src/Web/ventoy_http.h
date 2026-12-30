@@ -77,6 +77,7 @@ typedef struct data_control
     int win11_bypass_check;
     int win11_bypass_nro;
     int boot_log;
+    int iso_check;
     int menu_timeout;
     int secondary_menu_timeout;
     int linux_remount;

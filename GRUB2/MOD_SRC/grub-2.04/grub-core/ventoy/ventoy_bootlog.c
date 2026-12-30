@@ -48,6 +48,7 @@ static int g_log_saved = 0;                 /* everything before this is on the 
 static int g_log_writes = 0;
 static int g_log_active = 0;
 static int g_log_busy = 0;
+static int g_log_pause = 0;
 static int g_log_slot = 0;
 static grub_uint32_t g_log_sector = 0;      /* first sector of the place, counted from the start of partition 2 */
 static char g_log_dev[64];
@@ -153,6 +154,12 @@ static void ventoy_log_add(const char *str)
     }
 }
 
+/* For text that is no use in the log, such as a percentage that changes all the time. */
+void ventoy_boot_log_pause(int pause)
+{
+    g_log_pause = pause;
+}
+
 /* Everything that goes to the screen as text also goes through here. */
 static void ventoy_log_xputs(const char *str)
 {
@@ -160,7 +167,7 @@ static void ventoy_log_xputs(const char *str)
 
     g_log_xputs(str);
 
-    if (g_log_active && g_log_busy == 0)
+    if (g_log_active && g_log_busy == 0 && g_log_pause == 0)
     {
         ventoy_log_add(str);
 

@@ -625,6 +625,7 @@ static ctrl_var_cfg g_ctrl_vars[] =
     { "VTOY_SECONDARY_BOOT_MENU", "1" },
     { "VTOY_WIN_UEFI_RES_LOCK",   "3" },
     { "VTOY_BOOT_LOG",            "1" },     /* 0: off  1: on  2: on, with details */
+    { "VTOY_ISO_CHECK",           "1" },     /* see ventoy_isocheck.c */
     { NULL, "" }
 };
 
