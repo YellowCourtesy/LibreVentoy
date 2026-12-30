@@ -1725,13 +1725,16 @@ static int same_time(long long a, long long b)
 
 /* ---------- The checksums that the distributions publish ---------- */
 
+/* The KNOWN_OTHER ones are last, and the one that says more is behind the others: known_find compares them. */
 typedef enum
 {
     KNOWN_NOT,          /* not in the list */
     KNOWN_SIGNED,       /* the checksum is in the list, and its signature was verified when the list was made */
+    KNOWN_DEVELOPER,    /* the same, but it was the signature of a developer with a personal key */
     KNOWN_PUBLISHED,    /* the checksum is in the list, without a signature */
     KNOWN_OTHER,        /* a file with this name is in the list, but with another checksum, without a signature */
-    KNOWN_OTHER_SIGNED  /* the same, and the signature of that checksum was verified */
+    KNOWN_OTHER_DEVELOPER,  /* the same, and a developer signed that checksum with a personal key */
+    KNOWN_OTHER_SIGNED  /* the same, and the distribution signed that checksum */
 } known_state;
 
 /* 1 if the text up to the end of the line is this name */
@@ -1769,8 +1772,9 @@ static void copy_title(char *out, const char *title)
 
 /*
  * Look for a checksum. "= DISTRIBUTION" is a line in front of its files, and
- * each file is "CHECKSUM FLAG NAME". FLAG is S (signed) or U, and a small
- * letter if other files can have the same name. Most are SHA-256. SHA-512 and
+ * each file is "CHECKSUM FLAG NAME". FLAG is S (signed), D (signed by a
+ * developer with a personal key) or U, and a small letter if other files can
+ * have the same name. Most are SHA-256. SHA-512 and
  * MD5 are there for the distributions that publish nothing else, and only
  * calculated for files with a name from the list, see known_needs. distro has
  * room for 64 bytes.
@@ -1778,8 +1782,9 @@ static void copy_title(char *out, const char *title)
 static known_state known_find(const char *list, const iso_sums *sums, const char *path, char *distro)
 {
     const char *line, *next, *sum, *title = NULL, *found = NULL, *name = base_name(path);
-    known_state state = KNOWN_NOT;
+    known_state state = KNOWN_NOT, now;
     int len;
+    char flag;
 
     for (line = list; line; line = next)
     {
@@ -1800,20 +1805,28 @@ static known_state known_find(const char *list, const iso_sums *sums, const char
         {
             continue;
         }
+        flag = line[len + 1];
         if (sum_is(line, sum))
         {
-            state = lower(line[len + 1]) == 's' ? KNOWN_SIGNED : KNOWN_PUBLISHED;
-            found = title;
+            now = lower(flag) == 's' ? KNOWN_SIGNED : lower(flag) == 'd' ? KNOWN_DEVELOPER : KNOWN_PUBLISHED;
+            if (state != KNOWN_DEVELOPER || now == KNOWN_SIGNED)
+            {
+                state = now;
+                found = title;
+            }
             if (state == KNOWN_SIGNED)
             {
                 break;
             }
         }
-        else if ((state == KNOWN_NOT || (state == KNOWN_OTHER && line[len + 1] == 'S')) &&
-                 (line[len + 1] == 'S' || line[len + 1] == 'U') && line_is(line + len + 3, name))
+        else if ((flag == 'S' || flag == 'D' || flag == 'U') && (state == KNOWN_NOT || state >= KNOWN_OTHER))
         {
-            state = line[len + 1] == 'S' ? KNOWN_OTHER_SIGNED : KNOWN_OTHER;
-            found = title;
+            now = flag == 'S' ? KNOWN_OTHER_SIGNED : flag == 'D' ? KNOWN_OTHER_DEVELOPER : KNOWN_OTHER;
+            if (now > state && line_is(line + len + 3, name))
+            {
+                state = now;
+                found = title;
+            }
         }
     }
     copy_title(distro, found);
@@ -2311,7 +2324,7 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
         known = known_find(s->known, &own, iso->path, distro);
 #ifndef ISOCHECK_GRUB
         /* What the package knows counts more than an old file next to the ISO. But a new signed one can know more. */
-        for (i = 0; i < near_count && known != KNOWN_SIGNED && known != KNOWN_PUBLISHED; i++)
+        for (i = 0; i < near_count && (known == KNOWN_NOT || known >= KNOWN_OTHER); i++)
         {
             state = near_compare(beside + i, &own, base_name(iso->path));
             if (state > near_best)
@@ -2339,11 +2352,11 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
             goto end;
         }
 #endif
-        if (known == KNOWN_OTHER || known == KNOWN_OTHER_SIGNED)
+        if (known >= KNOWN_OTHER)
         {
             say(s, SC_ISO_OTHER, iso->path);
             say(s, SC_ISO_OTHER_NOTE, distro);
-            say(s, known == KNOWN_OTHER_SIGNED ? SC_ISO_OTHER_SIGNED : SC_ISO_OTHER_UNSIGNED, "");
+            say(s, known == KNOWN_OTHER_SIGNED ? SC_ISO_OTHER_SIGNED : known == KNOWN_OTHER_DEVELOPER ? SC_ISO_OTHER_DEVELOPER : SC_ISO_OTHER_UNSIGNED, "");
             say(s, SC_ISO_SHA, iso->sha);
             iso->sha[0] = 0;
             rc = 1;
@@ -2401,7 +2414,7 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
 #endif
         if (s->known)
         {
-            say(s, known == KNOWN_SIGNED ? SC_ISO_ORIGINAL : known == KNOWN_PUBLISHED ? SC_ISO_PUBLISHED : SC_ISO_NOT_LISTED, distro);
+            say(s, known == KNOWN_SIGNED ? SC_ISO_ORIGINAL : known == KNOWN_DEVELOPER ? SC_ISO_DEVELOPER : known == KNOWN_PUBLISHED ? SC_ISO_PUBLISHED : SC_ISO_NOT_LISTED, distro);
         }
         say(s, SC_ISO_SHA, iso->sha);
     }

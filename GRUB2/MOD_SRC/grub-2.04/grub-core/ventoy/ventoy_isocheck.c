@@ -80,7 +80,8 @@ static void menu_check_print(void *ctx, stickcheck_text id, const char *arg)
     {
         c->problem = id;
     }
-    else if (id == SC_ISO_ORIGINAL || id == SC_ISO_PUBLISHED || id == SC_ISO_NOT_LISTED || id == SC_ISO_OTHER_SIGNED || id == SC_ISO_OTHER_UNSIGNED)
+    else if (id == SC_ISO_ORIGINAL || id == SC_ISO_PUBLISHED || id == SC_ISO_NOT_LISTED || id == SC_ISO_OTHER_SIGNED || id == SC_ISO_OTHER_UNSIGNED ||
+             id == SC_ISO_DEVELOPER || id == SC_ISO_OTHER_DEVELOPER)
     {
         c->origin = id;
     }
@@ -88,7 +89,7 @@ static void menu_check_print(void *ctx, stickcheck_text id, const char *arg)
     {
         grub_snprintf(c->detail[c->details++], MAX_SHOW + 1, id == SC_ISO_OTHER_NOTE ? "(%s)" : "%s", arg);
     }
-    if (id == SC_ISO_ORIGINAL || id == SC_ISO_PUBLISHED || id == SC_ISO_OTHER_NOTE)
+    if (id == SC_ISO_ORIGINAL || id == SC_ISO_DEVELOPER || id == SC_ISO_PUBLISHED || id == SC_ISO_OTHER_NOTE)
     {
         grub_snprintf(c->distro, sizeof(c->distro), "%s", arg);
     }
@@ -188,11 +189,17 @@ static void log_origin(const menu_check *c)
         case SC_ISO_ORIGINAL:
             grub_printf("ISO check: original file, the checksum was signed by %s\n", c->distro);
             break;
+        case SC_ISO_DEVELOPER:
+            grub_printf("ISO check: has the checksum that %s publishes, signed by a developer with a personal key, NOT with the key of the distribution\n", c->distro);
+            break;
         case SC_ISO_PUBLISHED:
             grub_printf("ISO check: has the checksum that %s publishes, NOT confirmed by a signature\n", c->distro);
             break;
         case SC_ISO_OTHER_SIGNED:
             grub_printf("ISO check: not the original, the checksum from %s is another one and was signed\n", c->distro);
+            break;
+        case SC_ISO_OTHER_DEVELOPER:
+            grub_printf("ISO check: not the original, the checksum from %s is another one and was signed by a developer with a personal key\n", c->distro);
             break;
         case SC_ISO_OTHER_UNSIGNED:
             grub_printf("ISO check: not the original, the checksum from %s is another one, NOT confirmed by a signature\n", c->distro);
@@ -301,7 +308,8 @@ grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **arg
     }
     if (c->problem == SC_ISO_OTHER)
     {
-        grub_printf("\n%s\n", menu_text(c->origin == SC_ISO_OTHER_SIGNED ? "VTLANG_ISO_CHECK_SIGNED" : "VTLANG_ISO_CHECK_UNSIGNED"));
+        grub_printf("\n%s\n", menu_text(c->origin == SC_ISO_OTHER_SIGNED ? "VTLANG_ISO_CHECK_SIGNED" :
+                                        c->origin == SC_ISO_OTHER_DEVELOPER ? "VTLANG_ISO_CHECK_DEVELOPER" : "VTLANG_ISO_CHECK_UNSIGNED"));
     }
     grub_printf("\n%s\n", menu_text("VTLANG_ISO_CHECK_KEYS"));
     grub_refresh();

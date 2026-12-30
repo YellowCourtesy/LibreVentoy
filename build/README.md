@@ -14,7 +14,7 @@ The files in this folder replace prebuilt binaries that upstream Ventoy keeps in
 - `../test/` makes a virtual USB stick with the finished installer, starts it in QEMU and takes pictures. The workflow does this with Windows when `test_windows` is ticked. With `test_windows_installer` it installs with the Windows package on a virtual disk and starts that.
 - `check-languages.py` checks that all languages have the same texts in the same order. The Windows installer needs that.
 - `theme.py` makes the pictures of the boot menu theme, in the colours of [Catppuccin Mocha](https://github.com/catppuccin/palette). They are committed, so builds do not run it.
-- `iso-hashes.py` collects the checksums that distributions publish for their ISO files, for `INSTALL/ventoy/iso_known.txt`. `iso-sources.tsv` has the addresses, and `iso-keys/` the keys that sign the checksums, see below. Only the workflow may write the list and `iso-done.txt`, and `iso-proof.sh` checks that. `iso-keys.py` writes the keys in the simple form that the installers read, for checksum files next to an ISO.
+- `iso-hashes.py` collects the checksums that distributions publish for their ISO files, for `INSTALL/ventoy/iso_known.txt`. `iso-sources.tsv` has the addresses, and `iso-keys/` the keys that sign the checksums, see below. `iso-confirm.tsv` has the git repositories in which a developer signs checksums, with the keys in `iso-keys/developers/`: those checksums get the mark D and not S. Only the workflow may write the list and `iso-done.txt`, and `iso-proof.sh` checks that. `iso-keys.py` writes the keys in the simple form that the installers read, for checksum files next to an ISO.
 - `rename.py` changes the name that people see from Ventoy to LibreVentoy. `check-updates.sh` reports what is new in Ventoy. Both are for [UPDATING.md](../UPDATING.md). `ventoy-base` has the version of Ventoy that this fork is based on.
 - `pack-cpio.sh` packs the Linux programs and the kernel modules into the archives Ventoy uses at boot.
 - `pack.sh` packs the installers: `LibreVentoy-VERSION-linux.tar.gz` and `LibreVentoy-VERSION-windows.zip`. The editions `MicrosoftBootmgr` and `Ultraparanoia` have their name in front of the version. `pack-twice.sh` runs it twice for each edition and compares. `../test/editions.sh` checks which files each edition adds or leaves out. The result is the `installer` artifact of the run.
@@ -25,7 +25,7 @@ The workflow `ci.yml` is started by hand. It stores results in the `build-cache`
 
 ## Making a release
 
-1. Raise the second part of `VENTOY_VERSION` in `INSTALL/grub/grub.cfg` and push. 1.1.19-1.28 is version 1.28 of LibreVentoy, based on Ventoy 1.1.19.
+1. Raise the second part of `VENTOY_VERSION` in `INSTALL/grub/grub.cfg` and push. 1.1.19-1.29 is version 1.28 of LibreVentoy, based on Ventoy 1.1.19.
 2. Start `ci.yml` by hand on the branch, with "release" ticked.
 3. Approve the step "signing" when GitHub asks.
 4. The run makes a draft release with all packages. Its text is `release.md` with the part of [CHANGELOG.md](../CHANGELOG.md) about this version, so write that part first. Without it the run stops at the start. Then publish the draft on GitHub, with "Set as the latest release" ticked: by number alone, GitHub may take an older version such as 1.17.1 for the latest.
@@ -35,7 +35,7 @@ The run stops at the start if this version already has a release or a draft.
 ## What has been checked about the sources
 
 - GRUB 2.04: the signature by Daniel Kiper is good.
-- The keys in `iso-keys/`: from the web servers of Fedora, Debian, Kali, AlmaLinux, Rocky Linux, Qubes OS, Gentoo, CentOS and Oracle over HTTPS. The keys of Ubuntu, Linux Mint and openSUSE and the old ones of Fedora come from keyserver.ubuntu.com, and their fingerprints are the ones on the websites of these distributions.
+- The keys in `iso-keys/`: from the web servers of Fedora, Debian, Kali, AlmaLinux, Rocky Linux, Qubes OS, Gentoo, CentOS and Oracle over HTTPS. The keys of Ubuntu, Linux Mint and openSUSE and the old ones of Fedora come from keyserver.ubuntu.com, and their fingerprints are the ones on the websites of these distributions. The keys in `iso-keys/developers/` are personal ones and not in the package. The two for Rocky Linux are of Louis Abel, from https://git.resf.org/label.gpg, where Rocky's git server lists the keys of that account. The RSA key is also on keyserver.ubuntu.com. No page of rockylinux.org that we found has their fingerprints.
 - iPXE: the archive in `IPXE/` is identical to the official commit.
 - EDK2 and wimboot: downloaded from the projects' GitHub pages. Only the SHA-256 is checked.
 - EfiFs: downloaded from GitHub at a fixed commit. Its GRUB copy is identical to the official Git commit.

@@ -128,6 +128,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- توقيع ملف المجاميع الاختبارية المجاور له، %s، غير صحيح. إما أن أحدًا غيّر ذلك الملف أو أنه تالف. نزّل الملفين مرة أخرى من الموقع الرسمي.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- ذلك المجموع الاختباري الآخر موقّع، وتم التحقق من التوقيع.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- لا يوجد توقيع يؤكد ذلك المجموع الاختباري الآخر. إنه فقط ما كان على الموقع الرسمي عند إعداد القائمة.",
+        "STR_CHECK_ISO_DEVELOPER":"- مجموعه الاختباري هو الذي ينشره %s. وقّع أحد المطورين هذا المجموع بمفتاح شخصي، وليس بمفتاح التوزيعة. تم التحقق من التوقيع.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- وقّع أحد المطورين ذلك المجموع الاختباري الآخر بمفتاح شخصي، وليس بمفتاح التوزيعة. تم التحقق من التوقيع.",
 
         "STRXXX":""
     },
@@ -260,6 +262,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX": ""
     },
@@ -392,6 +396,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -524,6 +530,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -656,6 +664,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- 它旁边的校验和文件 %s 的签名不正确。该文件被人改过或已损坏。请从官方网站重新下载这两个文件。",
         "STR_CHECK_ISO_OTHER_SIGNED":"- 那个不同的校验和有签名，并且签名已验证。",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- 没有签名确认那个不同的校验和。它只是制作列表时官方网站上的内容。",
+        "STR_CHECK_ISO_DEVELOPER":"- 它的校验和与 %s 发布的一致。一位开发者用个人密钥而不是发行版的密钥为该校验和签名。签名已验证。",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- 一位开发者用个人密钥而不是发行版的密钥为那个不同的校验和签名。签名已验证。",
 
         "STRXXX":""
     },
@@ -788,6 +798,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -920,6 +932,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -1052,6 +1066,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX": ""
     },
@@ -1184,6 +1200,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -1316,6 +1334,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -1448,6 +1468,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- A assinatura do arquivo de somas de verificação ao lado dele, %s, está errada. Alguém alterou esse arquivo ou ele está danificado. Baixe os dois de novo do site oficial.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- Essa outra soma de verificação está assinada, e a assinatura foi verificada.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- Nenhuma assinatura confirma essa outra soma de verificação. É apenas o que o site oficial tinha quando a lista foi feita.",
+        "STR_CHECK_ISO_DEVELOPER":"- A soma de verificação é a que %s publica. Um desenvolvedor assinou essa soma com uma chave pessoal, não com a chave da distribuição. A assinatura foi verificada.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- Um desenvolvedor assinou essa outra soma de verificação com uma chave pessoal, não com a chave da distribuição. A assinatura foi verificada.",
 
         "STRXXX":""
     },
@@ -1580,6 +1602,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -1712,6 +1736,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -1844,6 +1870,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -1976,6 +2004,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -2108,6 +2138,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- La signature du fichier de sommes de contrôle à côté de lui, %s, est fausse. Quelqu'un a modifié ce fichier ou il est endommagé. Téléchargez à nouveau les deux depuis le site officiel.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- Cette autre somme de contrôle est signée, et la signature a été vérifiée.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- Aucune signature ne confirme cette autre somme de contrôle. C'est seulement ce que le site officiel indiquait quand la liste a été créée.",
+        "STR_CHECK_ISO_DEVELOPER":"- Sa somme de contrôle est celle que publie %s. Un développeur a signé cette somme avec une clé personnelle, pas avec la clé de la distribution. La signature a été vérifiée.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- Un développeur a signé cette autre somme de contrôle avec une clé personnelle, pas avec la clé de la distribution. La signature a été vérifiée.",
 
         "STRXXX":""
     },
@@ -2240,6 +2272,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -2372,6 +2406,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -2504,6 +2540,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- La firma del archivo de sumas de verificación que tiene al lado, %s, es incorrecta. Alguien cambió ese archivo o está dañado. Descarga los dos de nuevo del sitio oficial.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- Esa otra suma de verificación está firmada, y la firma se verificó.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- Ninguna firma confirma esa otra suma de verificación. Es solo lo que tenía el sitio oficial cuando se hizo la lista.",
+        "STR_CHECK_ISO_DEVELOPER":"- Su suma de verificación es la que publica %s. Un desarrollador firmó esa suma con una clave personal, no con la clave de la distribución. La firma se verificó.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- Un desarrollador firmó esa otra suma de verificación con una clave personal, no con la clave de la distribución. La firma se verificó.",
 
         "STRXXX":""
     },
@@ -2636,6 +2674,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- La firma del archivo de sumas de verificación que tiene al lado, %s, es incorrecta. Alguien cambió ese archivo o está dañado. Descarga los dos de nuevo del sitio oficial.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- Esa otra suma de verificación está firmada, y la firma se verificó.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- Ninguna firma confirma esa otra suma de verificación. Es solo lo que tenía el sitio oficial cuando se hizo la lista.",
+        "STR_CHECK_ISO_DEVELOPER":"- Su suma de verificación es la que publica %s. Un desarrollador firmó esa suma con una clave personal, no con la clave de la distribución. La firma se verificó.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- Un desarrollador firmó esa otra suma de verificación con una clave personal, no con la clave de la distribución. La firma se verificó.",
 
         "STRXXX":""
     },
@@ -2768,6 +2808,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- Подпись файла контрольных сумм рядом с ним, %s, неверна. Кто-то изменил этот файл, или он повреждён. Скачайте оба файла ещё раз с официального сайта.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- Та другая контрольная сумма подписана, и подпись проверена.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- Подписи, подтверждающей ту другую контрольную сумму, нет. Это лишь то, что было на официальном сайте, когда создавался список.",
+        "STR_CHECK_ISO_DEVELOPER":"- Его контрольная сумма совпадает с той, что публикует %s. Эту сумму подписал разработчик личным ключом, а не ключом дистрибутива. Подпись проверена.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- Ту другую контрольную сумму подписал разработчик личным ключом, а не ключом дистрибутива. Подпись проверена.",
 
         "STRXXX":""
     },
@@ -2900,6 +2942,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- এর পাশের চেকসাম ফাইল %s-এর স্বাক্ষর ভুল। কেউ সেই ফাইল বদলেছে, অথবা সেটি ক্ষতিগ্রস্ত। অফিসিয়াল সাইট থেকে দুটিই আবার ডাউনলোড করুন।",
         "STR_CHECK_ISO_OTHER_SIGNED":"- সেই অন্য চেকসামটি স্বাক্ষরিত, এবং স্বাক্ষরটি যাচাই করা হয়েছে।",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- কোনো স্বাক্ষর সেই অন্য চেকসাম নিশ্চিত করে না। তালিকা তৈরির সময় অফিসিয়াল সাইটে যা ছিল, এটি শুধু তাই।",
+        "STR_CHECK_ISO_DEVELOPER":"- এর চেকসাম %s যা প্রকাশ করে তার সমান। একজন ডেভেলপার সেই চেকসামটি ব্যক্তিগত কী দিয়ে স্বাক্ষর করেছেন, ডিস্ট্রিবিউশনের কী দিয়ে নয়। স্বাক্ষরটি যাচাই করা হয়েছে।",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- একজন ডেভেলপার সেই অন্য চেকসামটি ব্যক্তিগত কী দিয়ে স্বাক্ষর করেছেন, ডিস্ট্রিবিউশনের কী দিয়ে নয়। স্বাক্ষরটি যাচাই করা হয়েছে।",
 
         "STRXXX":""
     },
@@ -3032,6 +3076,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- इसके साथ रखी चेकसम फ़ाइल %s का हस्ताक्षर गलत है। किसी ने वह फ़ाइल बदली है, या वह खराब है। दोनों को आधिकारिक साइट से फिर से डाउनलोड करें।",
         "STR_CHECK_ISO_OTHER_SIGNED":"- वह दूसरा चेकसम हस्ताक्षरित है, और हस्ताक्षर सत्यापित किया गया था।",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- कोई हस्ताक्षर उस दूसरे चेकसम की पुष्टि नहीं करता। यह केवल वही है जो सूची बनाते समय आधिकारिक साइट पर था।",
+        "STR_CHECK_ISO_DEVELOPER":"- इसका चेकसम वही है जो %s प्रकाशित करता है। एक डेवलपर ने उस चेकसम पर निजी कुंजी से हस्ताक्षर किया है, वितरण की कुंजी से नहीं। हस्ताक्षर सत्यापित किया गया था।",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- एक डेवलपर ने उस दूसरे चेकसम पर निजी कुंजी से हस्ताक्षर किया है, वितरण की कुंजी से नहीं। हस्ताक्षर सत्यापित किया गया था।",
 
         "STRXXX":""
     },
@@ -3164,6 +3210,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -3296,6 +3344,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -3428,6 +3478,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -3560,6 +3612,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -3692,6 +3746,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -3824,6 +3880,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -3956,6 +4014,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- 它旁邊的校驗和檔案 %s 的簽章不正確。該檔案被人改過或已損毀。請從官方網站重新下載這兩個檔案。",
         "STR_CHECK_ISO_OTHER_SIGNED":"- 那個不同的校驗和有簽章，而且簽章已驗證。",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- 沒有簽章確認那個不同的校驗和。它只是製作清單時官方網站上的內容。",
+        "STR_CHECK_ISO_DEVELOPER":"- 它的校驗和與 %s 發布的一致。一位開發者用個人金鑰而不是發行版的金鑰為該校驗和簽章。簽章已驗證。",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- 一位開發者用個人金鑰而不是發行版的金鑰為那個不同的校驗和簽章。簽章已驗證。",
 
         "STRXXX":""
     },
@@ -4088,6 +4148,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -4220,6 +4282,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -4352,6 +4416,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -4484,6 +4550,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -4616,6 +4684,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -4748,6 +4818,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -4880,6 +4952,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -5012,6 +5086,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -5144,6 +5220,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- A assinatura do ficheiro de somas de verificação ao lado dele, %s, está errada. Alguém alterou esse ficheiro ou está danificado. Transfira os dois novamente do site oficial.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- Essa outra soma de verificação está assinada, e a assinatura foi verificada.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- Nenhuma assinatura confirma essa outra soma de verificação. É apenas o que o site oficial tinha quando a lista foi feita.",
+        "STR_CHECK_ISO_DEVELOPER":"- A soma de verificação é a que %s publica. Um programador assinou essa soma com uma chave pessoal, não com a chave da distribuição. A assinatura foi verificada.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- Um programador assinou essa outra soma de verificação com uma chave pessoal, não com a chave da distribuição. A assinatura foi verificada.",
 
         "STRXXX":""
     },
@@ -5276,6 +5354,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- Tanda tangan berkas checksum di sebelahnya, %s, salah. Seseorang mengubah berkas itu, atau berkas itu rusak. Unduh keduanya lagi dari situs resmi.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- Checksum lain itu bertanda tangan, dan tanda tangannya sudah diverifikasi.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- Tidak ada tanda tangan yang memastikan checksum lain itu. Itu hanya yang ada di situs resmi saat daftar dibuat.",
+        "STR_CHECK_ISO_DEVELOPER":"- Checksum-nya sama dengan yang diterbitkan %s. Seorang pengembang menandatangani checksum itu dengan kunci pribadi, bukan dengan kunci distribusi. Tanda tangannya sudah diverifikasi.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- Seorang pengembang menandatangani checksum lain itu dengan kunci pribadi, bukan dengan kunci distribusi. Tanda tangannya sudah diverifikasi.",
 
         "STRXXX":""
     },
@@ -5408,6 +5488,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -5540,6 +5622,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -5672,6 +5756,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -5805,6 +5891,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },    
@@ -5937,6 +6025,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -6069,6 +6159,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -6201,6 +6293,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -6333,6 +6427,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -6465,6 +6561,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -6598,6 +6696,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -6730,6 +6830,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -6862,6 +6964,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     },
@@ -6994,6 +7098,8 @@
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
         "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
+        "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
 
         "STRXXX":""
     }

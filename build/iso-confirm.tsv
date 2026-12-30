@@ -1,0 +1,4 @@
+# Git repositories in which a developer of a distribution keeps checksums and signs each commit, for build/iso-hashes.py.
+# They only confirm checksums that the list already has from the official server. They never add any.
+# name (as in iso-sources.tsv)	key in iso-keys/developers	addresses (the first one that answers)
+Rocky Linux	rocky	https://git.resf.org/rocky-linux/checksums https://github.com/rocky-linux/checksums

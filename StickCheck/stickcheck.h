@@ -86,7 +86,9 @@ typedef int (*stickcheck_read_pf)(void *ctx, unsigned long long offset, void *bu
     X(ISO_FORGED,       "DO NOT TRUST: %s") \
     X(ISO_FORGED_NOTE,  "- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.") \
     X(ISO_OTHER_SIGNED, "- That other checksum is signed, and the signature was verified.") \
-    X(ISO_OTHER_UNSIGNED, "- No signature confirms that other checksum. It is only what the official site had when the list was made.")
+    X(ISO_OTHER_UNSIGNED, "- No signature confirms that other checksum. It is only what the official site had when the list was made.") \
+    X(ISO_DEVELOPER,    "- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.") \
+    X(ISO_OTHER_DEVELOPER, "- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.")
 
 typedef enum
 {

@@ -2,6 +2,10 @@
 
 What changed in each version of LibreVentoy. A version has two parts: 1.1.19-1.18 is version 1.18 of LibreVentoy, based on Ventoy 1.1.19. Up to 1.17.2 only the second part was there. `build/release-notes.sh` puts the part of a version into the text of its release.
 
+## 1.1.19-1.29
+
+- **Signed by a developer:** some checksums of Rocky Linux are not signed by the distribution, but by one of its developers with a personal key. The installers, the boot menu and the boot log say so. See "Known ISO files" in the README.
+
 ## 1.1.19-1.28
 
 1.1.19-1.20 to 1.1.19-1.27 were never released, so their changes are here too.

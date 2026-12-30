@@ -102,6 +102,7 @@
     "VTLANG_ISO_CHECK_CHANGED": "Este arquivo ISO não é igual ao da última verificação completa. Se você não o substituiu, copie-o de novo para o pendrive.",
     "VTLANG_ISO_CHECK_OTHER": "Este arquivo ISO não é o original. O arquivo oficial com este nome tem outra soma de verificação. Baixe-o de novo do site oficial.",
     "VTLANG_ISO_CHECK_SIGNED": "Essa outra soma de verificação está assinada, e a assinatura foi verificada.",
+    "VTLANG_ISO_CHECK_DEVELOPER": "Um desenvolvedor assinou essa outra soma de verificação com uma chave pessoal, não com a chave da distribuição. A assinatura foi verificada.",
     "VTLANG_ISO_CHECK_UNSIGNED": "Nenhuma assinatura confirma essa outra soma de verificação. É apenas o que o site oficial tinha quando a lista foi feita.",
     "VTLANG_ISO_CHECK_KEYS": "Pressione Enter para iniciar mesmo assim, ou Esc para voltar.",
     "VTLANG_ISO_LIST_DATE": "Última atualização dos hashes de ISO: @ISO_LIST_DATE@ (dd/mm/aaaa)",

@@ -103,6 +103,7 @@
     "VTLANG_ISO_CHECK_CHANGED": "Berkas ISO ini tidak sama seperti pada pemeriksaan penuh terakhir. Jika Anda tidak menggantinya sendiri, salin lagi ke flashdisk.",
     "VTLANG_ISO_CHECK_OTHER": "Berkas ISO ini bukan yang asli. Berkas resmi dengan nama ini memiliki checksum lain. Unduh lagi dari situs resmi.",
     "VTLANG_ISO_CHECK_SIGNED": "Checksum lain itu bertanda tangan, dan tanda tangannya sudah diverifikasi.",
+    "VTLANG_ISO_CHECK_DEVELOPER": "Seorang pengembang menandatangani checksum lain itu dengan kunci pribadi, bukan dengan kunci distribusi. Tanda tangannya sudah diverifikasi.",
     "VTLANG_ISO_CHECK_UNSIGNED": "Tidak ada tanda tangan yang memastikan checksum lain itu. Itu hanya yang ada di situs resmi saat daftar dibuat.",
     "VTLANG_ISO_CHECK_KEYS": "Tekan Enter untuk tetap menjalankannya, atau Esc untuk kembali.",
     "VTLANG_ISO_LIST_DATE": "Pembaruan terakhir hash verifikasi ISO: @ISO_LIST_DATE@ (hh/bb/tttt)",

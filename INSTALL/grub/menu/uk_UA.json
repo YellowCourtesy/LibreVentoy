@@ -103,6 +103,7 @@
     "VTLANG_ISO_CHECK_CHANGED": "This ISO file is not the same as at its last full check. If you did not replace it yourself, copy it to the stick again.",
     "VTLANG_ISO_CHECK_OTHER": "This ISO file is not the original. The official file with this name has another checksum. Download it again from the official site.",
     "VTLANG_ISO_CHECK_SIGNED": "That other checksum is signed, and the signature was verified.",
+    "VTLANG_ISO_CHECK_DEVELOPER": "A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
     "VTLANG_ISO_CHECK_UNSIGNED": "No signature confirms that other checksum. It is only what the official site had when the list was made.",
     "VTLANG_ISO_CHECK_KEYS": "Press Enter to start it anyway, or Esc to go back.",
     "VTLANG_ISO_LIST_DATE": "Last ISO verification hash update: @ISO_LIST_DATE@ (dd/mm/yyyy)",

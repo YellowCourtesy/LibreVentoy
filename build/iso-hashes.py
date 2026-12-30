@@ -10,6 +10,10 @@ signed if gpgv accepts its signature with the keys in build/iso-keys/NAME.gpg.
 All are SHA-256, apart from the distributions that publish only SHA-512 or MD5.
 Those have "other" in the last column of iso-sources.tsv.
 
+Some distributions sign only a part of their checksums, but one of their
+developers signs a copy in a git repository. build/iso-confirm.tsv has those.
+Such a checksum gets a mark of its own, because the key belongs to one person.
+
 build/iso-done.txt has the folders of old releases, which the next run skips:
 everything in them was read, and nothing in them changed for a year. A folder
 is read again if its server shows a newer date for it. All folders of a
@@ -21,7 +25,7 @@ proves it, see build/iso-proof.sh. Do not commit the ones of a run elsewhere.
 
 Written by Claude. SPDX-License-Identifier: GPL-3.0-or-later
 """
-import concurrent.futures, datetime, hashlib, html, json, os, re, subprocess, sys, tempfile, threading, time, traceback, urllib.parse, urllib.request
+import concurrent.futures, datetime, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile, threading, time, traceback, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'INSTALL', 'ventoy', 'iso_known.txt')
@@ -37,6 +41,8 @@ OTHER = re.compile(r'(\.(torrent|zsync|jigdo|template|list|manifest|log|iso|img|
 ARCH = re.compile(r'(^|[^a-z0-9])(alpha|arm|armel|armhf|armv[567]\w*|hppa|ia64|mips|mipsel|powerpc|ppc|ppc64|ppc64el|ppc64le|s390|s390x|sparc|sparc64|m68k|riscv64|powerpcspe|source|src)([^a-z0-9]|$)', re.I)
 # Only the first disc of a set starts.
 LATER_DISC = re.compile(r'-(CD|DVD|BD|DLBD|BDDL)-?([2-9]|[1-9]\d+)\.iso$', re.I)
+UNSIGNED, DEVELOPER, SIGNED = 0, 1, 2       # how a checksum was verified, the higher one counts
+FLAGS = 'UDS'
 limits = {}
 requests = {}       # for the messages about the progress
 running = set()
@@ -214,7 +220,7 @@ def save_done(done):
 
 
 def one(url, names, key, other=False):
-    """A list of (checksum, name of the ISO, signed), and if everything could be read."""
+    """A list of (checksum, name of the ISO, how it was verified), and if everything could be read."""
     data = get(url)
     if data is None:
         return [], False
@@ -232,7 +238,54 @@ def one(url, names, key, other=False):
                     content = content or b''
                     # CentOS signs a copy of the list.
                     good = verify(content, None, key) if b'PGP SIGNED MESSAGE' in content else verify(data, content, key)
-    return [(sha, iso, good is not None) for sha, iso in parse((data if good is None else good).decode('utf-8', 'replace'), url, other)], complete
+    return [(sha, iso, UNSIGNED if good is None else SIGNED) for sha, iso in parse((data if good is None else good).decode('utf-8', 'replace'), url, other)], complete
+
+
+def confirm(name):
+    """The SHA-256 checksums that a developer of the distribution signed, see iso-confirm.tsv."""
+    sums = set()
+    for line in open(os.path.join(HERE, 'iso-confirm.tsv'), encoding='utf-8'):
+        if line.startswith('#') or line.split('\t')[0] != name:
+            continue
+        key, addresses = line.rstrip('\n').split('\t')[1:]
+        with tempfile.TemporaryDirectory() as d:
+            home, repo = os.path.join(d, 'gpg'), os.path.join(d, 'repo')
+            os.mkdir(home, 0o700)
+            # Without the settings of this computer, which could name other programs or keys.
+            env = {**os.environ, 'GNUPGHOME': home, 'GIT_CONFIG_GLOBAL': os.devnull, 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_TERMINAL_PROMPT': '0'}
+
+            def run(*command, **more):
+                return subprocess.run(command, env=env, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=300, **more)
+
+            run('gpg', '--batch', '--import', os.path.join(HERE, 'iso-keys', 'developers', key + '.gpg'), check=True)
+            for address in addresses.split():
+                # --bare: no file of the repository is written as a file. git compares all content with the commits.
+                try:
+                    if run('git', 'clone', '-q', '--bare', address, repo).returncode == 0:
+                        break
+                except subprocess.TimeoutExpired:
+                    pass
+                shutil.rmtree(repo, ignore_errors=True)
+            else:
+                print('  failed:', addresses, file=sys.stderr)
+                continue
+            git = ('git', '-C', repo)
+            read, commits, good = set(), 0, 0
+            for commit in run(*git, 'log', '--format=%G? %H', check=True).stdout.decode().splitlines():
+                state, commit = commit.split()
+                commits += 1
+                # git help log: G is a good signature, U a good one with unknown validity, as the key is not marked as trusted here.
+                if state not in 'GU':
+                    continue
+                good += 1
+                for entry in run(*git, 'ls-tree', '-r', '-z', commit, check=True).stdout.decode('utf-8', 'replace').split('\0'):
+                    m = re.match(r'100\d{3} blob ([0-9a-f]+)\t(.*)', entry, re.S)
+                    if m and SUMS.search(m[2]) and m[1] not in read:
+                        read.add(m[1])
+                        text = run(*git, 'cat-file', 'blob', m[1], check=True).stdout.decode('utf-8', 'replace')
+                        sums |= {sha for sha, _ in parse(text, address + '/') if len(sha) == 64}
+            print('  %s: %d of %d commits signed by a developer, %d checksums' % (address, good, commits, len(sums)), file=sys.stderr)
+    return sums
 
 
 def moving(name):
@@ -250,9 +303,9 @@ def load(path):
             line = line.rstrip('\n')
             if line.startswith('= '):
                 current = known.setdefault(line[2:], {})
-            elif re.match(r'([0-9a-f]{64}|[0-9a-f]{128}|[0-9a-f]{32}) [SsUu] ', line):
+            elif re.match(r'([0-9a-f]{64}|[0-9a-f]{128}|[0-9a-f]{32}) [SsDdUu] ', line):
                 sha, flag, name = line.split(' ', 2)
-                current[name, sha] = flag in 'Ss'
+                current[name, sha] = FLAGS.index(flag.upper())
     return known
 
 
@@ -270,13 +323,14 @@ def save(path, known):
     # First next to it, so that a cancelled run never leaves half a file.
     with open(path + '.new', 'w', encoding='ascii', newline='\n') as f:
         f.write('# Checksums of ISO files, as their distributions publish them. SHA-256 if there is one. Made by build/iso-hashes.py.\n'
-                '# S: the signature of the checksum was verified. U: there was none that could be verified.\n'
+                '# S: the signature of the distribution was verified. U: there was none that could be verified.\n'
+                '# D: only the signature of a developer of the distribution was verified, made with a personal key.\n'
                 '# Small letter: other files have or will get the same name, so another checksum means nothing.\n'
                 '# Updated: %s\n' % date)
         for distro in sorted(known, key=str.lower):
             f.write('= %s\n' % distro)
             for (name, sha), signed in sorted(known[distro].items()):
-                flag = 'S' if signed else 'U'
+                flag = FLAGS[signed]
                 f.write('%s %s %s\n' % (sha, flag.lower() if moving(name) or len(count[name.lower(), len(sha)]) > 1 else flag, name))
     os.replace(path + '.new', path)
 
@@ -322,20 +376,28 @@ def collect(line, known, all_done):
             if not complete:
                 failed.append(url)
             for sha, iso, signed in found:
-                entries[iso, sha] = entries.get((iso, sha), False) or signed
+                entries[iso, sha] = max(entries.get((iso, sha), UNSIGNED), signed)
+    try:
+        confirmed = confirm(name)
+    except Exception:       # what was read above still counts, and the list keeps the old marks
+        traceback.print_exc()
+        confirmed = set()
     with lock:
         running.discard(name)
         old = known.setdefault(name, {})
         new = len(set(entries) - set(old))
         for k, signed in entries.items():
-            old[k] = old.get(k, False) or signed
+            old[k] = max(old.get(k, UNSIGNED), signed)
+        for k in old:
+            if k[1] in confirmed:
+                old[k] = max(old[k], DEVELOPER)
         if not old:
             del known[name]
         save(OUT, known)
         all_done[name] = (mark, finished(seen, failed, done))
         save_done(all_done)
-    print('%-16s %5d ISO files, %5d new, %5d signed, %4d checksum files, %3d old folders skipped, %2d files failed, %3d s%s' %
-          (name, len(old), new, sum(old.values()), len(files), len(done - set(seen)), len(failed), time.time() - start, '' if entries or done else '   NOTHING FOUND'), flush=True)
+    print('%-16s %5d ISO files, %5d new, %5d signed, %4d by a developer, %4d checksum files, %3d old folders skipped, %2d files failed, %3d s%s' %
+          (name, len(old), new, list(old.values()).count(SIGNED), list(old.values()).count(DEVELOPER), len(files), len(done - set(seen)), len(failed), time.time() - start, '' if entries or done else '   NOTHING FOUND'), flush=True)
     return bool(entries or done)
 
 

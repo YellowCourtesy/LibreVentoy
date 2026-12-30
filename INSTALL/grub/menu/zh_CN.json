@@ -102,6 +102,7 @@
     "VTLANG_ISO_CHECK_CHANGED": "此 ISO 文件与上次完整检查时不同。如果不是您自己替换的，请重新复制到 U 盘。",
     "VTLANG_ISO_CHECK_OTHER": "此 ISO 文件不是原版。同名官方文件的校验和不同。请从官方网站重新下载。",
     "VTLANG_ISO_CHECK_SIGNED": "那个不同的校验和有签名，并且签名已验证。",
+    "VTLANG_ISO_CHECK_DEVELOPER": "一位开发者用个人密钥而不是发行版的密钥为那个不同的校验和签名。签名已验证。",
     "VTLANG_ISO_CHECK_UNSIGNED": "没有签名确认那个不同的校验和。它只是制作列表时官方网站上的内容。",
     "VTLANG_ISO_CHECK_KEYS": "按回车键仍然启动，按 Esc 返回。",
     "VTLANG_ISO_LIST_DATE": "ISO 校验值上次更新：@ISO_LIST_DATE@（日/月/年）",
