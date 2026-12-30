@@ -882,7 +882,9 @@ https://old.kali.org/kali-images/kali-2016.2/
 https://old.kali.org/kali-images/kali-2017.1/
 https://old.kali.org/kali-images/kali-2017.2/
 https://old.kali.org/kali-images/kali-2017.3/
+https://old.kali.org/kali-images/kali-2018.1/
 https://old.kali.org/kali-images/kali-2018.2/
+https://old.kali.org/kali-images/kali-2018.3/
 https://old.kali.org/kali-images/kali-2018.3a/
 https://old.kali.org/kali-images/kali-2018.4/
 https://old.kali.org/kali-images/kali-2019.1/
