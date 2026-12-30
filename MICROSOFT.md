@@ -24,4 +24,4 @@ bash microsoft/fetch.sh
 
 - **`common_bcd.xz`** uses a Microsoft format but was not made by Microsoft. It is in [REMOVED.md](REMOVED.md).
 - **`BOOTX64.EFI`** is signed by Microsoft but made by Rocky Linux. It is in [REMOVED.md](REMOVED.md).
-- **Microsoft's compiler** will build the Windows programs. Its C runtime ends up inside them.
+- **Microsoft's compiler** builds the Windows programs. Its C runtime ends up inside them.
