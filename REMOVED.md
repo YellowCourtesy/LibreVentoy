@@ -1,6 +1,6 @@
 # Removed files
 
-This fork ships only binaries that it can build from source or that Microsoft signed. 235 files from upstream commit `a54d7d29` (1.1.19) did not meet that and were removed.
+This fork ships only binaries that it can build from source or that Microsoft signed. 235 files from upstream commit `a54d7d29` (1.1.19) did not meet that and were removed. 16 more were removed because of the license of Ventoy's logo.
 
 **This branch builds an installer for Windows and for Linux on x86, ARM64 and MIPS64 that makes a USB stick that boots Linux, Windows and BSD ISOs. Secure Boot works on 64-bit x86.** All 17 boot files and 83 of the 86 Linux tools can be built from source again, along with GRUB, the BSD files, the modules for small distributions and the MIPS64 programs. The scripts are in [build/](build/README.md). Rebuilt files are build output and are not committed.
 
@@ -19,6 +19,7 @@ The last three groups are mixed: most of their files are replaced, the ones name
 | Ventoy Secure Boot certificate | 1 | all | Nothing. You accept one file by its hash instead of a key, see [SecureBoot.md](SecureBoot.md). |
 | OpenWrt placeholder | 1 | all | None known. |
 | Editor caches and Flash files | 4 | all | None known. No page in the repository loads the Flash files. |
+| Ventoy's logo | 16 | all | Nothing. LibreVentoy has no logo, so its programs have the standard icon of the system. |
 | Modules for small Linux distributions | 9 | 1 | Nothing. `dax.ko` for Lakka 5.10.35 is not needed. The other 8 are rebuilt, for one release each of LibreELEC (two), Lakka (two), CRUX, Dragora and Vine. |
 | Windows programs | 9 | 1 | `Ventoy2Disk_ARM.exe` is only for Windows on 32-bit ARM (Windows RT), which Microsoft no longer supports. The other 8 are rebuilt. They are not signed, so Windows shows a warning when they start. |
 | Linux tools | 86 | 3 | Nothing. `LZIP/lz4cat64` and the `vtoytool_64` in `vtoytool/01` and `vtoytool/02` were extra copies. The other 83, with everything Linux ISOs need, all installers, Plugson and vlnk, are rebuilt for x86 and ARM64. |
@@ -160,6 +161,29 @@ Removed for good. Visual Studio resource caches and two compiled Flash files for
 | `Plugson/www/static/datatables/extensions/TableTools/swf/copy_csv_xls_pdf.swf` | `51b135065fad2997492266c3d4735ccc8589d2d91472f274624667e8a9af82dd` |
 | `Ventoy2Disk/Ventoy2Disk/Ventoy2Disk.aps` | `1c6d6d77c9ed574c8553fd61a0593d6120e41a23bd5ce4c56c290b936530a151` |
 | `Vlnk/vs/VentoyVlnk/VentoyVlnk/VentoyVlnk.aps` | `f0dc7fbe11b795a9f6620e8b6bd2df45b3713e0792978257fb0876e6841623d3` |
+
+#### Ventoy's logo
+
+Removed for good. Its license, CC BY-NC-SA 3.0, forbids commercial use and does not fit the GPLv3. See "License issues in Ventoy" in the [README](README.md#license-issues-in-ventoy). The source files `LinuxGUI/Ventoy2Disk/GTK/window_icon_data.c` and `ventoy_qt_stub.c` also had a copy. In the two QR codes for donations to Ventoy, the place of the logo is now white. They still have the same content.
+
+| File | SHA-256 |
+|---|---|
+| `ICON/filechecksum.gif` | `028dc060d713ba5945e78e97aca2966af6c688bcb5711d9a9fb4981eef4d7fd2` |
+| `ICON/forums.png` | `91ce677a58c65391d14978ce6025dcbc96ab9aedeed0e84f5107a522502eb986` |
+| `ICON/logo_128.png` | `48e37bc4212d610252cd9504de2e1587f12a9e9563ef9821f9c782970ed1c22c` |
+| `ICON/logo_16.png` | `65334dbe32428dbc853a76afaaaffc872280cb3342e9b8fa76652adcc47aff27` |
+| `ICON/logo_256.png` | `c7f486fbac36b817b06209d14e725127ca7c4cdb64e1baf3327bff3f163e83b9` |
+| `ICON/logo_32.png` | `6bcbfa83298445bfcd83fa06ccf9d0b8c8781f7cdc9bbc5890108e8f597d21f8` |
+| `ICON/logo_48.png` | `98c2b170288910e784eed8650b5d07d2f8e8864d4078062ff05984323c796dc0` |
+| `ICON/logo_512.png` | `bc4864e7226f33c42a51c8df9660291ffacd66f03741485c946d07a06662dbcd` |
+| `ICON/logo_64.png` | `e5073e8c531d205885228812700fd84906341fad2b565eb0af9eeceaf02c6fe6` |
+| `ICON/logo_72.png` | `6a5a8e388c46f45b3e9154c659642869405ad69d9cd98f7df81499d55b1998f9` |
+| `LinuxGUI/WebUI/favicon.ico` | `d061d137a58daefeee3ae745aab806b05987ce015b4ae6ce84d668186019f269` |
+| `LinuxGUI/WebUI/static/img/VentoyLogo.png` | `48e37bc4212d610252cd9504de2e1587f12a9e9563ef9821f9c782970ed1c22c` |
+| `Plugson/www/favicon.ico` | `d061d137a58daefeee3ae745aab806b05987ce015b4ae6ce84d668186019f269` |
+| `Plugson/www/static/img/VentoyLogo.png` | `48e37bc4212d610252cd9504de2e1587f12a9e9563ef9821f9c782970ed1c22c` |
+| `Plugson/www/static/img/logo_32.png` | `6bcbfa83298445bfcd83fa06ccf9d0b8c8781f7cdc9bbc5890108e8f597d21f8` |
+| `Ventoy2Disk/Ventoy2Disk/Res/ventoy.ico` | `f30c5e855fb481a317758ace9cf60fcf1c74304f122b1f7645719a491a0d5266` |
 
 ### Partly replaced
 

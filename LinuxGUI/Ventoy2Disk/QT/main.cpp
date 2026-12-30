@@ -94,16 +94,6 @@ int main(int argc, char *argv[])
                                       w.size(),
                                       a.desktop()->availableGeometry()));
 
-    QPixmap pix;
-    QIcon icon;
-    int len;
-    const uchar *data;
-
-    data = (const uchar *)get_window_icon_raw_data(&len);
-    pix.loadFromData(data, len);
-    icon.addPixmap(pix);
-    w.setWindowIcon(icon);
-
     w.show();
     w.setFixedSize(w.size());
 
