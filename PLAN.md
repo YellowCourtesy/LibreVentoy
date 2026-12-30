@@ -12,7 +12,7 @@ Since 1.17.1. Setup of Windows 11 24H2 and later is new, and the place and time 
 ## Longer list of known ISO files
 
 - Old versions that only have SHA-512 or MD5, of Manjaro, Ubuntu, Debian and others.
-- Older versions of Windows: Microsoft's pages only have the current ones. LTSC, Enterprise and Server are not on them.
+- Windows files that only have a SHA-1 in the MVS dump: all of Windows 8.1 and older, and some of Windows 10 and Server.
 - Memtest86+: it only publishes the checksums of the zip files in which its ISO files are.
 - Omarchy before 4.0.0: its checksums are only in the release notes on GitHub.
 - Signatures of the ISO file itself (Arch Linux, CachyOS and others) in the list: to check them, the workflow has to download each ISO once. Since 1.1.19-1.30, "Check ISOs" checks them if the signature file is next to the ISO.

@@ -106,7 +106,10 @@ typedef int (*stickcheck_read_pf)(void *ctx, unsigned long long offset, void *bu
     X(ISO_COUNT_PUBLISHED, "Matches published hash, not signed: %s") \
     X(ISO_COUNT_DEVELOPER, "Signed by a developer: %s") \
     X(ISO_COUNT_ORIGINAL, "Original: %s") \
-    X(ISO_EOL, "- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.")
+    X(ISO_EOL, "- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.") \
+    X(ISO_IS_COPY, "MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s") \
+    X(ISO_COUNT_COPY, "Matches a third-party copy of Microsoft's catalog: %s") \
+    X(ISO_COPY, "- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.")
 
 typedef enum
 {

@@ -148,6 +148,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"موقّعة من أحد المطورين: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"أصلية: %s",
         "STR_CHECK_ISO_EOL":"- انتهى الدعم: لا تحديثات لهذا الإصدار منذ %s (يوم/شهر/سنة)، حسب endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"يطابق نسخة طرف ثالث من فهرس مايكروسوفت: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"تطابق نسخة طرف ثالث من فهرس مايكروسوفت: %s",
+        "STR_CHECK_ISO_COPY":"- مجموعه الاختباري موجود في %s، الذي نسخه طرف ثالث من فهرس ملفات مايكروسوفت. لا مايكروسوفت ولا أي توقيع يؤكد هذه النسخة.",
 
         "STRXXX":""
     },
@@ -300,6 +303,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX": ""
     },
@@ -452,6 +458,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -604,6 +613,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -756,6 +768,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"由开发者签名：%s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"原版：%s",
         "STR_CHECK_ISO_EOL":"- 生命周期已结束：根据 endoflife.date，此版本自 %s（日/月/年）起不再有更新。",
+        "STR_CHECK_ISO_IS_COPY":"与第三方的微软目录副本一致：%s",
+        "STR_CHECK_ISO_COUNT_COPY":"与第三方的微软目录副本一致：%s",
+        "STR_CHECK_ISO_COPY":"- 其校验和在 %s 中，这是第三方从微软文件目录复制的。微软和签名都没有确认该副本。",
 
         "STRXXX":""
     },
@@ -908,6 +923,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -1060,6 +1078,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -1212,6 +1233,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX": ""
     },
@@ -1364,6 +1388,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -1516,6 +1543,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -1668,6 +1698,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Assinados por um desenvolvedor: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Originais: %s",
         "STR_CHECK_ISO_EOL":"- FIM DO SUPORTE: esta versão não recebe atualizações desde %s (dd/mm/aaaa), segundo endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"CORRESPONDE A UMA CÓPIA DO CATÁLOGO DA MICROSOFT FEITA POR TERCEIROS: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Correspondem a uma cópia do catálogo da Microsoft feita por terceiros: %s",
+        "STR_CHECK_ISO_COPY":"- Sua soma de verificação está em %s, que um terceiro copiou do catálogo de arquivos da Microsoft. Nem a Microsoft nem uma assinatura confirmam essa cópia.",
 
         "STRXXX":""
     },
@@ -1820,6 +1853,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -1972,6 +2008,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -2124,6 +2163,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -2276,6 +2318,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -2428,6 +2473,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signés par un développeur : %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Originaux : %s",
         "STR_CHECK_ISO_EOL":"- FIN DE VIE : plus de mises à jour pour cette version depuis le %s (jj/mm/aaaa), selon endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"CORRESPOND À UNE COPIE TIERCE DU CATALOGUE DE MICROSOFT : %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Correspondent à une copie tierce du catalogue de Microsoft : %s",
+        "STR_CHECK_ISO_COPY":"- Sa somme de contrôle est dans %s, qu'un tiers a copié du catalogue de fichiers de Microsoft. Ni Microsoft ni une signature ne confirment cette copie.",
 
         "STRXXX":""
     },
@@ -2580,6 +2628,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -2732,6 +2783,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -2884,6 +2938,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Firmados por un desarrollador: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Originales: %s",
         "STR_CHECK_ISO_EOL":"- FIN DE SOPORTE: esta versión no recibe actualizaciones desde el %s (dd/mm/aaaa), según endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"COINCIDE CON UNA COPIA DEL CATÁLOGO DE MICROSOFT HECHA POR TERCEROS: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Coinciden con una copia del catálogo de Microsoft hecha por terceros: %s",
+        "STR_CHECK_ISO_COPY":"- Su suma de comprobación está en %s, que un tercero copió del catálogo de archivos de Microsoft. Ni Microsoft ni una firma confirman esa copia.",
 
         "STRXXX":""
     },
@@ -3036,6 +3093,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Firmados por un desarrollador: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Originales: %s",
         "STR_CHECK_ISO_EOL":"- FIN DE SOPORTE: esta versión no recibe actualizaciones desde el %s (dd/mm/aaaa), según endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"COINCIDE CON UNA COPIA DEL CATÁLOGO DE MICROSOFT HECHA POR TERCEROS: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Coinciden con una copia del catálogo de Microsoft hecha por terceros: %s",
+        "STR_CHECK_ISO_COPY":"- Su suma de comprobación está en %s, que un tercero copió del catálogo de archivos de Microsoft. Ni Microsoft ni una firma confirman esa copia.",
 
         "STRXXX":""
     },
@@ -3188,6 +3248,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Подписаны разработчиком: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Оригиналы: %s",
         "STR_CHECK_ISO_EOL":"- ПОДДЕРЖКА ПРЕКРАЩЕНА: эта версия не получает обновлений с %s (дд/мм/гггг), по данным endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"СОВПАДАЕТ СО СТОРОННЕЙ КОПИЕЙ КАТАЛОГА MICROSOFT: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Совпадают со сторонней копией каталога Microsoft: %s",
+        "STR_CHECK_ISO_COPY":"- Его контрольная сумма есть в %s: третье лицо скопировало её из каталога файлов Microsoft. Ни Microsoft, ни подпись не подтверждают эту копию.",
 
         "STRXXX":""
     },
@@ -3340,6 +3403,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"ডেভেলপারের স্বাক্ষরিত: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"আসল: %s",
         "STR_CHECK_ISO_EOL":"- সমর্থন শেষ: endoflife.date অনুযায়ী %s (দিন/মাস/বছর) থেকে এই সংস্করণের আর কোনো আপডেট নেই।",
+        "STR_CHECK_ISO_IS_COPY":"Microsoft-এর তালিকার তৃতীয় পক্ষের অনুলিপির সঙ্গে মেলে: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Microsoft-এর তালিকার তৃতীয় পক্ষের অনুলিপির সঙ্গে মেলে: %s",
+        "STR_CHECK_ISO_COPY":"- এর চেকসাম %s-এ আছে, যা একটি তৃতীয় পক্ষ Microsoft-এর ফাইল তালিকা থেকে অনুলিপি করেছে। Microsoft বা কোনো স্বাক্ষর এই অনুলিপি নিশ্চিত করে না।",
 
         "STRXXX":""
     },
@@ -3492,6 +3558,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"डेवलपर द्वारा हस्ताक्षरित: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"मूल फ़ाइलें: %s",
         "STR_CHECK_ISO_EOL":"- समर्थन समाप्त: endoflife.date के अनुसार %s (दिन/माह/वर्ष) से इस संस्करण के लिए कोई अपडेट नहीं है।",
+        "STR_CHECK_ISO_IS_COPY":"Microsoft की सूची की तृतीय-पक्ष प्रति से मेल खाती है: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Microsoft की सूची की तृतीय-पक्ष प्रति से मेल खाती हैं: %s",
+        "STR_CHECK_ISO_COPY":"- इसका चेकसम %s में है, जिसे किसी तृतीय पक्ष ने Microsoft की फ़ाइल सूची से कॉपी किया है। न Microsoft और न कोई हस्ताक्षर इस प्रति की पुष्टि करता है।",
 
         "STRXXX":""
     },
@@ -3644,6 +3713,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -3796,6 +3868,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -3948,6 +4023,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -4100,6 +4178,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -4252,6 +4333,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -4404,6 +4488,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -4556,6 +4643,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"由開發者簽章：%s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"原版：%s",
         "STR_CHECK_ISO_EOL":"- 生命週期已結束：根據 endoflife.date，此版本自 %s（日/月/年）起不再有更新。",
+        "STR_CHECK_ISO_IS_COPY":"與第三方的微軟目錄副本一致：%s",
+        "STR_CHECK_ISO_COUNT_COPY":"與第三方的微軟目錄副本一致：%s",
+        "STR_CHECK_ISO_COPY":"- 其總和檢查碼在 %s 中，這是第三方從微軟檔案目錄複製的。微軟和簽章都沒有確認該副本。",
 
         "STRXXX":""
     },
@@ -4708,6 +4798,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -4860,6 +4953,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -5012,6 +5108,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -5164,6 +5263,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -5316,6 +5418,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -5468,6 +5573,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -5620,6 +5728,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -5772,6 +5883,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -5924,6 +6038,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Assinados por um programador: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Originais: %s",
         "STR_CHECK_ISO_EOL":"- FIM DO SUPORTE: esta versão não recebe atualizações desde %s (dd/mm/aaaa), segundo endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"CORRESPONDE A UMA CÓPIA DO CATÁLOGO DA MICROSOFT FEITA POR TERCEIROS: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Correspondem a uma cópia do catálogo da Microsoft feita por terceiros: %s",
+        "STR_CHECK_ISO_COPY":"- A sua soma de verificação está em %s, que um terceiro copiou do catálogo de ficheiros da Microsoft. Nem a Microsoft nem uma assinatura confirmam essa cópia.",
 
         "STRXXX":""
     },
@@ -6076,6 +6193,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Ditandatangani pengembang: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Asli: %s",
         "STR_CHECK_ISO_EOL":"- AKHIR DUKUNGAN: versi ini tidak lagi mendapat pembaruan sejak %s (hh/bb/tttt), menurut endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"COCOK DENGAN SALINAN KATALOG MICROSOFT DARI PIHAK KETIGA: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Cocok dengan salinan katalog Microsoft dari pihak ketiga: %s",
+        "STR_CHECK_ISO_COPY":"- Checksum-nya ada di %s, yang disalin pihak ketiga dari katalog berkas Microsoft. Baik Microsoft maupun tanda tangan tidak mengonfirmasi salinan itu.",
 
         "STRXXX":""
     },
@@ -6228,6 +6348,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -6380,6 +6503,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -6532,6 +6658,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -6685,6 +6814,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },    
@@ -6837,6 +6969,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -6989,6 +7124,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -7141,6 +7279,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -7293,6 +7434,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -7445,6 +7589,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -7598,6 +7745,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -7750,6 +7900,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -7902,6 +8055,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     },
@@ -8054,6 +8210,9 @@
         "STR_CHECK_ISO_COUNT_DEVELOPER":"Signed by a developer: %s",
         "STR_CHECK_ISO_COUNT_ORIGINAL":"Original: %s",
         "STR_CHECK_ISO_EOL":"- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.",
+        "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
+        "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
+        "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
 
         "STRXXX":""
     }

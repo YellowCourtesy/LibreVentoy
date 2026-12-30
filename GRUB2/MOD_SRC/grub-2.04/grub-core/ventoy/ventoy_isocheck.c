@@ -370,7 +370,7 @@ static void log_origin(const menu_check *c)
             grub_printf("ISO check: not the original, the checksum from %s is another one, NOT confirmed by a signature\n", c->distro);
             break;
         case SC_ISO_NOT_LISTED:
-            grub_printf("ISO check: not in the list of known ISO files, so nothing says if it is the original\n");
+            grub_printf("ISO check: not in the list of known ISO files, so nothing says if it is the original. The full check of the installers also knows older Windows files\n");
             break;
         default:
             break;

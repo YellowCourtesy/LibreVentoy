@@ -1729,13 +1729,14 @@ static int same_time(long long a, long long b)
 
 /* ---------- The checksums that the distributions publish ---------- */
 
-/* The KNOWN_OTHER ones are last, and the one that says more is behind the others: known_find compares them. */
+/* The first one that fits the checksum says the most. The KNOWN_OTHER ones are last, and there the last one says the most: known_find compares them. */
 typedef enum
 {
     KNOWN_NOT,          /* not in the list */
     KNOWN_SIGNED,       /* the checksum is in the list, and its signature was verified when the list was made */
     KNOWN_DEVELOPER,    /* the same, but it was the signature of a developer with a personal key */
     KNOWN_PUBLISHED,    /* the checksum is in the list, without a signature */
+    KNOWN_COPY,         /* the same, but from a third party's copy of what the maker publishes */
     KNOWN_OTHER,        /* a file with this name is in the list, but with another checksum, without a signature */
     KNOWN_OTHER_DEVELOPER,  /* the same, and a developer signed that checksum with a personal key */
     KNOWN_OTHER_SIGNED  /* the same, and the distribution signed that checksum */
@@ -1777,7 +1778,8 @@ static void copy_title(char *out, const char *title)
 /*
  * Look for a checksum. "= DISTRIBUTION" is a line in front of its files, and
  * each file is "CHECKSUM FLAG NAME". FLAG is S (signed), D (signed by a
- * developer with a personal key) or U, and a small letter if other files can
+ * developer with a personal key), U or t (from a copy of a third party, whose
+ * names are not compared), and a small letter if other files can
  * have the same name. Most are SHA-256. SHA-512 and
  * MD5 are there for the distributions that publish nothing else, and only
  * calculated for files with a name from the list, see known_needs. distro has
@@ -1812,8 +1814,8 @@ static known_state known_find(const char *list, const iso_sums *sums, const char
         flag = line[len + 1];
         if (sum_is(line, sum))
         {
-            now = lower(flag) == 's' ? KNOWN_SIGNED : lower(flag) == 'd' ? KNOWN_DEVELOPER : KNOWN_PUBLISHED;
-            if (state != KNOWN_DEVELOPER || now == KNOWN_SIGNED)
+            now = lower(flag) == 's' ? KNOWN_SIGNED : lower(flag) == 'd' ? KNOWN_DEVELOPER : lower(flag) == 't' ? KNOWN_COPY : KNOWN_PUBLISHED;
+            if (state == KNOWN_NOT || now < state || state >= KNOWN_OTHER)
             {
                 state = now;
                 found = title;
@@ -2507,7 +2509,7 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
     if (s->full)
     {
         level = own_state == PGP_GOOD || near_best == NEAR_SIGNED || known == KNOWN_SIGNED ? SC_ISO_IS_ORIGINAL :
-                known == KNOWN_DEVELOPER ? SC_ISO_IS_DEVELOPER : known == KNOWN_PUBLISHED ? SC_ISO_IS_PUBLISHED : SC_ISO_IS_UNKNOWN;
+                known == KNOWN_DEVELOPER ? SC_ISO_IS_DEVELOPER : known == KNOWN_PUBLISHED ? SC_ISO_IS_PUBLISHED : known == KNOWN_COPY ? SC_ISO_IS_COPY : SC_ISO_IS_UNKNOWN;
     }
 #endif
     if (length == 0 && (level == SC_ISO_FINE || level == SC_ISO_IS_UNKNOWN))
@@ -2554,7 +2556,7 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
 #endif
         if (s->known)
         {
-            say(s, known == KNOWN_SIGNED ? SC_ISO_ORIGINAL : known == KNOWN_DEVELOPER ? SC_ISO_DEVELOPER : known == KNOWN_PUBLISHED ? SC_ISO_PUBLISHED : SC_ISO_NOT_LISTED, distro);
+            say(s, known == KNOWN_SIGNED ? SC_ISO_ORIGINAL : known == KNOWN_DEVELOPER ? SC_ISO_DEVELOPER : known == KNOWN_PUBLISHED ? SC_ISO_PUBLISHED : known == KNOWN_COPY ? SC_ISO_COPY : SC_ISO_NOT_LISTED, distro);
         }
 #ifndef ISOCHECK_GRUB
         newer_say(s, &own);
@@ -2580,9 +2582,9 @@ end:
 #ifndef ISOCHECK_GRUB
 /*
  * The lines about the ISO files are kept until the end, to show the worst first:
- * red, grey, orange, yellow, green, see isocheck_color.
+ * red, grey, orange (a copy of a third party, then published), yellow, green, see isocheck_color.
  */
-#define LEVELS 5
+#define LEVELS 6
 
 typedef struct report_line
 {
@@ -2609,9 +2611,9 @@ static int report_level(stickcheck_text id)
     switch (isocheck_color(id))
     {
         case 'r': return 0;
-        case 'o': return 2;
-        case 'y': return 3;
-        case 'g': return 4;
+        case 'o': return id == SC_ISO_IS_COPY ? 2 : 3;
+        case 'y': return 4;
+        case 'g': return 5;
         default: return 1;
     }
 }
@@ -2661,7 +2663,7 @@ static int report_progress(void *ctx, int percent)
 
 static void report_end(report *r, int full)
 {
-    static const stickcheck_text name[LEVELS] = { SC_ISO_COUNT_BAD, SC_ISO_COUNT_UNKNOWN, SC_ISO_COUNT_PUBLISHED, SC_ISO_COUNT_DEVELOPER, SC_ISO_COUNT_ORIGINAL };
+    static const stickcheck_text name[LEVELS] = { SC_ISO_COUNT_BAD, SC_ISO_COUNT_UNKNOWN, SC_ISO_COUNT_COPY, SC_ISO_COUNT_PUBLISHED, SC_ISO_COUNT_DEVELOPER, SC_ISO_COUNT_ORIGINAL };
     char number[16];
     int i, level;
 
@@ -2847,6 +2849,8 @@ char isocheck_color(stickcheck_text id)
             return 'n';
         case SC_ISO_IS_PUBLISHED:
         case SC_ISO_COUNT_PUBLISHED:
+        case SC_ISO_IS_COPY:
+        case SC_ISO_COUNT_COPY:
         case SC_ISO_EOL:
             return 'o';
         case SC_ISO_IS_DEVELOPER:
@@ -2869,6 +2873,7 @@ int isocheck_new_part(stickcheck_text id)
             return 1;
         case SC_ISO_EOL:
         case SC_ISO_COUNT_UNKNOWN:
+        case SC_ISO_COUNT_COPY:
         case SC_ISO_COUNT_PUBLISHED:
         case SC_ISO_COUNT_DEVELOPER:
         case SC_ISO_COUNT_ORIGINAL:

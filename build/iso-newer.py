@@ -111,7 +111,7 @@ def load():
         line = line.rstrip('\n')
         if line.startswith('= '):
             current = known.setdefault(line[2:], [])
-        elif not line.startswith('#'):
+        elif not line.startswith('#') and ' t ' not in line[:67]:      # not the ones that a third party copied
             current.append(line.split(' ', 2))
     support, current = {}, None
     if os.path.exists(SUPPORT):

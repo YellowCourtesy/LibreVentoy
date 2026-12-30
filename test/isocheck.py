@@ -159,6 +159,15 @@ for flags, text in ('UD', DEVELOPER), ('DU', DEVELOPER), ('DS', ORIGINAL), ('SD'
 for flags, text in ('UD', OTHER_DEVELOPER), ('DU', OTHER_DEVELOPER), ('DS', 'That other checksum is signed'), ('SD', 'That other checksum is signed'):
     known('= Example Linux', *(f'{i}{other[1:]} {f} live.iso' for i, f in enumerate(flags)))
     expect('another file, the signature that says more, ' + flags, {'live.iso': live}, 1, OTHER, text)
+COPY = 'in the Dump, which a third party copied'
+known('= Dump', f'{sha(live)} t windows.iso', f'{other} t fedora.iso')
+expect('a copy of a third party', {'live.iso': live}, 0, FINE, COPY, "MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: live.iso", without=[PUBLISHED, UNKNOWN, ORIGINAL])
+expect('the names in the copy are not compared', {'fedora.iso': fedora}, 0, FINE, UNKNOWN, without=[OTHER])
+for flag, text in ('U', PUBLISHED), ('D', DEVELOPER), ('S', ORIGINAL):
+    for order in 1, -1:
+        lists = [('= Dump', f'{sha(live)} t live.iso'), ('= Example Linux', f'{sha(live)} {flag} live.iso')][::order]
+        known(*lists[0], *lists[1])
+        expect('more than the copy, %s %d' % (flag, order), {'live.iso': live}, 0, text, without=[COPY])
 known('= Example Linux', f'{other} D live.iso', f'{sha(live)} U live.iso')
 expect('another file and then this one', {'live.iso': live}, 0, PUBLISHED, without=[OTHER])
 known('= Example Linux', f'{other} s moving.iso', f'{other} S fedora.iso')
@@ -200,10 +209,12 @@ for broken in ('', '>', '> ', '!', '! \nlive.iso', '> ' + 'x' * 9000 + '\n! 2027
     expect('broken list of newer files', {'live.iso': live}, 0, FINE, ORIGINAL)
 # The level of verification: words, colors, order and numbers
 newer('> live-2.iso\n! 2026-12-29\nlive.iso\n! 2026-12-30\ndebian.iso\n')
-known('= Example Linux', f'{sha(live)} S live.iso', f'{sha(debian)} D debian.iso', f'{sha(fedora)} U fedora.iso', f'{other} S wrong.iso')
+copy = make_iso('copy.iso', {'x': b'copy'})
+known('= Example Linux', f'{sha(live)} S live.iso', f'{sha(debian)} D debian.iso', f'{sha(fedora)} U fedora.iso', f'{other} S wrong.iso', '= Dump', f'{sha(copy)} t copy.iso')
 expect('end of life', {'live.iso': live}, 0, FINE, '\nORIGINAL: live.iso', EOL + '29/12/2026', without=[SUPPORT])
-fill({'1.iso': live, '2.iso': debian, '3.iso': fedora, '4.iso': noise.randbytes(100000), '5.iso': make_iso('new.iso', {'x': b'new'}), 'wrong.iso': make_iso('new2.iso', {'x': b'new2'})})
+fill({'0.iso': copy, '1.iso': live, '2.iso': debian, '3.iso': fedora, '4.iso': noise.randbytes(100000), '5.iso': make_iso('new.iso', {'x': b'new'}), 'wrong.iso': make_iso('new2.iso', {'x': b'new2'})})
 LEVELS = [(31, 'NOT THE ORIGINAL: wrong.iso', 'Damaged, changed, not the original or unreadable: 1'), (90, 'Not a kind of ISO that can be checked: 4.iso', 'Origin unknown: 2'),
+          ('38;5;208', "MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: 0.iso", "Matches a third-party copy of Microsoft's catalog: 1"),
           ('38;5;208', 'MATCHES PUBLISHED HASH, NOT SIGNED: 3.iso', 'Matches published hash, not signed: 1'), (33, 'SIGNED BY A DEVELOPER: 2.iso', 'Signed by a developer: 1'), (32, 'ORIGINAL: 1.iso', 'Original: 1')]
 parent, child = os.openpty()
 p = subprocess.Popen([vtoycli, 'isocheck', 'full', stick], stdin=subprocess.DEVNULL, stdout=child, stderr=subprocess.DEVNULL, cwd=work.name)

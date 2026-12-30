@@ -147,7 +147,9 @@ for a in i386 x86_64 aarch64; do
     echo "Marker file. Ventoy's GRUB checks that it exists." > "$esp/tool/mount.exfat-fuse_$a"
 done
 cp "$inst/tool/create_ventoy_iso_part_dm.sh" "$esp/tool/"
-cp "$inst/ventoy/iso_known.txt" "$esp/ventoy/"
+# Without the Windows files that a third party copied (mark t): the menu says nothing
+# about an ISO that is not in its list, so they would only take space and time there.
+sed '/^[0-9a-f]\{64\} t /d' "$inst/ventoy/iso_known.txt" > "$esp/ventoy/iso_known.txt"
 
 # The log of the last 16 starts, 32 KB for each. GRUB can only write into a file
 # that exists, in one piece: GRUB2/MOD_SRC/grub-2.04/grub-core/ventoy/ventoy_bootlog.c
