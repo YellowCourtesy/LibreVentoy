@@ -5,6 +5,7 @@ What changed in each version of LibreVentoy. A version has two parts: 1.1.19-1.1
 ## 1.1.19-1.19
 
 - **Check ISOs:** the installers look for damaged ISO files on the stick, on Windows, on Linux and on the command line. The quick check takes seconds. The full check reads everything, compares it with the checksums that some ISO files contain, and saves the SHA-256 of each one on the stick, so that the next full check notices changes. It needs no internet, and never changes an ISO file. See "Check ISOs" in the README.
+- **Check Boot Files** no longer crashes on some sticks with a badly damaged second partition.
 
 ## 1.1.19-1.18
 

@@ -110,6 +110,11 @@ if not (0 <= text.find('start 2 === older') < text.find('start 17 === newer')) o
     print('FAILED boot log: not the expected text', repr(text[:300]))
 expect('empty disk', bytearray(40 << 20), 2, 'no LibreVentoy')
 expect('no file system', disk()[:P2] + bytearray(32 << 20), 1, 'damaged')
+d = disk()
+# 127 + 255 * 32896 sectors end 512 bytes before 4 GB, so the main folder would go beyond 32 bits.
+struct.pack_into('<HB', d, P2 + 14, 127, 255)
+struct.pack_into('<H', d, P2 + 22, 32896)
+expect('FATs above 4 GB', d, 1, 'damaged')
 expect('disk too short', disk()[:-512], 2, 'cannot be read')
 
 

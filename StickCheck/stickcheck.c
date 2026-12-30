@@ -137,6 +137,12 @@ static int fs_open(sc_fs *fs, const u8 *img)
     total = get16(img + 19) ? get16(img + 19) : get32(img + 32);
     root_sectors = (fs->root_entries * 32 + SECTOR - 1) / SECTOR;
 
+    /* Before anything is multiplied with SECTOR, which could go beyond 32 bits and look small again. */
+    if (reserved + fats * fat_sectors + root_sectors >= PART_SIZE / SECTOR)
+    {
+        return 1;
+    }
+
     fs->cluster_size = img[13] * SECTOR;
     fs->fat = reserved * SECTOR;
     fs->fat_len = fat_sectors * SECTOR;
