@@ -108,3 +108,62 @@ int stickcheck_main(int argc, char **argv)
     free(in);
     return rc;
 }
+
+/*
+ * vtoycli keepsums /dev/sdb < OLD_IMAGE > NEW_IMAGE
+ * Both are ventoy.disk.img. The new one has the checksums that the menu saved on
+ * this stick. Returns 0 only if NEW_IMAGE is complete and has them.
+ */
+int keepsums_main(int argc, char **argv)
+{
+    int fd = -1;
+    int rc = 1;
+    ssize_t n;
+    size_t len = 0;
+    unsigned char *part = NULL;
+    unsigned char *sums = NULL;
+
+    if (argc != 2)
+    {
+        fprintf(stderr, "Usage: vtoycli keepsums /dev/sdb < OLD_IMAGE > NEW_IMAGE\n");
+        return 1;
+    }
+
+    part = malloc(PART_LEN + 1);
+    fd = open(argv[1], O_RDONLY);
+    if (!part || fd < 0)
+    {
+        goto end;
+    }
+    while (len <= PART_LEN && (n = read(STDIN_FILENO, part + len, PART_LEN + 1 - len)) > 0)
+    {
+        len += (size_t)n;
+    }
+    if (len != PART_LEN)
+    {
+        goto end;
+    }
+    sums = stickcheck_load_sums(check_read, &fd);
+    if (!sums || stickcheck_put_sums(part, sums))
+    {
+        goto end;
+    }
+    for (len = 0; len < PART_LEN; len += (size_t)n)
+    {
+        n = write(STDOUT_FILENO, part + len, PART_LEN - len);
+        if (n <= 0)
+        {
+            goto end;
+        }
+    }
+    rc = 0;
+
+end:
+    if (fd >= 0)
+    {
+        close(fd);
+    }
+    free(sums);
+    free(part);
+    return rc;
+}

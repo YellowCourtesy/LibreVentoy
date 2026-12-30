@@ -765,6 +765,7 @@ static void * ventoy_update_thread(void *data)
     
     g_current_progress = PT_LOAD_DISK_IMG;
     ventoy_unxz_efipart_img();
+    ventoy_keep_sums(fd, g_efi_part_raw_img);
 
     g_current_progress = PT_FORMAT_PART2;
 

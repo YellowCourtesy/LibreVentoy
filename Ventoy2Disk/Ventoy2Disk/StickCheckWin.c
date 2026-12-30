@@ -230,6 +230,46 @@ end:
     return rc;
 }
 
+/* The checksums that the menu saved on the stick, for the time of an update */
+static BYTE *g_KeepSums = NULL;
+
+/* Before the first write. Later tries of an update keep them if the first one already damaged the stick. */
+void KeepSumsLoad(HANDLE hDrive, int TryId)
+{
+    BYTE *Sums;
+    CHECK_CTX Ctx;
+
+    if (TryId == 1)
+    {
+        free(g_KeepSums);
+        g_KeepSums = NULL;
+    }
+
+    memset(&Ctx, 0, sizeof(Ctx));
+    Ctx.hDrive = hDrive;
+    Ctx.Bounce = (BYTE *)VirtualAlloc(NULL, SIZE_1MB, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    if (Ctx.Bounce)
+    {
+        Sums = stickcheck_load_sums(CheckRead, &Ctx);
+        if (Sums)
+        {
+            free(g_KeepSums);
+            g_KeepSums = Sums;
+        }
+        VirtualFree(Ctx.Bounce, 0, MEM_RELEASE);
+    }
+    Log("Saved checksums of ISO files: %s", g_KeepSums ? "found" : "none");
+}
+
+/* Part is the new partition 2, 32 MB */
+void KeepSumsPut(BYTE *Part)
+{
+    if (g_KeepSums)
+    {
+        Log("Keep the saved checksums of ISO files, ret:%d", stickcheck_put_sums(Part, g_KeepSums));
+    }
+}
+
 void OnCheckStick(HWND hWnd, HWND hCombox)
 {
     int rc;

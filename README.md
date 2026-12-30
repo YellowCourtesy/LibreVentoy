@@ -24,7 +24,7 @@ It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and bo
 
 In the window it is "Option", "Check ISOs". On the command line it is `sudo sh LibreVentoy2Disk.sh -k /dev/sdX` (quick) or `-K` (full) on Linux, where `/dev/sdX` is your stick, and `LibreVentoy2Disk.exe VTOYCLI /ISO /PhyDrive:N` or `/ISOFULL` on Windows, where `N` is the number of the disk. It never changes an ISO file. It only looks at files that end in `.iso`.
 
-**Check before the start**: the menu also runs the full check on an ISO each time you start it, and only says something if it finds a problem, or if the ISO is not the original. You can then start it anyway or go back. It reads the whole file, which can take minutes. Press Esc to skip it. The menu remembers the checksum of the last 512 ISO files that it checked, in `iso_sums.txt` in the small second partition. So from the second start on, it notices a change in an ISO that has no checksum of its own and is not in the list of known ISO files. If you replaced such an ISO by another one with the same name and size, the menu says once that it changed. Start it anyway, and it remembers the new one. An update of the stick empties that file. To turn the check off, set `VTOY_ISO_CHECK` to `0` in the global control plugin.
+**Check before the start**: the menu also runs the full check on an ISO each time you start it, and only says something if it finds a problem, or if the ISO is not the original. You can then start it anyway or go back. It reads the whole file, which can take minutes. Press Esc to skip it. The menu remembers the checksum of the last 512 ISO files that it checked, in `iso_sums.txt` in the small second partition. So from the second start on, it notices a change in an ISO that has no checksum of its own and is not in the list of known ISO files. If you replaced such an ISO by another one with the same name and size, the menu says once that it changed. Start it anyway, and it remembers the new one. An update of the stick keeps them, a new installation does not. To turn the check off, set `VTOY_ISO_CHECK` to `0` in the global control plugin.
 
 Settings files and folders on the stick keep Ventoy's names, such as `ventoy/ventoy.json`. So Ventoy's documentation applies here too.
 
@@ -53,7 +53,7 @@ Neither the stick nor the installers use the internet for this.
 
 The full check of "Check ISOs" looks for newer ones only for an ISO whose checksum is in the list, and only in the list. So it does not know files that are newer than the list. It names the newest file of the same branch, such as Debian 12, and the newest of all. It decides by the name of the file, so an ISO without a version in its name has no answer. It never downloads an ISO.
 
-Until when a version has updates is from [endoflife.date](https://endoflife.date), for 16 distributions. The workflow on GitHub gets it together with the list, so the answer is as old as the list. It is in the package from the first update of the list after version 1.1.19-1.32 on.
+Until when a version has updates is from [endoflife.date](https://endoflife.date), for 16 distributions. The workflow on GitHub gets it together with the list, so the answer is as old as the list. It is in the package from the first update of the list after version 1.1.19-1.33 on.
 
 ### Checksum files next to an ISO
 

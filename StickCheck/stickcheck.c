@@ -36,6 +36,7 @@ typedef unsigned int u32;
 #define LOG_SLOTS    16                        /* these three as in ventoy_bootlog.c */
 #define LOG_SLOT_LEN 32768
 #define LOG_MARK     "=== LibreVentoy start "
+#define SUMS_SIZE    262144                    /* as in build/pack.sh */
 #define CLUSTER_END  0xFFF8                    /* from here on: the last cluster of a file (FAT16) */
 
 typedef struct sc_file
@@ -712,23 +713,21 @@ static unsigned long log_number(const char *slot)
     return number;
 }
 
-int stickcheck_save_log(stickcheck_read_pf read_disk, void *ctx, const char *path)
+/* The content of a file in partition 2 of a stick. NULL if it is not there or has another size. */
+static u8 *read_part2_file(stickcheck_read_pf read_disk, void *ctx, const char *name, u32 size)
 {
-    int i, next, rc = 1;
+    int rc = 1;
     u32 start, cluster, n, pos = 0;
-    unsigned long number, last = 0;
-    u8 *head = NULL, *data = NULL;
+    u8 *head = NULL, *data = NULL, *content = NULL;
     const u8 *from;
-    char *text = NULL, *p, *end;
     sc_file *file;
     sc_fs disk;
-    FILE *out = NULL;
 
     memset(&disk, 0, sizeof(disk));
     head = (u8 *)malloc(HEAD_SIZE);
     data = (u8 *)malloc(PART_SIZE);
-    text = (char *)malloc(LOG_SLOTS * LOG_SLOT_LEN);
-    if (!head || !data || !text || read_disk(ctx, 0, head, HEAD_SIZE))
+    content = (u8 *)malloc(size);
+    if (!head || !data || !content || read_disk(ctx, 0, head, HEAD_SIZE))
     {
         goto end;
     }
@@ -738,21 +737,94 @@ int stickcheck_save_log(stickcheck_read_pf read_disk, void *ctx, const char *pat
     {
         goto end;
     }
-    file = fs_find(&disk, STICKCHECK_LOG_NAME);
-    if (!file || file->dir || file->size != LOG_SLOTS * LOG_SLOT_LEN)
+    file = fs_find(&disk, name);
+    if (!file || file->dir || file->size != size)
     {
         goto end;
     }
-    for (cluster = file->cluster; pos < file->size; cluster = fs_next(&disk, cluster))
+    for (cluster = file->cluster; pos < size; cluster = fs_next(&disk, cluster))
     {
         from = fs_cluster(&disk, cluster);
         if (!from)
         {
             goto end;
         }
-        n = file->size - pos < disk.cluster_size ? file->size - pos : disk.cluster_size;
-        memcpy(text + pos, from, n);
+        n = size - pos < disk.cluster_size ? size - pos : disk.cluster_size;
+        memcpy(content + pos, from, n);
         pos += n;
+    }
+    rc = 0;
+
+end:
+    fs_close(&disk);
+    free(head);
+    free(data);
+    if (rc)
+    {
+        free(content);
+        content = NULL;
+    }
+    return content;
+}
+
+unsigned char *stickcheck_load_sums(stickcheck_read_pf read_disk, void *ctx)
+{
+    return read_part2_file(read_disk, ctx, STICKCHECK_SUMS_NAME, SUMS_SIZE);
+}
+
+int stickcheck_put_sums(unsigned char *part, const unsigned char *sums)
+{
+    int rc = 1, step;
+    u32 cluster, n, pos;
+    const u8 *to;
+    sc_file *file;
+    sc_fs fs;
+
+    memset(&fs, 0, sizeof(fs));
+    if (fs_open(&fs, part) || fs_scan(&fs, "", 0, 0))
+    {
+        goto end;
+    }
+    file = fs_find(&fs, STICKCHECK_SUMS_NAME);
+    if (!file || file->dir || file->size != SUMS_SIZE)
+    {
+        goto end;
+    }
+    /* First only look if all of the file is there, then write. */
+    for (step = 0; step < 2; step++)
+    {
+        for (cluster = file->cluster, pos = 0; pos < SUMS_SIZE; cluster = fs_next(&fs, cluster), pos += n)
+        {
+            to = fs_cluster(&fs, cluster);
+            if (!to)
+            {
+                goto end;
+            }
+            n = SUMS_SIZE - pos < fs.cluster_size ? SUMS_SIZE - pos : fs.cluster_size;
+            if (step)
+            {
+                memcpy(part + (to - part), sums + pos, n);
+            }
+        }
+    }
+    rc = 0;
+
+end:
+    fs_close(&fs);
+    return rc;
+}
+
+int stickcheck_save_log(stickcheck_read_pf read_disk, void *ctx, const char *path)
+{
+    int i, next, rc = 1;
+    unsigned long number, last = 0;
+    char *text, *p, *end;
+    FILE *out = NULL;
+
+    text = (char *)read_part2_file(read_disk, ctx, STICKCHECK_LOG_NAME, LOG_SLOTS * LOG_SLOT_LEN);
+    if (!text)
+    {
+        return 1;
     }
 
     /* From the oldest start to the newest one, without the empty rest of each place. */
@@ -798,9 +870,6 @@ int stickcheck_save_log(stickcheck_read_pf read_disk, void *ctx, const char *pat
     }
 
 end:
-    fs_close(&disk);
-    free(head);
-    free(data);
     free(text);
     return rc;
 }
