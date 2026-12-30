@@ -49,7 +49,7 @@ SHA-256 is of the file as upstream committed it.
 
 #### LiveCD
 
-Removed for good. 30 drivers have no recorded origin. The build also downloads a Porteus Kiosk ISO, whose licence restricts reuse and which contains vendor firmware. Both folders were deleted, scripts included.
+Removed for good. For 30 drivers there is only a note that names the kernel source of Tiny Core Linux. They were not rebuilt here. The build also downloads a Porteus Kiosk ISO, whose licence restricts reuse and which contains vendor firmware. Both folders were deleted, scripts included.
 
 | File | SHA-256 |
 |---|---|

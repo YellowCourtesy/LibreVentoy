@@ -132,6 +132,20 @@ The compilers come from Debian, Rocky Linux and Microsoft, and are trusted as th
 - **LibreVentoy-MicrosoftBootmgr:** also has Microsoft's `bootmgr`, whose source is closed. Only some WinPE ISOs on old BIOS computers need it.
 - **LibreVentoy-Ultraparanoia:** the normal one without the files that others signed or compiled. No Secure Boot, no Windows installer, and no Windows or DragonFly BSD ISOs.
 
+## License issues in Ventoy
+
+While checking Ventoy's files, we found these license problems in Ventoy 1.1.19. This is our reading of the licenses, not legal advice.
+
+| What | Problem | In LibreVentoy |
+|---|---|---|
+| Porteus Kiosk files | The build of Ventoy's graphical LiveCD downloads a Porteus Kiosk ISO from a copy that Ventoy hosts, and uses its files, with a changed start script. Ventoy's [license note](https://github.com/ventoy/Ventoy/blob/master/License/license-PorteusKiosk.txt) says GPL. [Porteus Kiosk's own license](https://porteus-kiosk.org/public/files/LICENSE.Porteus-Kiosk) covers the parts for booting, configuration and installation, allows redistribution "only with Porteus Kiosk products", and prohibits any other use or modification. That text is from 2024. We did not find the one from the time of the ISO, version 5.2. | Removed |
+| Microsoft's `bootmgr` | Microsoft's license terms for Windows, such as [these](https://microsoft.com/en-us/UseTerms/OEM/Windows/11/UseTerms_OEM_Windows_11_English.htm), do not allow you to publish the software. We found no permission for this file. | Only in the edition LibreVentoy-MicrosoftBootmgr, where the same problem remains |
+| Kerio Control module | A module for the Linux kernel, which is under the GPL. The GPL requires the source to be available, but Ventoy does not say where the module or its source comes from. | Removed |
+| Ventoy's logo | Its [license](License/license-logo.txt) (CC BY-NC-SA 3.0) forbids commercial use. The GPLv3 allows it and forbids further restrictions, so the two conflict where the logo is built into a program. | Still there |
+| License texts | Several parts, such as those under the MIT license, require their license text in every copy. Ventoy's packages do not contain these texts. | In the packages, folder `License`, from 1.1.19-1.40 on |
+
+[REMOVED.md](REMOVED.md) lists every removed file, most of them for other reasons.
+
 # LibreVentoy Browser
 With LibreVentoy, you can also browse ISO/WIM/IMG/VHD(x)/EFI files in local disk and boot them. [Notes](https://www.ventoy.net/en/doc_browser.html)
   
