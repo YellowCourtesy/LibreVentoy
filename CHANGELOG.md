@@ -2,11 +2,12 @@
 
 What changed in each version of LibreVentoy. A version has two parts: 1.1.19-1.18 is version 1.18 of LibreVentoy, based on Ventoy 1.1.19. Up to 1.17.2 only the second part was there. `build/release-notes.sh` puts the part of a version into the text of its release.
 
-## 1.1.19-1.41
+## 1.1.19-1.42
 
-1.1.19-1.38 to 1.1.19-1.40 were never released, so their changes are here too.
+1.1.19-1.38 to 1.1.19-1.41 were never released, so their changes are here too.
 
 - **Fixed: an update could turn Secure Boot support back on.** On the command line, `LibreVentoy2Disk.sh -u` and `LibreVentoy2Disk.exe VTOYCLI /U` enabled it on a stick that was installed without it. Ventoy has the same fault. Now an update keeps the setting of the stick, as the windows do. `-s` and `-S`, or `/SB` (new) and `/NoSB`, still change it. A stick from the edition Ultraparanoia counts as one without Secure Boot support.
+- **No file from Microsoft any more:** WIMBOOT mode on BIOS computers now takes Microsoft's `bootmgr` from the WinPE ISO itself. So the edition LibreVentoy-MicrosoftBootmgr no longer exists. If your stick has it, update it with the normal LibreVentoy.
 - **Licenses in the packages:** the folder `License` with the licenses of all parts. Before, only LibreVentoy's own was there.
 - **No logo:** Ventoy's logo is gone, because its license forbids commercial use and does not fit the GPLv3. The programs have the standard icon of the system. The README lists this and other license issues in Ventoy.
 - **Texts:** the `README` in the Linux package names all files that are not built from source, and all options of `LibreVentoy2Disk.sh`. The settings page describes the check before the start and the Windows 11 account setting as they are now.

@@ -5,9 +5,8 @@
 # Usage: pack.sh TREE OUTPUT_FOLDER
 # TREE is a copy of this repository with the build results copied over it. If
 # it has fbx64.sig, the proof from sign-list.py, the package is a signed one.
-# With EDITION=MicrosoftBootmgr it adds a file, and with EDITION=Ultraparanoia it
-# leaves files out, see "Editions" in README.md. The name of the edition is then
-# in the file names.
+# With EDITION=Ultraparanoia it leaves files out, see "Editions" in README.md. The
+# name of the edition is then in the file names.
 # With LIST_ONLY=1 the only output is fbx64.list, which is what to sign.
 # Runs in the "pack" container. It does the same as INSTALL/ventoy_pack.sh for
 # the parts that can be built from source, but needs no root and no loop device,
@@ -25,7 +24,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
 edition=${EDITION:-}
-case $edition in ''|MicrosoftBootmgr|Ultraparanoia) ;; *) echo "unknown edition: $edition" >&2; exit 1 ;; esac
+case $edition in ''|Ultraparanoia) ;; *) echo "unknown edition: $edition" >&2; exit 1 ;; esac
 paranoid=; [ "$edition" != Ultraparanoia ] || paranoid=1
 
 xz32() { xz --check=crc32 -c "$1"; }
@@ -103,13 +102,6 @@ fi
 # The boot configuration for WinPE ISOs.
 python3 "$here/bcd/make-bcd.py" "$here/bcd/common_bcd.txt" "$work/common_bcd"
 xz32 "$work/common_bcd" > "$esp/ventoy/common_bcd.xz"
-# Microsoft's boot manager, from microsoft/fetch.sh. Its source is closed, so only
-# one edition has it. Compressed again here, so that the result does not depend on
-# the xz version of the computer it ran on.
-if [ "$edition" = MicrosoftBootmgr ]; then
-    xz -dc "$inst/ventoy/common_bootmgr.xz" > "$work/common_bootmgr"
-    xz32 "$work/common_bootmgr" > "$esp/ventoy/common_bootmgr.xz"
-fi
 
 # Secure Boot, see SecureBoot.md. BOOTX64.EFI is Rocky Linux's shim, signed by
 # Microsoft. It starts fbx64.efi, which starts GRUB. The user accepts the hash

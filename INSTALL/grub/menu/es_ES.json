@@ -119,7 +119,6 @@
     "VTLANG_ISO_NOTE_SAME": "Es igual que en la última comprobación completa.",
     "VTLANG_ISO_CHECK_STARTS": "No se encontraron problemas. Se iniciará solo. Entrar lo inicia ahora, Esc vuelve atrás.",
     "VTLANG_ISO_LIST_DATE": "Última actualización de los hashes de ISO: @ISO_LIST_DATE@ (dd/mm/aaaa)",
-    "VTLANG_LEFT_OUT_BOOTMGR": "Esta edición de LibreVentoy no incluye el gestor de arranque de Microsoft, que este archivo ISO necesita en el modo WIMBOOT. Se iniciará en modo normal. La edición LibreVentoy-MicrosoftBootmgr sí lo incluye.",
     "VTLANG_LEFT_OUT_WINDOWS": "Esta edición de LibreVentoy no admite archivos ISO de Windows. El instalador de Windows puede iniciarse, pero no encontrará sus archivos. Use otra edición de LibreVentoy.",
     "VTLANG_LEFT_OUT_DRAGONFLY": "Esta edición de LibreVentoy no admite archivos ISO de DragonFly. Es posible que el sistema no se inicie por completo. Use otra edición de LibreVentoy.",
 

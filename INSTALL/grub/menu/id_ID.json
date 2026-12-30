@@ -119,7 +119,6 @@
     "VTLANG_ISO_NOTE_SAME": "Sama seperti pada pemeriksaan lengkap terakhir.",
     "VTLANG_ISO_CHECK_STARTS": "Tidak ada masalah ditemukan. ISO akan berjalan sendiri. Enter menjalankannya sekarang, Esc kembali.",
     "VTLANG_ISO_LIST_DATE": "Pembaruan terakhir hash verifikasi ISO: @ISO_LIST_DATE@ (hh/bb/tttt)",
-    "VTLANG_LEFT_OUT_BOOTMGR": "Edisi LibreVentoy ini tidak menyertakan boot manager Microsoft, yang dibutuhkan berkas ISO ini dalam mode WIMBOOT. Berkas ini dijalankan dalam mode normal. Edisi LibreVentoy-MicrosoftBootmgr menyertakannya.",
     "VTLANG_LEFT_OUT_WINDOWS": "Edisi LibreVentoy ini tidak mendukung berkas ISO Windows. Penyiapan Windows mungkin berjalan, tetapi tidak akan menemukan berkasnya. Gunakan edisi LibreVentoy lain.",
     "VTLANG_LEFT_OUT_DRAGONFLY": "Edisi LibreVentoy ini tidak mendukung berkas ISO DragonFly. Sistem mungkin tidak berjalan sepenuhnya. Gunakan edisi LibreVentoy lain.",
 

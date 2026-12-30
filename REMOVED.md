@@ -1,10 +1,10 @@
 # Removed files
 
-This fork ships only binaries that it can build from source or that Microsoft signed. 235 files from upstream commit `a54d7d29` (1.1.19) did not meet that and were removed. 16 more were removed because of the license of Ventoy's logo.
+This fork ships only binaries that it can build from source, or that Rocky Linux and Microsoft signed. 235 files from upstream commit `a54d7d29` (1.1.19) did not meet that and were removed. 16 more were removed because of the license of Ventoy's logo.
 
 **This branch builds an installer for Windows and for Linux on x86, ARM64 and MIPS64 that makes a USB stick that boots Linux, Windows and BSD ISOs. Secure Boot works on 64-bit x86.** All 17 boot files and 83 of the 86 Linux tools can be built from source again, along with GRUB, the BSD files, the modules for small distributions and the MIPS64 programs. The scripts are in [build/](build/README.md). Rebuilt files are build output and are not committed.
 
-Microsoft's boot manager is no longer stored here either. The build downloads it from Microsoft and puts it only in the edition LibreVentoy-MicrosoftBootmgr, as described in [MICROSOFT.md](MICROSOFT.md).
+Microsoft's boot manager (`INSTALL/ventoy/common_bootmgr.xz`) is not here either. Only WIMBOOT mode on BIOS computers needs it, for WinPE ISOs, and since 1.1.19-1.42 it is taken from the ISO. Ventoy's copy was a real file from Microsoft: the same as the one on Microsoft's symbol server, with a valid signature. But we found no permission to pass it on. From 1.16.0 to 1.1.19-1.37 it was only in the edition LibreVentoy-MicrosoftBootmgr, which no longer exists.
 
 ## Removed
 
