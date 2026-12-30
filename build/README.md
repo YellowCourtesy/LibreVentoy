@@ -25,7 +25,7 @@ The workflow `ci.yml` is started by hand. It stores results in the `build-cache`
 
 ## Making a release
 
-1. Raise the second part of `VENTOY_VERSION` in `INSTALL/grub/grub.cfg` and push. 1.1.19-1.29 is version 1.28 of LibreVentoy, based on Ventoy 1.1.19.
+1. Raise the second part of `VENTOY_VERSION` in `INSTALL/grub/grub.cfg` and push. 1.1.19-1.30 is version 1.28 of LibreVentoy, based on Ventoy 1.1.19.
 2. Start `ci.yml` by hand on the branch, with "release" ticked.
 3. Approve the step "signing" when GitHub asks.
 4. The run makes a draft release with all packages. Its text is `release.md` with the part of [CHANGELOG.md](../CHANGELOG.md) about this version, so write that part first. Without it the run stops at the start. Then publish the draft on GitHub, with "Set as the latest release" ticked: by number alone, GitHub may take an older version such as 1.17.1 for the latest.
@@ -35,7 +35,7 @@ The run stops at the start if this version already has a release or a draft.
 ## What has been checked about the sources
 
 - GRUB 2.04: the signature by Daniel Kiper is good.
-- The keys in `iso-keys/`: from the web servers of Fedora, Debian, Kali, AlmaLinux, Rocky Linux, Qubes OS, Gentoo, CentOS and Oracle over HTTPS. The keys of Ubuntu, Linux Mint and openSUSE and the old ones of Fedora come from keyserver.ubuntu.com, and their fingerprints are the ones on the websites of these distributions. The keys in `iso-keys/developers/` are personal ones and not in the package. The two for Rocky Linux are of Louis Abel, from https://git.resf.org/label.gpg, where Rocky's git server lists the keys of that account. The RSA key is also on keyserver.ubuntu.com. No page of rockylinux.org that we found has their fingerprints.
+- The keys in `iso-keys/`: from the web servers of Fedora, Debian, Kali, AlmaLinux, Rocky Linux, Qubes OS, Gentoo, CentOS and Oracle over HTTPS. The keys of Ubuntu, Linux Mint and openSUSE and the old ones of Fedora come from keyserver.ubuntu.com, and their fingerprints are the ones on the websites of these distributions. The calculation for Ed25519 signatures in `StickCheck/ed25519.c` is TweetNaCl, public domain, with its address and checksum at the start of the file. The keys in `iso-keys/iso-files/` sign whole ISO files. Alpine Linux, Proxmox and Tails: from their own web servers. Arch Linux, Artix Linux, CachyOS and Manjaro: from keyserver.ubuntu.com, with the fingerprints from archlinux.org/download, artixlinux.org/download.php, wiki.cachyos.org and the package `manjaro-keyring`. EndeavourOS: from its package `endeavouros-keyring`, only the key that it marks as trusted. The keys in `iso-keys/developers/` are personal ones and not in the package. The two for Rocky Linux are of Louis Abel, from https://git.resf.org/label.gpg, where Rocky's git server lists the keys of that account. The RSA key is also on keyserver.ubuntu.com. No page of rockylinux.org that we found has their fingerprints.
 - iPXE: the archive in `IPXE/` is identical to the official commit.
 - EDK2 and wimboot: downloaded from the projects' GitHub pages. Only the SHA-256 is checked.
 - EfiFs: downloaded from GitHub at a fixed commit. Its GRUB copy is identical to the official Git commit.

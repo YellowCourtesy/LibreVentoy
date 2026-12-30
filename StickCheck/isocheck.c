@@ -2114,7 +2114,7 @@ static int near_load(check_state *s, const char *root, const char *iso, near_fil
         n->data = n->text;
         if (s->keys)
         {
-            n->state = pgp_check(&n->data, &n->len, n->text, n->len, s->keys, n->distro);
+            n->state = pgp_check(&n->data, &n->len, n->text, n->len, s->keys, n->distro, NULL);
         }
         /* "SHA256SUMS.gpg", and "sha256sum.gpg" for "sha256sum.txt" */
         for (k = 0; s->keys && k < 8 && n->state == PGP_NONE && n->data == n->text; k++)
@@ -2128,6 +2128,11 @@ static int near_load(check_state *s, const char *root, const char *iso, near_fil
                     break;
                 }
                 *dot = 0;
+                /* "x.iso.sig" is the signature of the ISO and not of "x.iso.sha256" */
+                if (ends_with(path, ".iso"))
+                {
+                    break;
+                }
             }
             strcat(path, ends[k % 4]);
             if (same_name(path, n->path))
@@ -2138,7 +2143,7 @@ static int near_load(check_state *s, const char *root, const char *iso, near_fil
             n->sig = near_read(root, path, &sig_len);
             if (n->sig)
             {
-                n->state = pgp_check(&n->data, &n->len, n->sig, sig_len, s->keys, n->distro);
+                n->state = pgp_check(&n->data, &n->len, n->sig, sig_len, s->keys, n->distro, NULL);
             }
         }
         for (line = n->data; line < n->data + n->len; line = next + 1)
@@ -2153,6 +2158,34 @@ static int near_load(check_state *s, const char *root, const char *iso, near_fil
         }
     }
     return count;
+}
+
+/*
+ * The signature of the ISO file itself, such as "x.iso.sig". Returns its text, or
+ * NULL if there is none. path has room for MAX_PATH_LEN + 8 bytes. The first one
+ * with a known key counts, else the first one.
+ */
+static char *own_load(check_state *s, const char *root, const char *iso, char *path, u32 *len, int *sha512)
+{
+    static const char *const ends[] = { ".sig", ".asc", ".gpg", ".sign" };
+    char *text = NULL;
+    int i;
+
+    for (i = 0; s->keys && i < 4 && !text; i++)
+    {
+        strcpy(path, iso);
+        strcat(path, ends[i]);
+        text = near_read(root, path, len);
+        if (text)
+        {
+            pgp_iso need = { NULL, NULL, 0 };
+            char distro[64];
+
+            pgp_check(NULL, NULL, text, *len, s->keys, distro, &need);
+            *sha512 |= need.need512;
+        }
+    }
+    return text;
 }
 
 static void near_free(near_file *beside, int count)
@@ -2189,6 +2222,9 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
     const near_file *best = NULL;
     near_state state, near_best = NEAR_NOT;
     int near_count = 0;
+    char *own_sig = NULL, own_path[MAX_PATH_LEN + 8], own_distro[64];
+    u32 own_len = 0;
+    pgp_state own_state = PGP_NONE;
 #endif
 
     memset(&own, 0, sizeof(own));
@@ -2254,6 +2290,7 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
 #ifndef ISOCHECK_GRUB
         beside = (near_file *)calloc(MAX_NEAR, sizeof(near_file));
         near_count = beside ? near_load(s, root, iso->path, beside, &need512, &need_md5) : 0;
+        own_sig = own_load(s, root, iso->path, own_path, &own_len, &need512);
 #endif
 #ifdef ISOCHECK_GRUB
         /* The menu only needs it to compare, and does not wait for it otherwise. */
@@ -2306,6 +2343,14 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
             goto end;
         }
 
+#ifndef ISOCHECK_GRUB
+        if (own_sig)
+        {
+            pgp_iso whole = { &sha, need512 ? &sha512 : NULL, 0 };
+
+            own_state = pgp_check(NULL, NULL, own_sig, own_len, s->keys, own_distro, &whole);
+        }
+#endif
         hash_end(&sha, sum);
         to_hex(iso->sha, sum, 32);
         strcpy(own.sha256, iso->sha);
@@ -2333,7 +2378,21 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
                 best = beside + i;
             }
         }
-        if (near_best == NEAR_SIGNED)
+        if (own_state == PGP_GOOD)
+        {
+            /* It covers each byte of this file, so nothing else can say more. */
+            known = KNOWN_NOT;
+        }
+        else if (own_state == PGP_BAD && known != KNOWN_SIGNED && near_best != NEAR_SIGNED)
+        {
+            say(s, SC_ISO_FILE_FORGED, iso->path);
+            say(s, SC_ISO_FILE_FORGED_NOTE, base_name(own_path));
+            say(s, SC_ISO_SHA, iso->sha);
+            iso->sha[0] = 0;
+            rc = 1;
+            goto end;
+        }
+        else if (near_best == NEAR_SIGNED)
         {
             known = KNOWN_NOT;
         }
@@ -2367,7 +2426,7 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
 #ifdef ISOCHECK_GRUB
         if (known == KNOWN_NOT && saved && !same_name(saved->sha, iso->sha))
 #else
-        if (known == KNOWN_NOT && near_best == NEAR_NOT && saved && saved->size == iso->size && same_time(saved->mtime, iso->mtime) && !same_name(saved->sha, iso->sha))
+        if (known == KNOWN_NOT && near_best == NEAR_NOT && own_state != PGP_GOOD && saved && saved->size == iso->size && same_time(saved->mtime, iso->mtime) && !same_name(saved->sha, iso->sha))
 #endif
         {
             say(s, SC_ISO_CHANGED, iso->path);
@@ -2402,7 +2461,15 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
             say(s, SC_ISO_SAME, "");
         }
 #ifndef ISOCHECK_GRUB
-        if (near_best == NEAR_SIGNED)
+        if (own_sig && own_state != PGP_GOOD)
+        {
+            say(s, own_state == PGP_BAD ? SC_ISO_FILE_WRONG : SC_ISO_FILE_UNKNOWN, base_name(own_path));
+        }
+        if (own_state == PGP_GOOD)
+        {
+            say(s, SC_ISO_FILE_SIGNED, own_distro);
+        }
+        else if (near_best == NEAR_SIGNED)
         {
             say(s, SC_ISO_NEAR_SIGNED, best->distro);
         }
@@ -2422,6 +2489,7 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
 end:
 #ifndef ISOCHECK_GRUB
     near_free(beside, near_count);
+    free(own_sig);
 #endif
     file_close(&s->file);
     inner_free(s);
@@ -2547,6 +2615,7 @@ char isocheck_color(stickcheck_text id)
         case SC_ISO_OTHER:
         case SC_ISO_NEAR_OTHER:
         case SC_ISO_FORGED:
+        case SC_ISO_FILE_FORGED:
             return 'r';
         case SC_ISO_FAILED:
         case SC_ISO_NO_PART:

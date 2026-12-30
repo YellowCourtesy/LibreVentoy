@@ -22,7 +22,7 @@ The list of known ISO files (since 1.1.19-1.23, see [README.md](README.md#known-
 - Old versions that only have SHA-512 or MD5, of Manjaro, Ubuntu, Debian and others.
 - Windows: Microsoft's download page refuses automatic requests.
 - Omarchy before 4.0.0: its checksums are only in the release notes on GitHub.
-- Signatures of the ISO file itself (Arch Linux, CachyOS and others): to check them, the ISO has to be downloaded once.
+- Signatures of the ISO file itself (Arch Linux, CachyOS and others) in the list: to check them, the workflow has to download each ISO once. Since 1.1.19-1.30, "Check ISOs" checks them if the signature file is next to the ISO.
 
 ## Later, and to be avoided
 

@@ -88,7 +88,12 @@ typedef int (*stickcheck_read_pf)(void *ctx, unsigned long long offset, void *bu
     X(ISO_OTHER_SIGNED, "- That other checksum is signed, and the signature was verified.") \
     X(ISO_OTHER_UNSIGNED, "- No signature confirms that other checksum. It is only what the official site had when the list was made.") \
     X(ISO_DEVELOPER,    "- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.") \
-    X(ISO_OTHER_DEVELOPER, "- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.")
+    X(ISO_OTHER_DEVELOPER, "- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.") \
+    X(ISO_FILE_SIGNED, "- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.") \
+    X(ISO_FILE_FORGED, "CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s") \
+    X(ISO_FILE_FORGED_NOTE, "- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.") \
+    X(ISO_FILE_WRONG, "- The signature file next to it, %s, is for another file.") \
+    X(ISO_FILE_UNKNOWN, "- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.")
 
 typedef enum
 {

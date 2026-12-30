@@ -1,14 +1,14 @@
 /******************************************************************************
- * pgpcheck.c ---- check the OpenPGP signature of a checksum file
+ * pgpcheck.c ---- check the OpenPGP signature of a checksum file or an ISO file
  *
  * Part of LibreVentoy, not of Ventoy. Written by Claude.
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * isocheck.c includes this file, because it uses its hashes.
  *
- * It only does what the checksum files of distributions need: RSA (RFC 8017,
- * RSASSA-PKCS1-v1_5) with SHA-256 or SHA-512, in signatures of version 3 and 4
- * (RFC 4880). The keys come from ISOCHECK_KEYS in this package, never from the
+ * It only does what the files of distributions need: RSA (RFC 8017,
+ * RSASSA-PKCS1-v1_5) and Ed25519 (RFC 8032) with SHA-256 or SHA-512, in
+ * signatures of version 3 and 4 (RFC 4880, and algorithm 22 of RFC 9580). The keys come from ISOCHECK_KEYS in this package, never from the
  * stick. So all it reads from the stick is the signature, and everything in
  * that may have been made to attack this program: each length is compared with
  * what is left before it is used.
@@ -20,12 +20,22 @@
 #define PGP_MAX_SIG     (64 * 1024)
 #define PGP_MAX_PACKETS 32
 
+#include "ed25519.c"
+
 typedef enum
 {
     PGP_NONE,       /* no signature that this knows, or not from one of the keys */
     PGP_GOOD,
     PGP_BAD         /* one of the keys should have made it, but it does not fit */
 } pgp_state;
+
+/* For the signature of a whole ISO file, which is not in memory */
+typedef struct pgp_iso
+{
+    const hash_ctx *h256;       /* after the last byte of the file, before hash_end. NULL: only find out what is needed */
+    const hash512_ctx *h512;
+    int need512;                /* set to 1 if a signature with one of the keys uses SHA-512 */
+} pgp_iso;
 
 /* ---------- RSA ---------- */
 
@@ -202,6 +212,7 @@ static int rsa_fits(const u8 *sig, int sig_len, const u8 *mod, int len, u32 e, c
 /*
  * ISOCHECK_KEYS has "= DISTRIBUTION" in front of the keys of each one, and
  * "KEYID EXPONENT MODULUS" in hex for each key. build/iso-keys.py makes it.
+ * An Ed25519 key has the exponent 0 and its 32 bytes as the modulus.
  * Returns the bytes of the modulus, or 0. pos is where to go on, for a second
  * key with the same ID.
  */
@@ -229,7 +240,7 @@ static int key_find(const char **pos, const char **title, const u8 *id, u8 *mod,
         for (len = 0; p[len] && p[len] != '\n' && p[len] != '\r'; len++)
         {
         }
-        if (len % 8 == 0 && len >= PGP_MIN_BITS / 4 && len <= PGP_MAX_LIMBS * 8 && from_hex(mod, p, len / 2) == 0)
+        if ((*e == 0 ? len == 64 : len % 8 == 0 && len >= PGP_MIN_BITS / 4 && len <= PGP_MAX_LIMBS * 8) && from_hex(mod, p, len / 2) == 0)
         {
             *pos = next;
             return len / 2;
@@ -409,13 +420,33 @@ static void pgp_add_text(pgp_hash *h, const char *p, u32 len, int clear)
     }
 }
 
-/* One signature packet. *state only changes if one of the keys has made it. */
-static void pgp_packet(const u8 *p, u32 len, const char *data, u32 data_len, int clear, const char *keys, char *distro, pgp_state *state)
+/* A number of a signature: 2 bytes with its bits, then its bytes. Returns how many bytes, or 0. */
+static u32 mpi_read(const u8 **p, u32 *len, const u8 **number)
 {
-    u8 id[8], tail[6], hash[64], mod[PGP_MAX_LIMBS * 4];
-    const u8 *start = p, *hashed;
+    u32 n;
+
+    if (*len < 2)
+    {
+        return 0;
+    }
+    n = ((((u32)(*p)[0] << 8) | (*p)[1]) + 7) / 8;
+    if (n > *len - 2)
+    {
+        return 0;
+    }
+    *number = *p + 2;
+    *p += 2 + n;
+    *len -= 2 + n;
+    return n;
+}
+
+/* One signature packet. *state only changes if one of the keys has made it. */
+static void pgp_packet(const u8 *p, u32 len, const char *data, u32 data_len, int clear, const char *keys, char *distro, pgp_state *state, pgp_iso *iso)
+{
+    u8 id[8], tail[6], hash[64], mod[PGP_MAX_LIMBS * 4], ed[64];
+    const u8 *start = p, *hashed, *number, *second;
     const char *pos = keys, *title = NULL;
-    u32 hashed_len, n, bits, e = 0;
+    u32 hashed_len, n, n2, e = 0;
     int type, algo, digest, mod_len, i, found = 0;
     pgp_hash h;
 
@@ -475,19 +506,36 @@ static void pgp_packet(const u8 *p, u32 len, const char *data, u32 data_len, int
     {
         return;
     }
-    /* 1 and 3: RSA. 8 and 10: SHA-256 and SHA-512. 0 and 1: of a file, or of text. */
-    if (!found || (algo != 1 && algo != 3) || (digest != 8 && digest != 10) || type > 1 || (clear && type != 1) || len < 4)
+    /* 1 and 3: RSA. 22: Ed25519. 8 and 10: SHA-256 and SHA-512. 0 and 1: of a file, or of text. */
+    if (!found || (algo != 1 && algo != 3 && algo != 22) || (digest != 8 && digest != 10) || type > 1 || (clear && type != 1) || (iso && type != 0) || len < 4)
     {
         return;
     }
     p += 2;     /* the first 2 bytes of the hash */
     len -= 2;
-    bits = ((u32)p[0] << 8) | p[1];
-    n = (bits + 7) / 8;
-    p += 2;
-    len -= 2;
-    if (n < 1 || n > len || n > PGP_MAX_LIMBS * 4)
+    n = mpi_read(&p, &len, &number);
+    if (n < 1 || n > PGP_MAX_LIMBS * 4)
     {
+        return;
+    }
+    if (algo == 22)
+    {
+        /* Two numbers of 32 bytes, without the 0 at their start */
+        n2 = mpi_read(&p, &len, &second);
+        if (n > 32 || n2 < 1 || n2 > 32)
+        {
+            return;
+        }
+        memset(ed, 0, sizeof(ed));
+        memcpy(ed + 32 - n, number, n);
+        memcpy(ed + 64 - n2, second, n2);
+    }
+    if (iso && !iso->h256)
+    {
+        while ((mod_len = key_find(&pos, &title, id, mod, &e)) > 0)
+        {
+            iso->need512 |= digest == 10;
+        }
         return;
     }
 
@@ -495,7 +543,16 @@ static void pgp_packet(const u8 *p, u32 len, const char *data, u32 data_len, int
     h.wide = digest == 10;
     hash_init(&h.h256, 1);
     hash512_init(&h.h512);
-    if (type == 1)
+    if (iso)
+    {
+        if (h.wide && !iso->h512)
+        {
+            return;
+        }
+        h.h256 = *iso->h256;
+        h.h512 = h.wide ? *iso->h512 : h.h512;
+    }
+    else if (type == 1)
     {
         pgp_add_text(&h, data, data_len, clear);
     }
@@ -525,8 +582,12 @@ static void pgp_packet(const u8 *p, u32 len, const char *data, u32 data_len, int
 
     while ((mod_len = key_find(&pos, &title, id, mod, &e)) > 0)
     {
+        if ((e == 0) != (algo == 22))
+        {
+            continue;
+        }
         copy_title(distro, title);
-        if (rsa_fits(p, (int)n, mod, mod_len, e, hash, h.wide))
+        if (e == 0 ? ed25519_fits(ed, mod, hash, h.wide ? 64 : 32) : rsa_fits(number, (int)n, mod, mod_len, e, hash, h.wide))
         {
             *state = PGP_GOOD;
             return;
@@ -539,9 +600,10 @@ static void pgp_packet(const u8 *p, u32 len, const char *data, u32 data_len, int
  * Check the signature of data. sig is a signature file, or the same text as data
  * if the signature is inside it. Then *data and *data_len change to the part that
  * is signed, and nothing else in the file may be used. Both texts have a 0
- * at their end. distro has room for 64 bytes.
+ * at their end. distro has room for 64 bytes. With iso, it is the signature of an
+ * ISO file, and data is not used.
  */
-static pgp_state pgp_check(const char **data, u32 *data_len, const char *sig, u32 sig_len, const char *keys, char *distro)
+static pgp_state pgp_check(const char **data, u32 *data_len, const char *sig, u32 sig_len, const char *keys, char *distro, pgp_iso *iso)
 {
     static const char begin[] = "-----BEGIN PGP SIGNED MESSAGE-----";
     pgp_state state = PGP_NONE;
@@ -552,7 +614,7 @@ static pgp_state pgp_check(const char **data, u32 *data_len, const char *sig, u3
     int clear = 0, tag, count;
 
     distro[0] = 0;
-    p = line_with(sig, begin);
+    p = iso ? NULL : line_with(sig, begin);
     if (p)
     {
         /* after "Hash: ..." and an empty line, up to the signature */
@@ -569,7 +631,7 @@ static pgp_state pgp_check(const char **data, u32 *data_len, const char *sig, u3
         *data_len = (u32)(end - *data) - 1;     /* the last line end does not count */
         clear = 1;
     }
-    else if (sig == *data)
+    else if (!iso && sig == *data)
     {
         return PGP_NONE;
     }
@@ -644,7 +706,7 @@ static pgp_state pgp_check(const char **data, u32 *data_len, const char *sig, u3
         }
         if (tag == 2)
         {
-            pgp_packet(q, n, *data, *data_len, clear, keys, distro, &state);
+            pgp_packet(q, n, iso ? NULL : *data, iso ? 0 : *data_len, clear, keys, distro, &state, iso);
         }
         q += n;
         len -= n;

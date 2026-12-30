@@ -27,7 +27,7 @@ gh attestation verify FILE -R YellowCourtesy/LibreVentoy
 
 ## The three editions
 
-1. **LibreVentoy:** the normal one. It has no file whose source is closed. The Windows programs are still made with Microsoft's compiler, which puts some of Microsoft's own code into them.
+1. **LibreVentoy:** the normal one. The installers may show it as **LibreVentoy-Standard**, that is the same edition. It has no file whose source is closed. The Windows programs are still made with Microsoft's compiler, which puts some of Microsoft's own code into them.
 2. **LibreVentoy-MicrosoftBootmgr:** also has Microsoft's `bootmgr`, whose source is closed. Only some WinPE ISOs on old BIOS computers need it. Normal Windows ISOs do not.
 3. **LibreVentoy-Ultraparanoia:** the normal one without the files that others signed or compiled.
    - No boot files from Rocky Linux, so Secure Boot must be off.

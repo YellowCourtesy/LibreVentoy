@@ -130,6 +130,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- لا يوجد توقيع يؤكد ذلك المجموع الاختباري الآخر. إنه فقط ما كان على الموقع الرسمي عند إعداد القائمة.",
         "STR_CHECK_ISO_DEVELOPER":"- مجموعه الاختباري هو الذي ينشره %s. وقّع أحد المطورين هذا المجموع بمفتاح شخصي، وليس بمفتاح التوزيعة. تم التحقق من التوقيع.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- وقّع أحد المطورين ذلك المجموع الاختباري الآخر بمفتاح شخصي، وليس بمفتاح التوزيعة. تم التحقق من التوقيع.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- إنه الملف الأصلي. وقّعت %s ملف ISO بالكامل، وملف التوقيع الموجود بجانبه مطابق.",
+        "STR_CHECK_ISO_FILE_FORGED":"تم تغييره أو أنه تالف، التوقيع غير مطابق: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- ملف التوقيع الموجود بجانبه، %s، من مفتاح معروف لإحدى التوزيعات، لكنه ليس لملف ISO هذا. تم تغيير ملف ISO أو أنه تالف، أو أن التوقيع يخص ملفًا آخر. نزّل الملفين مرة أخرى من الموقع الرسمي.",
+        "STR_CHECK_ISO_FILE_WRONG":"- ملف التوقيع الموجود بجانبه، %s، يخص ملفًا آخر.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- لم يتم فحص ملف التوقيع الموجود بجانبه، %s، لأنه ليس من مفتاح يعرفه هذا البرنامج.",
 
         "STRXXX":""
     },
@@ -264,6 +269,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX": ""
     },
@@ -398,6 +408,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -532,6 +547,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -666,6 +686,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- 没有签名确认那个不同的校验和。它只是制作列表时官方网站上的内容。",
         "STR_CHECK_ISO_DEVELOPER":"- 它的校验和与 %s 发布的一致。一位开发者用个人密钥而不是发行版的密钥为该校验和签名。签名已验证。",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- 一位开发者用个人密钥而不是发行版的密钥为那个不同的校验和签名。签名已验证。",
+        "STR_CHECK_ISO_FILE_SIGNED":"- 这是原始文件。%s 为整个 ISO 文件签了名，旁边的签名文件与之相符。",
+        "STR_CHECK_ISO_FILE_FORGED":"已被更改或损坏，签名不符：%s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- 旁边的签名文件 %s 来自已知的发行版密钥，但不是这个 ISO 文件的签名。ISO 文件被更改或已损坏，或者该签名属于另一个文件。请从官方网站重新下载这两个文件。",
+        "STR_CHECK_ISO_FILE_WRONG":"- 旁边的签名文件 %s 属于另一个文件。",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- 旁边的签名文件 %s 未检查，因为它不是来自本程序已知的密钥。",
 
         "STRXXX":""
     },
@@ -800,6 +825,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -934,6 +964,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -1068,6 +1103,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX": ""
     },
@@ -1202,6 +1242,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -1336,6 +1381,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -1470,6 +1520,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- Nenhuma assinatura confirma essa outra soma de verificação. É apenas o que o site oficial tinha quando a lista foi feita.",
         "STR_CHECK_ISO_DEVELOPER":"- A soma de verificação é a que %s publica. Um desenvolvedor assinou essa soma com uma chave pessoal, não com a chave da distribuição. A assinatura foi verificada.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- Um desenvolvedor assinou essa outra soma de verificação com uma chave pessoal, não com a chave da distribuição. A assinatura foi verificada.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- É o arquivo original. %s assinou o arquivo ISO inteiro, e o arquivo de assinatura ao lado confere.",
+        "STR_CHECK_ISO_FILE_FORGED":"ALTERADO OU DANIFICADO, A ASSINATURA NÃO CONFERE: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- O arquivo de assinatura ao lado, %s, é de uma chave conhecida de uma distribuição, mas não deste arquivo ISO. O arquivo ISO foi alterado ou está danificado, ou a assinatura é de outro arquivo. Baixe os dois novamente do site oficial.",
+        "STR_CHECK_ISO_FILE_WRONG":"- O arquivo de assinatura ao lado, %s, é de outro arquivo.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- O arquivo de assinatura ao lado, %s, não foi verificado, porque não é de uma chave que este programa conhece.",
 
         "STRXXX":""
     },
@@ -1604,6 +1659,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -1738,6 +1798,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -1872,6 +1937,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -2006,6 +2076,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -2140,6 +2215,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- Aucune signature ne confirme cette autre somme de contrôle. C'est seulement ce que le site officiel indiquait quand la liste a été créée.",
         "STR_CHECK_ISO_DEVELOPER":"- Sa somme de contrôle est celle que publie %s. Un développeur a signé cette somme avec une clé personnelle, pas avec la clé de la distribution. La signature a été vérifiée.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- Un développeur a signé cette autre somme de contrôle avec une clé personnelle, pas avec la clé de la distribution. La signature a été vérifiée.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- C'est le fichier original. %s a signé le fichier ISO entier, et le fichier de signature à côté correspond.",
+        "STR_CHECK_ISO_FILE_FORGED":"MODIFIÉ OU ENDOMMAGÉ, LA SIGNATURE NE CORRESPOND PAS : %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- Le fichier de signature à côté, %s, vient d'une clé connue d'une distribution, mais pas pour ce fichier ISO. Le fichier ISO a été modifié ou est endommagé, ou la signature est celle d'un autre fichier. Téléchargez à nouveau les deux depuis le site officiel.",
+        "STR_CHECK_ISO_FILE_WRONG":"- Le fichier de signature à côté, %s, est celui d'un autre fichier.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- Le fichier de signature à côté, %s, n'a pas été vérifié, car il ne vient pas d'une clé que ce programme connaît.",
 
         "STRXXX":""
     },
@@ -2274,6 +2354,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -2408,6 +2493,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -2542,6 +2632,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- Ninguna firma confirma esa otra suma de verificación. Es solo lo que tenía el sitio oficial cuando se hizo la lista.",
         "STR_CHECK_ISO_DEVELOPER":"- Su suma de verificación es la que publica %s. Un desarrollador firmó esa suma con una clave personal, no con la clave de la distribución. La firma se verificó.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- Un desarrollador firmó esa otra suma de verificación con una clave personal, no con la clave de la distribución. La firma se verificó.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- Es el archivo original. %s firmó el archivo ISO completo, y el archivo de firma que está al lado coincide.",
+        "STR_CHECK_ISO_FILE_FORGED":"MODIFICADO O DAÑADO, LA FIRMA NO COINCIDE: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- El archivo de firma que está al lado, %s, es de una clave conocida de una distribución, pero no de este archivo ISO. El archivo ISO fue modificado o está dañado, o la firma es de otro archivo. Descargue ambos de nuevo del sitio oficial.",
+        "STR_CHECK_ISO_FILE_WRONG":"- El archivo de firma que está al lado, %s, es de otro archivo.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- El archivo de firma que está al lado, %s, no se comprobó, porque no es de una clave que este programa conozca.",
 
         "STRXXX":""
     },
@@ -2676,6 +2771,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- Ninguna firma confirma esa otra suma de verificación. Es solo lo que tenía el sitio oficial cuando se hizo la lista.",
         "STR_CHECK_ISO_DEVELOPER":"- Su suma de verificación es la que publica %s. Un desarrollador firmó esa suma con una clave personal, no con la clave de la distribución. La firma se verificó.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- Un desarrollador firmó esa otra suma de verificación con una clave personal, no con la clave de la distribución. La firma se verificó.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- Es el archivo original. %s firmó el archivo ISO completo, y el archivo de firma que está al lado coincide.",
+        "STR_CHECK_ISO_FILE_FORGED":"MODIFICADO O DAÑADO, LA FIRMA NO COINCIDE: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- El archivo de firma que está al lado, %s, es de una clave conocida de una distribución, pero no de este archivo ISO. El archivo ISO fue modificado o está dañado, o la firma es de otro archivo. Descargue ambos de nuevo del sitio oficial.",
+        "STR_CHECK_ISO_FILE_WRONG":"- El archivo de firma que está al lado, %s, es de otro archivo.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- El archivo de firma que está al lado, %s, no se comprobó, porque no es de una clave que este programa conozca.",
 
         "STRXXX":""
     },
@@ -2810,6 +2910,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- Подписи, подтверждающей ту другую контрольную сумму, нет. Это лишь то, что было на официальном сайте, когда создавался список.",
         "STR_CHECK_ISO_DEVELOPER":"- Его контрольная сумма совпадает с той, что публикует %s. Эту сумму подписал разработчик личным ключом, а не ключом дистрибутива. Подпись проверена.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- Ту другую контрольную сумму подписал разработчик личным ключом, а не ключом дистрибутива. Подпись проверена.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- Это оригинальный файл. Подпись рядом с ним подходит ко всему ISO-файлу, ключ: %s.",
+        "STR_CHECK_ISO_FILE_FORGED":"ИЗМЕНЁН ИЛИ ПОВРЕЖДЁН, ПОДПИСЬ НЕ ПОДХОДИТ: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- Файл подписи рядом с ним, %s, сделан известным ключом дистрибутива, но не для этого ISO-файла. ISO-файл изменён или повреждён, или подпись относится к другому файлу. Скачайте оба ещё раз с официального сайта.",
+        "STR_CHECK_ISO_FILE_WRONG":"- Файл подписи рядом с ним, %s, относится к другому файлу.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- Файл подписи рядом с ним, %s, не проверен: он сделан ключом, которого эта программа не знает.",
 
         "STRXXX":""
     },
@@ -2944,6 +3049,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- কোনো স্বাক্ষর সেই অন্য চেকসাম নিশ্চিত করে না। তালিকা তৈরির সময় অফিসিয়াল সাইটে যা ছিল, এটি শুধু তাই।",
         "STR_CHECK_ISO_DEVELOPER":"- এর চেকসাম %s যা প্রকাশ করে তার সমান। একজন ডেভেলপার সেই চেকসামটি ব্যক্তিগত কী দিয়ে স্বাক্ষর করেছেন, ডিস্ট্রিবিউশনের কী দিয়ে নয়। স্বাক্ষরটি যাচাই করা হয়েছে।",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- একজন ডেভেলপার সেই অন্য চেকসামটি ব্যক্তিগত কী দিয়ে স্বাক্ষর করেছেন, ডিস্ট্রিবিউশনের কী দিয়ে নয়। স্বাক্ষরটি যাচাই করা হয়েছে।",
+        "STR_CHECK_ISO_FILE_SIGNED":"- এটি মূল ফাইল। %s পুরো ISO ফাইলটি স্বাক্ষর করেছে, এবং পাশের স্বাক্ষর ফাইলটি মিলে যায়।",
+        "STR_CHECK_ISO_FILE_FORGED":"পরিবর্তিত বা ক্ষতিগ্রস্ত, স্বাক্ষর মেলে না: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- পাশের স্বাক্ষর ফাইল, %s, একটি ডিস্ট্রিবিউশনের পরিচিত কী থেকে, কিন্তু এই ISO ফাইলের জন্য নয়। ISO ফাইলটি পরিবর্তিত বা ক্ষতিগ্রস্ত, অথবা স্বাক্ষরটি অন্য ফাইলের। অফিসিয়াল সাইট থেকে দুটিই আবার ডাউনলোড করুন।",
+        "STR_CHECK_ISO_FILE_WRONG":"- পাশের স্বাক্ষর ফাইল, %s, অন্য ফাইলের জন্য।",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- পাশের স্বাক্ষর ফাইল, %s, যাচাই করা হয়নি, কারণ এটি এই প্রোগ্রামের পরিচিত কী থেকে নয়।",
 
         "STRXXX":""
     },
@@ -3078,6 +3188,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- कोई हस्ताक्षर उस दूसरे चेकसम की पुष्टि नहीं करता। यह केवल वही है जो सूची बनाते समय आधिकारिक साइट पर था।",
         "STR_CHECK_ISO_DEVELOPER":"- इसका चेकसम वही है जो %s प्रकाशित करता है। एक डेवलपर ने उस चेकसम पर निजी कुंजी से हस्ताक्षर किया है, वितरण की कुंजी से नहीं। हस्ताक्षर सत्यापित किया गया था।",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- एक डेवलपर ने उस दूसरे चेकसम पर निजी कुंजी से हस्ताक्षर किया है, वितरण की कुंजी से नहीं। हस्ताक्षर सत्यापित किया गया था।",
+        "STR_CHECK_ISO_FILE_SIGNED":"- यह मूल फ़ाइल है। %s ने पूरी ISO फ़ाइल पर हस्ताक्षर किया है, और साथ की हस्ताक्षर फ़ाइल मेल खाती है।",
+        "STR_CHECK_ISO_FILE_FORGED":"बदली हुई या क्षतिग्रस्त, हस्ताक्षर मेल नहीं खाता: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- साथ की हस्ताक्षर फ़ाइल, %s, किसी वितरण की ज्ञात कुंजी से है, लेकिन इस ISO फ़ाइल के लिए नहीं। ISO फ़ाइल बदली गई है या क्षतिग्रस्त है, या हस्ताक्षर किसी दूसरी फ़ाइल का है। दोनों को आधिकारिक साइट से फिर से डाउनलोड करें।",
+        "STR_CHECK_ISO_FILE_WRONG":"- साथ की हस्ताक्षर फ़ाइल, %s, किसी दूसरी फ़ाइल के लिए है।",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- साथ की हस्ताक्षर फ़ाइल, %s, की जाँच नहीं हुई, क्योंकि यह ऐसी कुंजी से नहीं है जिसे यह प्रोग्राम जानता है।",
 
         "STRXXX":""
     },
@@ -3212,6 +3327,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -3346,6 +3466,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -3480,6 +3605,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -3614,6 +3744,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -3748,6 +3883,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -3882,6 +4022,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -4016,6 +4161,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- 沒有簽章確認那個不同的校驗和。它只是製作清單時官方網站上的內容。",
         "STR_CHECK_ISO_DEVELOPER":"- 它的校驗和與 %s 發布的一致。一位開發者用個人金鑰而不是發行版的金鑰為該校驗和簽章。簽章已驗證。",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- 一位開發者用個人金鑰而不是發行版的金鑰為那個不同的校驗和簽章。簽章已驗證。",
+        "STR_CHECK_ISO_FILE_SIGNED":"- 這是原始檔案。%s 為整個 ISO 檔案簽了章，旁邊的簽章檔與之相符。",
+        "STR_CHECK_ISO_FILE_FORGED":"已被變更或損毀，簽章不符：%s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- 旁邊的簽章檔 %s 來自已知的發行版金鑰，但不是這個 ISO 檔案的簽章。ISO 檔案被變更或已損毀，或者該簽章屬於另一個檔案。請從官方網站重新下載這兩個檔案。",
+        "STR_CHECK_ISO_FILE_WRONG":"- 旁邊的簽章檔 %s 屬於另一個檔案。",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- 旁邊的簽章檔 %s 未檢查，因為它不是來自本程式已知的金鑰。",
 
         "STRXXX":""
     },
@@ -4150,6 +4300,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -4284,6 +4439,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -4418,6 +4578,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -4552,6 +4717,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -4686,6 +4856,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -4820,6 +4995,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -4954,6 +5134,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -5088,6 +5273,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -5222,6 +5412,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- Nenhuma assinatura confirma essa outra soma de verificação. É apenas o que o site oficial tinha quando a lista foi feita.",
         "STR_CHECK_ISO_DEVELOPER":"- A soma de verificação é a que %s publica. Um programador assinou essa soma com uma chave pessoal, não com a chave da distribuição. A assinatura foi verificada.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- Um programador assinou essa outra soma de verificação com uma chave pessoal, não com a chave da distribuição. A assinatura foi verificada.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- É o ficheiro original. %s assinou o ficheiro ISO inteiro, e o ficheiro de assinatura ao lado corresponde.",
+        "STR_CHECK_ISO_FILE_FORGED":"ALTERADO OU DANIFICADO, A ASSINATURA NÃO CORRESPONDE: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- O ficheiro de assinatura ao lado, %s, é de uma chave conhecida de uma distribuição, mas não deste ficheiro ISO. O ficheiro ISO foi alterado ou está danificado, ou a assinatura é de outro ficheiro. Descarregue ambos novamente do site oficial.",
+        "STR_CHECK_ISO_FILE_WRONG":"- O ficheiro de assinatura ao lado, %s, é de outro ficheiro.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- O ficheiro de assinatura ao lado, %s, não foi verificado, porque não é de uma chave que este programa conheça.",
 
         "STRXXX":""
     },
@@ -5356,6 +5551,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- Tidak ada tanda tangan yang memastikan checksum lain itu. Itu hanya yang ada di situs resmi saat daftar dibuat.",
         "STR_CHECK_ISO_DEVELOPER":"- Checksum-nya sama dengan yang diterbitkan %s. Seorang pengembang menandatangani checksum itu dengan kunci pribadi, bukan dengan kunci distribusi. Tanda tangannya sudah diverifikasi.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- Seorang pengembang menandatangani checksum lain itu dengan kunci pribadi, bukan dengan kunci distribusi. Tanda tangannya sudah diverifikasi.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- Ini file aslinya. %s menandatangani seluruh file ISO, dan file tanda tangan di sebelahnya cocok.",
+        "STR_CHECK_ISO_FILE_FORGED":"DIUBAH ATAU RUSAK, TANDA TANGAN TIDAK COCOK: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- File tanda tangan di sebelahnya, %s, berasal dari kunci distribusi yang dikenal, tetapi bukan untuk file ISO ini. File ISO telah diubah atau rusak, atau tanda tangan itu milik file lain. Unduh lagi keduanya dari situs resmi.",
+        "STR_CHECK_ISO_FILE_WRONG":"- File tanda tangan di sebelahnya, %s, adalah untuk file lain.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- File tanda tangan di sebelahnya, %s, tidak diperiksa, karena bukan dari kunci yang dikenal program ini.",
 
         "STRXXX":""
     },
@@ -5490,6 +5690,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -5624,6 +5829,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -5758,6 +5968,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -5893,6 +6108,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },    
@@ -6027,6 +6247,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -6161,6 +6386,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -6295,6 +6525,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -6429,6 +6664,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -6563,6 +6803,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -6698,6 +6943,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -6832,6 +7082,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -6966,6 +7221,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     },
@@ -7100,6 +7360,11 @@
         "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
         "STR_CHECK_ISO_DEVELOPER":"- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.",
         "STR_CHECK_ISO_OTHER_DEVELOPER":"- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.",
+        "STR_CHECK_ISO_FILE_SIGNED":"- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.",
+        "STR_CHECK_ISO_FILE_FORGED":"CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s",
+        "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
+        "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
+        "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
 
         "STRXXX":""
     }

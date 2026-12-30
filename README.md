@@ -53,7 +53,7 @@ Neither the stick nor the installers use the internet for this.
 For an ISO that is newer than the list or not in it: download the checksum file of the distribution and its signature, and put them in the same folder of the stick as the ISO. Then run the full check of "Check ISOs". The boot menu does not use these files.
 
 * **Checksum file:** names like `SHA256SUMS`, `sha256sum.txt`, `...-CHECKSUM`, `....iso.sha512`, `....iso.md5` or `....iso.DIGESTS`, up to 1 MB. SHA-256, SHA-512 and MD5 count, SHA-1 does not.
-* **Signature:** a file with the same name and `.gpg`, `.sign`, `.asc` or `.sig` at the end, or inside the checksum file. The installers have the keys of AlmaLinux, CentOS, Debian, Fedora, Gentoo, Kali Linux, Linux Mint, openSUSE, Oracle Linux, Qubes OS, Rocky Linux and Ubuntu. Only RSA signatures with SHA-256 or SHA-512 count.
+* **Signature:** a file with the same name and `.gpg`, `.sign`, `.asc` or `.sig` at the end, or inside the checksum file. The installers have the keys of AlmaLinux, CentOS, Debian, Fedora, Gentoo, Kali Linux, Linux Mint, openSUSE, Oracle Linux, Qubes OS, Rocky Linux and Ubuntu. Only RSA and Ed25519 signatures with SHA-256 or SHA-512 count.
 
 | Answer | Meaning |
 |---|---|
@@ -63,6 +63,20 @@ For an ISO that is newer than the list or not in it: download the checksum file 
 | Do not trust | The signature is wrong. The checksum file was changed or is damaged |
 
 If the ISO is in the list of known ISO files, the list counts more than a checksum file next to it. If the list has another checksum for its name, only a signed file can change the answer.
+
+### Signature of an ISO file
+
+Some distributions sign the whole ISO file and not its checksum. Put that signature file next to the ISO on the stick, with the name of the ISO and `.sig`, `.asc`, `.gpg` or `.sign` at the end, such as `archlinux-2026.12.01-x86_64.iso.sig`. Then run the full check of "Check ISOs". The boot menu does not use it.
+
+The installers have the keys of Alpine Linux, Arch Linux, Artix Linux, CachyOS, EndeavourOS, Manjaro, Proxmox and Tails for this, and also those of the distributions above, such as Gentoo. RSA and Ed25519 signatures with SHA-256 or SHA-512 count. For Arch Linux before 2023 and EndeavourOS before 2022, the distributions do not trust the old keys any more, so they are not included.
+
+| Answer | Meaning |
+|---|---|
+| Original, the whole ISO file is signed | The signature fits each byte of the file. This counts more than all other answers, and works for an ISO that is newer than the list |
+| Changed or damaged, the signature does not fit | The ISO file or the signature is not the right one. Download both again |
+| Not checked | None of the keys made the signature |
+
+### How the list is made
 
 Only the workflow on GitHub makes the list, from the addresses in `build/iso-sources.tsv`, with the script `build/iso-hashes.py`: Actions, "LibreVentoy CI", "Run workflow", branch `Testing`, and tick "Only update the list of known ISO files". It checks the signatures of the distributions with the keys in `build/iso-keys/`. For Rocky Linux, it also reads [the checksums](https://git.resf.org/rocky-linux/checksums) that a developer signs, see `build/iso-confirm.tsv`. They only confirm checksums that the list already has from the official server. GitHub and Sigstore confirm which run and which commit made the file (an attestation), and no build starts with a list that has no such proof. `build/iso-proof.sh` checks it on your computer, it needs the program `gh`. The first run reads everything. Later ones skip folders of old releases that they have already read and that have not changed for a year, see `build/iso-done.txt`.
 
@@ -102,7 +116,7 @@ The compilers come from Debian, Rocky Linux and Microsoft, and are trusted as th
 
 ## Editions
 
-- **LibreVentoy:** the normal one. It has no file whose source is closed.
+- **LibreVentoy:** the normal one. The installers may show it as **LibreVentoy-Standard**, that is the same edition. It has no file whose source is closed.
 - **LibreVentoy-MicrosoftBootmgr:** also has Microsoft's `bootmgr`, whose source is closed. Only some WinPE ISOs on old BIOS computers need it.
 - **LibreVentoy-Ultraparanoia:** the normal one without the files that others signed or compiled. No Secure Boot, no Windows installer, and no Windows or DragonFly BSD ISOs.
 

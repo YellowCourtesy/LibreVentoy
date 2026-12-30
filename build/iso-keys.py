@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Write the RSA keys of build/iso-keys as text, for "Check ISOs" in the installers.
+"""Write the RSA and Ed25519 keys of build/iso-keys as text, for "Check ISOs" in the installers.
 
 Usage: iso-keys.py OUTPUT
 
-The installers check the signature of a checksum file next to an ISO with them,
-see StickCheck/pgpcheck.c. "= DISTRIBUTION" is in front of its keys, and each
-one is "KEYID EXPONENT MODULUS" in hex. Keys that were revoked, that have less
-than 2048 or more than 4096 bits, or that cannot sign are left out. Expired ones
+The installers check the signature of a checksum file next to an ISO, or of the
+ISO file itself, with them, see StickCheck/pgpcheck.c. The keys in iso-files are
+those that only sign ISO files, so that iso-hashes.py does not try them. "= DISTRIBUTION" is in front of its keys, and each
+one is "KEYID EXPONENT MODULUS" in hex. Ed25519 keys have the exponent 0. Keys
+that were revoked, that cannot sign, or RSA keys with less than 2048 or more than
+4096 bits are left out. Expired ones
 stay, because old ISO files were signed with them.
 
 Written by Claude. SPDX-License-Identifier: GPL-3.0-or-later
@@ -74,16 +76,24 @@ def keys(path):
         if tag in (6, 14):
             key, sub = None, tag == 14
             main = main if sub else True        # False once the main key is revoked
-            # version 4, algorithm 1 or 3 (RSA)
-            if data[0] != 4 or data[5] not in (1, 3):
+            # version 4, algorithm 1 or 3 (RSA), or 22 with the curve Ed25519 (RFC 9580 chapter 9.2)
+            if data[0] != 4 or data[5] not in (1, 3, 22):
                 continue
-            n, at = number(data, 6)
-            e, at = number(data, at)
+            if data[5] == 22:
+                if data[6:16] != bytes.fromhex('092b06010401da470f01'):
+                    continue
+                n, at = number(data, 16)
+                if n >> 256 != 0x40:
+                    continue
+                line = '00000000 %064x' % (n & (1 << 256) - 1)
+            else:
+                n, at = number(data, 6)
+                e, at = number(data, at)
+                line = '%08x %x' % (e, n) if 2048 <= n.bit_length() <= 4096 and n.bit_length() % 32 == 0 and e < 1 << 32 else None
             # The ID is the end of the SHA-1 of the packet, RFC 4880 chapter 12.2.
             key = hashlib.sha1(b'\x99' + len(data).to_bytes(2, 'big') + data).hexdigest()[-16:].upper()
-            bits = n.bit_length()
-            if main and not sub and 2048 <= bits <= 4096 and bits % 32 == 0 and e < 1 << 32:
-                found[key] = '%s %08x %x' % (key, e, n)
+            if main and not sub and line:
+                found[key] = key + ' ' + line
         elif tag == 2 and data[0] == 4:
             kind = data[1]
             if kind == 0x20:                    # the main key is revoked, and so is all below it
@@ -94,8 +104,8 @@ def keys(path):
             elif kind == 0x28:                  # this subkey is revoked
                 found.pop(key, None)
                 key = None
-            elif kind == 0x18 and main and sub and key and flags(data) & 2 and 2048 <= bits <= 4096 and bits % 32 == 0 and e < 1 << 32:
-                found[key] = '%s %08x %x' % (key, e, n)
+            elif kind == 0x18 and main and sub and key and flags(data) & 2 and line:
+                found[key] = key + ' ' + line
     return list(found.values())
 
 
@@ -106,11 +116,11 @@ def main():
             name, key = line.split('\t')[:2]
             names.setdefault(key, name)
     out = ['# Keys with which distributions sign the checksums of their ISO files. Made by build/iso-keys.py.\n']
-    for f in sorted(os.listdir(os.path.join(HERE, 'iso-keys'))):
+    for f in sorted(os.listdir(os.path.join(HERE, 'iso-keys'))) + sorted(os.path.join('iso-files', f) for f in os.listdir(os.path.join(HERE, 'iso-keys', 'iso-files'))):
         found = sorted(set(keys(os.path.join(HERE, 'iso-keys', f)))) if f.endswith('.gpg') else []
-        print('%-16s %2d keys' % (f, len(found)))
+        print('%-26s %2d keys' % (f, len(found)))
         if found:
-            out += ['= %s\n' % names[f[:-4]]] + [k + '\n' for k in found]
+            out += ['= %s\n' % names.get(os.path.basename(f)[:-4], os.path.basename(f)[:-4])] + [k + '\n' for k in found]
     if len(out) < 10:
         sys.exit('almost no keys found')
     open(sys.argv[1], 'w', encoding='ascii', newline='\n').writelines(out)

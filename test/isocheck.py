@@ -194,8 +194,8 @@ spec = importlib.util.spec_from_file_location('iso_keys', os.path.join(os.path.d
 iso_keys = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(iso_keys)
 keys = '# comment\n'
-for user, bits in ('alpha', 2048), ('beta', 3072), ('gamma', 4096), ('stranger', 2048):
-    gpg('--quick-gen-key', user, f'rsa{bits}', 'sign', 'never')
+for user, kind in ('alpha', 'rsa2048'), ('beta', 'rsa3072'), ('gamma', 'rsa4096'), ('delta', 'ed25519'), ('stranger', 'rsa2048'):
+    gpg('--quick-gen-key', user, kind, 'sign', 'never')
     gpg('--output', f'{home}/{user}.key', '--export', user)
     if user != 'stranger':
         keys += f'= {user.title()} Linux\n' + ''.join(k + '\n' for k in iso_keys.keys(f'{home}/{user}.key'))
@@ -216,7 +216,7 @@ def near(name, files, code, *texts):
 
 sums = f'{other}  other.iso\n{sha(live)}  live.iso\n'
 wrong = f'{other}  live.iso\n'
-for user, name in ('alpha', 'Alpha Linux'), ('beta', 'Beta Linux'), ('gamma', 'Gamma Linux'):
+for user, name in ('alpha', 'Alpha Linux'), ('beta', 'Beta Linux'), ('gamma', 'Gamma Linux'), ('delta', 'Delta Linux'):
     for digest in 'SHA256', 'SHA512':
         for options in ([], ['--armor'], ['--textmode']):
             near(f'signed by {name}, {digest} {options}', {'x/live.iso': live, 'x/SHA256SUMS': sums,
@@ -258,6 +258,46 @@ known('= Example Linux')
 near('quick check', {'live.iso': live, 'SHA256SUMS': sums}, 0, FITS)
 expect('quick check', None, 0, FINE, mode='quick', without=ALL)
 expect('hundred checksum files', {'live.iso': live, 'SHA256SUMS': wrong, **{f'{i}-CHECKSUM': 'x' for i in range(100)}}, 0, FINE)
+
+# Signatures of the ISO file itself
+WHOLE, UNFIT = ' signed the whole ISO file', 'CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: '
+def whole(name, files, code, *texts):
+    expect(name, files, code, *texts, without=[t for t in ALL + (WHOLE, UNFIT) if not any(t in x for x in texts)])
+
+for user in 'alpha', 'beta', 'gamma', 'delta':
+    for digest in 'SHA256', 'SHA512':
+        for ending, options in ('sig', []), ('asc', ['--armor']):
+            sig = sign(live, user, '--detach-sign', '--digest-algo', digest, *options)
+            whole(f'ISO signed by {user}, {digest}, {ending}', {'x/live.iso': live, f'x/live.iso.{ending}': sig}, 0, FINE, user.title() + ' Linux' + WHOLE)
+            whole(f'one bit, signed by {user}, {digest}, {ending}', {'fedora.iso': flip(live, 20 * 2048 + 1), f'fedora.iso.{ending}': sig}, 1, UNFIT + 'fedora.iso', f'fedora.iso.{ending}, is from a known key')
+iso_sig = sign(live, 'delta', '--detach-sign')
+strange = sign(live, 'stranger', '--detach-sign')
+whole('ISO signed, and a checksum file', {'live.iso': live, 'live.iso.sig': iso_sig, 'live.iso.sha256': sha(live)}, 0, 'Delta Linux' + WHOLE)
+whole('ISO signature of an unknown key', {'live.iso': live, 'live.iso.sig': strange}, 0, FINE, 'live.iso.sig, was not checked', UNKNOWN)
+whole('ISO signature and one more', {'live.iso': live, 'live.iso.sig': strange + iso_sig}, 0, 'Delta Linux' + WHOLE)
+whole('no ISO signature', {'live.iso': live, 'live.iso.sig': 'x', 'live.iso.asc': b''}, 0, FINE, 'was not checked')
+whole('signature of the text', {'live.iso': live, 'live.iso.asc': sign(sums, 'alpha', '--detach-sign', '--textmode')}, 0, FINE, 'was not checked')
+known('= Example Linux', f'{sha(live)} U live.iso', f'{sha(debian)} S debian.iso', f'{other} S fedora.iso')
+whole('ISO signed, and in the list without a signature', {'live.iso': live, 'live.iso.sig': iso_sig}, 0, 'Delta Linux' + WHOLE)
+whole('in the list, but the ISO signature is wrong', {'live.iso': live, 'live.iso.sig': sign(debian, 'delta', '--detach-sign')}, 1, UNFIT)
+whole('signed in the list, and the ISO signature is of another file', {'debian.iso': debian, 'debian.iso.sig': iso_sig}, 0, FINE, ORIGINAL, 'debian.iso.sig, is for another file')
+whole('another one is in the list, but this is signed', {'fedora.iso': live, 'fedora.iso.sig': iso_sig}, 0, 'Delta Linux' + WHOLE)
+whole('another one is in the list, and an unknown key', {'fedora.iso': fedora, 'fedora.iso.sig': strange}, 1, OTHER)
+known('= Example Linux')
+bad = 0
+for i in range(rounds):
+    rng = random.Random(i)
+    d = bytearray(iso_sig)
+    for _ in range(rng.choice((1, 1, 4))):
+        d[rng.randrange(len(d))] = rng.choice((0, 0xff, 0x80, rng.randrange(256)))
+    file = live if rng.random() < 0.5 else flip(live, rng.randrange(20 * 2048, 30 * 2048))
+    fill({'live.iso': file, 'live.iso.sig': d})
+    rc, out = check()
+    if rc not in (0, 1) or 'ISO files' not in out or WHOLE in out and file is not live:
+        bad += 1
+        print(f'FAILED random ISO signature {i}: exit code {rc}\n{out}')
+print(f'{rounds - bad} of {rounds} random ISO signatures ok')
+failed += bad
 
 def signed_part(d):
     """The lines that a signature covers, without the spaces at their ends, which do not count."""
