@@ -182,12 +182,20 @@ def save(path, known):
                 f.write('%s %s %s\n' % (sha, flag.lower() if moving(name) or len(count[name.lower()]) > 1 else flag, name))
 
 
+def expand(address):
+    """{4..6} in an address stands for 4, 5 and 6, for servers without a list of their files."""
+    m = re.search(r'\{(\d+)\.\.(\d+)\}', address)
+    if not m:
+        return [address]
+    return [a for i in range(int(m[1]), int(m[2]) + 1) for a in expand(address[:m.start()] + str(i) + address[m.end():])]
+
+
 def collect(line, known):
     name, key, depth, skip, tops = line.rstrip('\n').split('\t')
     key = os.path.join(HERE, 'iso-keys', key + '.gpg')
     start, entries, files = time.time(), {}, {}
     with concurrent.futures.ThreadPoolExecutor(8) as walk, concurrent.futures.ThreadPoolExecutor(8) as read:
-        tops = tops.split()
+        tops = [t for top in tops.split() for t in expand(top)]
         for url, names in find(walk, [t for t in tops if t.endswith('/') and not t.startswith('page:')], '' if skip == '-' else skip, int(depth)):
             files[url] = read.submit(one, url, names, key)
         for url in tops:
