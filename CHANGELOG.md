@@ -2,10 +2,13 @@
 
 What changed in each version of LibreVentoy. A version has two parts: 1.1.19-1.18 is version 1.18 of LibreVentoy, based on Ventoy 1.1.19. Up to 1.17.2 only the second part was there. `build/release-notes.sh` puts the part of a version into the text of its release.
 
-## 1.1.19-1.39
+## 1.1.19-1.40
 
-1.1.19-1.38 was never released, so its changes are here too.
+1.1.19-1.38 and 1.1.19-1.39 were never released, so their changes are here too.
 
+- **Fixed: an update could turn Secure Boot support back on.** On the command line, `LibreVentoy2Disk.sh -u` and `LibreVentoy2Disk.exe VTOYCLI /U` enabled it on a stick that was installed without it. Ventoy has the same fault. Now an update keeps the setting of the stick, as the windows do. `-s` and `-S`, or `/SB` (new) and `/NoSB`, still change it. A stick from the edition Ultraparanoia counts as one without Secure Boot support.
+- **Licenses in the packages:** the folder `License` with the licenses of all parts. Before, only LibreVentoy's own was there.
+- **Texts:** the `README` in the Linux package names all files that are not built from source, and all options of `LibreVentoy2Disk.sh`. The settings page describes the check before the start and the Windows 11 account setting as they are now.
 - **Result before the start:** the boot menu shows the result of the check for 10 seconds, with the reason and the colors of "Check ISOs", and then starts the ISO. Enter starts it at once, Esc goes back. If something is wrong, it still waits for your choice.
 - **Older Windows in the boot menu:** the menu also knows the Windows files from the MVS dump that have a SHA-256. See "Known ISO files" in the README.
 - **The boot log survives an update:** the installers put the log of the last 16 starts back after an update of the stick, as they do with the saved checksums. This works from 1.1.19-1.18 on.
