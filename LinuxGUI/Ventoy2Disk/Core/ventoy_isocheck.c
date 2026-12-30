@@ -29,15 +29,18 @@ static char *g_iso_report = NULL;   /* the verdict comes before the details, but
 static char *g_iso_details = NULL;
 static int g_iso_pos = 0;
 
+/* Like the lines of ventoy_stick_check, but with "r:", "y:" or "g:" in front of the ones with a color. */
 static void iso_add(char *report, int len, stickcheck_text id, const char *arg)
 {
     char line[STICKCHECK_LINE_LEN];
+    char mark[3] = { isocheck_color(id), ':', 0 };
     int n;
 
     stickcheck_english(line, id, arg);
     vlog("iso check: %s\n", line);
 
-    n = snprintf(line, sizeof(line), "%s=%s\n", stickcheck_key(id), arg);
+    n = snprintf(line, sizeof(line), "%s%s%s=%s\n", (g_iso_pos > 0 && isocheck_new_part(id)) ? "\n" : "",
+        mark[0] ? mark : "", stickcheck_key(id), arg);
     if (n > 0 && n < (int)sizeof(line) && n < len - g_iso_pos)
     {
         memcpy(report + g_iso_pos, line, n + 1);
@@ -163,7 +166,8 @@ void ventoy_iso_check_stop(void)
 
 /*
  * The result of the last check, a STICKCHECK_ value. The report is written
- * like that of ventoy_stick_check, and has VTOY_ISO_REPORT_LEN bytes.
+ * like that of ventoy_stick_check, with a color in front of some lines, see
+ * iso_add. It has VTOY_ISO_REPORT_LEN bytes.
  */
 int ventoy_iso_check_result(char *report)
 {

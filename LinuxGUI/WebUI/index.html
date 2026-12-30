@@ -914,12 +914,16 @@
     // title is the title of the window, data has "check" and "report".
     function show_check_report(title, data) {
         var icon = (data.check === 0) ? 'fa-check-circle" style="color:green;' : 'fa-warning" style="color:#f39c12;';
-        // Each line is the name of a text, "=" and what to put in place of the %s.
+        // Each line is the name of a text, "=" and what to put in place of the %s. Some have a color and ":" in front.
+        var colors = {r : '#d32f2f', y : '#a86a00', g : '#1e8e3e'};
         var report = (data.report ? data.report : 'STR_CHECK_FAILED=').split('|').map(function(line) {
+            var color = line.charAt(1) === ':' ? colors[line.charAt(0)] : '';
+            line = color ? line.substr(2) : line;
             var pos = line.indexOf('=');
-            return pos < 0 ? line : vtoy_cur_language[line.substr(0, pos)].replace('%s', function() {
+            var text = pos < 0 ? line : vtoy_cur_language[line.substr(0, pos)].replace('%s', function() {
                 return line.substr(pos + 1);
             });
+            return color ? '<b style="color:' + color + ';">' + text + '</b>' : text;
         }).join('<br/>');
         
         Modal.alert({

@@ -147,6 +147,11 @@ for mode in ('quick', 'full'):
 expect('one byte, implanted MD5', {'a.iso': flip(fedora, in_fedora + 999)}, 1, 'A checksum inside the ISO does not fit')
 expect('one byte, md5sum.txt', {'a.iso': flip(debian, in_debian + 999)}, 1, 'does not fit: install/big.deb')
 
+if os.geteuid() != 0:       # root can read it anyway
+    fill({'a.iso': live, 'b.iso': debian})
+    os.chmod(stick + '/a.iso', 0)
+    expect('unreadable', None, 1, 'UNABLE TO READ: a.iso', 'No damage found: b.iso', without=['DAMAGED'])
+
 # Other things
 expect('no ISO files', {'a.txt': b'x'}, 2, 'There are no ISO files')
 expect('not an ISO', {'a.iso': big}, 0, 'Not a kind of ISO that can be checked: a.iso')

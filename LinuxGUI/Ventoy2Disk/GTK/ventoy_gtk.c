@@ -580,45 +580,48 @@ void on_clear_ventoy(GtkMenuItem *menuItem, gpointer data)
     g_thread_run = FALSE;
 }
 
-/* Put the texts of the language into the report of a check. Free it with g_string_free. */
-static GString * check_report_text(const char *report)
+/*
+ * Put the text of the language into one line of the report of a check, which
+ * is changed by this. Returns 'r', 'y' or 'g' if the line has a color, else 0.
+ */
+static char check_report_line(char *line, GString *text)
 {
-    int i;
+    char color = 0;
     char *arg = NULL;
-    char **lines = NULL;
     const char *format = NULL;
     const char *place = NULL;
-    GString *text = g_string_new(NULL);
 
-    lines = g_strsplit(report, "\n", -1);
-    for (i = 0; lines[i]; i++)
+    if (line[0] && line[1] == ':')
     {
-        arg = strchr(lines[i], '=');
-        if (arg)
-        {
-            *arg++ = 0;
-            format = language_string(lines[i]);
-            format = format ? format : lines[i];
-            place = strstr(format, "%s");
-            if (place)
-            {
-                g_string_append_len(text, format, place - format);
-                g_string_append(text, arg);
-                format = place + 2;
-            }
-            g_string_append(text, format);
-        }
-        g_string_append_c(text, '\n');
+        color = line[0];
+        line += 2;
     }
-    g_strfreev(lines);
-    return text;
+    arg = strchr(line, '=');
+    if (arg)
+    {
+        *arg++ = 0;
+        format = language_string(line);
+        format = format ? format : line;
+        place = strstr(format, "%s");
+        if (place)
+        {
+            g_string_append_len(text, format, place - format);
+            g_string_append(text, arg);
+            format = place + 2;
+        }
+        g_string_append(text, format);
+    }
+    g_string_append_c(text, '\n');
+    return color;
 }
 
 void on_check_stick(GtkMenuItem *menuItem, gpointer data) 
 {
     int ret;
     int active;
+    int i;
     char *report = NULL;
+    char **lines = NULL;
     GString *text = NULL;
     GtkWidget *dialog = NULL;
 
@@ -642,7 +645,13 @@ void on_check_stick(GtkMenuItem *menuItem, gpointer data)
     }
 
     ret = ventoy_stick_check(g_disk_list[active].disk_path, report, VTOY_CHECK_REPORT_LEN);
-    text = check_report_text(report);
+    text = g_string_new(NULL);
+    lines = g_strsplit(report, "\n", -1);
+    for (i = 0; lines[i]; i++)
+    {
+        check_report_line(lines[i], text);
+    }
+    g_strfreev(lines);
 
     dialog = gtk_message_dialog_new(NULL, GTK_DIALOG_MODAL, (ret == 0) ? GTK_MESSAGE_INFO : GTK_MESSAGE_WARNING, 
         GTK_BUTTONS_OK, "%s", text->str);
@@ -673,13 +682,42 @@ static gboolean iso_check_timer(gpointer data)
     return TRUE;
 }
 
+/* Colors that can be read on a light and on a dark background. */
+static void show_iso_report(GtkTextBuffer *buffer, const char *report)
+{
+    int i;
+    char tag[2] = { 0 };
+    char **lines = g_strsplit(report, "\n", -1);
+    GString *text = g_string_new(NULL);
+    GtkTextIter end;
+
+    gtk_text_buffer_create_tag(buffer, "r", "foreground", "#e53935", "weight", PANGO_WEIGHT_BOLD, NULL);
+    gtk_text_buffer_create_tag(buffer, "y", "foreground", "#c07d00", "weight", PANGO_WEIGHT_BOLD, NULL);
+    gtk_text_buffer_create_tag(buffer, "g", "foreground", "#2e9e4f", "weight", PANGO_WEIGHT_BOLD, NULL);
+    for (i = 0; lines[i]; i++)
+    {
+        g_string_truncate(text, 0);
+        tag[0] = check_report_line(lines[i], text);
+        gtk_text_buffer_get_end_iter(buffer, &end);
+        if (tag[0])
+        {
+            gtk_text_buffer_insert_with_tags_by_name(buffer, &end, text->str, -1, tag, NULL);
+        }
+        else
+        {
+            gtk_text_buffer_insert(buffer, &end, text->str, -1);
+        }
+    }
+    g_string_free(text, TRUE);
+    g_strfreev(lines);
+}
+
 static void on_check_iso(int full)
 {
     int active;
     guint timer;
     char *report = NULL;
     const char *title = language_string(full ? "STR_CHECK_ISO_TITLE_FULL" : "STR_CHECK_ISO_TITLE_QUICK");
-    GString *text = NULL;
     GtkWidget *dialog = NULL;
     GtkWidget *scroll = NULL;
     GtkWidget *view = NULL;
@@ -727,7 +765,6 @@ static void on_check_iso(int full)
 
     /* A window that scrolls, because there can be many ISO files. */
     ventoy_iso_check_result(report);
-    text = check_report_text(report);
     dialog = gtk_dialog_new_with_buttons(title, GTK_WINDOW(g_topWindow), GTK_DIALOG_MODAL, 
         language_string("STR_BTN_OK"), GTK_RESPONSE_OK, NULL);
     gtk_window_set_default_size(GTK_WINDOW(dialog), 640, 420);
@@ -735,7 +772,7 @@ static void on_check_iso(int full)
     gtk_text_view_set_editable(GTK_TEXT_VIEW(view), FALSE);
     gtk_text_view_set_cursor_visible(GTK_TEXT_VIEW(view), FALSE);
     gtk_text_view_set_wrap_mode(GTK_TEXT_VIEW(view), GTK_WRAP_WORD_CHAR);
-    gtk_text_buffer_set_text(gtk_text_view_get_buffer(GTK_TEXT_VIEW(view)), text->str, -1);
+    show_iso_report(gtk_text_view_get_buffer(GTK_TEXT_VIEW(view)), report);
     scroll = gtk_scrolled_window_new(NULL, NULL);
     gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(scroll), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
     gtk_container_add(GTK_CONTAINER(scroll), view);
@@ -744,7 +781,6 @@ static void on_check_iso(int full)
     gtk_dialog_run(GTK_DIALOG(dialog));
     gtk_widget_destroy(dialog);
 
-    g_string_free(text, TRUE);
     free(report);
 }
 

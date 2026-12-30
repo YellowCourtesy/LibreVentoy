@@ -1454,8 +1454,7 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
 
     if (file_open(&s->file, root, iso->path) || !s->inner)
     {
-        say(s, SC_ISO_DAMAGED, iso->path);
-        say(s, SC_ISO_READ, "");
+        say(s, SC_ISO_READ, iso->path);
         rc = 1;
         goto end;
     }
@@ -1463,8 +1462,7 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
     length = iso_length(s);
     if (s->file.bad)
     {
-        say(s, SC_ISO_DAMAGED, iso->path);
-        say(s, SC_ISO_READ, "");
+        say(s, SC_ISO_READ, iso->path);
         rc = 1;
         goto end;
     }
@@ -1483,14 +1481,14 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
         {
             if (rc == 0)
             {
-                say(s, SC_ISO_DAMAGED, iso->path);
+                say(s, s->file.bad ? SC_ISO_READ : SC_ISO_DAMAGED, iso->path);
                 rc = 1;
             }
-            say(s, s->file.bad ? SC_ISO_READ : SC_ISO_INSIDE, s->file.bad ? "" : s->inner[i].path);
             if (s->file.bad)
             {
                 break;
             }
+            say(s, SC_ISO_INSIDE, s->inner[i].path);
         }
     }
     if (rc || s->stop)
@@ -1507,8 +1505,7 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
         {
             if (!s->stop)
             {
-                say(s, SC_ISO_DAMAGED, iso->path);
-                say(s, SC_ISO_READ, "");
+                say(s, SC_ISO_READ, iso->path);
                 rc = 1;
             }
             goto end;
@@ -1695,4 +1692,33 @@ stickcheck_text isocheck_verdict(int result, int line)
         default:
             return line == 0 ? SC_ISO_FAILED : SC_MAX;
     }
+}
+
+char isocheck_color(stickcheck_text id)
+{
+    switch (id)
+    {
+        case SC_ISO_BAD:
+        case SC_ISO_DAMAGED:
+        case SC_ISO_CHANGED:
+            return 'r';
+        case SC_ISO_FAILED:
+        case SC_ISO_NO_PART:
+        case SC_ISO_NONE:
+        case SC_ISO_STOPPED:
+        case SC_ISO_READ:
+        case SC_ISO_UNKNOWN:
+        case SC_ISO_NOT_SAVED:
+            return 'y';
+        case SC_ISO_OK:
+        case SC_ISO_FINE:
+            return 'g';
+        default:
+            return 0;
+    }
+}
+
+int isocheck_new_part(stickcheck_text id)
+{
+    return isocheck_color(id) || id == SC_ISO_SAVED;
 }

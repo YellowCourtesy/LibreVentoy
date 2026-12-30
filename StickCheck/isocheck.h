@@ -35,4 +35,10 @@ int isocheck(const char *root, int full, stickcheck_print_pf print, isocheck_pro
 /* What the result means. Line 0 is always there, line 1 maybe. SC_MAX if not. */
 stickcheck_text isocheck_verdict(int result, int line);
 
+/* 'r' red, 'y' yellow, 'g' green, or 0 for a line without a color of its own */
+char isocheck_color(stickcheck_text id);
+
+/* 1 if an empty line in front of this one makes the list easier to read */
+int isocheck_new_part(stickcheck_text id);
+
 #endif

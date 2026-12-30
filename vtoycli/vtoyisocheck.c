@@ -16,7 +16,9 @@ static int g_percent = -1;
 
 static void iso_print(void *ctx, stickcheck_text id, const char *arg)
 {
+    static int first = 1;
     char line[STICKCHECK_LINE_LEN];
+    char color = isatty(STDOUT_FILENO) ? isocheck_color(id) : 0;
 
     (void)ctx;
     if (g_percent >= 0)
@@ -25,7 +27,19 @@ static void iso_print(void *ctx, stickcheck_text id, const char *arg)
         g_percent = -1;
     }
     stickcheck_english(line, id, arg);
-    printf("%s\n", line);
+    if (!first && isocheck_new_part(id))
+    {
+        printf("\n");
+    }
+    first = 0;
+    if (color)
+    {
+        printf("\033[1;%dm%s\033[0m\n", color == 'r' ? 31 : color == 'y' ? 33 : 32, line);
+    }
+    else
+    {
+        printf("%s\n", line);
+    }
     fflush(stdout);
 }
 
@@ -57,7 +71,6 @@ int isocheck_main(int argc, char **argv)
         fprintf(stderr, "\r      \r");
         g_percent = -1;
     }
-    printf("\n");
     for (i = 0; isocheck_verdict(rc, i) != SC_MAX; i++)
     {
         iso_print(NULL, isocheck_verdict(rc, i), "");

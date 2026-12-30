@@ -6,6 +6,7 @@
  */
 #include <Windows.h>
 #include <commctrl.h>
+#include <Richedit.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include "resource.h"
@@ -272,8 +273,30 @@ typedef struct ISO_JOB
     volatile LONG Percent;
     volatile LONG Stop;
     HANDLE Thread;
+    HMODULE RichDll;
     WCHAR *Report;          /* the result, with \r\n for the text box */
 }ISO_JOB;
+
+/* The first character of a line with a color is this one, which IsoShowReport takes out again. */
+#define ISO_MARK(Color)  ((Color) == 'r' ? 1 : (Color) == 'y' ? 2 : 3)
+
+static void IsoPrint(void *ctx, stickcheck_text id, const char *arg)
+{
+    CHECK_CTX *Check = (CHECK_CTX *)ctx;
+    CHAR Color = isocheck_color(id);
+    WCHAR Mark;
+
+    if (Check->Pos > 0 && isocheck_new_part(id))
+    {
+        CheckAdd(Check, L"\n", 1);
+    }
+    if (Color)
+    {
+        Mark = (WCHAR)ISO_MARK(Color);
+        CheckAdd(Check, &Mark, 1);
+    }
+    CheckPrint(ctx, id, arg);
+}
 
 static int IsoProgress(void *ctx, int percent)
 {
@@ -332,11 +355,11 @@ static int IsoCheckRun(ISO_JOB *Job)
         Root[1] = ':';
         if (Root[0])
         {
-            rc = isocheck(Root, Job->Full, CheckPrint, IsoProgress, Job);
+            rc = isocheck(Root, Job->Full, IsoPrint, IsoProgress, Job);
         }
         else
         {
-            CheckPrint(Job, SC_ISO_NO_PART, "");
+            IsoPrint(Job, SC_ISO_NO_PART, "");
         }
 
         Job->Check.Report = Text;
@@ -344,7 +367,7 @@ static int IsoCheckRun(ISO_JOB *Job)
         Job->Check.Len = ISO_REPORT_LEN;
         for (i = 0; isocheck_verdict(rc, i) != SC_MAX; i++)
         {
-            CheckPrint(Job, isocheck_verdict(rc, i), "");
+            IsoPrint(Job, isocheck_verdict(rc, i), "");
         }
         CheckAdd(&Job->Check, L"\n", 1);
         CheckAdd(&Job->Check, Details, (int)wcslen(Details));
@@ -385,6 +408,78 @@ int IsoCheckPhyDrive(int PhyDrive, int Full)
     return rc;
 }
 
+/*
+ * Put the report into the text box, without the marks. Only a rich text box
+ * can show colors. It counts the end of a line as one character.
+ */
+static void IsoShowReport(HWND hText, WCHAR *Report, BOOL Rich)
+{
+    WCHAR *From, *To = Report;
+    LONG Pos = 0;
+    int i, Mark = 0, Count = 0;
+    CHARRANGE Range;
+    CHARFORMATW Format;
+    static const COLORREF Color[4] = { 0, RGB(0xD3, 0x2F, 0x2F), RGB(0xA8, 0x6A, 0x00), RGB(0x1E, 0x8E, 0x3E) };
+    struct ISO_PART { LONG Start; LONG End; int Mark; } *Part;
+
+    for (From = Report; *From; From++)
+    {
+        Count += *From <= 3;
+    }
+    Part = (struct ISO_PART *)calloc(Count + 1, sizeof(struct ISO_PART));
+    Count = 0;
+
+    for (From = Report; *From; From++)
+    {
+        if (*From <= 3)
+        {
+            Mark = *From;
+            if (Part)
+            {
+                Part[Count].Start = Pos;
+                Part[Count].Mark = Mark;
+            }
+            continue;
+        }
+        if (*From == L'\r' && Mark)
+        {
+            if (Part)
+            {
+                Part[Count++].End = Pos;
+            }
+            Mark = 0;
+        }
+        Pos += *From != L'\n';
+        *To++ = *From;
+    }
+    *To = 0;
+
+    if (Rich)
+    {
+        SendMessage(hText, EM_EXLIMITTEXT, 0, 2 * ISO_REPORT_LEN);
+    }
+    SetWindowTextW(hText, Report);
+
+    for (i = 0; Rich && Part && i < Count; i++)
+    {
+        Range.cpMin = Part[i].Start;
+        Range.cpMax = Part[i].End;
+        SendMessage(hText, EM_EXSETSEL, 0, (LPARAM)&Range);
+        memset(&Format, 0, sizeof(Format));
+        Format.cbSize = sizeof(Format);
+        Format.dwMask = CFM_COLOR | CFM_BOLD;
+        Format.dwEffects = CFE_BOLD;
+        Format.crTextColor = Color[Part[i].Mark];
+        SendMessage(hText, EM_SETCHARFORMAT, SCF_SELECTION, (LPARAM)&Format);
+    }
+    if (Rich)
+    {
+        Range.cpMin = Range.cpMax = 0;
+        SendMessage(hText, EM_EXSETSEL, 0, (LPARAM)&Range);
+    }
+    free(Part);
+}
+
 static DWORD WINAPI IsoCheckThread(void *Param)
 {
     return (DWORD)IsoCheckRun((ISO_JOB *)Param);
@@ -416,7 +511,10 @@ static INT_PTR CALLBACK IsoCheckProc(HWND hWnd, UINT Message, WPARAM wParam, LPA
             Job = (ISO_JOB *)lParam;
             SetWindowLongPtr(hWnd, DWLP_USER, (LONG_PTR)Job);
             SetWindowTextW(hWnd, _G(Job->Full ? STR_CHECK_ISO_TITLE_FULL : STR_CHECK_ISO_TITLE_QUICK));
-            IsoControl(hWnd, L"EDIT", L"", WS_BORDER | WS_VSCROLL | WS_TABSTOP | ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL, ISO_ID_TEXT, 7, 7, 306, 166);
+            /* Only from the folder of Windows. Without it, such as in WinPE, there are no colors. */
+            Job->RichDll = LoadLibraryExW(L"Msftedit.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
+            IsoControl(hWnd, Job->RichDll ? L"RICHEDIT50W" : L"EDIT", L"", WS_BORDER | WS_VSCROLL | WS_TABSTOP | ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL,
+                ISO_ID_TEXT, 7, 7, 306, 166);
             IsoControl(hWnd, PROGRESS_CLASSW, L"", WS_VISIBLE, ISO_ID_BAR, 7, 84, 306, 12);
             IsoControl(hWnd, L"BUTTON", _G(STR_BTN_CANCEL), WS_VISIBLE | WS_TABSTOP | BS_DEFPUSHBUTTON, IDCANCEL, 130, 179, 60, 14);
             SetFocus(GetDlgItem(hWnd, IDCANCEL));
@@ -447,7 +545,14 @@ static INT_PTR CALLBACK IsoCheckProc(HWND hWnd, UINT Message, WPARAM wParam, LPA
             Job->Thread = NULL;
 
             ShowWindow(GetDlgItem(hWnd, ISO_ID_BAR), SW_HIDE);
-            SetDlgItemTextW(hWnd, ISO_ID_TEXT, Job->Report ? Job->Report : _G(STR_CHECK_NO_MEMORY));
+            if (Job->Report)
+            {
+                IsoShowReport(GetDlgItem(hWnd, ISO_ID_TEXT), Job->Report, Job->RichDll != NULL);
+            }
+            else
+            {
+                SetDlgItemTextW(hWnd, ISO_ID_TEXT, _G(STR_CHECK_NO_MEMORY));
+            }
             ShowWindow(GetDlgItem(hWnd, ISO_ID_TEXT), SW_SHOW);
             SetDlgItemTextW(hWnd, IDCANCEL, _G(STR_BTN_OK));
             EnableWindow(GetDlgItem(hWnd, IDCANCEL), TRUE);
@@ -509,6 +614,10 @@ void OnCheckIso(HWND hWnd, HWND hCombox, int Full)
     if (DialogBoxIndirectParamW(GetModuleHandle(NULL), (LPCDLGTEMPLATEW)&Template, hWnd, IsoCheckProc, (LPARAM)&Job))
     {
         MessageBoxW(hWnd, _G(STR_CHECK_ISO_FAILED), _G(STR_ERROR), MB_OK | MB_ICONERROR);
+    }
+    if (Job.RichDll)
+    {
+        FreeLibrary(Job.RichDll);
     }
     free(Job.Report);
 }

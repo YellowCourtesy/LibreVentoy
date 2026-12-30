@@ -100,7 +100,7 @@ private slots:
 private:
     Ui::Ventoy2DiskWindow *ui;
 
-    QString check_report_text(const char *report);
+    QString check_report_text(const char *report, bool html);
     void check_isos(int full);
 
 

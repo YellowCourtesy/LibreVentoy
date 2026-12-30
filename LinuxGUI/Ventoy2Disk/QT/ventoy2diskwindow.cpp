@@ -6,7 +6,7 @@
 #include <QMessageBox>
 #include <QDialog>
 #include <QDialogButtonBox>
-#include <QPlainTextEdit>
+#include <QTextEdit>
 #include <QProgressDialog>
 #include <QVBoxLayout>
 
@@ -806,13 +806,20 @@ void Ventoy2DiskWindow::on_actionClear_Ventoy_triggered()
     FillDeviceList(disk_name);
 }
 
-/* Put the texts of the language into the report of a check. */
-QString Ventoy2DiskWindow::check_report_text(const char *report)
+/* Put the texts of the language into the report of a check. As HTML, some lines have a color. */
+QString Ventoy2DiskWindow::check_report_text(const char *report, bool html)
 {
     QString msg, text;
 
-    foreach (const QString &line, QString(report).split('\n'))
+    foreach (QString line, QString(report).split('\n'))
     {
+        QString color;
+        if (line.size() > 1 && line.at(1) == ':')
+        {
+            /* These can be read on a light and on a dark background. */
+            color = (line.at(0) == 'r') ? "#e53935" : (line.at(0) == 'y') ? "#c07d00" : "#2e9e4f";
+            line = line.mid(2);
+        }
         int pos = line.indexOf('=');
         if (pos > 0)
         {
@@ -822,9 +829,17 @@ QString Ventoy2DiskWindow::check_report_text(const char *report)
             {
                 msg.replace(pos, 2, line.mid(line.indexOf('=') + 1));
             }
+            if (html)
+            {
+                msg = msg.toHtmlEscaped();
+            }
+            if (html && !color.isEmpty())
+            {
+                msg = "<b style=\"color:" + color + "\">" + msg + "</b>";
+            }
             text += msg;
         }
-        text += "\n";
+        text += html ? "<br>" : "\n";
     }
     return text;
 }
@@ -858,7 +873,7 @@ void Ventoy2DiskWindow::on_actionCheck_Boot_Files_triggered()
     }
 
     ret = ventoy_stick_check(g_disk_list[index].disk_path, report, VTOY_CHECK_REPORT_LEN);
-    text = check_report_text(report);
+    text = check_report_text(report, false);
 
     lang_string("STR_CHECK_TITLE", title);
     if (ret == 0)
@@ -931,12 +946,13 @@ void Ventoy2DiskWindow::check_isos(int full)
     ventoy_iso_check_result(report);
     QDialog dialog(this);
     QVBoxLayout layout(&dialog);
-    QPlainTextEdit text(check_report_text(report));
+    QTextEdit text;
     QDialogButtonBox buttons;
     lang_string("STR_BTN_OK", msg);
     buttons.addButton(msg, QDialogButtonBox::AcceptRole);
     connect(&buttons, SIGNAL(accepted()), &dialog, SLOT(accept()));
     text.setReadOnly(true);
+    text.setHtml(check_report_text(report, true));
     layout.addWidget(&text);
     layout.addWidget(&buttons);
     dialog.setWindowTitle(title);

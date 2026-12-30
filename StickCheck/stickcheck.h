@@ -64,7 +64,7 @@ typedef int (*stickcheck_read_pf)(void *ctx, unsigned long long offset, void *bu
     X(ISO_CHANGED,      "CHANGED since the last full check, but with the same size and date: %s") \
     X(ISO_UNKNOWN,      "Not a kind of ISO that can be checked: %s") \
     X(ISO_SHORT,        "- It is shorter than it should be.") \
-    X(ISO_READ,         "- It cannot be read completely.") \
+    X(ISO_READ,         "UNABLE TO READ: %s") \
     X(ISO_INSIDE,       "- The system image inside it is damaged: %s") \
     X(ISO_SUM,          "- A checksum inside the ISO does not fit: %s") \
     X(ISO_SUMS_FIT,     "- The checksums inside the ISO fit.") \
