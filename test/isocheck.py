@@ -185,6 +185,21 @@ expect('MD5', {'debian.iso': debian}, 0, FINE, PUBLISHED)
 expect('another SHA-512', {'fedora.iso': fedora}, 1, 'No signature confirms that other checksum', OTHER + 'fedora.iso')
 expect('another MD5', {'other.iso': fedora}, 1, OTHER + 'other.iso')
 
+# Newer files, from build/iso-newer.py
+NEWER, NEWEST, SUPPORT = 'There are newer files of this kind: ', 'No newer file of this kind was in the list on 30/12/2026', 'Updates for this version end or ended on '
+def newer(text):
+    open(work.name + '/ventoy/iso_newer.txt', 'w').write(text)
+known('= Example Linux', f'{sha(live)} S alias.iso', f'{sha(live)} S live.iso', f'{sha(debian)} U debian.iso', f'{sha(fedora)} U other.iso')
+newer('# comment\n> live-1.1.iso, live-2.iso\n! 2027-06-30\nlive.iso\n> live-2.iso\nmoving.iso\n>\ndebian.iso\n')
+expect('newer files, found by checksum', {'my copy.iso': live}, 0, FINE, ORIGINAL, NEWER + 'live-1.1.iso, live-2.iso', SUPPORT + '30/06/2027', without=[NEWEST])
+expect('newer files, quick', None, 0, FINE, mode='quick', without=[NEWER])
+expect('the newest file', {'debian.iso': debian}, 0, FINE, NEWEST, without=[NEWER, SUPPORT])
+expect('no version in the name', {'other.iso': fedora}, 0, FINE, without=[NEWER, NEWEST, SUPPORT])
+for broken in ('', '>', '> ', '!', '! \nlive.iso', '> ' + 'x' * 9000 + '\n! 2027\nlive.iso', 'live.iso', noise.randbytes(3000).decode('latin1')):
+    newer(broken)
+    expect('broken list of newer files', {'live.iso': live}, 0, FINE, ORIGINAL)
+os.remove(work.name + '/ventoy/iso_newer.txt')
+
 # Checksum files next to the ISO
 known('= Example Linux')
 home = work.name + '/gpg'

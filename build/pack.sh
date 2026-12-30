@@ -153,6 +153,10 @@ cp "$inst/ventoy/iso_known.txt" "$esp/ventoy/"
 # that exists, in one piece: GRUB2/MOD_SRC/grub-2.04/grub-core/ventoy/ventoy_bootlog.c
 head -c 524288 /dev/zero | tr '\0' '\n' > "$esp/boot_log.txt"
 
+# The checksums that the menu saves after its check, one sector for each of 512
+# ISO files: GRUB2/MOD_SRC/grub-2.04/grub-core/ventoy/ventoy_isocheck.c
+head -c 262144 /dev/zero | tr '\0' '\n' > "$esp/iso_sums.txt"
+
 find "$esp" -exec touch -d "@$SOURCE_DATE_EPOCH" {} +
 img=$work/ventoy.disk.img
 truncate -s 32M "$img"
@@ -177,6 +181,7 @@ mkdir -p "$pkg/boot" "$pkg/ventoy" "$pkg/tool"
 echo "$version" > "$pkg/ventoy/version"
 cp "$inst/ventoy/iso_known.txt" "$pkg/ventoy/"
 python3 "$here/iso-keys.py" "$pkg/ventoy/iso_keys.txt"
+python3 "$here/iso-newer.py" "$pkg/ventoy/iso_newer.txt"
 # Only the installers show the name "Standard".
 echo "${edition:-Standard}" > "$pkg/ventoy/edition"
 xz32 "$img" > "$pkg/ventoy/ventoy.disk.img.xz"

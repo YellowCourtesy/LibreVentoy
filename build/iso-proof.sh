@@ -8,8 +8,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 repo=${GITHUB_REPOSITORY:-YellowCourtesy/LibreVentoy}
-for f in INSTALL/ventoy/iso_known.txt build/iso-done.txt; do
+# iso-support.txt may be missing: then "Check ISOs" does not say until when a version has updates.
+for f in INSTALL/ventoy/iso_known.txt build/iso-done.txt build/iso-support.txt; do
     if [ ! -f "$f" ]; then
+        [ "$f" != build/iso-support.txt ] || continue
         echo "There is no $f. Run the workflow with \"Only update the list of known ISO files\" first." >&2
         exit 1
     fi

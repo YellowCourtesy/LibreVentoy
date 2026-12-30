@@ -70,11 +70,11 @@ jobs:
       attestations: write
     steps:
     - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-    # Nobody else may write these two files, not even the owner or Claude.
+    # Nobody else may write these files, not even the owner or Claude.
     - name: Continue only with a list that this workflow made
       env:
         GH_TOKEN: ${{ github.token }}
-      run: build/iso-proof.sh || rm -f INSTALL/ventoy/iso_known.txt build/iso-done.txt
+      run: build/iso-proof.sh || rm -f INSTALL/ventoy/iso_known.txt build/iso-done.txt build/iso-support.txt
     # Collecting takes long, so first make sure that its result can be saved.
     - name: Try to push
       run: git push --dry-run origin "HEAD:$GITHUB_REF_NAME"
@@ -86,6 +86,9 @@ jobs:
       run: |
         # A server that does not answer is no reason to lose the rest. Old entries stay in the list.
         python3 build/iso-hashes.py | tee "$GITHUB_STEP_SUMMARY" || echo "Some distributions had nothing, see above."
+    - name: Get from endoflife.date until when versions have updates
+      if: always()
+      run: python3 build/iso-support.py | tee -a "$GITHUB_STEP_SUMMARY" || echo "Some had nothing, see above. Their old entries stay."
     # always(): a cancelled run keeps the distributions that it finished.
     - name: Record that this workflow made the list
       if: always()
@@ -94,17 +97,18 @@ jobs:
         subject-path: |
           INSTALL/ventoy/iso_known.txt
           build/iso-done.txt
+          build/iso-support.txt
     - name: Commit the list
       if: always()
       run: |
         # Onto the newest commit, in case someone pushed in the meantime.
-        cp INSTALL/ventoy/iso_known.txt build/iso-done.txt "$RUNNER_TEMP/"
+        cp INSTALL/ventoy/iso_known.txt build/iso-done.txt build/iso-support.txt "$RUNNER_TEMP/"
         git fetch --depth=1 origin "$GITHUB_REF_NAME"
         git reset -q --hard FETCH_HEAD
         mkdir -p INSTALL/ventoy
         cp "$RUNNER_TEMP/iso_known.txt" INSTALL/ventoy/
-        cp "$RUNNER_TEMP/iso-done.txt" build/
-        git add INSTALL/ventoy/iso_known.txt build/iso-done.txt
+        cp "$RUNNER_TEMP/iso-done.txt" "$RUNNER_TEMP/iso-support.txt" build/
+        git add INSTALL/ventoy/iso_known.txt build/iso-done.txt build/iso-support.txt
         if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
         git config user.name "github-actions[bot]"
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

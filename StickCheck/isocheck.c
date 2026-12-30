@@ -145,6 +145,8 @@ typedef struct check_state
     const char *known;  /* the content of ISOCHECK_KNOWN, or NULL */
 #ifndef ISOCHECK_GRUB
     const char *keys;   /* the content of ISOCHECK_KEYS, or NULL */
+    const char *newer;  /* the content of ISOCHECK_NEWER, or NULL */
+    const char *date;   /* of ISOCHECK_KNOWN, as day/month/year */
     iso_list *beside;   /* all checksum files of the stick */
 #endif
 } check_state;
@@ -1902,6 +1904,71 @@ void isocheck_list_date(char *date)
     fclose(f);
 }
 
+/* The rest of the line, without its end */
+static void copy_line(char *out, const char *line, int size)
+{
+    int i;
+
+    for (i = 0; i < size - 1 && line[i] && line[i] != '\n' && line[i] != '\r'; i++)
+    {
+        out[i] = line[i];
+    }
+    out[i] = 0;
+}
+
+/*
+ * Say if the list has a newer file of the same kind, and until when this version
+ * has updates. The checksum decides what file it is, and not its name.
+ * ISOCHECK_NEWER has blocks: "> NEWER FILES", "! YEAR-MONTH-DAY", and then the
+ * names for which that is true.
+ */
+static void newer_say(check_state *s, const iso_sums *sums)
+{
+    const char *line, *next, *p, *after, *sum, *files, *until;
+    char name[256], text[512];
+    int len;
+
+    for (line = s->newer ? s->known : NULL; line; line = next)
+    {
+        next = strchr(line, '\n');
+        next = next ? next + 1 : NULL;
+        len = hex_len(line);
+        sum = sum_of_len(sums, len);
+        if (!sum || !sum_is(line, sum) || line[len] != ' ' || !line[len + 1] || line[len + 2] != ' ')
+        {
+            continue;
+        }
+        copy_line(name, line + len + 3, sizeof(name));
+        files = until = "";
+        for (p = s->newer; p; p = after)
+        {
+            after = strchr(p, '\n');
+            after = after ? after + 1 : NULL;
+            if (p[0] == '>' && p[1] == ' ')
+            {
+                files = p + 2;
+                until = "";
+            }
+            else if (p[0] == '!' && p[1] == ' ')
+            {
+                until = p + 2;
+            }
+            else if (line_is(p, name))
+            {
+                copy_line(text, files, sizeof(text));
+                say(s, text[0] ? SC_ISO_NEWER : SC_ISO_NEWEST, text[0] ? text : s->date);
+                copy_line(text, until, 11);
+                if (strlen(text) == 10)
+                {
+                    sprintf(name, "%.2s/%.2s/%.4s", text + 8, text + 5, text);
+                    say(s, SC_ISO_SUPPORT, name);
+                }
+                return;
+            }
+        }
+    }
+}
+
 #include "pgpcheck.c"
 
 /* ---------- The checksum files next to an ISO ---------- */
@@ -2292,12 +2359,7 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
         near_count = beside ? near_load(s, root, iso->path, beside, &need512, &need_md5) : 0;
         own_sig = own_load(s, root, iso->path, own_path, &own_len, &need512);
 #endif
-#ifdef ISOCHECK_GRUB
-        /* The menu only needs it to compare, and does not wait for it otherwise. */
-        if (read_all(s, &md5, saved || s->known ? &sha : NULL, need512 ? &sha512 : NULL, need_md5 ? &whole_md5 : NULL))
-#else
         if (read_all(s, &md5, &sha, need512 ? &sha512 : NULL, need_md5 ? &whole_md5 : NULL))
-#endif
         {
             if (!s->stop)
             {
@@ -2483,6 +2545,9 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
         {
             say(s, known == KNOWN_SIGNED ? SC_ISO_ORIGINAL : known == KNOWN_DEVELOPER ? SC_ISO_DEVELOPER : known == KNOWN_PUBLISHED ? SC_ISO_PUBLISHED : SC_ISO_NOT_LISTED, distro);
         }
+#ifndef ISOCHECK_GRUB
+        newer_say(s, &own);
+#endif
         say(s, SC_ISO_SHA, iso->sha);
     }
 
@@ -2505,7 +2570,7 @@ end:
 int isocheck(const char *root, int full, stickcheck_print_pf print, isocheck_progress_pf progress, void *ctx)
 {
     int i, rc, bad = 0;
-    char *known = NULL, *keys = NULL;
+    char *known = NULL, *keys = NULL, *newer = NULL, date[16];
     iso_list isos, saved, beside;
     iso_entry *entry, *old;
     check_state s;
@@ -2544,7 +2609,11 @@ int isocheck(const char *root, int full, stickcheck_print_pf print, isocheck_pro
         known = package_read(ISOCHECK_KNOWN);
         keys = package_read(ISOCHECK_KEYS);
         s.known = known;
+        newer = package_read(ISOCHECK_NEWER);
+        isocheck_list_date(date);
         s.keys = keys;
+        s.newer = newer;
+        s.date = date;
         s.beside = &beside;
     }
 
@@ -2589,6 +2658,7 @@ int isocheck(const char *root, int full, stickcheck_print_pf print, isocheck_pro
     list_free(&beside);
     free(known);
     free(keys);
+    free(newer);
     return bad ? STICKCHECK_DIFFERENT : s.stop ? STICKCHECK_FAILED : STICKCHECK_OK;
 }
 

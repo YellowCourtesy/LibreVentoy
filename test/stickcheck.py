@@ -131,7 +131,7 @@ def unpack(name, d):
 
 
 def same_tree(a, b):
-    c = filecmp.dircmp(a, b, ignore=['boot_log.txt'])
+    c = filecmp.dircmp(a, b, ignore=['boot_log.txt', 'iso_sums.txt'])
     _, changed, errors = filecmp.cmpfiles(a, b, c.common_files, shallow=False)
     return not (c.left_only or c.right_only or changed or errors or c.common_funny) and \
         all(same_tree(f'{a}/{n}', f'{b}/{n}') for n in c.common_dirs)

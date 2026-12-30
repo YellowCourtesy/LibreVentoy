@@ -93,7 +93,10 @@ typedef int (*stickcheck_read_pf)(void *ctx, unsigned long long offset, void *bu
     X(ISO_FILE_FORGED, "CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s") \
     X(ISO_FILE_FORGED_NOTE, "- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.") \
     X(ISO_FILE_WRONG, "- The signature file next to it, %s, is for another file.") \
-    X(ISO_FILE_UNKNOWN, "- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.")
+    X(ISO_FILE_UNKNOWN, "- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.") \
+    X(ISO_NEWER, "- There are newer files of this kind: %s") \
+    X(ISO_NEWEST, "- No newer file of this kind was in the list on %s (dd/mm/yyyy).") \
+    X(ISO_SUPPORT, "- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.")
 
 typedef enum
 {
@@ -130,6 +133,9 @@ int stickcheck
  * something to save. It does not need the package, so any version is fine.
  */
 #define STICKCHECK_LOG_NAME "boot_log.txt"
+
+/* Also in partition 2: the checksums that the menu saves, see ventoy_isocheck.c */
+#define STICKCHECK_SUMS_NAME "iso_sums.txt"
 int stickcheck_save_log(stickcheck_read_pf read_disk, void *ctx, const char *path);
 
 /*

@@ -135,6 +135,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- ملف التوقيع الموجود بجانبه، %s، من مفتاح معروف لإحدى التوزيعات، لكنه ليس لملف ISO هذا. تم تغيير ملف ISO أو أنه تالف، أو أن التوقيع يخص ملفًا آخر. نزّل الملفين مرة أخرى من الموقع الرسمي.",
         "STR_CHECK_ISO_FILE_WRONG":"- ملف التوقيع الموجود بجانبه، %s، يخص ملفًا آخر.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- لم يتم فحص ملف التوقيع الموجود بجانبه، %s، لأنه ليس من مفتاح يعرفه هذا البرنامج.",
+        "STR_CHECK_ISO_NEWER":"- توجد ملفات أحدث من هذا النوع: %s",
+        "STR_CHECK_ISO_NEWEST":"- لم يكن في القائمة ملف أحدث من هذا النوع بتاريخ %s (يوم/شهر/سنة).",
+        "STR_CHECK_ISO_SUPPORT":"- تاريخ انتهاء تحديثات هذا الإصدار: %s (يوم/شهر/سنة)، حسب endoflife.date.",
 
         "STRXXX":""
     },
@@ -274,6 +277,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX": ""
     },
@@ -413,6 +419,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -552,6 +561,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -691,6 +703,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- 旁边的签名文件 %s 来自已知的发行版密钥，但不是这个 ISO 文件的签名。ISO 文件被更改或已损坏，或者该签名属于另一个文件。请从官方网站重新下载这两个文件。",
         "STR_CHECK_ISO_FILE_WRONG":"- 旁边的签名文件 %s 属于另一个文件。",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- 旁边的签名文件 %s 未检查，因为它不是来自本程序已知的密钥。",
+        "STR_CHECK_ISO_NEWER":"- 有同类的更新文件：%s",
+        "STR_CHECK_ISO_NEWEST":"- 截至 %s（日/月/年），列表中没有同类的更新文件。",
+        "STR_CHECK_ISO_SUPPORT":"- 根据 endoflife.date，此版本的更新截止日期为 %s（日/月/年）。",
 
         "STRXXX":""
     },
@@ -830,6 +845,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -969,6 +987,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -1108,6 +1129,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX": ""
     },
@@ -1247,6 +1271,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -1386,6 +1413,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -1525,6 +1555,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- O arquivo de assinatura ao lado, %s, é de uma chave conhecida de uma distribuição, mas não deste arquivo ISO. O arquivo ISO foi alterado ou está danificado, ou a assinatura é de outro arquivo. Baixe os dois novamente do site oficial.",
         "STR_CHECK_ISO_FILE_WRONG":"- O arquivo de assinatura ao lado, %s, é de outro arquivo.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- O arquivo de assinatura ao lado, %s, não foi verificado, porque não é de uma chave que este programa conhece.",
+        "STR_CHECK_ISO_NEWER":"- Há arquivos mais novos deste tipo: %s",
+        "STR_CHECK_ISO_NEWEST":"- Nenhum arquivo mais novo deste tipo estava na lista em %s (dd/mm/aaaa).",
+        "STR_CHECK_ISO_SUPPORT":"- As atualizações desta versão terminam ou terminaram em %s (dd/mm/aaaa), segundo endoflife.date.",
 
         "STRXXX":""
     },
@@ -1664,6 +1697,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -1803,6 +1839,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -1942,6 +1981,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -2081,6 +2123,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -2220,6 +2265,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- Le fichier de signature à côté, %s, vient d'une clé connue d'une distribution, mais pas pour ce fichier ISO. Le fichier ISO a été modifié ou est endommagé, ou la signature est celle d'un autre fichier. Téléchargez à nouveau les deux depuis le site officiel.",
         "STR_CHECK_ISO_FILE_WRONG":"- Le fichier de signature à côté, %s, est celui d'un autre fichier.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- Le fichier de signature à côté, %s, n'a pas été vérifié, car il ne vient pas d'une clé que ce programme connaît.",
+        "STR_CHECK_ISO_NEWER":"- Il existe des fichiers plus récents de ce type : %s",
+        "STR_CHECK_ISO_NEWEST":"- Aucun fichier plus récent de ce type n'était dans la liste le %s (jj/mm/aaaa).",
+        "STR_CHECK_ISO_SUPPORT":"- Les mises à jour de cette version s'arrêtent ou se sont arrêtées le %s (jj/mm/aaaa), selon endoflife.date.",
 
         "STRXXX":""
     },
@@ -2359,6 +2407,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -2498,6 +2549,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -2637,6 +2691,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- El archivo de firma que está al lado, %s, es de una clave conocida de una distribución, pero no de este archivo ISO. El archivo ISO fue modificado o está dañado, o la firma es de otro archivo. Descargue ambos de nuevo del sitio oficial.",
         "STR_CHECK_ISO_FILE_WRONG":"- El archivo de firma que está al lado, %s, es de otro archivo.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- El archivo de firma que está al lado, %s, no se comprobó, porque no es de una clave que este programa conozca.",
+        "STR_CHECK_ISO_NEWER":"- Hay archivos más nuevos de este tipo: %s",
+        "STR_CHECK_ISO_NEWEST":"- No había ningún archivo más nuevo de este tipo en la lista el %s (dd/mm/aaaa).",
+        "STR_CHECK_ISO_SUPPORT":"- Las actualizaciones de esta versión terminan o terminaron el %s (dd/mm/aaaa), según endoflife.date.",
 
         "STRXXX":""
     },
@@ -2776,6 +2833,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- El archivo de firma que está al lado, %s, es de una clave conocida de una distribución, pero no de este archivo ISO. El archivo ISO fue modificado o está dañado, o la firma es de otro archivo. Descargue ambos de nuevo del sitio oficial.",
         "STR_CHECK_ISO_FILE_WRONG":"- El archivo de firma que está al lado, %s, es de otro archivo.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- El archivo de firma que está al lado, %s, no se comprobó, porque no es de una clave que este programa conozca.",
+        "STR_CHECK_ISO_NEWER":"- Hay archivos más nuevos de este tipo: %s",
+        "STR_CHECK_ISO_NEWEST":"- No había ningún archivo más nuevo de este tipo en la lista el %s (dd/mm/aaaa).",
+        "STR_CHECK_ISO_SUPPORT":"- Las actualizaciones de esta versión terminan o terminaron el %s (dd/mm/aaaa), según endoflife.date.",
 
         "STRXXX":""
     },
@@ -2915,6 +2975,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- Файл подписи рядом с ним, %s, сделан известным ключом дистрибутива, но не для этого ISO-файла. ISO-файл изменён или повреждён, или подпись относится к другому файлу. Скачайте оба ещё раз с официального сайта.",
         "STR_CHECK_ISO_FILE_WRONG":"- Файл подписи рядом с ним, %s, относится к другому файлу.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- Файл подписи рядом с ним, %s, не проверен: он сделан ключом, которого эта программа не знает.",
+        "STR_CHECK_ISO_NEWER":"- Есть более новые файлы этого вида: %s",
+        "STR_CHECK_ISO_NEWEST":"- Более новых файлов этого вида в списке на %s (дд/мм/гггг) не было.",
+        "STR_CHECK_ISO_SUPPORT":"- Дата окончания обновлений этой версии: %s (дд/мм/гггг), по данным endoflife.date.",
 
         "STRXXX":""
     },
@@ -3054,6 +3117,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- পাশের স্বাক্ষর ফাইল, %s, একটি ডিস্ট্রিবিউশনের পরিচিত কী থেকে, কিন্তু এই ISO ফাইলের জন্য নয়। ISO ফাইলটি পরিবর্তিত বা ক্ষতিগ্রস্ত, অথবা স্বাক্ষরটি অন্য ফাইলের। অফিসিয়াল সাইট থেকে দুটিই আবার ডাউনলোড করুন।",
         "STR_CHECK_ISO_FILE_WRONG":"- পাশের স্বাক্ষর ফাইল, %s, অন্য ফাইলের জন্য।",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- পাশের স্বাক্ষর ফাইল, %s, যাচাই করা হয়নি, কারণ এটি এই প্রোগ্রামের পরিচিত কী থেকে নয়।",
+        "STR_CHECK_ISO_NEWER":"- এই ধরনের নতুন ফাইল আছে: %s",
+        "STR_CHECK_ISO_NEWEST":"- %s (দিন/মাস/বছর) তারিখে তালিকায় এই ধরনের কোনো নতুন ফাইল ছিল না।",
+        "STR_CHECK_ISO_SUPPORT":"- endoflife.date অনুযায়ী এই সংস্করণের আপডেট শেষ হওয়ার তারিখ: %s (দিন/মাস/বছর)।",
 
         "STRXXX":""
     },
@@ -3193,6 +3259,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- साथ की हस्ताक्षर फ़ाइल, %s, किसी वितरण की ज्ञात कुंजी से है, लेकिन इस ISO फ़ाइल के लिए नहीं। ISO फ़ाइल बदली गई है या क्षतिग्रस्त है, या हस्ताक्षर किसी दूसरी फ़ाइल का है। दोनों को आधिकारिक साइट से फिर से डाउनलोड करें।",
         "STR_CHECK_ISO_FILE_WRONG":"- साथ की हस्ताक्षर फ़ाइल, %s, किसी दूसरी फ़ाइल के लिए है।",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- साथ की हस्ताक्षर फ़ाइल, %s, की जाँच नहीं हुई, क्योंकि यह ऐसी कुंजी से नहीं है जिसे यह प्रोग्राम जानता है।",
+        "STR_CHECK_ISO_NEWER":"- इस प्रकार की नई फ़ाइलें हैं: %s",
+        "STR_CHECK_ISO_NEWEST":"- %s (दिन/माह/वर्ष) को सूची में इस प्रकार की कोई नई फ़ाइल नहीं थी।",
+        "STR_CHECK_ISO_SUPPORT":"- endoflife.date के अनुसार इस संस्करण के अपडेट की अंतिम तारीख: %s (दिन/माह/वर्ष)।",
 
         "STRXXX":""
     },
@@ -3332,6 +3401,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -3471,6 +3543,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -3610,6 +3685,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -3749,6 +3827,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -3888,6 +3969,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -4027,6 +4111,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -4166,6 +4253,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- 旁邊的簽章檔 %s 來自已知的發行版金鑰，但不是這個 ISO 檔案的簽章。ISO 檔案被變更或已損毀，或者該簽章屬於另一個檔案。請從官方網站重新下載這兩個檔案。",
         "STR_CHECK_ISO_FILE_WRONG":"- 旁邊的簽章檔 %s 屬於另一個檔案。",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- 旁邊的簽章檔 %s 未檢查，因為它不是來自本程式已知的金鑰。",
+        "STR_CHECK_ISO_NEWER":"- 有同類的更新檔案：%s",
+        "STR_CHECK_ISO_NEWEST":"- 截至 %s（日/月/年），清單中沒有同類的更新檔案。",
+        "STR_CHECK_ISO_SUPPORT":"- 根據 endoflife.date，此版本的更新截止日期為 %s（日/月/年）。",
 
         "STRXXX":""
     },
@@ -4305,6 +4395,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -4444,6 +4537,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -4583,6 +4679,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -4722,6 +4821,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -4861,6 +4963,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -5000,6 +5105,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -5139,6 +5247,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -5278,6 +5389,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -5417,6 +5531,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- O ficheiro de assinatura ao lado, %s, é de uma chave conhecida de uma distribuição, mas não deste ficheiro ISO. O ficheiro ISO foi alterado ou está danificado, ou a assinatura é de outro ficheiro. Descarregue ambos novamente do site oficial.",
         "STR_CHECK_ISO_FILE_WRONG":"- O ficheiro de assinatura ao lado, %s, é de outro ficheiro.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- O ficheiro de assinatura ao lado, %s, não foi verificado, porque não é de uma chave que este programa conheça.",
+        "STR_CHECK_ISO_NEWER":"- Há ficheiros mais recentes deste tipo: %s",
+        "STR_CHECK_ISO_NEWEST":"- Nenhum ficheiro mais recente deste tipo estava na lista em %s (dd/mm/aaaa).",
+        "STR_CHECK_ISO_SUPPORT":"- As atualizações desta versão terminam ou terminaram em %s (dd/mm/aaaa), segundo endoflife.date.",
 
         "STRXXX":""
     },
@@ -5556,6 +5673,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- File tanda tangan di sebelahnya, %s, berasal dari kunci distribusi yang dikenal, tetapi bukan untuk file ISO ini. File ISO telah diubah atau rusak, atau tanda tangan itu milik file lain. Unduh lagi keduanya dari situs resmi.",
         "STR_CHECK_ISO_FILE_WRONG":"- File tanda tangan di sebelahnya, %s, adalah untuk file lain.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- File tanda tangan di sebelahnya, %s, tidak diperiksa, karena bukan dari kunci yang dikenal program ini.",
+        "STR_CHECK_ISO_NEWER":"- Ada file yang lebih baru dari jenis ini: %s",
+        "STR_CHECK_ISO_NEWEST":"- Tidak ada file yang lebih baru dari jenis ini dalam daftar pada %s (hh/bb/tttt).",
+        "STR_CHECK_ISO_SUPPORT":"- Pembaruan untuk versi ini berakhir pada %s (hh/bb/tttt), menurut endoflife.date.",
 
         "STRXXX":""
     },
@@ -5695,6 +5815,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -5834,6 +5957,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -5973,6 +6099,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -6113,6 +6242,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },    
@@ -6252,6 +6384,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -6391,6 +6526,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -6530,6 +6668,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -6669,6 +6810,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -6808,6 +6952,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -6948,6 +7095,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -7087,6 +7237,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -7226,6 +7379,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     },
@@ -7365,6 +7521,9 @@
         "STR_CHECK_ISO_FILE_FORGED_NOTE":"- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.",
         "STR_CHECK_ISO_FILE_WRONG":"- The signature file next to it, %s, is for another file.",
         "STR_CHECK_ISO_FILE_UNKNOWN":"- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.",
+        "STR_CHECK_ISO_NEWER":"- There are newer files of this kind: %s",
+        "STR_CHECK_ISO_NEWEST":"- No newer file of this kind was in the list on %s (dd/mm/yyyy).",
+        "STR_CHECK_ISO_SUPPORT":"- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.",
 
         "STRXXX":""
     }

@@ -676,6 +676,8 @@ void ventoy_log_debug(const char *fmt, va_list args);
 void ventoy_log_init(void);
 void ventoy_log_fini(void);
 grub_err_t ventoy_cmd_boot_log(grub_extcmd_context_t ctxt, int argc, char **args);
+/* Is the disk write-protected, as far as the firmware says? */
+int ventoy_disk_readonly(grub_disk_t disk);
 void ventoy_boot_log_pause(int pause);
 grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **args);
 grub_err_t ventoy_cmd_isolinux_initrd_collect(grub_extcmd_context_t ctxt, int argc, char **args);

@@ -1,0 +1,18 @@
+# Until when the versions of a distribution have updates, from https://endoflife.date (MIT license), for build/iso-support.py.
+# name (as in iso-sources.tsv)	name on endoflife.date	ISO files for which it is true (a regular expression)
+AlmaLinux	almalinux	(?i)^almalinux
+Alpine Linux	alpine-linux	^alpine
+CentOS	centos	(?i)^centos
+CentOS Stream	centos-stream	(?i)^centos
+Debian	debian	^(debian|firmware)
+Fedora	fedora	^Fedora
+FreeBSD	freebsd	^FreeBSD
+Linux Mint	linuxmint	^linuxmint
+NixOS	nixos	^nixos
+openSUSE	opensuse	Leap
+Oracle Linux	oracle-linux	^Ora\w+-R
+Pop!_OS	pop-os	^pop-os
+Proxmox	proxmox-ve	^proxmox-ve
+Rocky Linux	rocky-linux	^Rocky
+Slackware	slackware	^slackware
+Ubuntu	ubuntu	^ubuntu-[\d.]+-(desktop|server|live-server)

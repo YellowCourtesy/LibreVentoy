@@ -527,7 +527,7 @@ static void compare_files(sc_report *r, sc_fs *good, sc_fs *disk)
         if (have)
         {
             have->match = 1;
-            if (!same_file(good, content, disk, have, same_name(want->path, STICKCHECK_LOG_NAME)))
+            if (!same_file(good, content, disk, have, same_name(want->path, STICKCHECK_LOG_NAME) || same_name(want->path, STICKCHECK_SUMS_NAME)))
             {
                 differs(r, SC_CHANGED, want->path);
             }

@@ -11,8 +11,12 @@
  * It also compares the ISO with the checksums that the distributions publish. An
  * ISO that is not in that list starts without a message.
  *
- * GRUB cannot create files, so this only reads the checksums that the
- * installers save, and never adds one.
+ * It remembers the checksum of each ISO in iso_sums.txt in partition 2, to
+ * notice changes at the next start. GRUB cannot create files or make them longer,
+ * so build/pack.sh makes that file with a fixed size, and this writes into the
+ * sectors that it has. One sector is for one ISO: "CHECKSUM SIZE NUMBER PATH", and
+ * the one with the lowest number goes first when the file is full. The checksums
+ * that the installers save in partition 1 count too.
  */
 #include <grub/types.h>
 #include <grub/misc.h>
@@ -20,6 +24,9 @@
 #include <grub/err.h>
 #include <grub/dl.h>
 #include <grub/file.h>
+#include <grub/disk.h>
+#include <grub/device.h>
+#include <grub/partition.h>
 #include <grub/env.h>
 #include <grub/term.h>
 #include <grub/command.h>
@@ -51,6 +58,8 @@ GRUB_MOD_LICENSE ("GPLv3+");
 #include "isocheck.c"
 
 #define MAX_DETAILS   8
+#define SUMS_SECTOR   512
+#define SUMS_COUNT    512
 
 typedef struct menu_check
 {
@@ -59,6 +68,7 @@ typedef struct menu_check
     stickcheck_text problem;    /* SC_MAX if nothing is wrong */
     stickcheck_text origin;     /* what the list of known ISO files says, SC_MAX if nothing */
     char distro[64];
+    char sha[65];               /* of this file, empty if not all of it was read */
     int details;
     char detail[MAX_DETAILS][MAX_SHOW + 1];
 } menu_check;
@@ -88,6 +98,10 @@ static void menu_check_print(void *ctx, stickcheck_text id, const char *arg)
     else if ((id == SC_ISO_INSIDE || id == SC_ISO_SUM || id == SC_ISO_OTHER_NOTE) && c->details < MAX_DETAILS)
     {
         grub_snprintf(c->detail[c->details++], MAX_SHOW + 1, id == SC_ISO_OTHER_NOTE ? "(%s)" : "%s", arg);
+    }
+    if (id == SC_ISO_SHA)
+    {
+        grub_snprintf(c->sha, sizeof(c->sha), "%s", arg);
     }
     if (id == SC_ISO_ORIGINAL || id == SC_ISO_DEVELOPER || id == SC_ISO_PUBLISHED || id == SC_ISO_OTHER_NOTE)
     {
@@ -152,6 +166,157 @@ static int menu_saved_sum(const char *root, const iso_entry *iso, iso_entry *sav
     }
     grub_free(text);
     return found;
+}
+
+typedef struct own_sums
+{
+    char *text;                 /* the content of iso_sums.txt, or NULL if it cannot be used */
+    int slot;                   /* where this ISO is, or goes */
+    unsigned long last;         /* the highest number */
+} own_sums;
+
+/* Read one sector of iso_sums.txt into fields. Returns 1 if there is an ISO in it. path is not copied. */
+static int own_parse(const char *p, char *sha, u64 *size, unsigned long *number, const char **path, int *path_len)
+{
+    const char *end = p + SUMS_SECTOR - 1, *q;      /* the last byte is always a line end */
+    char *after = NULL;
+    u8 sum[32];
+
+    if (p[SUMS_SECTOR - 1] != '\n' || from_hex(sum, p, 32) || p[64] != ' ' || !grub_isdigit(p[65]))
+    {
+        return 0;
+    }
+    *size = grub_strtoull(p + 65, &after, 10);
+    if (!after || *after != ' ' || !grub_isdigit(after[1]))
+    {
+        return 0;
+    }
+    *number = grub_strtoul(after + 1, &after, 10);
+    if (!after || *after != ' ')
+    {
+        return 0;
+    }
+    for (q = ++after; q < end && *q != '\n'; q++)
+    {
+    }
+    grub_memcpy(sha, p, 64);
+    sha[64] = 0;
+    *path = after;
+    *path_len = (int)(q - after);
+    return *path_len > 0;
+}
+
+static grub_file_t own_open(void)
+{
+    const char *part = ventoy_get_env("vtoy_efi_part");
+    grub_file_t file = part ? ventoy_grub_file_open(VENTOY_FILE_TYPE, "%s/" STICKCHECK_SUMS_NAME, part) : NULL;
+
+    if (file && (file->size != SUMS_COUNT * SUMS_SECTOR || !file->device->disk))
+    {
+        grub_file_close(file);
+        file = NULL;
+    }
+    return file;
+}
+
+/* What the menu saved. Returns 1 if there is a checksum for a file with this name and size. */
+static int own_load(own_sums *own, const iso_entry *iso, iso_entry *saved)
+{
+    grub_file_t file = own_open();
+    unsigned long number, lowest = ~0UL;
+    const char *path;
+    char sha[65];
+    int i, len, used, empty = -1, oldest = 0, mine = -1, found = 0;
+    u64 size;
+
+    if (file)
+    {
+        own->text = grub_malloc(SUMS_COUNT * SUMS_SECTOR);
+        if (own->text && grub_file_read(file, own->text, SUMS_COUNT * SUMS_SECTOR) != SUMS_COUNT * SUMS_SECTOR)
+        {
+            grub_free(own->text);
+            own->text = NULL;
+        }
+        grub_file_close(file);
+    }
+    for (i = 0; own->text && i < SUMS_COUNT; i++)
+    {
+        used = own_parse(own->text + i * SUMS_SECTOR, sha, &size, &number, &path, &len);
+        if (!used)
+        {
+            empty = empty < 0 ? i : empty;
+            continue;
+        }
+        own->last = number > own->last ? number : own->last;
+        if (number < lowest)
+        {
+            lowest = number;
+            oldest = i;
+        }
+        if (mine < 0 && (int)grub_strlen(iso->path) == len && grub_memcmp(path, iso->path, len) == 0)
+        {
+            mine = i;
+            if (size == iso->size)
+            {
+                grub_memcpy(saved->sha, sha, 65);
+                saved->size = size;
+                found = 1;
+            }
+        }
+    }
+    own->slot = mine >= 0 ? mine : empty >= 0 ? empty : oldest;
+    return found;
+}
+
+static void own_read_hook(grub_disk_addr_t sector, unsigned offset, unsigned length, void *data)
+{
+    grub_disk_addr_t *found = (grub_disk_addr_t *)data;
+
+    /* 0 is the start of the disk, so no file has it. */
+    found[0] = found[1] == 0 && offset == 0 && length == SUMS_SECTOR ? sector : 0;
+    found[1]++;
+}
+
+/* Remember the checksum. Returns 0 if it is on the stick. */
+static int own_save(own_sums *own, const iso_entry *iso, const char *sha)
+{
+    grub_file_t file;
+    grub_disk_addr_t sector[2] = { 0, 0 };
+    char *data;
+    int len, rc = 1;
+
+    if (!own->text || sha[0] == 0 || grub_strchr(iso->path, '\n'))
+    {
+        return 1;
+    }
+    data = own->text + own->slot * SUMS_SECTOR;
+    file = own_open();
+    if (!file)
+    {
+        return 1;
+    }
+    /* Where is this sector on the disk? */
+    grub_file_seek(file, (grub_off_t)own->slot * SUMS_SECTOR);
+    file->read_hook = own_read_hook;
+    file->read_hook_data = sector;
+    len = (int)grub_file_read(file, data, SUMS_SECTOR);
+    file->read_hook = 0;
+
+    if (len == SUMS_SECTOR && sector[0] && sector[1] == 1 && !ventoy_disk_readonly(file->device->disk))
+    {
+        grub_memset(data, '\n', SUMS_SECTOR);
+        len = grub_snprintf(data, SUMS_SECTOR, "%s %llu %lu %s", sha, (unsigned long long)iso->size, own->last + 1, iso->path);
+        if (len < SUMS_SECTOR - 1)      /* else the path is too long */
+        {
+            data[len] = '\n';           /* instead of the 0 */
+            grub_errno = GRUB_ERR_NONE;
+            grub_disk_write(file->device->disk, sector[0] - grub_partition_get_start(file->device->disk->partition), 0, SUMS_SECTOR, data);
+            rc = grub_errno ? 1 : 0;    /* for example a write-protected stick */
+        }
+    }
+    grub_file_close(file);
+    grub_errno = GRUB_ERR_NONE;
+    return rc;
 }
 
 /* The list of published checksums is in partition 2. NULL if it cannot be read. */
@@ -232,7 +397,9 @@ grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **arg
     grub_file_t file;
     check_state *s = NULL;
     menu_check *c = NULL;
-    iso_entry iso, saved;
+    iso_entry iso, saved, mine;
+    own_sums own;
+    int has_saved, has_mine;
 
     (void)ctxt;
 
@@ -246,6 +413,8 @@ grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **arg
 
     grub_memset(&iso, 0, sizeof(iso));
     grub_memset(&saved, 0, sizeof(saved));
+    grub_memset(&mine, 0, sizeof(mine));
+    grub_memset(&own, 0, sizeof(own));
     s = grub_zalloc(sizeof(check_state));
     c = grub_zalloc(sizeof(menu_check));
     iso.path = grub_strdup(path);
@@ -275,8 +444,16 @@ grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **arg
     show_text("\n");
     show_text(menu_text("VTLANG_ISO_CHECK_RUNS"));
     show_text("\n\n");
-    check_iso(s, args[0], &iso, menu_saved_sum(args[0], &iso, &saved) ? &saved : NULL);
+    has_saved = menu_saved_sum(args[0], &iso, &saved);
+    has_mine = own_load(&own, &iso, &mine);
+    check_iso(s, args[0], &iso, has_saved ? &saved : has_mine ? &mine : NULL);
     show_text("\n");
+
+    /* It may be new for the installer, but the user accepted it here. */
+    if (c->problem == SC_ISO_CHANGED && has_saved && has_mine && same_name(mine.sha, c->sha))
+    {
+        c->problem = SC_MAX;
+    }
 
     if (c->problem == SC_MAX)
     {
@@ -289,6 +466,10 @@ grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **arg
         {
             grub_printf("ISO check: nothing wrong found\n");
             log_origin(c);
+            if (c->sha[0] && !(has_mine && same_name(mine.sha, c->sha)))
+            {
+                grub_printf("ISO check: the checksum was %s for the next start\n", own_save(&own, &iso, c->sha) ? "NOT saved" : "saved");
+            }
         }
         goto end;
     }
@@ -324,9 +505,15 @@ grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **arg
     } while (key != GRUB_TERM_ESC && key != '\r' && key != '\n');
     back = key == GRUB_TERM_ESC;
     grub_printf("%s\n", back ? "Not started" : "Started anyway");
+    /* The user knows about the change. Do not ask again until the next one. */
+    if (!back && c->problem == SC_ISO_CHANGED)
+    {
+        own_save(&own, &iso, c->sha);
+    }
 
 end:
     grub_free(known);
+    grub_free(own.text);
     grub_free(iso.path);
     grub_free(s);
     grub_free(c);

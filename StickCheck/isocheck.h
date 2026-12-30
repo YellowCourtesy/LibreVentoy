@@ -26,6 +26,12 @@
  */
 #define ISOCHECK_KEYS      "ventoy/iso_keys.txt"
 
+/*
+ * For the files in ISOCHECK_KNOWN: newer ones, and until when their version has
+ * updates. Made by build/iso-newer.py. Only in the folder of the package.
+ */
+#define ISOCHECK_NEWER     "ventoy/iso_newer.txt"
+
 /* When ISOCHECK_KNOWN was updated, as day/month/year. Needs 11 bytes. Empty if there is no list. */
 void isocheck_list_date(char *date);
 
