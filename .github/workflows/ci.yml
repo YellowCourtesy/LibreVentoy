@@ -214,6 +214,7 @@ jobs:
       run: gh release upload build-cache "${{ steps.cache.outputs.file }}" -R "$GITHUB_REPOSITORY" --clobber
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
+        retention-days: 7
         name: ${{ matrix.name }}
         path: ${{ steps.cache.outputs.file }}
 
@@ -242,6 +243,7 @@ jobs:
         } | tee "$GITHUB_STEP_SUMMARY"
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
+        retention-days: 7
         name: boot-files
         path: list/fbx64.list
 
@@ -264,6 +266,7 @@ jobs:
     - run: build/sign-list.py fbx64.list fbx64.sig
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
+        retention-days: 7
         name: signature
         path: fbx64.sig
 
@@ -312,6 +315,7 @@ jobs:
       run: test/editions.sh package
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
+        retention-days: 7
         name: installer
         path: package
 
@@ -391,6 +395,7 @@ jobs:
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       if: always()
       with:
+        retention-days: 7
         name: windows-test-${{ matrix.firmware }}
         path: pictures
 
@@ -419,6 +424,7 @@ jobs:
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       if: always()
       with:
+        retention-days: 7
         name: windows-installer-test
         path: result
 
@@ -447,5 +453,6 @@ jobs:
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       if: always()
       with:
+        retention-days: 7
         name: windows-installer-boot
         path: pictures
