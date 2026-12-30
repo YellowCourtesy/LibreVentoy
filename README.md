@@ -20,7 +20,7 @@ It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and bo
 * **Is it the original?** The full check also compares each ISO with the checksums that Microsoft and more than 40 distributions publish. The list is part of the package, so this works offline. See [Known ISO files](#known-iso-files).
 * **Is there a newer one?** For an ISO in that list, the full check names newer files of the same kind, such as the same edition for the same processor, and says until when its version has updates. If that date has passed, it says END OF LIFE. See [Newer versions](#newer-versions).
 
-> **Two depths of verification:** the list has 12,751 ISO files (30 December 2026). For 9,317 of them, the build workflow verified the signature of the distribution on the checksum. For 3,104 it could not, mostly because the distribution does not sign its checksums. More than half of those are Alpine Linux. Such a checksum is only what the official server had when the list was made. It shows a damaged or exchanged file, but not if the server itself was hacked. There is a third kind between the two: 330 checksums of Rocky Linux without a signature of the distribution are signed by one of its developers, with a personal key. The full check, the warning of the boot menu and the boot log always say which one it is.
+> **Two depths of verification:** the list has 13,065 ISO files from distributions and Microsoft (30 December 2026). For 9,342 of them, the build workflow verified the signature of the distribution on the checksum. For 3,393 it could not, mostly because the distribution does not sign its checksums. More than half of those are Alpine Linux. Such a checksum is only what the official server had when the list was made. It shows a damaged or exchanged file, but not if the server itself was hacked. There is a third kind between the two: 330 checksums of Rocky Linux without a signature of the distribution are signed by one of its developers, with a personal key. The full check, the boot menu and the boot log always say which one it is.
 
 In the window it is "Option", "Check ISOs". On the command line it is `sudo sh LibreVentoy2Disk.sh -k /dev/sdX` (quick) or `-K` (full) on Linux, where `/dev/sdX` is your stick, and `LibreVentoy2Disk.exe VTOYCLI /ISO /PhyDrive:N` or `/ISOFULL` on Windows, where `N` is the number of the disk. It never changes an ISO file. It only looks at files that end in `.iso`.
 
@@ -30,7 +30,7 @@ Settings files and folders on the stick keep Ventoy's names, such as `ventoy/ven
 
 ### Known ISO files
 
-The list has the checksums of more than 12,000 ISO files, old versions included: [INSTALL/ventoy/iso_known.txt](INSTALL/ventoy/iso_known.txt). The answers of the full check:
+The list has the checksums of more than 13,000 ISO files, and of about 55,000 Windows files from a third party, old versions included: [INSTALL/ventoy/iso_known.txt](INSTALL/ventoy/iso_known.txt). The answers of the full check:
 
 | Color | Answer | Meaning |
 |---|---|---|
