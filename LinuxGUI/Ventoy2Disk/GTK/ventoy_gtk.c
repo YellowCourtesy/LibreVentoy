@@ -207,6 +207,8 @@ static void select_language(const char *lang)
     LANG_MENU_ITEM_TEXT("menu_item_part_cfg", "STR_MENU_PART_CFG");
     LANG_MENU_ITEM_TEXT("menu_item_clear", "STR_MENU_CLEAR");
     LANG_MENU_ITEM_TEXT("menu_item_check", "STR_CHECK_TITLE");
+    LANG_MENU_ITEM_TEXT("menu_item_iso_quick", "STR_CHECK_ISO_TITLE_QUICK");
+    LANG_MENU_ITEM_TEXT("menu_item_iso_full", "STR_CHECK_ISO_TITLE_FULL");
     LANG_MENU_ITEM_TEXT("menu_item_show_all", "STR_SHOW_ALL_DEV");
 
     LANG_BUTTON_TEXT("space_check_btn", "STR_PRESERVE_SPACE");
@@ -578,16 +580,45 @@ void on_clear_ventoy(GtkMenuItem *menuItem, gpointer data)
     g_thread_run = FALSE;
 }
 
+/* Put the texts of the language into the report of a check. Free it with g_string_free. */
+static GString * check_report_text(const char *report)
+{
+    int i;
+    char *arg = NULL;
+    char **lines = NULL;
+    const char *format = NULL;
+    const char *place = NULL;
+    GString *text = g_string_new(NULL);
+
+    lines = g_strsplit(report, "\n", -1);
+    for (i = 0; lines[i]; i++)
+    {
+        arg = strchr(lines[i], '=');
+        if (arg)
+        {
+            *arg++ = 0;
+            format = language_string(lines[i]);
+            format = format ? format : lines[i];
+            place = strstr(format, "%s");
+            if (place)
+            {
+                g_string_append_len(text, format, place - format);
+                g_string_append(text, arg);
+                format = place + 2;
+            }
+            g_string_append(text, format);
+        }
+        g_string_append_c(text, '\n');
+    }
+    g_strfreev(lines);
+    return text;
+}
+
 void on_check_stick(GtkMenuItem *menuItem, gpointer data) 
 {
     int ret;
     int active;
-    int i;
-    char *arg = NULL;
     char *report = NULL;
-    char **lines = NULL;
-    const char *format = NULL;
-    const char *place = NULL;
     GString *text = NULL;
     GtkWidget *dialog = NULL;
 
@@ -611,30 +642,7 @@ void on_check_stick(GtkMenuItem *menuItem, gpointer data)
     }
 
     ret = ventoy_stick_check(g_disk_list[active].disk_path, report, VTOY_CHECK_REPORT_LEN);
-
-    /* Put the texts of the language into the report. */
-    text = g_string_new(NULL);
-    lines = g_strsplit(report, "\n", -1);
-    for (i = 0; lines[i]; i++)
-    {
-        arg = strchr(lines[i], '=');
-        if (arg)
-        {
-            *arg++ = 0;
-            format = language_string(lines[i]);
-            format = format ? format : lines[i];
-            place = strstr(format, "%s");
-            if (place)
-            {
-                g_string_append_len(text, format, place - format);
-                g_string_append(text, arg);
-                format = place + 2;
-            }
-            g_string_append(text, format);
-        }
-        g_string_append_c(text, '\n');
-    }
-    g_strfreev(lines);
+    text = check_report_text(report);
 
     dialog = gtk_message_dialog_new(NULL, GTK_DIALOG_MODAL, (ret == 0) ? GTK_MESSAGE_INFO : GTK_MESSAGE_WARNING, 
         GTK_BUTTONS_OK, "%s", text->str);
@@ -644,6 +652,110 @@ void on_check_stick(GtkMenuItem *menuItem, gpointer data)
 
     g_string_free(text, TRUE);
     free(report);
+}
+
+/* The bar of the window that on_check_iso shows while the check runs. */
+static GtkWidget *g_iso_bar = NULL;
+
+static gboolean iso_check_timer(gpointer data)
+{
+    int percent = 0;
+    char text[32];
+
+    if (!ventoy_iso_check_running(&percent))
+    {
+        gtk_dialog_response(GTK_DIALOG(data), GTK_RESPONSE_OK);
+        return TRUE;    /* on_check_iso removes it */
+    }
+    g_snprintf(text, sizeof(text), "%d%%", percent);
+    gtk_progress_bar_set_fraction(GTK_PROGRESS_BAR(g_iso_bar), percent / 100.0);
+    gtk_progress_bar_set_text(GTK_PROGRESS_BAR(g_iso_bar), text);
+    return TRUE;
+}
+
+static void on_check_iso(int full)
+{
+    int active;
+    guint timer;
+    char *report = NULL;
+    const char *title = language_string(full ? "STR_CHECK_ISO_TITLE_FULL" : "STR_CHECK_ISO_TITLE_QUICK");
+    GString *text = NULL;
+    GtkWidget *dialog = NULL;
+    GtkWidget *scroll = NULL;
+    GtkWidget *view = NULL;
+
+    if (g_thread_run || ventoy_code_is_busy())
+    {
+        msgbox(GTK_MESSAGE_INFO, GTK_BUTTONS_OK, "STR_WAIT_PROCESS");
+        return;
+    }
+
+    active = gtk_combo_box_get_active((GtkComboBox *)g_dev_combobox);
+    if (active < 0 || active >= g_disk_num)
+    {
+        vlog("invalid active combox id %d\n", active);
+        return;
+    }
+
+    report = malloc(VTOY_ISO_REPORT_LEN);
+    if (!report || ventoy_iso_check_start(g_disk_list[active].part1_path, full))
+    {
+        free(report);
+        msgbox(GTK_MESSAGE_ERROR, GTK_BUTTONS_OK, "STR_CHECK_ISO_FAILED");
+        return;
+    }
+
+    dialog = gtk_dialog_new_with_buttons(title, GTK_WINDOW(g_topWindow), GTK_DIALOG_MODAL, 
+        language_string("STR_BTN_CANCEL"), GTK_RESPONSE_CANCEL, NULL);
+    gtk_window_set_default_size(GTK_WINDOW(dialog), 400, -1);
+    g_iso_bar = gtk_progress_bar_new();
+#if GTK_CHECK_VERSION(3, 0, 0)
+    gtk_progress_bar_set_show_text(GTK_PROGRESS_BAR(g_iso_bar), TRUE);
+#endif
+    gtk_box_pack_start(GTK_BOX(gtk_dialog_get_content_area(GTK_DIALOG(dialog))), g_iso_bar, TRUE, TRUE, 12);
+    gtk_widget_show_all(dialog);
+
+    /* Cancel and the X of the window only ask the check to stop. The window stays until it did. */
+    timer = g_timeout_add(200, iso_check_timer, dialog);
+    while (gtk_dialog_run(GTK_DIALOG(dialog)) != GTK_RESPONSE_OK)
+    {
+        ventoy_iso_check_stop();
+    }
+    g_source_remove(timer);
+    gtk_widget_destroy(dialog);
+    g_iso_bar = NULL;
+
+    /* A window that scrolls, because there can be many ISO files. */
+    ventoy_iso_check_result(report);
+    text = check_report_text(report);
+    dialog = gtk_dialog_new_with_buttons(title, GTK_WINDOW(g_topWindow), GTK_DIALOG_MODAL, 
+        language_string("STR_BTN_OK"), GTK_RESPONSE_OK, NULL);
+    gtk_window_set_default_size(GTK_WINDOW(dialog), 640, 420);
+    view = gtk_text_view_new();
+    gtk_text_view_set_editable(GTK_TEXT_VIEW(view), FALSE);
+    gtk_text_view_set_cursor_visible(GTK_TEXT_VIEW(view), FALSE);
+    gtk_text_view_set_wrap_mode(GTK_TEXT_VIEW(view), GTK_WRAP_WORD_CHAR);
+    gtk_text_buffer_set_text(gtk_text_view_get_buffer(GTK_TEXT_VIEW(view)), text->str, -1);
+    scroll = gtk_scrolled_window_new(NULL, NULL);
+    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(scroll), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+    gtk_container_add(GTK_CONTAINER(scroll), view);
+    gtk_box_pack_start(GTK_BOX(gtk_dialog_get_content_area(GTK_DIALOG(dialog))), scroll, TRUE, TRUE, 0);
+    gtk_widget_show_all(dialog);
+    gtk_dialog_run(GTK_DIALOG(dialog));
+    gtk_widget_destroy(dialog);
+
+    g_string_free(text, TRUE);
+    free(report);
+}
+
+void on_check_iso_quick(GtkMenuItem *menuItem, gpointer data) 
+{
+    on_check_iso(0);
+}
+
+void on_check_iso_full(GtkMenuItem *menuItem, gpointer data) 
+{
+    on_check_iso(1);
 }
 
 static int install_proc(ventoy_disk *cur)
@@ -1211,6 +1323,8 @@ void on_init_window(GtkBuilder *pBuilder)
     SIGNAL("menu_item_part_cfg", "activate",  on_part_config);
     SIGNAL("menu_item_clear", "activate",  on_clear_ventoy);
     SIGNAL("menu_item_check", "activate",  on_check_stick);
+    SIGNAL("menu_item_iso_quick", "activate",  on_check_iso_quick);
+    SIGNAL("menu_item_iso_full", "activate",  on_check_iso_full);
 
     agMain = gtk_accel_group_new();
     gtk_window_add_accel_group(GTK_WINDOW(g_topWindow), agMain);

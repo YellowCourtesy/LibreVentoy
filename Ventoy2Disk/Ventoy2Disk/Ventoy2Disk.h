@@ -383,6 +383,8 @@ int VentoyCLIMain(int argc, char** argv);
 #define VTOY_CHECK_REPORT_LEN  32768
 int StickCheckPhyDrive(int PhyDrive, WCHAR *Report, int Len);
 void OnCheckStick(HWND hWnd, HWND hCombox);
+int IsoCheckPhyDrive(int PhyDrive, int Full);
+void OnCheckIso(HWND hWnd, HWND hCombox, int Full);
 BOOL IsVentoyPhyDrive(int PhyDrive, UINT64 SizeBytes, MBR_HEAD* pMBR, UINT64* Part2StartSector, UINT64* GptPart2Attr);
 int GetVentoyFsNameInPhyDrive(PHY_DRIVE_INFO* CurDrive);
 void CLISetReserveSpace(int MB);

@@ -11,6 +11,8 @@ print_usage() {
     echo '   -u  update LibreVentoy in sdX'
     echo '   -l  list LibreVentoy information in sdX'
     echo '   -c  check if the boot files in sdX are the same as in this package (changes nothing)'
+    echo '   -k  check the ISO files in sdX for damage, quick (changes nothing)'
+    echo '   -K  check the ISO files in sdX for damage, full (reads all of them and saves their checksums in sdX)'
     echo ''
     echo '  OPTION: (optional)'
     echo '   -r SIZE_MiB preserve some space (MiB) at the bottom of the disk (only for install)'
@@ -39,6 +41,12 @@ while [ -n "$1" ]; do
         MODE="list"
     elif [ "$1" = "-c" ]; then
         MODE="check"
+    elif [ "$1" = "-k" ]; then
+        MODE="isocheck"
+        ISOCHECK="quick"
+    elif [ "$1" = "-K" ]; then
+        MODE="isocheck"
+        ISOCHECK="full"
     elif [ "$1" = "-s" ]; then
         SECUREBOOT="YES"
     elif [ "$1" = "-S" ]; then
@@ -140,6 +148,13 @@ fi
 
 if [ "$MODE" = "check" ]; then
     { cat ./boot/boot.img; xzcat ./boot/core.img.xz; xzcat ./ventoy/ventoy.disk.img.xz; } | vtoycli check $DISK
+    rc=$?
+    echo ""
+    exit $rc
+fi
+
+if [ "$MODE" = "isocheck" ]; then
+    vtoycli isocheck $ISOCHECK $(get_disk_part_name $DISK 1)
     rc=$?
     echo ""
     exit $rc

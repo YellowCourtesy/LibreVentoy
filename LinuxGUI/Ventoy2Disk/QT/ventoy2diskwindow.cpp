@@ -2,7 +2,13 @@
 #include "ui_ventoy2diskwindow.h"
 #include "partcfgdialog.h"
 
+#include <QCoreApplication>
 #include <QMessageBox>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QPlainTextEdit>
+#include <QProgressDialog>
+#include <QVBoxLayout>
 
 extern "C" {
 #include "ventoy_define.h"
@@ -210,6 +216,8 @@ void Ventoy2DiskWindow::update_ui_language()
     ui->actionPartition_Configuration->setText(_LANG_STR("STR_MENU_PART_CFG"));
     ui->actionClear_Ventoy->setText(_LANG_STR("STR_MENU_CLEAR"));
     ui->actionCheck_Boot_Files->setText(_LANG_STR("STR_CHECK_TITLE"));
+    ui->actionCheck_ISOs_Quick->setText(_LANG_STR("STR_CHECK_ISO_TITLE_QUICK"));
+    ui->actionCheck_ISOs_Full->setText(_LANG_STR("STR_CHECK_ISO_TITLE_FULL"));
     ui->actionShow_All_Devices->setText(_LANG_STR("STR_SHOW_ALL_DEV"));
 
     dev = _LANG_STR("STR_DEVICE");
@@ -798,6 +806,29 @@ void Ventoy2DiskWindow::on_actionClear_Ventoy_triggered()
     FillDeviceList(disk_name);
 }
 
+/* Put the texts of the language into the report of a check. */
+QString Ventoy2DiskWindow::check_report_text(const char *report)
+{
+    QString msg, text;
+
+    foreach (const QString &line, QString(report).split('\n'))
+    {
+        int pos = line.indexOf('=');
+        if (pos > 0)
+        {
+            lang_string(line.left(pos), msg);
+            pos = msg.indexOf("%s");
+            if (pos >= 0)
+            {
+                msg.replace(pos, 2, line.mid(line.indexOf('=') + 1));
+            }
+            text += msg;
+        }
+        text += "\n";
+    }
+    return text;
+}
+
 void Ventoy2DiskWindow::on_actionCheck_Boot_Files_triggered()
 {
     int ret;
@@ -827,22 +858,7 @@ void Ventoy2DiskWindow::on_actionCheck_Boot_Files_triggered()
     }
 
     ret = ventoy_stick_check(g_disk_list[index].disk_path, report, VTOY_CHECK_REPORT_LEN);
-    /* Put the texts of the language into the report. */
-    foreach (const QString &line, QString(report).split('\n'))
-    {
-        int pos = line.indexOf('=');
-        if (pos > 0)
-        {
-            lang_string(line.left(pos), msg);
-            pos = msg.indexOf("%s");
-            if (pos >= 0)
-            {
-                msg.replace(pos, 2, line.mid(line.indexOf('=') + 1));
-            }
-            text += msg;
-        }
-        text += "\n";
-    }
+    text = check_report_text(report);
 
     lang_string("STR_CHECK_TITLE", title);
     if (ret == 0)
@@ -856,6 +872,89 @@ void Ventoy2DiskWindow::on_actionCheck_Boot_Files_triggered()
     free(report);
 }
 
+void Ventoy2DiskWindow::check_isos(int full)
+{
+    int index;
+    int percent = 0;
+    char *report;
+    QString title_warn, title, msg;
+
+    if (m_thread->m_running || ventoy_code_is_busy())
+    {
+        lang_string("STR_WARNING", title_warn);
+        lang_string("STR_WAIT_PROCESS", msg);
+        QMessageBox::warning(NULL, title_warn, msg);
+        return;
+    }
+
+    index = ui->comboBoxDevice->currentIndex();
+    if (index < 0 || index >= g_disk_num)
+    {
+        vlog("Invalid combobox current index %d\n", index);
+        return;
+    }
+
+    lang_string(full ? "STR_CHECK_ISO_TITLE_FULL" : "STR_CHECK_ISO_TITLE_QUICK", title);
+    report = (char *)malloc(VTOY_ISO_REPORT_LEN);
+    if (!report || ventoy_iso_check_start(g_disk_list[index].part1_path, full))
+    {
+        free(report);
+        lang_string("STR_CHECK_ISO_FAILED", msg);
+        QMessageBox::critical(NULL, title, msg);
+        return;
+    }
+
+    lang_string("STR_BTN_CANCEL", msg);
+    QProgressDialog wait(title, msg, 0, 100, this);
+    wait.setWindowTitle(title);
+    wait.setWindowModality(Qt::ApplicationModal);
+    wait.setAutoClose(false);
+    wait.setAutoReset(false);
+    wait.setMinimumDuration(0);
+    wait.setValue(0);
+    while (ventoy_iso_check_running(&percent))
+    {
+        if (wait.wasCanceled())
+        {
+            ventoy_iso_check_stop();
+        }
+        else
+        {
+            wait.setValue(percent);
+        }
+        QCoreApplication::processEvents(QEventLoop::AllEvents, 50);
+        QThread::msleep(50);
+    }
+    wait.close();
+
+    /* A window that scrolls, because there can be many ISO files. */
+    ventoy_iso_check_result(report);
+    QDialog dialog(this);
+    QVBoxLayout layout(&dialog);
+    QPlainTextEdit text(check_report_text(report));
+    QDialogButtonBox buttons;
+    lang_string("STR_BTN_OK", msg);
+    buttons.addButton(msg, QDialogButtonBox::AcceptRole);
+    connect(&buttons, SIGNAL(accepted()), &dialog, SLOT(accept()));
+    text.setReadOnly(true);
+    layout.addWidget(&text);
+    layout.addWidget(&buttons);
+    dialog.setWindowTitle(title);
+    dialog.resize(640, 420);
+    dialog.exec();
+    free(report);
+}
+
+void Ventoy2DiskWindow::on_actionCheck_ISOs_Quick_triggered()
+{
+    check_isos(0);
+}
+
+void Ventoy2DiskWindow::on_actionCheck_ISOs_Full_triggered()
+{
+    check_isos(1);
+}
+
 void Ventoy2DiskWindow::on_actionShow_All_Devices_toggled(bool arg1)
 {
     ventoy_code_set_cur_show_all(arg1);
@@ -867,7 +966,7 @@ void Ventoy2DiskWindow::closeEvent(QCloseEvent *event)
 {
     vlog("On closeEvent ...\n");
 
-    if (m_thread->m_running)
+    if (m_thread->m_running || ventoy_iso_check_running(NULL))
     {
         QString title;
         QString msg;

@@ -11,7 +11,7 @@ Since 1.17.1. Setup of Windows 11 24H2 and later is new, and the place and time 
 
 ## 1. ISO checker: is this ISO the original?
 
-A program for the computer, not the stick. It looks at the ISO files on the stick and compares each one with the checksum that its distribution publishes.
+"Check ISOs" (since 1.1.19-1.19) finds damaged ISO files and saves their checksums. What is missing is to compare each one with the checksum that its distribution publishes. Going online for that is a separate choice of the user, and it never downloads an ISO.
 
 - There is no complete database of ISO checksums, and none is needed. Most large distributions publish a checksum file, often signed. The checker needs a list of where each file is, and which key signs it.
 - Start with about 20 common distributions. [quickget](https://github.com/quickemu-project/quickemu) has such addresses for many systems and is a useful reference.
@@ -28,7 +28,7 @@ It only says so. It never downloads an ISO, because that would make this project
 
 ## 3. Warning in the boot menu
 
-Needs 1. The checker writes its results to the stick, and the menu marks ISOs that are unknown or not original, and asks before it starts them.
+Needs 1. "Check ISOs" would also write its results to the stick, and the menu marks ISOs that are unknown or not original, and asks before it starts them.
 
 - Reading a whole ISO to see if it changed since then can take minutes. So the menu compares name, size and date by default, and the full comparison is an option.
 - Someone who can change the ISO can also change the saved results. This protects against damage and mix-ups, not against an attacker who had the stick, unless the results are signed with a key of the user.

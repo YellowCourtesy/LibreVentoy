@@ -120,6 +120,8 @@ extern BOOL g_SecureBoot;
 #define VTOY_MENU_VTSI            0xA007
 #define VTOY_MENU_PART_RESIZE     0xA008
 #define VTOY_MENU_CHECK_STICK     0xA009
+#define VTOY_MENU_CHECK_ISO_QUICK 0xA00A
+#define VTOY_MENU_CHECK_ISO_FULL  0xA00B
 
 
 typedef enum OPT_SUBMENU

@@ -33,5 +33,5 @@ web_program $P "$inst/Plugson" $P/main_linux.c \
 
 L=/src/LinuxGUI/Ventoy2Disk
 CC="$CC -I/src/StickCheck"
-web_program $L "$inst/V2DServer" $L/main_webui.c /src/StickCheck/stickcheck.c $L/Core/*.c $L/Web/*.c \
+web_program $L "$inst/V2DServer" $L/main_webui.c /src/StickCheck/{stickcheck,isocheck,isomount}.c $L/Core/*.c $L/Web/*.c \
     $L/Lib/exfat/src/libexfat/*.c $L/Lib/exfat/src/mkfs/*.c

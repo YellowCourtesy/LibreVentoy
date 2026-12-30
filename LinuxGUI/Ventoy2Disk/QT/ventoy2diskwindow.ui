@@ -308,6 +308,8 @@
     <addaction name="actionPartition_Configuration"/>
     <addaction name="actionClear_Ventoy"/>
     <addaction name="actionCheck_Boot_Files"/>
+    <addaction name="actionCheck_ISOs_Quick"/>
+    <addaction name="actionCheck_ISOs_Full"/>
     <addaction name="actionShow_All_Devices"/>
    </widget>
    <widget class="QMenu" name="menuLanguage">
@@ -355,6 +357,16 @@
   <action name="actionCheck_Boot_Files">
    <property name="text">
     <string>Check Boot Files</string>
+   </property>
+  </action>
+  <action name="actionCheck_ISOs_Quick">
+   <property name="text">
+    <string>Check ISOs (quick)</string>
+   </property>
+  </action>
+  <action name="actionCheck_ISOs_Full">
+   <property name="text">
+    <string>Check ISOs (full)</string>
    </property>
   </action>
   <action name="actionShow_All_Devices">

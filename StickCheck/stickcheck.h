@@ -17,7 +17,8 @@ typedef int (*stickcheck_read_pf)(void *ctx, unsigned long long offset, void *bu
 /*
  * Everything the check can say, in English. %s is a name or a number, always in
  * ASCII. LANGUAGES/languages.json has the same texts in this order, with
- * STR_CHECK_ in front of the names, as the last ones of each language.
+ * STR_CHECK_ in front of the names, as the last ones of each language. The ones
+ * with ISO_ are for "Check ISOs", see isocheck.h.
  */
 #define STICKCHECK_TEXTS(X) \
     X(TITLE,            "Check Boot Files") \
@@ -47,7 +48,31 @@ typedef int (*stickcheck_read_pf)(void *ctx, unsigned long long offset, void *bu
     X(SYSTEM_FILES,     "Made by an operating system and without effect: %s") \
     X(SECURE_BOOT_YES,  "Secure Boot support: yes") \
     X(SECURE_BOOT_NO,   "Secure Boot support: no") \
-    X(LOG_SAVED,        "Boot log of the stick saved as %s")
+    X(LOG_SAVED,        "Boot log of the stick saved as %s") \
+    X(ISO_TITLE_QUICK,  "Check ISOs (quick)") \
+    X(ISO_TITLE_FULL,   "Check ISOs (full)") \
+    X(ISO_OK,           "No damage was found in your ISO files.") \
+    X(ISO_OK_NOTE,      "This does not prove that they are the original files or that every byte is right. For that, compare the SHA-256 of the full check with the one that the maker of the ISO publishes.") \
+    X(ISO_BAD,          "Some of your ISO files are damaged or changed.") \
+    X(ISO_BAD_NOTE,     "Download or copy them again, and eject the stick before you unplug it. If that does not help, the stick may be failing.") \
+    X(ISO_FAILED,       "The ISO files could not be checked, or not all of them.") \
+    X(ISO_NO_PART,      "Partition 1 cannot be opened. Open it in your file manager, then try again.") \
+    X(ISO_NONE,         "There are no ISO files on this stick.") \
+    X(ISO_STOPPED,      "The check was stopped. The rest was not checked.") \
+    X(ISO_FINE,         "No damage found: %s") \
+    X(ISO_DAMAGED,      "DAMAGED: %s") \
+    X(ISO_CHANGED,      "CHANGED since the last full check, but with the same size and date: %s") \
+    X(ISO_UNKNOWN,      "Not a kind of ISO that can be checked: %s") \
+    X(ISO_SHORT,        "- It is shorter than it should be.") \
+    X(ISO_READ,         "- It cannot be read completely.") \
+    X(ISO_INSIDE,       "- The system image inside it is damaged: %s") \
+    X(ISO_SUM,          "- A checksum inside the ISO does not fit: %s") \
+    X(ISO_SUMS_FIT,     "- The checksums inside the ISO fit.") \
+    X(ISO_LENGTH,       "- Only its length could be checked.") \
+    X(ISO_SAME,         "- It is the same as at the last full check.") \
+    X(ISO_SHA,          "- SHA-256: %s") \
+    X(ISO_SAVED,        "Checksums saved on the stick as %s") \
+    X(ISO_NOT_SAVED,    "The checksums could not be saved on the stick.")
 
 typedef enum
 {

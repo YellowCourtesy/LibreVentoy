@@ -132,6 +132,7 @@ int vtoygpt_main(int argc, char **argv);
 int vtoyfat_main(int argc, char **argv);
 int partresize_main(int argc, char **argv);
 int stickcheck_main(int argc, char **argv);
+int isocheck_main(int argc, char **argv);
 void ventoy_gen_preudo_uuid(void *uuid);
 UINT64 get_disk_size_in_byte(const char *disk);
     

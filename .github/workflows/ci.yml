@@ -240,6 +240,10 @@ jobs:
         mkdir test-ultraparanoia
         tar xzf package/LibreVentoy-Ultraparanoia-*-linux.tar.gz -C test-ultraparanoia --strip-components=1
         test/stickcheck.py test-ultraparanoia test-package/tool/x86_64/vtoycli 50
+    - name: Test the check of ISO files
+      run: |
+        sudo apt-get install -y xorriso squashfs-tools
+        test/isocheck.py test-package/tool/x86_64/vtoycli 500
     - name: Test what is in each edition
       run: test/editions.sh package
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

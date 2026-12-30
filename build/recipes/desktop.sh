@@ -25,7 +25,7 @@ include="-I$S -I$S/Core -I$S/Web -I$S/Include -I$S/Lib/libhttp/include -I$S/Lib/
 # The part that all of them share. Qt has its own stand-in for the web server.
 mkdir common
 # shellcheck disable=SC2086
-for f in /src/StickCheck/stickcheck.c "$S"/Core/*.c "$S"/Web/*.c "$S"/Lib/exfat/src/libexfat/*.c "$S"/Lib/exfat/src/mkfs/*.c \
+for f in /src/StickCheck/{stickcheck,isocheck,isomount}.c "$S"/Core/*.c "$S"/Web/*.c "$S"/Lib/exfat/src/libexfat/*.c "$S"/Lib/exfat/src/mkfs/*.c \
          "$S"/Lib/fat_io_lib/*.c "$S/Lib/xz-embedded/linux/lib/decompress_unxz.c"; do
     gcc -std=gnu99 $flags -Wno-unused-function $include -c "$f" -o "common/$(basename "$f" .c).o"
 done

@@ -17,14 +17,14 @@ The files in this folder replace prebuilt binaries that upstream Ventoy keeps in
 - `rename.py` changes the name that people see from Ventoy to LibreVentoy. `check-updates.sh` reports what is new in Ventoy. Both are for [UPDATING.md](../UPDATING.md). `ventoy-base` has the version of Ventoy that this fork is based on.
 - `pack-cpio.sh` packs the Linux programs and the kernel modules into the archives Ventoy uses at boot.
 - `pack.sh` packs the installers: `LibreVentoy-VERSION-linux.tar.gz` and `LibreVentoy-VERSION-windows.zip`. The editions `MicrosoftBootmgr` and `Ultraparanoia` have their name in front of the version. `pack-twice.sh` runs it twice for each edition and compares. `../test/editions.sh` checks which files each edition adds or leaves out. The result is the `installer` artifact of the run.
-- `shim-hashes.py`, `sign-list.py`, `fbx64.sha256` and `same-except-signature.py` are for Secure Boot, see [SecureBoot.md](../SecureBoot.md). `../test/bootlist.py` tests the check of the signed list.
+- `shim-hashes.py`, `sign-list.py`, `fbx64.sha256` and `same-except-signature.py` are for Secure Boot, see [SecureBoot.md](../SecureBoot.md). `../test/bootlist.py` tests the check of the signed list, and `../test/isocheck.py` the check of ISO files.
 - `key.sh` prints the cache key: a hash of the recipe, the sources and the build environment.
 
 The workflow `ci.yml` is started by hand. It stores results in the `build-cache` release under their cache key and signs a record of where each was built. A result is used again only if its key matches and that record checks out.
 
 ## Making a release
 
-1. Raise the second part of `VENTOY_VERSION` in `INSTALL/grub/grub.cfg` and push. 1.1.19-1.18 is version 1.18 of LibreVentoy, based on Ventoy 1.1.19.
+1. Raise the second part of `VENTOY_VERSION` in `INSTALL/grub/grub.cfg` and push. 1.1.19-1.19 is version 1.19 of LibreVentoy, based on Ventoy 1.1.19.
 2. Start `ci.yml` by hand on the branch, with "release" ticked.
 3. Approve the step "signing" when GitHub asks.
 4. The run makes a draft release with all packages. Its text is `release.md` with the part of [CHANGELOG.md](../CHANGELOG.md) about this version, so write that part first. Without it the run stops at the start. Then publish the draft on GitHub, with "Set as the latest release" ticked: by number alone, GitHub may take an older version such as 1.17.1 for the latest.

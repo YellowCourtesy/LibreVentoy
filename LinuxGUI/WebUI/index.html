@@ -249,6 +249,8 @@
               <li role="presentation"><a role="menuitem" onclick="on_config_partition()"><span class="fa fa-check select"></span><span id='vtoy_menu_part_config'>分区设置</span><span class="fa fa-check select"></span></a></li>              
               <li role="presentation"><a role="menuitem" onclick="on_clean_ventoy()"><span class="fa fa-check select"></span><span id='vtoy_menu_clean_ventoy'>清除 LibreVentoy</span><span class="fa fa-check select"></span></a></li>              
               <li role="presentation"><a role="menuitem" onclick="on_check_stick()"><span class="fa fa-check select"></span><span id='vtoy_menu_check_stick'>Check Boot Files</span><span class="fa fa-check select"></span></a></li>              
+              <li role="presentation"><a role="menuitem" onclick="on_check_iso(0)"><span class="fa fa-check select"></span><span id='vtoy_menu_iso_quick'>Check ISOs (quick)</span><span class="fa fa-check select"></span></a></li>              
+              <li role="presentation"><a role="menuitem" onclick="on_check_iso(1)"><span class="fa fa-check select"></span><span id='vtoy_menu_iso_full'>Check ISOs (full)</span><span class="fa fa-check select"></span></a></li>              
               <li role="presentation"><a role="menuitem" onclick="on_show_all_device()"><span id='vtoy_check_show_all_dev' class="fa fa-check select"></span><span id='vtoy_menu_show_all_device'>显示所有设备</span><span class="fa fa-check select"></span></a></li>              
             </ul>
           </li>
@@ -408,6 +410,8 @@
         $('span#vtoy_menu_part_config').text(vtoy_cur_language.STR_MENU_PART_CFG);
         $('span#vtoy_menu_clean_ventoy').text(vtoy_cur_language.STR_MENU_CLEAR);
         $('span#vtoy_menu_check_stick').text(vtoy_cur_language.STR_CHECK_TITLE);
+        $('span#vtoy_menu_iso_quick').text(vtoy_cur_language.STR_CHECK_ISO_TITLE_QUICK);
+        $('span#vtoy_menu_iso_full').text(vtoy_cur_language.STR_CHECK_ISO_TITLE_FULL);
         $('span#vtoy_menu_show_all_device').text(vtoy_cur_language.STR_SHOW_ALL_DEV);
         
         $('span#vtoy_preserve_space_tip').text(vtoy_cur_language.STR_PRESERVE_SPACE);        
@@ -903,21 +907,89 @@
             token : vtoy_current_token,
             disk : vtoy_cur_dev_list[index].name
         }, function(data) {
-            var icon = (data.check === 0) ? 'fa-check-circle" style="color:green;' : 'fa-warning" style="color:#f39c12;';
-            // Each line is the name of a text, "=" and what to put in place of the %s.
-            var report = (data.report ? data.report : 'STR_CHECK_FAILED=').split('|').map(function(line) {
-                var pos = line.indexOf('=');
-                return pos < 0 ? line : vtoy_cur_language[line.substr(0, pos)].replace('%s', function() {
-                    return line.substr(pos + 1);
-                });
-            }).join('<br/>');
-            
-            Modal.alert({
-                title:'<span class="fa ' + icon + ' font-weight:bold;"> ' + vtoy_cur_language.STR_CHECK_TITLE + '</span>', 
-                msg:'<div style="font-size:14px; max-height:400px; overflow:auto;">' + report + '</div>', 
-                btnok:vtoy_cur_language.STR_BTN_OK
-            });
+            show_check_report(vtoy_cur_language.STR_CHECK_TITLE, data);
         });
+    }
+    
+    // title is the title of the window, data has "check" and "report".
+    function show_check_report(title, data) {
+        var icon = (data.check === 0) ? 'fa-check-circle" style="color:green;' : 'fa-warning" style="color:#f39c12;';
+        // Each line is the name of a text, "=" and what to put in place of the %s.
+        var report = (data.report ? data.report : 'STR_CHECK_FAILED=').split('|').map(function(line) {
+            var pos = line.indexOf('=');
+            return pos < 0 ? line : vtoy_cur_language[line.substr(0, pos)].replace('%s', function() {
+                return line.substr(pos + 1);
+            });
+        }).join('<br/>');
+        
+        Modal.alert({
+            title:'<span class="fa ' + icon + ' font-weight:bold;"> ' + title + '</span>', 
+            msg:'<div style="font-size:14px; max-height:400px; overflow:auto;">' + report + '</div>', 
+            btnok:vtoy_cur_language.STR_BTN_OK
+        });
+    }
+    
+    function on_check_iso(full) {
+        var index = $("#vtoy_dev_list").val();
+        
+        if (vtoy_cur_dev_list.length <= 0 || index < 0 || index >= vtoy_cur_dev_list.length) {
+            return;
+        }
+        
+        if (vtoy_in_progress) {
+            return;
+        }
+        
+        callVtoySync({
+            method : 'check_iso',
+            token : vtoy_current_token,
+            disk : vtoy_cur_dev_list[index].name,
+            full : full
+        }, function(data) {
+            if (data.result === 'success') {
+                vtoy_in_progress = true;
+                progressDisableItem(vtoy_in_progress);
+                watch_iso_check(full);
+            } else {
+                show_check_report(full ? vtoy_cur_language.STR_CHECK_ISO_TITLE_FULL : vtoy_cur_language.STR_CHECK_ISO_TITLE_QUICK, {report : 'STR_CHECK_ISO_FAILED='});
+            }
+        });
+    }
+    
+    // Shows how far the check is, with a button to stop it, and then the result.
+    function watch_iso_check(full) {
+        var stop = 0;
+        var title = full ? vtoy_cur_language.STR_CHECK_ISO_TITLE_FULL : vtoy_cur_language.STR_CHECK_ISO_TITLE_QUICK;
+        
+        Modal.alert({
+            title:title,
+            msg:'<div style="font-size:14px; font-weight:bold;" id="vtoy_iso_percent">0%</div>',
+            btnok:vtoy_cur_language.STR_BTN_CANCEL
+        }).on(function(e) {
+            stop = 1;
+        });
+        $('#msgAlertDiv .close').hide();
+        
+        var ask = function() {
+            callVtoy({
+                method : 'check_iso_state',
+                token : vtoy_current_token,
+                stop : stop
+            }, function(data) {
+                if (data.running === 1) {
+                    $('#vtoy_iso_percent').text(data.percent + '%');
+                    set_progress_bar(data.percent);
+                    setTimeout(ask, 500);
+                    return;
+                }
+                
+                vtoy_in_progress = false;
+                progressDisableItem(vtoy_in_progress);
+                set_progress_bar(0);
+                show_check_report(title, data.report ? data : {report : 'STR_CHECK_ISO_FAILED='});
+            });
+        };
+        setTimeout(ask, 500);
     }
     
     function on_clean_ventoy() {
@@ -1141,6 +1213,13 @@
                 queryProgress(1);
             } else if (data.process_type === 'update') {
                 queryProgress(2);
+            } else if (data.process_type === 'check_iso') {
+                callVtoySync({
+                    method : 'check_iso_state',
+                    token : vtoy_current_token
+                }, function(state) {
+                    watch_iso_check(state.full);
+                });
             }
         }
     });

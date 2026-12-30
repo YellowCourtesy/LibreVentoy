@@ -278,7 +278,7 @@ static int ventoy_api_sysinfo(struct mg_connection *conn, VTOY_JSON *json)
     
     (void)json;
 
-    busy = (g_current_progress == PT_FINISH) ? 0 : 1;
+    busy = ventoy_code_is_busy();
 
     buflen = sizeof(buf) - 1;
     VTOY_JSON_FMT_BEGIN(pos, buf, buflen);
@@ -290,7 +290,7 @@ static int ventoy_api_sysinfo(struct mg_connection *conn, VTOY_JSON *json)
     VTOY_JSON_FMT_UINT("partstyle", g_cur_part_style);
     VTOY_JSON_FMT_BOOL("busy", busy);
     VTOY_JSON_FMT_STRN("process_disk", g_cur_process_diskname);
-    VTOY_JSON_FMT_STRN("process_type", g_cur_process_type);
+    VTOY_JSON_FMT_STRN("process_type", ventoy_iso_check_running(NULL) ? "check_iso" : g_cur_process_type);
     VTOY_JSON_FMT_OBJ_END();
     VTOY_JSON_FMT_END(pos);
 
@@ -1038,7 +1038,7 @@ static int ventoy_api_clean(struct mg_connection *conn, VTOY_JSON *json)
     const char *diskname = NULL;
     char path[128];
     
-    if (g_current_progress != PT_FINISH)
+    if (ventoy_code_is_busy())
     {
         ventoy_json_result(conn, VTOY_JSON_BUSY_RET);
         return 0;  
@@ -1130,7 +1130,7 @@ static int ventoy_api_install(struct mg_connection *conn, VTOY_JSON *json)
     ventoy_thread_data *thread = NULL;
     char path[128];
     
-    if (g_current_progress != PT_FINISH)
+    if (ventoy_code_is_busy())
     {
         ventoy_json_result(conn, VTOY_JSON_BUSY_RET);
         return 0;  
@@ -1264,7 +1264,7 @@ static int ventoy_api_update(struct mg_connection *conn, VTOY_JSON *json)
     ventoy_thread_data *thread = NULL;
     char path[128];
     
-    if (g_current_progress != PT_FINISH)
+    if (ventoy_code_is_busy())
     {
         ventoy_json_result(conn, VTOY_JSON_BUSY_RET);
         return 0;  
@@ -1381,7 +1381,7 @@ static int ventoy_api_check(struct mg_connection *conn, VTOY_JSON *json)
     char *report = NULL;
     const char *diskname = NULL;
 
-    if (g_current_progress != PT_FINISH)
+    if (ventoy_code_is_busy())
     {
         ventoy_json_result(conn, VTOY_JSON_BUSY_RET);
         return 0;
@@ -1422,6 +1422,93 @@ static int ventoy_api_check(struct mg_connection *conn, VTOY_JSON *json)
         }
     }
     pos = snprintf(buf, VTOY_CHECK_REPORT_LEN + 256, "{\"result\":\"success\",\"check\":%d,\"report\":\"%s\"}", result, report);
+    ventoy_json_buffer(conn, buf, pos);
+
+    check_free(report);
+    check_free(buf);
+    return 0;
+}
+
+/* {"method":"check_iso", "disk":"sdb", "full":1} */
+static int ventoy_api_check_iso(struct mg_connection *conn, VTOY_JSON *json)
+{
+    int i;
+    uint32_t full = 0;
+    const char *diskname = NULL;
+
+    if (ventoy_code_is_busy())
+    {
+        ventoy_json_result(conn, VTOY_JSON_BUSY_RET);
+        return 0;
+    }
+
+    vtoy_json_get_uint(json, "full", &full);
+    diskname = vtoy_json_get_string_ex(json, "disk");
+    for (i = 0; diskname && i < g_disk_num; i++)
+    {
+        if (strcmp(g_disk_list[i].disk_name, diskname) == 0)
+        {
+            break;
+        }
+    }
+    if (!diskname || i >= g_disk_num)
+    {
+        ventoy_json_result(conn, VTOY_JSON_NOTFOUND_RET);
+        return 0;
+    }
+
+    i = ventoy_iso_check_start(g_disk_list[i].part1_path, full ? 1 : 0);
+    ventoy_json_result(conn, i ? VTOY_JSON_FAILED_RET : VTOY_JSON_SUCCESS_RET);
+    return 0;
+}
+
+/* {"method":"check_iso_state", "stop":1}. The answer has "percent" while the check runs, then "check" and "report" like "check". */
+static int ventoy_api_check_iso_state(struct mg_connection *conn, VTOY_JSON *json)
+{
+    int pos = 0;
+    int result;
+    int percent = 0;
+    uint32_t stop = 0;
+    char *c = NULL;
+    char *buf = NULL;
+    char *report = NULL;
+    char state[128];
+
+    if (vtoy_json_get_uint(json, "stop", &stop) == JSON_SUCCESS && stop)
+    {
+        ventoy_iso_check_stop();
+    }
+
+    if (ventoy_iso_check_running(&percent))
+    {
+        pos = snprintf(state, sizeof(state), "{\"result\":\"success\",\"running\":1,\"full\":%d,\"percent\":%d}",
+            ventoy_iso_check_is_full(), percent);
+        ventoy_json_buffer(conn, state, pos);
+        return 0;
+    }
+
+    report = malloc(VTOY_ISO_REPORT_LEN);
+    buf = malloc(VTOY_ISO_REPORT_LEN + 256);
+    if (!report || !buf)
+    {
+        check_free(report);
+        check_free(buf);
+        ventoy_json_result(conn, VTOY_JSON_FAILED_RET);
+        return 0;
+    }
+
+    result = ventoy_iso_check_result(report);
+
+    /* As in ventoy_api_check, the report has no character that JSON or HTML treat specially, apart from the line ends. */
+    for (c = report; *c; c++)
+    {
+        if (*c == '\n')
+        {
+            *c = '|';
+        }
+    }
+    pos = snprintf(buf, VTOY_ISO_REPORT_LEN + 256, "{\"result\":\"success\",\"running\":0,\"full\":%d,\"check\":%d,\"report\":\"%s\"}",
+        ventoy_iso_check_is_full(), result, report);
     ventoy_json_buffer(conn, buf, pos);
 
     check_free(report);
@@ -1512,6 +1599,8 @@ static JSON_CB g_ventoy_json_cb[] =
     { "update",         ventoy_api_update         },
     { "clean",          ventoy_api_clean          },
     { "check",          ventoy_api_check          },
+    { "check_iso",      ventoy_api_check_iso      },
+    { "check_iso_state", ventoy_api_check_iso_state },
     { "get_percent",    ventoy_api_get_percent    },
 };
 
@@ -1754,7 +1843,7 @@ void ventoy_code_refresh_device(void)
 
 int ventoy_code_is_busy(void)
 {
-    return (g_current_progress == PT_FINISH) ? 0 : 1;
+    return (g_current_progress == PT_FINISH && !ventoy_iso_check_running(NULL)) ? 0 : 1;
 }
 
 int ventoy_code_get_percent(void)

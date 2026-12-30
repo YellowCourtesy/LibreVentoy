@@ -90,6 +90,8 @@ private slots:
 
     void on_actionClear_Ventoy_triggered();
     void on_actionCheck_Boot_Files_triggered();
+    void on_actionCheck_ISOs_Quick_triggered();
+    void on_actionCheck_ISOs_Full_triggered();
 
     void on_actionShow_All_Devices_toggled(bool arg1);
 
@@ -97,6 +99,9 @@ private slots:
 
 private:
     Ui::Ventoy2DiskWindow *ui;
+
+    QString check_report_text(const char *report);
+    void check_isos(int full);
 
 
 };

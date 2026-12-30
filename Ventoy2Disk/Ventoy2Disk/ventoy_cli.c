@@ -198,6 +198,14 @@ static int CLI_CheckParam(int argc, char** argv, PHY_DRIVE_INFO* pDrvInfo, CLI_C
         {
             op = 2;
         }
+        else if (_stricmp(opt, "/ISO") == 0)
+        {
+            op = 3;
+        }
+        else if (_stricmp(opt, "/ISOFULL") == 0)
+        {
+            op = 4;
+        }
         else if (_stricmp(opt, "/GPT") == 0)
         {
             PartStyle = 1;
@@ -251,7 +259,7 @@ static int CLI_CheckParam(int argc, char** argv, PHY_DRIVE_INFO* pDrvInfo, CLI_C
     }
 
     Log("LibreVentoy CLI %s PhyDrive:%d %s SecureBoot:%d ReserveSpace:%dMB USBCheck:%u FS:%s NonDest:%d",
-        op == 0 ? "install" : (op == 1 ? "update" : "check"),
+        op == 0 ? "install" : (op == 1 ? "update" : (op == 2 ? "check" : (op == 3 ? "quick ISO check" : "full ISO check"))),
         PhyDrive, PartStyle ? "GPT" : "MBR",
         g_SecureBoot, ReserveMB, USBCheck, GetVentoyFsFmtNameByTypeA(fstype), NonDest
         );
@@ -460,7 +468,8 @@ PHY_DRIVE_INFO* CLI_PhyDrvInfo(void)
 
 /*
  * /C checks if the boot files on the stick are the same as in this package. It changes nothing.
- * Ventoy2Disk.exe VTOYCLI  { /I | /U | /C }  { /Drive:F: | /PhyDrive:1 }  /GPT  /NoSB  /R:4096 /NoUSBCheck
+ * /ISO checks the ISO files on the stick for damage, /ISOFULL reads all of them and saves their checksums on the stick.
+ * Ventoy2Disk.exe VTOYCLI  { /I | /U | /C | /ISO | /ISOFULL }  { /Drive:F: | /PhyDrive:1 }  /GPT  /NoSB  /R:4096 /NoUSBCheck
  * 
  */
 int VentoyCLIMain(int argc, char** argv)
@@ -492,6 +501,12 @@ int VentoyCLIMain(int argc, char** argv)
             ret = StickCheckPhyDrive(pDrvInfo->PhyDrive, Report, VTOY_CHECK_REPORT_LEN);
             free(Report);
         }
+        goto end;
+    }
+
+    if (CliCfg.op == 3 || CliCfg.op == 4)
+    {
+        ret = IsoCheckPhyDrive(pDrvInfo->PhyDrive, CliCfg.op == 4);
         goto end;
     }
 
