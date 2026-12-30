@@ -72,7 +72,12 @@ typedef int (*stickcheck_read_pf)(void *ctx, unsigned long long offset, void *bu
     X(ISO_SAME,         "- It is the same as at the last full check.") \
     X(ISO_SHA,          "- SHA-256: %s") \
     X(ISO_SAVED,        "Checksums saved on the stick as %s") \
-    X(ISO_NOT_SAVED,    "The checksums could not be saved on the stick.")
+    X(ISO_NOT_SAVED,    "The checksums could not be saved on the stick.") \
+    X(ISO_ORIGINAL,     "- It is the original file. The signed list of checksums from %s has it.") \
+    X(ISO_PUBLISHED,    "- Its checksum is the one that %s publishes. No signature confirms that checksum.") \
+    X(ISO_NOT_LISTED,   "- It is not in the list of known ISO files, so this cannot say if it is the original.") \
+    X(ISO_OTHER,        "NOT THE ORIGINAL: %s") \
+    X(ISO_OTHER_NOTE,   "- The file that %s publishes under this name has another checksum. Download it again from the official site.")
 
 typedef enum
 {

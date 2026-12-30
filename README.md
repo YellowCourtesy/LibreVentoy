@@ -17,12 +17,30 @@ It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and bo
 
 * **Quick** takes seconds. It checks if an ISO is shorter than it should be, and if the system image inside it (squashfs or EROFS) is complete.
 * **Full** reads every ISO completely, which can take many minutes. It also checks the checksums that some ISO files contain, such as those of Debian and Fedora. It saves the SHA-256 of each one on the stick in `ventoy/iso_checksums.sha256`. The next full check says if one has changed since then.
+* **Is it the original?** The full check also compares each ISO with the checksums that 38 distributions publish. The list is part of the package, so this works offline. See [Known ISO files](#known-iso-files).
 
-In the window it is "Option", "Check ISOs". On the command line it is `sudo sh LibreVentoy2Disk.sh -k /dev/sdX` (quick) or `-K` (full) on Linux, where `/dev/sdX` is your stick, and `LibreVentoy2Disk.exe VTOYCLI /ISO /PhyDrive:N` or `/ISOFULL` on Windows, where `N` is the number of the disk. It never changes an ISO file, and does not know if one is the original: for that, compare the SHA-256 with the one that the maker of the ISO publishes. It only looks at files that end in `.iso`.
+In the window it is "Option", "Check ISOs". On the command line it is `sudo sh LibreVentoy2Disk.sh -k /dev/sdX` (quick) or `-K` (full) on Linux, where `/dev/sdX` is your stick, and `LibreVentoy2Disk.exe VTOYCLI /ISO /PhyDrive:N` or `/ISOFULL` on Windows, where `N` is the number of the disk. It never changes an ISO file. It only looks at files that end in `.iso`.
 
-**Check before the start**: the menu also runs the full check on an ISO each time you start it, and only says something if it finds a problem. You can then start it anyway or go back. It reads the whole file, which can take minutes. Press Esc to skip it. The menu can only read the saved checksums, not add one. So an ISO without a checksum of its own is only compared after "Full" in the installers has saved one. If you replaced an ISO by another one with the same name and size, the menu says that it changed, until you run "Full" again. To turn the check off, set `VTOY_ISO_CHECK` to `0` in the global control plugin.
+**Check before the start**: the menu also runs the full check on an ISO each time you start it, and only says something if it finds a problem, or if the ISO is not the original. You can then start it anyway or go back. It reads the whole file, which can take minutes. Press Esc to skip it. The menu can only read the saved checksums, not add one. So an ISO that has no checksum of its own and is not in the list of known ISO files is only compared after "Full" in the installers has saved one. If you replaced such an ISO by another one with the same name and size, the menu says that it changed, until you run "Full" again. To turn the check off, set `VTOY_ISO_CHECK` to `0` in the global control plugin.
 
 Settings files and folders on the stick keep Ventoy's names, such as `ventoy/ventoy.json`. So Ventoy's documentation applies here too.
+
+### Known ISO files
+
+The list has the SHA-256 of more than 11,000 ISO files, old versions included: [INSTALL/ventoy/iso_known.txt](INSTALL/ventoy/iso_known.txt). The answers of the full check:
+
+| Answer | Meaning |
+|---|---|
+| Original | The checksum is in the list, and the signature of the distribution was verified when the list was made |
+| Published | The checksum is in the list, but the distribution did not sign it, or its signature could not be checked, for example because it is on the ISO file and not on the checksum |
+| Not the original | The file has the name of a file in the list, but another checksum |
+| Not in the list | Nothing is known about it. It can be newer than the list, or from a distribution that is not in it. The menu says nothing about these |
+
+* Some distributions use the same name for each new version, such as `archlinux-x86_64.iso`. With such a name, another checksum is "not in the list" and not "not the original".
+* Someone who changed an ISO can also change its name. Then it is "not in the list".
+* Not in the list: Windows, because Microsoft's download page refuses automatic requests, and ISO files whose distribution does not publish a SHA-256.
+
+Neither the stick nor the installers use the internet for this. `build/iso-hashes.py` makes the list from the addresses in `build/iso-sources.tsv`. It also runs on GitHub: Actions, "LibreVentoy CI", "Run workflow", branch `Testing`, and tick "Only update the list of known ISO files".
 
 The systems tested with this fork are in [build/README.md](build/README.md).
 

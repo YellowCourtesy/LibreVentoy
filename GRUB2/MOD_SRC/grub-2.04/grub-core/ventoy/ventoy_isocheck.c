@@ -8,6 +8,9 @@
  * source: build/recipes/grub.sh copies isocheck.c from StickCheck to this
  * folder. This file has what GRUB needs around it.
  *
+ * It also compares the ISO with the checksums that the distributions publish. An
+ * ISO that is not in that list starts without a message.
+ *
  * GRUB cannot create files, so this only reads the checksums that the
  * installers save, and never adds one.
  */
@@ -71,13 +74,13 @@ static void menu_check_print(void *ctx, stickcheck_text id, const char *arg)
 {
     menu_check *c = (menu_check *)ctx;
 
-    if (id == SC_ISO_DAMAGED || id == SC_ISO_READ || id == SC_ISO_CHANGED)
+    if (id == SC_ISO_DAMAGED || id == SC_ISO_READ || id == SC_ISO_CHANGED || id == SC_ISO_OTHER)
     {
         c->problem = id;
     }
-    else if ((id == SC_ISO_INSIDE || id == SC_ISO_SUM) && c->details < MAX_DETAILS)
+    else if ((id == SC_ISO_INSIDE || id == SC_ISO_SUM || id == SC_ISO_OTHER_NOTE) && c->details < MAX_DETAILS)
     {
-        grub_snprintf(c->detail[c->details++], MAX_SHOW + 1, "%s", arg);
+        grub_snprintf(c->detail[c->details++], MAX_SHOW + 1, id == SC_ISO_OTHER_NOTE ? "(%s)" : "%s", arg);
     }
 }
 
@@ -140,6 +143,33 @@ static int menu_saved_sum(const char *root, const iso_entry *iso, iso_entry *sav
     return found;
 }
 
+/* The list of published checksums is in partition 2. NULL if it cannot be read. */
+static char *menu_known(void)
+{
+    const char *part = ventoy_get_env("vtoy_efi_part");
+    grub_file_t file = part ? ventoy_grub_file_open(VENTOY_FILE_TYPE, "%s/" ISOCHECK_KNOWN, part) : NULL;
+    char *text = NULL;
+
+    if (file && file->size < MAX_SUM_FILE)
+    {
+        text = grub_malloc(file->size + 1);
+        if (text && grub_file_read(file, text, file->size) != (grub_ssize_t)file->size)
+        {
+            grub_free(text);
+            text = NULL;
+        }
+        if (text)
+        {
+            text[file->size] = 0;
+        }
+    }
+    if (file)
+    {
+        grub_file_close(file);
+    }
+    return text;
+}
+
 static const char *menu_text(const char *name)
 {
     const char *text = ventoy_get_vmenu_title(name);
@@ -156,6 +186,7 @@ grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **arg
     int i, key, back = 0;
     const char *val = ventoy_get_env("VTOY_ISO_CHECK");
     const char *path;
+    char *known = NULL;
     grub_file_t file;
     check_state *s = NULL;
     menu_check *c = NULL;
@@ -195,6 +226,8 @@ grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **arg
     s->ctx = c;
     s->full = 1;
     s->total = iso.size;
+    known = menu_known();
+    s->known = known;
 
     show_text("\n");
     show_text(menu_text("VTLANG_ISO_CHECK_RUNS"));
@@ -220,7 +253,8 @@ grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **arg
     grub_printf("\n%s\n\n", iso.path);
     grub_setcolorstate(GRUB_TERM_COLOR_HIGHLIGHT);
     grub_printf("%s", menu_text(c->problem == SC_ISO_DAMAGED ? "VTLANG_ISO_CHECK_DAMAGED" :
-                                c->problem == SC_ISO_READ ? "VTLANG_ISO_CHECK_READ" : "VTLANG_ISO_CHECK_CHANGED"));
+                                c->problem == SC_ISO_READ ? "VTLANG_ISO_CHECK_READ" :
+                                c->problem == SC_ISO_OTHER ? "VTLANG_ISO_CHECK_OTHER" : "VTLANG_ISO_CHECK_CHANGED"));
     grub_setcolorstate(GRUB_TERM_COLOR_NORMAL);
     grub_printf("\n\n");
     for (i = 0; i < c->details; i++)
@@ -242,6 +276,7 @@ grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **arg
     grub_printf("%s\n", back ? "Not started" : "Started anyway");
 
 end:
+    grub_free(known);
     grub_free(iso.path);
     grub_free(s);
     grub_free(c);

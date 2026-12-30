@@ -114,6 +114,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"تم حفظ المجاميع الاختبارية على الذاكرة باسم %s",
         "STR_CHECK_ISO_NOT_SAVED":"تعذر حفظ المجاميع الاختبارية على الذاكرة.",
+        "STR_CHECK_ISO_ORIGINAL":"- هذا هو الملف الأصلي. وهو موجود في قائمة المجاميع الاختبارية الموقعة من %s.",
+        "STR_CHECK_ISO_PUBLISHED":"- مجموعه الاختباري هو الذي ينشره %s. لا يوجد توقيع يؤكد هذا المجموع.",
+        "STR_CHECK_ISO_NOT_LISTED":"- ليس في قائمة ملفات ISO المعروفة، لذلك لا يمكن معرفة ما إذا كان الأصلي.",
+        "STR_CHECK_ISO_OTHER":"ليس الأصلي: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- الملف الذي ينشره %s بهذا الاسم له مجموع اختباري مختلف. نزّله مرة أخرى من الموقع الرسمي.",
 
         "STRXXX":""
     },
@@ -232,6 +237,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"چیک سم ڈرائیو پر اس نام سے محفوظ ہوئے: %s",
         "STR_CHECK_ISO_NOT_SAVED":"چیک سم ڈرائیو پر محفوظ نہیں کیے جا سکے۔",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX": ""
     },
@@ -350,6 +360,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -468,6 +483,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -586,6 +606,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256：%s",
         "STR_CHECK_ISO_SAVED":"校验和已保存到 U 盘：%s",
         "STR_CHECK_ISO_NOT_SAVED":"无法将校验和保存到 U 盘。",
+        "STR_CHECK_ISO_ORIGINAL":"- 这是原版文件。%s 的签名校验和列表中有它。",
+        "STR_CHECK_ISO_PUBLISHED":"- 它的校验和与 %s 公布的一致。但该校验和没有签名确认。",
+        "STR_CHECK_ISO_NOT_LISTED":"- 它不在已知 ISO 文件列表中，因此无法判断是否为原版。",
+        "STR_CHECK_ISO_OTHER":"不是原版：%s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- %s 以此名称发布的文件校验和不同。请从官方网站重新下载。",
 
         "STRXXX":""
     },
@@ -704,6 +729,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -822,6 +852,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -940,6 +975,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX": ""
     },
@@ -1058,6 +1098,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -1176,6 +1221,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -1294,6 +1344,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Somas de verificação salvas no pendrive como %s",
         "STR_CHECK_ISO_NOT_SAVED":"Não foi possível salvar as somas de verificação no pendrive.",
+        "STR_CHECK_ISO_ORIGINAL":"- É o arquivo original. Está na lista assinada de somas de verificação de %s.",
+        "STR_CHECK_ISO_PUBLISHED":"- A soma de verificação é a que %s publica. Nenhuma assinatura confirma essa soma.",
+        "STR_CHECK_ISO_NOT_LISTED":"- Não está na lista de arquivos ISO conhecidos, então não dá para saber se é o original.",
+        "STR_CHECK_ISO_OTHER":"NÃO É O ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- O arquivo que %s publica com este nome tem outra soma de verificação. Baixe-o de novo do site oficial.",
 
         "STRXXX":""
     },
@@ -1412,6 +1467,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -1530,6 +1590,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -1648,6 +1713,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -1766,6 +1836,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -1884,6 +1959,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256 : %s",
         "STR_CHECK_ISO_SAVED":"Sommes de contrôle enregistrées sur la clé sous %s",
         "STR_CHECK_ISO_NOT_SAVED":"Les sommes de contrôle n'ont pas pu être enregistrées sur la clé.",
+        "STR_CHECK_ISO_ORIGINAL":"- C'est le fichier original. Il figure dans la liste signée des sommes de contrôle de %s.",
+        "STR_CHECK_ISO_PUBLISHED":"- Sa somme de contrôle est celle que publie %s. Aucune signature ne confirme cette somme.",
+        "STR_CHECK_ISO_NOT_LISTED":"- Il n'est pas dans la liste des fichiers ISO connus, donc impossible de dire si c'est l'original.",
+        "STR_CHECK_ISO_OTHER":"PAS L'ORIGINAL : %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- Le fichier que %s publie sous ce nom a une autre somme de contrôle. Téléchargez-le à nouveau depuis le site officiel.",
 
         "STRXXX":""
     },
@@ -2002,6 +2082,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -2120,6 +2205,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -2238,6 +2328,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Sumas de verificación guardadas en la memoria como %s",
         "STR_CHECK_ISO_NOT_SAVED":"No se pudieron guardar las sumas de verificación en la memoria.",
+        "STR_CHECK_ISO_ORIGINAL":"- Es el archivo original. Está en la lista firmada de sumas de verificación de %s.",
+        "STR_CHECK_ISO_PUBLISHED":"- Su suma de verificación es la que publica %s. Ninguna firma confirma esa suma.",
+        "STR_CHECK_ISO_NOT_LISTED":"- No está en la lista de archivos ISO conocidos, así que no se puede saber si es el original.",
+        "STR_CHECK_ISO_OTHER":"NO ES EL ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- El archivo que %s publica con este nombre tiene otra suma de verificación. Descárgalo de nuevo del sitio oficial.",
 
         "STRXXX":""
     },
@@ -2356,6 +2451,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Sumas de verificación guardadas en la memoria como %s",
         "STR_CHECK_ISO_NOT_SAVED":"No se pudieron guardar las sumas de verificación en la memoria.",
+        "STR_CHECK_ISO_ORIGINAL":"- Es el archivo original. Está en la lista firmada de sumas de verificación de %s.",
+        "STR_CHECK_ISO_PUBLISHED":"- Su suma de verificación es la que publica %s. Ninguna firma confirma esa suma.",
+        "STR_CHECK_ISO_NOT_LISTED":"- No está en la lista de archivos ISO conocidos, así que no se puede saber si es el original.",
+        "STR_CHECK_ISO_OTHER":"NO ES EL ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- El archivo que %s publica con este nombre tiene otra suma de verificación. Descárgalo de nuevo del sitio oficial.",
 
         "STRXXX":""
     },
@@ -2474,6 +2574,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Контрольные суммы сохранены на флешке как %s",
         "STR_CHECK_ISO_NOT_SAVED":"Не удалось сохранить контрольные суммы на флешке.",
+        "STR_CHECK_ISO_ORIGINAL":"- Это оригинальный файл. Он есть в подписанном списке контрольных сумм от %s.",
+        "STR_CHECK_ISO_PUBLISHED":"- Его контрольная сумма совпадает с той, что публикует %s. Подписи, подтверждающей её, нет.",
+        "STR_CHECK_ISO_NOT_LISTED":"- Его нет в списке известных ISO-файлов, поэтому нельзя сказать, оригинал ли это.",
+        "STR_CHECK_ISO_OTHER":"НЕ ОРИГИНАЛ: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- У файла, который %s публикует под этим именем, другая контрольная сумма. Скачайте его ещё раз с официального сайта.",
 
         "STRXXX":""
     },
@@ -2592,6 +2697,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"চেকসামগুলি ড্রাইভে এই নামে সংরক্ষিত হয়েছে: %s",
         "STR_CHECK_ISO_NOT_SAVED":"চেকসামগুলি ড্রাইভে সংরক্ষণ করা যায়নি।",
+        "STR_CHECK_ISO_ORIGINAL":"- এটি আসল ফাইল। %s-এর স্বাক্ষরিত চেকসাম তালিকায় এটি আছে।",
+        "STR_CHECK_ISO_PUBLISHED":"- এর চেকসাম %s-এর প্রকাশিত চেকসামের মতোই। কোনো স্বাক্ষর সেই চেকসাম নিশ্চিত করে না।",
+        "STR_CHECK_ISO_NOT_LISTED":"- এটি পরিচিত ISO ফাইলের তালিকায় নেই, তাই এটি আসল কি না বলা যায় না।",
+        "STR_CHECK_ISO_OTHER":"আসল নয়: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- %s এই নামে যে ফাইল প্রকাশ করে তার চেকসাম আলাদা। অফিসিয়াল সাইট থেকে এটি আবার ডাউনলোড করুন।",
 
         "STRXXX":""
     },
@@ -2710,6 +2820,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"चेकसम ड्राइव पर इस नाम से सहेजे गए: %s",
         "STR_CHECK_ISO_NOT_SAVED":"चेकसम ड्राइव पर सहेजे नहीं जा सके।",
+        "STR_CHECK_ISO_ORIGINAL":"- यह मूल फ़ाइल है। यह %s की हस्ताक्षरित चेकसम सूची में है।",
+        "STR_CHECK_ISO_PUBLISHED":"- इसका चेकसम वही है जो %s प्रकाशित करता है। कोई हस्ताक्षर उस चेकसम की पुष्टि नहीं करता।",
+        "STR_CHECK_ISO_NOT_LISTED":"- यह ज्ञात ISO फ़ाइलों की सूची में नहीं है, इसलिए यह नहीं कहा जा सकता कि यह मूल है या नहीं।",
+        "STR_CHECK_ISO_OTHER":"मूल फ़ाइल नहीं: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- %s इस नाम से जो फ़ाइल प्रकाशित करता है उसका चेकसम अलग है। इसे आधिकारिक साइट से फिर से डाउनलोड करें।",
 
         "STRXXX":""
     },
@@ -2828,6 +2943,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -2946,6 +3066,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -3064,6 +3189,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -3182,6 +3312,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -3300,6 +3435,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -3418,6 +3558,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -3536,6 +3681,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256：%s",
         "STR_CHECK_ISO_SAVED":"總和檢查碼已儲存到隨身碟：%s",
         "STR_CHECK_ISO_NOT_SAVED":"無法將總和檢查碼儲存到隨身碟。",
+        "STR_CHECK_ISO_ORIGINAL":"- 這是原版檔案。%s 的簽章校驗和清單中有它。",
+        "STR_CHECK_ISO_PUBLISHED":"- 它的校驗和與 %s 公布的一致。但該校驗和沒有簽章確認。",
+        "STR_CHECK_ISO_NOT_LISTED":"- 它不在已知 ISO 檔案清單中，因此無法判斷是否為原版。",
+        "STR_CHECK_ISO_OTHER":"不是原版：%s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- %s 以此名稱發布的檔案校驗和不同。請從官方網站重新下載。",
 
         "STRXXX":""
     },
@@ -3654,6 +3804,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -3772,6 +3927,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -3890,6 +4050,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -4008,6 +4173,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -4126,6 +4296,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -4244,6 +4419,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -4362,6 +4542,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -4480,6 +4665,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -4598,6 +4788,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Somas de verificação guardadas na pen como %s",
         "STR_CHECK_ISO_NOT_SAVED":"Não foi possível guardar as somas de verificação na pen.",
+        "STR_CHECK_ISO_ORIGINAL":"- É o ficheiro original. Está na lista assinada de somas de verificação de %s.",
+        "STR_CHECK_ISO_PUBLISHED":"- A soma de verificação é a que %s publica. Nenhuma assinatura confirma essa soma.",
+        "STR_CHECK_ISO_NOT_LISTED":"- Não está na lista de ficheiros ISO conhecidos, por isso não é possível saber se é o original.",
+        "STR_CHECK_ISO_OTHER":"NÃO É O ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- O ficheiro que %s publica com este nome tem outra soma de verificação. Transfira-o novamente do site oficial.",
 
         "STRXXX":""
     },
@@ -4716,6 +4911,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksum disimpan di flashdisk sebagai %s",
         "STR_CHECK_ISO_NOT_SAVED":"Checksum tidak dapat disimpan di flashdisk.",
+        "STR_CHECK_ISO_ORIGINAL":"- Ini berkas asli. Berkas ini ada dalam daftar checksum bertanda tangan dari %s.",
+        "STR_CHECK_ISO_PUBLISHED":"- Checksum-nya sama dengan yang diterbitkan %s. Tidak ada tanda tangan yang memastikan checksum itu.",
+        "STR_CHECK_ISO_NOT_LISTED":"- Berkas ini tidak ada dalam daftar berkas ISO yang dikenal, jadi tidak dapat dipastikan apakah asli.",
+        "STR_CHECK_ISO_OTHER":"BUKAN YANG ASLI: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- Berkas yang diterbitkan %s dengan nama ini memiliki checksum lain. Unduh lagi dari situs resmi.",
 
         "STRXXX":""
     },
@@ -4834,6 +5034,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -4952,6 +5157,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -5070,6 +5280,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -5189,6 +5404,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },    
@@ -5307,6 +5527,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -5425,6 +5650,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -5543,6 +5773,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -5661,6 +5896,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -5779,6 +6019,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -5898,6 +6143,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -6016,6 +6266,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -6134,6 +6389,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     },
@@ -6252,6 +6512,11 @@
         "STR_CHECK_ISO_SHA":"- SHA-256: %s",
         "STR_CHECK_ISO_SAVED":"Checksums saved on the stick as %s",
         "STR_CHECK_ISO_NOT_SAVED":"The checksums could not be saved on the stick.",
+        "STR_CHECK_ISO_ORIGINAL":"- It is the original file. The signed list of checksums from %s has it.",
+        "STR_CHECK_ISO_PUBLISHED":"- Its checksum is the one that %s publishes. No signature confirms that checksum.",
+        "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
+        "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
+        "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
 
         "STRXXX":""
     }

@@ -2,34 +2,34 @@
 
 What is wanted, but not started. Two rules apply to all new features:
 
-- The installers and the stick never need the internet. Anything that does is optional and runs only when the user asks.
+- The installers and the stick do not use the internet. Only the build and other jobs in GitHub Actions do.
 - New code goes into its own files where possible, so that new versions of Ventoy stay easy to take over.
 
 ## To test: Windows 11 without an online account
 
 Since 1.17.1. Setup of Windows 11 24H2 and later is new, and the place and time of the answer file come from documentation and not from a test. This needs a real Windows 11 ISO. `X:\Windows\system32\ventoy.log` must say "Write answer file".
 
-## 1. ISO checker: is this ISO the original?
+## 1. In "Check ISOs": is there a newer version?
 
-"Check ISOs" (since 1.1.19-1.19) finds damaged ISO files and saves their checksums. What is missing is to compare each one with the checksum that its distribution publishes. Going online for that is a separate choice of the user, and it never downloads an ISO.
+The list of known ISO files (since 1.1.19-1.23, see [README.md](README.md#known-iso-files)) also knows newer files of the same distribution. The full check can say so, offline.
 
-- There is no complete database of ISO checksums, and none is needed. Most large distributions publish a checksum file, often signed. The checker needs a list of where each file is, and which key signs it.
-- Start with about 20 common distributions. [quickget](https://github.com/quickemu-project/quickemu) has such addresses for many systems and is a useful reference.
-- The list and the keys are part of the package and are reviewed like any other file here. A changed key is never accepted automatically.
-- Three answers: **original** (checksum and signature fit), **not original** (checksum does not fit) and **unknown** (not in the list, or nothing to compare with). Unknown is never shown as good. If a distribution publishes a checksum without a signature, the answer says so.
-- Without internet, the user can put the checksum file and its signature next to the ISO.
+- The names of the files give the version and the edition. Where a name has no version, the answer is "unknown".
+- The message says from which day the list is.
+- It only says so. It never downloads an ISO, because that would make this project another link in the supply chain, and responsible for what it delivers.
 
-## 2. In the same checker: is there a newer version?
+## 2. In "Check ISOs": a checksum file next to the ISO
 
-It only says so. It never downloads an ISO, because that would make this project another link in the supply chain, and responsible for what it delivers.
+For ISO files that are newer than the list, or not in it. The user puts the checksum file of the distribution, and its signature, next to the ISO.
 
-- [endoflife.date](https://endoflife.date) has free version data for many distributions.
-- The name or volume label of the ISO gives the version that is on the stick. If that is unclear, the answer is "unknown".
+- The installers have to check signatures themselves, with the keys from `build/iso-keys/`. Most are RSA, which BearSSL has. Reading OpenPGP files is new code, and these files may have been made to attack it. So it supports only the kinds that are needed, and gets tests with damaged files.
 
-## 3. Warning in the boot menu
+## Longer list of known ISO files
 
-Needs 1. "Check ISOs" would also write its results to the stick, and the menu marks ISOs that are unknown or not original, and asks before it starts them.
+- Distributions that only publish SHA-512 or MD5: EndeavourOS, Slackware, some of Manjaro, and old versions of Ubuntu, Debian and others.
+- Windows: Microsoft's download page refuses automatic requests.
+- Omarchy before 4.0.0: its checksums are only in the release notes on GitHub.
+- Signatures of the ISO file itself (Arch Linux, CachyOS and others): to check them, the ISO has to be downloaded once.
 
-- Since 1.1.19-1.22 the menu reads the whole ISO before it starts and compares it with the saved checksum, see `ventoy_isocheck.c`. So only the answer (original, not original, unknown) is missing there. GRUB cannot read the date of a file on exFAT, so the menu compares name, size and, unless the check is off or skipped, the checksum.
-- Someone who can change the ISO can also change the saved results. This protects against damage and mix-ups, not against an attacker who had the stick, unless the results are signed with a key of the user.
-- This changes the menu itself, which makes new versions of Ventoy harder to take over. Keep it as small as possible.
+## Later, and to be avoided
+
+Anything that uses the internet outside GitHub Actions, such as a button that fetches newer checksums.

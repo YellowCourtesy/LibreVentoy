@@ -138,6 +138,7 @@ for a in i386 x86_64 aarch64; do
     echo "Marker file. Ventoy's GRUB checks that it exists." > "$esp/tool/mount.exfat-fuse_$a"
 done
 cp "$inst/tool/create_ventoy_iso_part_dm.sh" "$esp/tool/"
+cp "$inst/ventoy/iso_known.txt" "$esp/ventoy/"
 
 # The log of the last 16 starts, 32 KB for each. GRUB can only write into a file
 # that exists, in one piece: GRUB2/MOD_SRC/grub-2.04/grub-core/ventoy/ventoy_bootlog.c
@@ -165,6 +166,7 @@ dir=LibreVentoy-${edition:+$edition-}$version
 pkg=$work/$dir
 mkdir -p "$pkg/boot" "$pkg/ventoy" "$pkg/tool"
 echo "$version" > "$pkg/ventoy/version"
+cp "$inst/ventoy/iso_known.txt" "$pkg/ventoy/"
 # Only the installers show the name "Standard".
 echo "${edition:-Standard}" > "$pkg/ventoy/edition"
 xz32 "$img" > "$pkg/ventoy/ventoy.disk.img.xz"

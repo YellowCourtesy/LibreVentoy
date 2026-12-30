@@ -100,6 +100,7 @@
     "VTLANG_ISO_CHECK_DAMAGED": "ملف ISO هذا تالف. انسخه إلى وحدة USB مرة أخرى.",
     "VTLANG_ISO_CHECK_READ": "لا يمكن قراءة ملف ISO هذا بالكامل. انسخه إلى وحدة USB مرة أخرى. إذا لم يفد ذلك، فقد تكون وحدة USB معطوبة.",
     "VTLANG_ISO_CHECK_CHANGED": "ملف ISO هذا ليس كما كان عند آخر فحص كامل. إذا لم تستبدله بنفسك، فانسخه إلى وحدة USB مرة أخرى.",
+    "VTLANG_ISO_CHECK_OTHER": "ملف ISO هذا ليس الأصلي. الملف الرسمي بهذا الاسم له مجموع اختباري مختلف. نزّله مرة أخرى من الموقع الرسمي.",
     "VTLANG_ISO_CHECK_KEYS": "اضغط على Enter لتشغيله على أي حال، أو على Esc للرجوع.",
     "VTLANG_LEFT_OUT_BOOTMGR": "لا تتضمن هذه النسخة من LibreVentoy مدير الإقلاع من مايكروسوفت، الذي يحتاجه ملف ISO هذا في وضع WIMBOOT. سيبدأ في الوضع العادي. النسخة LibreVentoy-MicrosoftBootmgr تتضمنه.",
     "VTLANG_LEFT_OUT_WINDOWS": "لا تدعم هذه النسخة من LibreVentoy ملفات ISO الخاصة بويندوز. قد يبدأ برنامج تثبيت ويندوز، لكنه لن يجد ملفاته. استخدم نسخة أخرى من LibreVentoy.",

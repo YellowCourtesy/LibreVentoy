@@ -123,6 +123,8 @@ typedef struct check_state
     u8 iso_md5[16];
     u64 iso_md5_len;
     int looked_inside;  /* something apart from the length was checked */
+
+    const char *known;  /* the content of ISOCHECK_KNOWN, or NULL */
 } check_state;
 
 static u32 get16(const u8 *p) { return p[0] | ((u32)p[1] << 8); }
@@ -1497,6 +1499,106 @@ static int same_time(long long a, long long b)
 }
 #endif
 
+/* ---------- The checksums that the distributions publish ---------- */
+
+typedef enum
+{
+    KNOWN_NOT,          /* not in the list */
+    KNOWN_SIGNED,       /* the checksum is in the list, and its signature was verified when the list was made */
+    KNOWN_PUBLISHED,    /* the checksum is in the list, without a signature */
+    KNOWN_OTHER         /* a file with this name is in the list, but with another checksum */
+} known_state;
+
+/* 1 if the text up to the end of the line is this name */
+static int line_is(const char *line, const char *name)
+{
+    while (*name && lower(*line) == lower(*name))
+    {
+        line++;
+        name++;
+    }
+    return *name == 0 && (*line == '\n' || *line == '\r' || *line == 0);
+}
+
+/*
+ * Look for a checksum. "= DISTRIBUTION" is a line in front of its files, and
+ * each file is "CHECKSUM FLAG NAME". FLAG is S (signed) or U, and a small
+ * letter if other files can have the same name. distro has room for 64 bytes.
+ */
+static known_state known_find(const char *list, const char *sha, const char *path, char *distro)
+{
+    const char *line, *next, *title = NULL, *found = NULL, *name = path;
+    known_state state = KNOWN_NOT;
+    int i;
+
+    for (; *path; path++)
+    {
+        name = *path == '/' ? path + 1 : name;
+    }
+    for (line = list; line; line = next)
+    {
+        next = strchr(line, '\n');
+        next = next ? next + 1 : NULL;
+        if (line[0] == '=' && line[1] == ' ')
+        {
+            title = line + 2;
+            continue;
+        }
+        if (line[0] == '#' || !title)
+        {
+            continue;
+        }
+        for (i = 0; i < 64 && line[i] == sha[i]; i++)
+        {
+        }
+        if (i == 64 && line[64] == ' ')
+        {
+            state = lower(line[65]) == 's' ? KNOWN_SIGNED : KNOWN_PUBLISHED;
+            found = title;
+            if (state == KNOWN_SIGNED)
+            {
+                break;
+            }
+            continue;
+        }
+        for (; i < 67 && line[i] && line[i] != '\n'; i++)
+        {
+        }
+        if (state == KNOWN_NOT && i == 67 && (line[65] == 'S' || line[65] == 'U') && line_is(line + 67, name))
+        {
+            state = KNOWN_OTHER;
+            found = title;
+        }
+    }
+    for (i = 0; found && i < 63 && found[i] && found[i] != '\n' && found[i] != '\r'; i++)
+    {
+        distro[i] = found[i];
+    }
+    distro[found ? i : 0] = 0;
+    return state;
+}
+
+#ifndef ISOCHECK_GRUB
+static char *known_read(void)
+{
+    FILE *f = fopen(ISOCHECK_KNOWN, "rb");
+    char *text = NULL;
+    size_t len;
+
+    if (f)
+    {
+        text = (char *)malloc(MAX_SUM_FILE);
+        if (text)
+        {
+            len = fread(text, 1, MAX_SUM_FILE - 1, f);
+            text[len] = 0;
+        }
+        fclose(f);
+    }
+    return text;
+}
+#endif
+
 /* ---------- One ISO ---------- */
 
 /*
@@ -1507,6 +1609,8 @@ static int same_time(long long a, long long b)
 static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry *saved)
 {
     static const char digit[] = "0123456789abcdef";
+    char distro[64];
+    known_state known = KNOWN_NOT;
     int i, rc = 0, sums = 0, sums_bad = 0;
     u64 length, before = s->done;
     u8 sum[32];
@@ -1570,7 +1674,7 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
         hash_init(&md5, 0);
 #ifdef ISOCHECK_GRUB
         /* The menu only needs it to compare, and does not wait for it otherwise. */
-        if (read_all(s, saved ? &sha : NULL, &md5))
+        if (read_all(s, saved || s->known ? &sha : NULL, &md5))
 #else
         if (read_all(s, &sha, &md5))
 #endif
@@ -1627,11 +1731,23 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
         }
         iso->sha[64] = 0;
 
+        /* A published checksum says more than the one of the last check, which may be of another file. */
+        known = known_find(s->known, iso->sha, iso->path, distro);
+        if (known == KNOWN_OTHER)
+        {
+            say(s, SC_ISO_OTHER, iso->path);
+            say(s, SC_ISO_OTHER_NOTE, distro);
+            say(s, SC_ISO_SHA, iso->sha);
+            iso->sha[0] = 0;
+            rc = 1;
+            goto end;
+        }
+
         /* Another size or time means that the user replaced the file. The menu does not know the time. */
 #ifdef ISOCHECK_GRUB
-        if (saved && !same_name(saved->sha, iso->sha))
+        if (known == KNOWN_NOT && saved && !same_name(saved->sha, iso->sha))
 #else
-        if (saved && saved->size == iso->size && same_time(saved->mtime, iso->mtime) && !same_name(saved->sha, iso->sha))
+        if (known == KNOWN_NOT && saved && saved->size == iso->size && same_time(saved->mtime, iso->mtime) && !same_name(saved->sha, iso->sha))
 #endif
         {
             say(s, SC_ISO_CHANGED, iso->path);
@@ -1665,6 +1781,10 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
         {
             say(s, SC_ISO_SAME, "");
         }
+        if (s->known)
+        {
+            say(s, known == KNOWN_SIGNED ? SC_ISO_ORIGINAL : known == KNOWN_PUBLISHED ? SC_ISO_PUBLISHED : SC_ISO_NOT_LISTED, distro);
+        }
         say(s, SC_ISO_SHA, iso->sha);
     }
 
@@ -1683,6 +1803,7 @@ end:
 int isocheck(const char *root, int full, stickcheck_print_pf print, isocheck_progress_pf progress, void *ctx)
 {
     int i, rc, bad = 0;
+    char *known = NULL;
     iso_list isos, saved;
     iso_entry *entry, *old;
     check_state s;
@@ -1715,6 +1836,8 @@ int isocheck(const char *root, int full, stickcheck_print_pf print, isocheck_pro
     if (full)
     {
         sums_load(&saved, root);
+        known = known_read();
+        s.known = known;
     }
 
     for (i = 0; i < isos.count && !s.stop; i++)
@@ -1755,6 +1878,7 @@ int isocheck(const char *root, int full, stickcheck_print_pf print, isocheck_pro
 
     list_free(&isos);
     list_free(&saved);
+    free(known);
     return bad ? STICKCHECK_DIFFERENT : s.stop ? STICKCHECK_FAILED : STICKCHECK_OK;
 }
 
@@ -1778,6 +1902,7 @@ char isocheck_color(stickcheck_text id)
         case SC_ISO_BAD:
         case SC_ISO_DAMAGED:
         case SC_ISO_CHANGED:
+        case SC_ISO_OTHER:
             return 'r';
         case SC_ISO_FAILED:
         case SC_ISO_NO_PART:

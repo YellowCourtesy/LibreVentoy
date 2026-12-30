@@ -52,7 +52,7 @@ def implant(d):
 
 
 def check(mode='full'):
-    r = subprocess.run([vtoycli, 'isocheck', mode, stick], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
+    r = subprocess.run([vtoycli, 'isocheck', mode, stick], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60, cwd=work.name)
     return r.returncode, r.stdout + r.stderr
 
 
@@ -130,6 +130,36 @@ if open(SUMS).read() != saved:
     print('FAILED the checksum of a changed file replaced the good one')
 os.utime(path, (stat.st_atime, stat.st_mtime + 100000))
 expect('replaced file with another time', None, 0, FINE, without=['the same as at the last'])
+
+# The checksums that distributions publish, which the installers read from the folder they start in
+os.mkdir(work.name + '/ventoy')
+def known(*lines):
+    open(work.name + '/ventoy/iso_known.txt', 'w').write('# comment\n' + ''.join(x + '\n' for x in lines))
+other = '0' * 64
+known('= Example Linux', f'{sha(live)} S live.iso', f'{sha(debian)} U Debian.iso', f'{other} S fedora.iso', '= Second', f'{other} s moving.iso')
+ORIGINAL, PUBLISHED = 'The signed list of checksums from Example Linux has it.', 'the one that Example Linux publishes'
+UNKNOWN, OTHER = 'not in the list of known ISO files', 'NOT THE ORIGINAL: '
+expect('original, signed', {'live.iso': live}, 0, FINE, ORIGINAL, without=[PUBLISHED, UNKNOWN])
+expect('original with another name', {'x/my copy.iso': live}, 0, FINE, ORIGINAL)
+expect('original, not signed', {'debian.iso': debian}, 0, FINE, PUBLISHED, without=[ORIGINAL])
+expect('not the original', {'x/FEDORA.iso': fedora}, 1, OTHER + 'x/FEDORA.iso', 'The file that Example Linux publishes', without=['No damage found: '])
+expect('not the original, second time', None, 1, OTHER)
+expect('not the original, quick', None, 0, FINE, mode='quick', without=[OTHER])
+expect('name of several files', {'moving.iso': fedora}, 0, FINE, UNKNOWN, without=[OTHER])
+expect('longer name', {'afedora.iso': fedora, 'fedora.iso.iso': fedora}, 0, FINE, UNKNOWN, without=[OTHER])
+plain = fedora[:32768 + 883] + b' ' * 512 + fedora[32768 + 883 + 512:]
+fill({'a.iso': flip(plain, in_fedora + 12345)})
+known('= Example Linux')
+check()
+stat = os.stat(stick + '/a.iso')
+open(stick + '/a.iso', 'wb').write(plain)
+os.utime(stick + '/a.iso', ns=(stat.st_atime_ns, stat.st_mtime_ns))
+known('= Example Linux', f'{sha(plain)} S a.iso')
+expect('replaced by the original, same time', None, 0, FINE, ORIGINAL, without=['CHANGED'])
+for broken in (b'', b'= ', f'= X\n{sha(fedora)}'.encode(), b'= X\n' + noise.randbytes(5000), f'{sha(fedora)} S live.iso'.encode()):
+    open(work.name + '/ventoy/iso_known.txt', 'wb').write(broken)
+    expect('broken list', {'live.iso': fedora}, 0, FINE)
+shutil.rmtree(work.name + '/ventoy')
 
 # Damaged
 for mode in ('quick', 'full'):

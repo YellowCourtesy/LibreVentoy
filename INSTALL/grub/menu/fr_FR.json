@@ -101,6 +101,7 @@
     "VTLANG_ISO_CHECK_DAMAGED": "Ce fichier ISO est endommagé. Copiez-le à nouveau sur la clé USB.",
     "VTLANG_ISO_CHECK_READ": "Ce fichier ISO ne peut pas être lu entièrement. Copiez-le à nouveau sur la clé USB. Si cela n'aide pas, la clé est peut-être défectueuse.",
     "VTLANG_ISO_CHECK_CHANGED": "Ce fichier ISO n'est plus le même que lors de sa dernière vérification complète. Si vous ne l'avez pas remplacé vous-même, copiez-le à nouveau sur la clé USB.",
+    "VTLANG_ISO_CHECK_OTHER": "Ce fichier ISO n'est pas l'original. Le fichier officiel portant ce nom a une autre somme de contrôle. Téléchargez-le à nouveau depuis le site officiel.",
     "VTLANG_ISO_CHECK_KEYS": "Appuyez sur Entrée pour le démarrer quand même, ou sur Échap pour revenir.",
     "VTLANG_LEFT_OUT_BOOTMGR": "Cette édition de LibreVentoy ne contient pas le gestionnaire de démarrage de Microsoft, dont ce fichier ISO a besoin en mode WIMBOOT. Il démarre en mode normal. L'édition LibreVentoy-MicrosoftBootmgr le contient.",
     "VTLANG_LEFT_OUT_WINDOWS": "Cette édition de LibreVentoy ne prend pas en charge les fichiers ISO de Windows. L'installation de Windows peut démarrer, mais ne trouvera pas ses fichiers. Utilisez une autre édition de LibreVentoy.",

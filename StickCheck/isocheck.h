@@ -14,6 +14,12 @@
 #define ISOCHECK_SUM_NAME  "iso_checksums.sha256"
 
 /*
+ * The checksums that the distributions publish, made by build/iso-hashes.py. In
+ * the folder of the package, where all installers start, and in partition 2.
+ */
+#define ISOCHECK_KNOWN     "ventoy/iso_known.txt"
+
+/*
  * Called often. percent goes from 0 to 100. Returns 1 to stop the check.
  */
 typedef int (*isocheck_progress_pf)(void *ctx, int percent);
@@ -24,8 +30,8 @@ typedef int (*isocheck_progress_pf)(void *ctx, int percent);
  *
  * The quick check reads the parts of each ISO that say how long it is and
  * where things are. The full check also reads all of it, compares it with the
- * checksums that some ISO files contain, and with the ones that the last full
- * check saved. Only then it writes to the stick, and only that one file.
+ * checksums that some ISO files contain, with the ones that the distributions
+ * publish (ISOCHECK_KNOWN), and with the ones that the last full check saved. Only then it writes to the stick, and only that one file.
  *
  * Returns STICKCHECK_OK, STICKCHECK_DIFFERENT (something is damaged or
  * changed) or STICKCHECK_FAILED (nothing to check, or stopped).

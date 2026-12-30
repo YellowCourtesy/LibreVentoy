@@ -13,6 +13,10 @@ on:
         description: Only report what is new in Ventoy since the version used here. Builds nothing
         type: boolean
         default: false
+      update_iso_list:
+        description: Only update the list of known ISO files, and commit it to this branch. Builds nothing
+        type: boolean
+        default: false
       ignore_cache:
         description: Build everything again, even if nothing changed
         type: boolean
@@ -55,9 +59,30 @@ jobs:
     - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
     - run: build/check-updates.sh | tee "$GITHUB_STEP_SUMMARY"
 
+  # The only part of this project that asks the servers of distributions, see "Known ISO files" in README.md.
+  iso-list:
+    if: ${{ inputs.update_iso_list && !inputs.check_updates }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - name: Collect the checksums
+      run: |
+        # A server that does not answer is no reason to lose the rest. Old entries stay in the list.
+        python3 build/iso-hashes.py 2>&1 | tee "$GITHUB_STEP_SUMMARY" || echo "Some distributions had nothing, see above."
+    - name: Commit the list
+      run: |
+        if git diff --quiet INSTALL/ventoy/iso_known.txt; then echo "Nothing new"; exit 0; fi
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git commit -m "Update the list of known ISO files" INSTALL/ventoy/iso_known.txt
+        git push origin "HEAD:$GITHUB_REF_NAME"
+
   # All other jobs need this one, so none of them runs without it.
   list:
-    if: ${{ !inputs.check_updates }}
+    if: ${{ !inputs.check_updates && !inputs.update_iso_list }}
     runs-on: ubuntu-24.04
     outputs:
       components: ${{ steps.list.outputs.components }}

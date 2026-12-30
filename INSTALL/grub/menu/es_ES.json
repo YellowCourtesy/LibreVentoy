@@ -101,6 +101,7 @@
     "VTLANG_ISO_CHECK_DAMAGED": "Este archivo ISO está dañado. Vuelve a copiarlo a la memoria USB.",
     "VTLANG_ISO_CHECK_READ": "Este archivo ISO no se puede leer por completo. Vuelve a copiarlo a la memoria USB. Si no ayuda, puede que la memoria esté fallando.",
     "VTLANG_ISO_CHECK_CHANGED": "Este archivo ISO no es igual que en su última comprobación completa. Si no lo has sustituido tú, vuelve a copiarlo a la memoria USB.",
+    "VTLANG_ISO_CHECK_OTHER": "Este archivo ISO no es el original. El archivo oficial con este nombre tiene otra suma de verificación. Descárgalo de nuevo del sitio oficial.",
     "VTLANG_ISO_CHECK_KEYS": "Pulsa Entrar para iniciarlo de todos modos, o Esc para volver.",
     "VTLANG_LEFT_OUT_BOOTMGR": "Esta edición de LibreVentoy no incluye el gestor de arranque de Microsoft, que este archivo ISO necesita en el modo WIMBOOT. Se iniciará en modo normal. La edición LibreVentoy-MicrosoftBootmgr sí lo incluye.",
     "VTLANG_LEFT_OUT_WINDOWS": "Esta edición de LibreVentoy no admite archivos ISO de Windows. El instalador de Windows puede iniciarse, pero no encontrará sus archivos. Use otra edición de LibreVentoy.",
