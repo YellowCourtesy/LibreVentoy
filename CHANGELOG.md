@@ -2,11 +2,11 @@
 
 What changed in each version of LibreVentoy. A version has two parts: 1.1.19-1.18 is version 1.18 of LibreVentoy, based on Ventoy 1.1.19. Up to 1.17.2 only the second part was there. `build/release-notes.sh` puts the part of a version into the text of its release.
 
-## 1.1.19-1.24
+## 1.1.19-1.25
 
-1.1.19-1.20 to 1.1.19-1.23 were never packed, so their changes are here too.
+1.1.19-1.20 to 1.1.19-1.24 were never packed, so their changes are here too.
 
-- **Date of the list of known ISO files:** the main window of the installers and the boot menu show when the checksums were last updated, as day/month/year. A theme of your own can show it with a label that has the text `@@VTLANG_ISO_LIST_DATE`.
+- **Date of the list of known ISO files:** the main window of the installers and the boot menu (right below the list) show when the checksums were last updated, as day/month/year. A theme of your own can show it with a label that has the text `@@VTLANG_ISO_LIST_DATE`.
 - **Is this ISO the original?** The full check of "Check ISOs" and the check before the start compare each ISO with the checksums that 38 distributions publish, more than 11,000 ISO files in all. The list is in the package, so this needs no internet. The menu only says something if an ISO has the name of a known file but another checksum. See "Known ISO files" in the README.
 - **Check before the start:** the menu now runs the full check of "Check ISOs" on an ISO file each time you start it, and only says something if it is damaged, cannot be read, or is not the same as at the last full check. Then you choose: start it anyway or go back. It reads the whole file, so a large one can take minutes. Esc skips the check. To turn it off, set `VTOY_ISO_CHECK` to `0` in the global control plugin, or until the next restart with F5, "Temporary Control Settings".
 - **Check ISOs** has colors: red for damaged or changed, yellow for what cannot be read or checked, green for no damage found. There is an empty line between the ISO files, and a file that cannot be read is no longer called damaged.
