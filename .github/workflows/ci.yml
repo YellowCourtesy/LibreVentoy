@@ -75,6 +75,13 @@ jobs:
       env:
         GH_TOKEN: ${{ github.token }}
       run: build/iso-proof.sh || rm -f INSTALL/ventoy/iso_known.txt build/iso-done.txt
+    # Collecting takes long, so first make sure that its result can be saved.
+    - name: Try to push
+      run: git push --dry-run origin "HEAD:$GITHUB_REF_NAME"
+    - name: Try to record, with the list of addresses
+      uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
+      with:
+        subject-path: build/iso-sources.tsv
     - name: Collect the checksums
       run: |
         # A server that does not answer is no reason to lose the rest. Old entries stay in the list.
@@ -94,6 +101,7 @@ jobs:
         cp INSTALL/ventoy/iso_known.txt build/iso-done.txt "$RUNNER_TEMP/"
         git fetch --depth=1 origin "$GITHUB_REF_NAME"
         git reset -q --hard FETCH_HEAD
+        mkdir -p INSTALL/ventoy
         cp "$RUNNER_TEMP/iso_known.txt" INSTALL/ventoy/
         cp "$RUNNER_TEMP/iso-done.txt" build/
         git add INSTALL/ventoy/iso_known.txt build/iso-done.txt

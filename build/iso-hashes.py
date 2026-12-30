@@ -19,7 +19,7 @@ proves it, see build/iso-proof.sh. Do not commit the ones of a run elsewhere.
 
 Written by Claude. SPDX-License-Identifier: GPL-3.0-or-later
 """
-import concurrent.futures, datetime, hashlib, html, json, os, re, subprocess, sys, tempfile, threading, time, urllib.parse, urllib.request
+import concurrent.futures, datetime, hashlib, html, json, os, re, subprocess, sys, tempfile, threading, time, traceback, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'INSTALL', 'ventoy', 'iso_known.txt')
@@ -328,14 +328,31 @@ def collect(line, known, all_done):
     return bool(entries or done)
 
 
+def safe(line, known, done):
+    """An error in one distribution shows at once and does not stop the others."""
+    try:
+        return collect(line, known, done)
+    except Exception:
+        name = line.split('\t')[0]
+        with lock:
+            running.discard(name)
+        print('%-16s ERROR, see the log' % name, flush=True)
+        traceback.print_exc()
+        return False
+
+
 def main():
     known, done = load(OUT), load_done()
+    # Now and not after half an hour: can the files be written?
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    save(OUT, known)
+    save_done(done)
     threading.Thread(target=report, daemon=True).start()
     lines = [x for x in open(os.path.join(HERE, 'iso-sources.tsv'), encoding='utf-8') if x.strip() and not x.startswith('#')]
     if len(sys.argv) > 1:
         lines = [x for x in lines if x.split('\t')[0] in sys.argv[1:]]
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
-        good = list(pool.map(lambda x: collect(x, known, done), lines))
+        good = list(pool.map(lambda x: safe(x, known, done), lines))
     return 0 if good and all(good) else 1
 
 
