@@ -18,6 +18,7 @@ extern "C" {
 #include "ventoy_http.h"
 #include "ventoy_qt.h"
 #include "stickcheck.h"
+#include "isocheck.h"
 }
 
 MyQThread::MyQThread(QObject *parent) : QThread(parent)
@@ -234,11 +235,27 @@ void Ventoy2DiskWindow::update_ui_language()
 
     ui->groupBoxVentoyLocal->setTitle(_LANG_STR("STR_LOCAL_VER"));
     update_disk_title();
+    update_iso_list_date();
     ui->groupBoxStatus->setTitle(_LANG_STR("STR_STATUS"));
     ui->ButtonInstall->setText(_LANG_STR("STR_INSTALL"));
     ui->ButtonUpdate->setText(_LANG_STR("STR_UPDATE"));
     m_partcfg->update_language_ui(obj);
     m_partcfg->setWindowTitle(_LANG_STR("STR_MENU_PART_CFG"));
+}
+
+/* When the list of known ISO files in this package was updated */
+void Ventoy2DiskWindow::update_iso_list_date()
+{
+    char date[11];
+    QString text;
+
+    isocheck_list_date(date);
+    if (date[0])
+    {
+        lang_string("STR_CHECK_ISO_LIST_DATE", text);
+        text.replace("%s", date);
+    }
+    ui->labelIsoListDate->setText(text);
 }
 
 /* The title of the box about the disk. It says "Ventoy" if the disk has the original one. */

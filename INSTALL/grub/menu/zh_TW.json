@@ -102,6 +102,7 @@
     "VTLANG_ISO_CHECK_CHANGED": "此 ISO 檔案與上次完整檢查時不同。如果不是您自己替換的，請重新複製到隨身碟。",
     "VTLANG_ISO_CHECK_OTHER": "此 ISO 檔案不是原版。同名官方檔案的校驗和不同。請從官方網站重新下載。",
     "VTLANG_ISO_CHECK_KEYS": "按 Enter 鍵仍然啟動，按 Esc 返回。",
+    "VTLANG_ISO_LIST_DATE": "ISO 校驗值上次更新：@ISO_LIST_DATE@（日/月/年）",
     "VTLANG_LEFT_OUT_BOOTMGR": "此版本的 LibreVentoy 不包含微軟的開機管理程式，而該 ISO 檔案在 WIMBOOT 模式下需要它。將改用正常模式啟動。LibreVentoy-MicrosoftBootmgr 版本包含它。",
     "VTLANG_LEFT_OUT_WINDOWS": "此版本的 LibreVentoy 不支援 Windows ISO 檔案。Windows 安裝程式可能會啟動，但找不到所需檔案。請使用其他版本的 LibreVentoy。",
     "VTLANG_LEFT_OUT_DRAGONFLY": "此版本的 LibreVentoy 不支援 DragonFly ISO 檔案。系統可能無法完全啟動。請使用其他版本的 LibreVentoy。",

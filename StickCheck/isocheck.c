@@ -1597,6 +1597,37 @@ static char *known_read(void)
     }
     return text;
 }
+
+void isocheck_list_date(char *date)
+{
+    static const char key[] = "# Updated: ";     /* build/iso-hashes.py writes it with year-month-day */
+    char line[256];
+    const char *p;
+    int i, n;
+    FILE *f = fopen(ISOCHECK_KNOWN, "rb");
+
+    date[0] = 0;
+    if (!f)
+    {
+        return;
+    }
+    for (n = 0; n < 9 && !date[0] && fgets(line, sizeof(line), f); n++)
+    {
+        if (strncmp(line, key, sizeof(key) - 1))
+        {
+            continue;
+        }
+        p = line + sizeof(key) - 1;
+        for (i = 0; i < 10 && (i == 4 || i == 7 ? p[i] == '-' : p[i] >= '0' && p[i] <= '9'); i++)
+        {
+        }
+        if (i == 10)
+        {
+            sprintf(date, "%.2s/%.2s/%.4s", p + 8, p + 5, p);
+        }
+    }
+    fclose(f);
+}
 #endif
 
 /* ---------- One ISO ---------- */

@@ -34,6 +34,7 @@
 #include <ventoy_disk.h>
 #include <ventoy_http.h>
 #include <stickcheck.h>
+#include <isocheck.h>
 
 #include <gtk/gtk.h>
 #include <gdk/gdkkeysyms.h>
@@ -160,6 +161,23 @@ static void init_part_style_menu(void)
     gtk_label_set_text(g_label_local_part_style, style ? "GPT" : "MBR");
 }
 
+/* When the list of known ISO files in this package was updated */
+static void update_iso_list_date(void)
+{
+    char date[11];
+    const char *format = language_string("STR_CHECK_ISO_LIST_DATE");
+    const char *pos = format ? strstr(format, "%s") : NULL;
+    char *text = NULL;
+
+    isocheck_list_date(date);
+    if (pos && date[0])
+    {
+        text = g_strdup_printf("%.*s%s%s", (int)(pos - format), format, date, pos + 2);
+    }
+    gtk_label_set_text(BUILDER_ITEM(GtkLabel, "label_iso_list_date"), text ? text : "");
+    g_free(text);
+}
+
 static void select_language(const char *lang)
 {
     const char *pName = NULL;
@@ -195,6 +213,7 @@ static void select_language(const char *lang)
     
     LANG_LABEL_TEXT("label_local_ver", "STR_LOCAL_VER");
     update_disk_title();
+    update_iso_list_date();
     
     LANG_LABEL_TEXT("label_status", "STR_STATUS");
     

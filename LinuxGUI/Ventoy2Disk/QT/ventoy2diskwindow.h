@@ -67,6 +67,7 @@ public:
     int lang_string(const QString &id, QString &str);
     void update_ui_language();
     void update_disk_title();
+    void update_iso_list_date();
     void set_percent(int percent);
 protected:
     void showEvent(QShowEvent *ev);

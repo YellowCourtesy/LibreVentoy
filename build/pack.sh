@@ -55,7 +55,16 @@ if [ -n "$edition" ]; then
 fi
 rm -f "$esp"/grub/i386-pc/*.img
 tarball "$esp/grub/help.tar.gz" "$inst/grub" ./help
-tarball "$esp/grub/menu.tar.gz" "$inst/grub" ./menu
+# The menu shows when the list of known ISO files was updated, as day/month/year.
+iso_date=$(sed -n '1,9s|^# Updated: \([0-9]\{4\}\)-\([0-9][0-9]\)-\([0-9][0-9]\)$|\3/\2/\1|p' "$inst/ventoy/iso_known.txt")
+[ -n "$iso_date" ] || { echo "no date in iso_known.txt" >&2; exit 1; }
+mkdir "$work/lang"
+cp -r "$inst/grub/menu" "$work/lang/"
+for f in "$work"/lang/menu/*.json; do
+    grep -q '"VTLANG_ISO_LIST_DATE": ".*@ISO_LIST_DATE@' "$f" || { echo "no place for the date in $f" >&2; exit 1; }
+    sed -i "s|@ISO_LIST_DATE@|$iso_date|" "$f"
+done
+tarball "$esp/grub/menu.tar.gz" "$work/lang" ./menu
 
 # The language menu, as ventoy_pack.sh makes it: Chinese first, the rest sorted.
 lang_entry() {

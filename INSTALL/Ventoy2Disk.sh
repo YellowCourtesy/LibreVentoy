@@ -12,6 +12,10 @@ if [ -f ./ventoy/version ]; then
     [ -f ./ventoy/edition ] && edition=" $(cat ./ventoy/edition)"
 fi
 
+if [ -f ./ventoy/iso_known.txt ]; then
+    isodate=$(head -n 9 ./ventoy/iso_known.txt | sed -n 's|^# Updated: \(....\)-\(..\)-\(..\)$|\3/\2/\1|p')
+fi
+
 if uname -m | grep -E -q 'aarch64|arm64'; then
     export TOOLDIR=aarch64
 elif uname -m | grep -E -q 'x86_64|amd64'; then
@@ -29,6 +33,7 @@ echo '**********************************************'
 echo "      LibreVentoy: $curver$edition  $TOOLDIR"
 echo "      A fork of Ventoy without unverified files"
 echo "      https://github.com/YellowCourtesy/LibreVentoy"
+[ -n "$isodate" ] && echo "      Last ISO verification hash update: $isodate (dd/mm/yyyy)"
 echo '**********************************************'
 echo ''
 

@@ -77,7 +77,8 @@ typedef int (*stickcheck_read_pf)(void *ctx, unsigned long long offset, void *bu
     X(ISO_PUBLISHED,    "- Its checksum is the one that %s publishes. No signature confirms that checksum.") \
     X(ISO_NOT_LISTED,   "- It is not in the list of known ISO files, so this cannot say if it is the original.") \
     X(ISO_OTHER,        "NOT THE ORIGINAL: %s") \
-    X(ISO_OTHER_NOTE,   "- The file that %s publishes under this name has another checksum. Download it again from the official site.")
+    X(ISO_OTHER_NOTE,   "- The file that %s publishes under this name has another checksum. Download it again from the official site.") \
+    X(ISO_LIST_DATE,    "Last ISO verification hash update: %s (dd/mm/yyyy)")
 
 typedef enum
 {

@@ -134,7 +134,7 @@ expect('replaced file with another time', None, 0, FINE, without=['the same as a
 # The checksums that distributions publish, which the installers read from the folder they start in
 os.mkdir(work.name + '/ventoy')
 def known(*lines):
-    open(work.name + '/ventoy/iso_known.txt', 'w').write('# comment\n' + ''.join(x + '\n' for x in lines))
+    open(work.name + '/ventoy/iso_known.txt', 'w').write('# comment\n# Updated: 2026-12-30\n' + ''.join(x + '\n' for x in lines))
 other = '0' * 64
 known('= Example Linux', f'{sha(live)} S live.iso', f'{sha(debian)} U Debian.iso', f'{other} S fedora.iso', '= Second', f'{other} s moving.iso')
 ORIGINAL, PUBLISHED = 'The signed list of checksums from Example Linux has it.', 'the one that Example Linux publishes'

@@ -171,10 +171,17 @@ def save(path, known):
     for entries in known.values():
         for name, sha in entries:
             count.setdefault(name.lower(), set()).add(sha)
+    # The installers and the menu show this date. It stays if there is nothing new.
+    date = time.strftime('%Y-%m-%d', time.gmtime())
+    if os.path.exists(path) and known == load(path):
+        with open(path, encoding='ascii') as f:
+            old = re.search(r'^# Updated: (\d{4}-\d\d-\d\d)$', f.read(1000), re.M)
+        date = old[1] if old else date
     with open(path, 'w', encoding='ascii', newline='\n') as f:
         f.write('# SHA-256 checksums of ISO files, as their distributions publish them. Made by build/iso-hashes.py.\n'
                 '# S: the signature of the checksum was verified. U: there was none that could be verified.\n'
-                '# Small letter: other files have or will get the same name, so another checksum means nothing.\n')
+                '# Small letter: other files have or will get the same name, so another checksum means nothing.\n'
+                '# Updated: %s\n' % date)
         for distro in sorted(known, key=str.lower):
             f.write('= %s\n' % distro)
             for (name, sha), signed in sorted(known[distro].items()):

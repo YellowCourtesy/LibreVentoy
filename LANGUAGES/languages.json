@@ -119,6 +119,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- ليس في قائمة ملفات ISO المعروفة، لذلك لا يمكن معرفة ما إذا كان الأصلي.",
         "STR_CHECK_ISO_OTHER":"ليس الأصلي: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- الملف الذي ينشره %s بهذا الاسم له مجموع اختباري مختلف. نزّله مرة أخرى من الموقع الرسمي.",
+        "STR_CHECK_ISO_LIST_DATE":"آخر تحديث لقيم التحقق من ISO: %s (يوم/شهر/سنة)",
 
         "STRXXX":""
     },
@@ -242,6 +243,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX": ""
     },
@@ -365,6 +367,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -488,6 +491,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -611,6 +615,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- 它不在已知 ISO 文件列表中，因此无法判断是否为原版。",
         "STR_CHECK_ISO_OTHER":"不是原版：%s",
         "STR_CHECK_ISO_OTHER_NOTE":"- %s 以此名称发布的文件校验和不同。请从官方网站重新下载。",
+        "STR_CHECK_ISO_LIST_DATE":"ISO 校验值上次更新：%s（日/月/年）",
 
         "STRXXX":""
     },
@@ -734,6 +739,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -857,6 +863,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -980,6 +987,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX": ""
     },
@@ -1103,6 +1111,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -1226,6 +1235,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -1349,6 +1359,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- Não está na lista de arquivos ISO conhecidos, então não dá para saber se é o original.",
         "STR_CHECK_ISO_OTHER":"NÃO É O ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- O arquivo que %s publica com este nome tem outra soma de verificação. Baixe-o de novo do site oficial.",
+        "STR_CHECK_ISO_LIST_DATE":"Última atualização dos hashes de ISO: %s (dd/mm/aaaa)",
 
         "STRXXX":""
     },
@@ -1472,6 +1483,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -1595,6 +1607,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -1718,6 +1731,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -1841,6 +1855,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -1964,6 +1979,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- Il n'est pas dans la liste des fichiers ISO connus, donc impossible de dire si c'est l'original.",
         "STR_CHECK_ISO_OTHER":"PAS L'ORIGINAL : %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- Le fichier que %s publie sous ce nom a une autre somme de contrôle. Téléchargez-le à nouveau depuis le site officiel.",
+        "STR_CHECK_ISO_LIST_DATE":"Dernière mise à jour des hachages ISO : %s (jj/mm/aaaa)",
 
         "STRXXX":""
     },
@@ -2087,6 +2103,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -2210,6 +2227,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -2333,6 +2351,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- No está en la lista de archivos ISO conocidos, así que no se puede saber si es el original.",
         "STR_CHECK_ISO_OTHER":"NO ES EL ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- El archivo que %s publica con este nombre tiene otra suma de verificación. Descárgalo de nuevo del sitio oficial.",
+        "STR_CHECK_ISO_LIST_DATE":"Última actualización de los hashes de ISO: %s (dd/mm/aaaa)",
 
         "STRXXX":""
     },
@@ -2456,6 +2475,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- No está en la lista de archivos ISO conocidos, así que no se puede saber si es el original.",
         "STR_CHECK_ISO_OTHER":"NO ES EL ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- El archivo que %s publica con este nombre tiene otra suma de verificación. Descárgalo de nuevo del sitio oficial.",
+        "STR_CHECK_ISO_LIST_DATE":"Última actualización de los hashes de ISO: %s (dd/mm/aaaa)",
 
         "STRXXX":""
     },
@@ -2579,6 +2599,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- Его нет в списке известных ISO-файлов, поэтому нельзя сказать, оригинал ли это.",
         "STR_CHECK_ISO_OTHER":"НЕ ОРИГИНАЛ: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- У файла, который %s публикует под этим именем, другая контрольная сумма. Скачайте его ещё раз с официального сайта.",
+        "STR_CHECK_ISO_LIST_DATE":"Последнее обновление хешей ISO: %s (дд/мм/гггг)",
 
         "STRXXX":""
     },
@@ -2702,6 +2723,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- এটি পরিচিত ISO ফাইলের তালিকায় নেই, তাই এটি আসল কি না বলা যায় না।",
         "STR_CHECK_ISO_OTHER":"আসল নয়: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- %s এই নামে যে ফাইল প্রকাশ করে তার চেকসাম আলাদা। অফিসিয়াল সাইট থেকে এটি আবার ডাউনলোড করুন।",
+        "STR_CHECK_ISO_LIST_DATE":"ISO যাচাই হ্যাশের সর্বশেষ আপডেট: %s (দিন/মাস/বছর)",
 
         "STRXXX":""
     },
@@ -2825,6 +2847,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- यह ज्ञात ISO फ़ाइलों की सूची में नहीं है, इसलिए यह नहीं कहा जा सकता कि यह मूल है या नहीं।",
         "STR_CHECK_ISO_OTHER":"मूल फ़ाइल नहीं: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- %s इस नाम से जो फ़ाइल प्रकाशित करता है उसका चेकसम अलग है। इसे आधिकारिक साइट से फिर से डाउनलोड करें।",
+        "STR_CHECK_ISO_LIST_DATE":"ISO सत्यापन हैश का पिछला अपडेट: %s (दिन/माह/वर्ष)",
 
         "STRXXX":""
     },
@@ -2948,6 +2971,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -3071,6 +3095,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -3194,6 +3219,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -3317,6 +3343,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -3440,6 +3467,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -3563,6 +3591,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -3686,6 +3715,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- 它不在已知 ISO 檔案清單中，因此無法判斷是否為原版。",
         "STR_CHECK_ISO_OTHER":"不是原版：%s",
         "STR_CHECK_ISO_OTHER_NOTE":"- %s 以此名稱發布的檔案校驗和不同。請從官方網站重新下載。",
+        "STR_CHECK_ISO_LIST_DATE":"ISO 校驗值上次更新：%s（日/月/年）",
 
         "STRXXX":""
     },
@@ -3809,6 +3839,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -3932,6 +3963,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -4055,6 +4087,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -4178,6 +4211,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -4301,6 +4335,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -4424,6 +4459,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -4547,6 +4583,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -4670,6 +4707,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -4793,6 +4831,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- Não está na lista de ficheiros ISO conhecidos, por isso não é possível saber se é o original.",
         "STR_CHECK_ISO_OTHER":"NÃO É O ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- O ficheiro que %s publica com este nome tem outra soma de verificação. Transfira-o novamente do site oficial.",
+        "STR_CHECK_ISO_LIST_DATE":"Última atualização dos hashes de ISO: %s (dd/mm/aaaa)",
 
         "STRXXX":""
     },
@@ -4916,6 +4955,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- Berkas ini tidak ada dalam daftar berkas ISO yang dikenal, jadi tidak dapat dipastikan apakah asli.",
         "STR_CHECK_ISO_OTHER":"BUKAN YANG ASLI: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- Berkas yang diterbitkan %s dengan nama ini memiliki checksum lain. Unduh lagi dari situs resmi.",
+        "STR_CHECK_ISO_LIST_DATE":"Pembaruan terakhir hash verifikasi ISO: %s (hh/bb/tttt)",
 
         "STRXXX":""
     },
@@ -5039,6 +5079,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -5162,6 +5203,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -5285,6 +5327,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -5409,6 +5452,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },    
@@ -5532,6 +5576,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -5655,6 +5700,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -5778,6 +5824,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -5901,6 +5948,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -6024,6 +6072,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -6148,6 +6197,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -6271,6 +6321,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -6394,6 +6445,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     },
@@ -6517,6 +6569,7 @@
         "STR_CHECK_ISO_NOT_LISTED":"- It is not in the list of known ISO files, so this cannot say if it is the original.",
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
+        "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
 
         "STRXXX":""
     }

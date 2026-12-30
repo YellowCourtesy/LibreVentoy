@@ -19,6 +19,9 @@
  */
 #define ISOCHECK_KNOWN     "ventoy/iso_known.txt"
 
+/* When that list was updated, as day/month/year. Needs 11 bytes. Empty if there is no list. */
+void isocheck_list_date(char *date);
+
 /*
  * Called often. percent goes from 0 to 100. Returns 1 to stop the check.
  */

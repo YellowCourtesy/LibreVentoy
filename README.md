@@ -40,6 +40,8 @@ The list has the SHA-256 of more than 11,000 ISO files, old versions included: [
 * Someone who changed an ISO can also change its name. Then it is "not in the list".
 * Not in the list: Windows, because Microsoft's download page refuses automatic requests, and ISO files whose distribution does not publish a SHA-256.
 
+The main window of the installers and the boot menu show the date of the last update that added something to the list.
+
 Neither the stick nor the installers use the internet for this. `build/iso-hashes.py` makes the list from the addresses in `build/iso-sources.tsv`. It also runs on GitHub: Actions, "LibreVentoy CI", "Run workflow", branch `Testing`, and tick "Only update the list of known ISO files".
 
 The systems tested with this fork are in [build/README.md](build/README.md).

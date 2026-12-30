@@ -316,6 +316,7 @@
             <button id="VtoyBtnInstall" onclick="on_vtoy_install()" class="btn btn-default" style="font-weight:bold; width:150px;margin-left:70px;">安装</button>
             <button id="VtoyBtnUpdate" onclick="on_vtoy_update()" class="btn btn-default" style="font-weight:bold; width:150px;margin-left:70px;">升级</button>
         </div>
+        <div class="row" id="vtoy_iso_list_date" style="width:520px;margin-top:12px;font-size:13px;font-weight:normal;text-align:center;"></div>
     </div>    
     
     
@@ -336,8 +337,9 @@
     
     var vtoy_in_progress = false;
     var vtoy_app_width = 550;
-    var vtoy_app_height = 400;
+    var vtoy_app_height = 425;
     var vtoy_cur_language;
+    var vtoy_iso_list_date = '';
     var vtoy_cur_lang_index = -1;
     var vtoy_client_language;
     var vtoy_selected_part_style = 0;
@@ -374,6 +376,12 @@
         }
     }
 
+    // When the list of known ISO files in this package was updated
+    function show_iso_list_date() {
+        var text = vtoy_cur_language ? vtoy_cur_language.STR_CHECK_ISO_LIST_DATE : '';
+        $('div#vtoy_iso_list_date').text(vtoy_iso_list_date && text ? text.replace('%s', vtoy_iso_list_date) : '');
+    }
+
     // The title of the box says "Ventoy" if the disk has the original one.
     function show_dev_name(name) {
         var title = vtoy_cur_language.STR_DISK_VER;
@@ -391,6 +399,7 @@
         
         $('a#vtoy_option').html(vtoy_cur_language.STR_MENU_OPTION + ' <span class="caret"></span>');
         $('h3#vtoy_local_ver_title').text(vtoy_cur_language.STR_LOCAL_VER);
+        show_iso_list_date();
         show_dev_name($('div#vtoy_dev_name').text());
         $('span#vtoy_status_title').text(vtoy_cur_language.STR_STATUS);
         
@@ -538,7 +547,7 @@
             }
             
             if (document.body.clientHeight > 400) {
-                $("#vtoy_set_part_cfg_modal_dlg").css("top", (document.body.clientHeight - 400) / 2);
+                $("#vtoy_set_part_cfg_modal_dlg").css("top", (document.body.clientHeight - 425) / 2);
             }
         }
         
@@ -608,7 +617,7 @@
 
     function MoveMainDivToCenter() {
         $('#vtoy_main_div').css("left", (document.body.clientWidth - 550) / 2);
-        $('#vtoy_main_div').css("top",(document.body.clientHeight - 400) / 2);
+        $('#vtoy_main_div').css("top",(document.body.clientHeight - 425) / 2);
     }
 
     // disable F5
@@ -1195,6 +1204,8 @@
         
         $('span#vtoy_local_ver').text(data.ventoy_ver);
         $('div#vtoy_local_name').text(data.ventoy_name);
+        vtoy_iso_list_date = data.iso_list_date;
+        show_iso_list_date();
         
         callVtoySync({
             method : 'refresh_device',

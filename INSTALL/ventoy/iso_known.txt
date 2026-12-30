@@ -1,6 +1,7 @@
 # SHA-256 checksums of ISO files, as their distributions publish them. Made by build/iso-hashes.py.
 # S: the signature of the checksum was verified. U: there was none that could be verified.
 # Small letter: other files have or will get the same name, so another checksum means nothing.
+# Updated: 2026-12-30
 = AlmaLinux
 20807d65338627a0afa3d5fbd3bee222115d66ce34ac1e4647b0af8fc6c4aa23 s AlmaLinux-10-latest-aarch64-boot.iso
 3bf0f44bd2c9c75eb02a1795c7253c29926d189e13bc53d0f78673ab4929b1fd s AlmaLinux-10-latest-aarch64-boot.iso

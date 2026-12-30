@@ -17,6 +17,16 @@ terminal-box: "terminal_box_*.png"
   file = "name.png"
 }
 
+# When the list of known ISO files was updated, see build/pack.sh. In the language of the menu.
++ label {
+  left = 0
+  top = 26%
+  width = 100%
+  align = "center"
+  text = "@@VTLANG_ISO_LIST_DATE"
+  color = "#a6adc8"
+}
+
 + boot_menu {
   left = 10%
   width = 80%

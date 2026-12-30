@@ -39,6 +39,7 @@
 #include <ventoy_util.h>
 #include <ventoy_disk.h>
 #include <ventoy_http.h>
+#include <isocheck.h>
 #include "fat_filelib.h"
 
 static char *g_pub_out_buf = NULL;
@@ -275,10 +276,12 @@ static int ventoy_api_sysinfo(struct mg_connection *conn, VTOY_JSON *json)
     int pos = 0;
     int buflen = 0;
     char buf[512];
+    char date[11];
     
     (void)json;
 
     busy = ventoy_code_is_busy();
+    isocheck_list_date(date);
 
     buflen = sizeof(buf) - 1;
     VTOY_JSON_FMT_BEGIN(pos, buf, buflen);
@@ -287,6 +290,7 @@ static int ventoy_api_sysinfo(struct mg_connection *conn, VTOY_JSON *json)
     VTOY_JSON_FMT_STRN("language", g_cur_language);
     VTOY_JSON_FMT_STRN("ventoy_ver", ventoy_get_local_version());
     VTOY_JSON_FMT_STRN("ventoy_name", ventoy_get_local_name());
+    VTOY_JSON_FMT_STRN("iso_list_date", date);
     VTOY_JSON_FMT_UINT("partstyle", g_cur_part_style);
     VTOY_JSON_FMT_BOOL("busy", busy);
     VTOY_JSON_FMT_STRN("process_disk", g_cur_process_diskname);

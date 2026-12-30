@@ -103,6 +103,7 @@
     "VTLANG_ISO_CHECK_CHANGED": "এই ISO ফাইলটি শেষ পূর্ণ পরীক্ষার সময়ের মতো নেই। আপনি নিজে এটি বদলে না থাকলে আবার স্টিকে কপি করুন।",
     "VTLANG_ISO_CHECK_OTHER": "এই ISO ফাইলটি আসল নয়। এই নামের অফিসিয়াল ফাইলের চেকসাম আলাদা। অফিসিয়াল সাইট থেকে এটি আবার ডাউনলোড করুন।",
     "VTLANG_ISO_CHECK_KEYS": "তবুও চালু করতে এন্টার টিপুন, ফিরে যেতে Esc টিপুন।",
+    "VTLANG_ISO_LIST_DATE": "ISO যাচাই হ্যাশের সর্বশেষ আপডেট: @ISO_LIST_DATE@ (দিন/মাস/বছর)",
     "VTLANG_LEFT_OUT_BOOTMGR": "LibreVentoy-এর এই সংস্করণে Microsoft-এর বুট ম্যানেজার নেই, যা এই ISO ফাইলের WIMBOOT মোডে দরকার। এটি সাধারণ মোডে চালু হবে। এটি LibreVentoy-MicrosoftBootmgr সংস্করণে আছে।",
     "VTLANG_LEFT_OUT_WINDOWS": "LibreVentoy-এর এই সংস্করণ Windows ISO ফাইল সমর্থন করে না। Windows সেটআপ চালু হতে পারে, কিন্তু তার ফাইল খুঁজে পাবে না। LibreVentoy-এর অন্য সংস্করণ ব্যবহার করুন।",
     "VTLANG_LEFT_OUT_DRAGONFLY": "LibreVentoy-এর এই সংস্করণ DragonFly ISO ফাইল সমর্থন করে না। সিস্টেমটি পুরোপুরি চালু নাও হতে পারে। LibreVentoy-এর অন্য সংস্করণ ব্যবহার করুন।",
