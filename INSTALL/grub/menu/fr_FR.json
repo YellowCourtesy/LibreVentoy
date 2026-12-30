@@ -102,6 +102,8 @@
     "VTLANG_ISO_CHECK_READ": "Ce fichier ISO ne peut pas être lu entièrement. Copiez-le à nouveau sur la clé USB. Si cela n'aide pas, la clé est peut-être défectueuse.",
     "VTLANG_ISO_CHECK_CHANGED": "Ce fichier ISO n'est plus le même que lors de sa dernière vérification complète. Si vous ne l'avez pas remplacé vous-même, copiez-le à nouveau sur la clé USB.",
     "VTLANG_ISO_CHECK_OTHER": "Ce fichier ISO n'est pas l'original. Le fichier officiel portant ce nom a une autre somme de contrôle. Téléchargez-le à nouveau depuis le site officiel.",
+    "VTLANG_ISO_CHECK_SIGNED": "Cette autre somme de contrôle est signée, et la signature a été vérifiée.",
+    "VTLANG_ISO_CHECK_UNSIGNED": "Aucune signature ne confirme cette autre somme de contrôle. C'est seulement ce que le site officiel indiquait quand la liste a été créée.",
     "VTLANG_ISO_CHECK_KEYS": "Appuyez sur Entrée pour le démarrer quand même, ou sur Échap pour revenir.",
     "VTLANG_ISO_LIST_DATE": "Dernière mise à jour des hachages ISO : @ISO_LIST_DATE@ (jj/mm/aaaa)",
     "VTLANG_LEFT_OUT_BOOTMGR": "Cette édition de LibreVentoy ne contient pas le gestionnaire de démarrage de Microsoft, dont ce fichier ISO a besoin en mode WIMBOOT. Il démarre en mode normal. L'édition LibreVentoy-MicrosoftBootmgr le contient.",

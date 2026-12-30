@@ -102,6 +102,8 @@
     "VTLANG_ISO_CHECK_READ": "Berkas ISO ini tidak dapat dibaca sepenuhnya. Salin lagi ke flashdisk. Jika tidak membantu, flashdisk mungkin rusak.",
     "VTLANG_ISO_CHECK_CHANGED": "Berkas ISO ini tidak sama seperti pada pemeriksaan penuh terakhir. Jika Anda tidak menggantinya sendiri, salin lagi ke flashdisk.",
     "VTLANG_ISO_CHECK_OTHER": "Berkas ISO ini bukan yang asli. Berkas resmi dengan nama ini memiliki checksum lain. Unduh lagi dari situs resmi.",
+    "VTLANG_ISO_CHECK_SIGNED": "Checksum lain itu bertanda tangan, dan tanda tangannya sudah diverifikasi.",
+    "VTLANG_ISO_CHECK_UNSIGNED": "Tidak ada tanda tangan yang memastikan checksum lain itu. Itu hanya yang ada di situs resmi saat daftar dibuat.",
     "VTLANG_ISO_CHECK_KEYS": "Tekan Enter untuk tetap menjalankannya, atau Esc untuk kembali.",
     "VTLANG_ISO_LIST_DATE": "Pembaruan terakhir hash verifikasi ISO: @ISO_LIST_DATE@ (hh/bb/tttt)",
     "VTLANG_LEFT_OUT_BOOTMGR": "Edisi LibreVentoy ini tidak menyertakan boot manager Microsoft, yang dibutuhkan berkas ISO ini dalam mode WIMBOOT. Berkas ini dijalankan dalam mode normal. Edisi LibreVentoy-MicrosoftBootmgr menyertakannya.",

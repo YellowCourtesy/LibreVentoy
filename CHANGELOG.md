@@ -2,11 +2,12 @@
 
 What changed in each version of LibreVentoy. A version has two parts: 1.1.19-1.18 is version 1.18 of LibreVentoy, based on Ventoy 1.1.19. Up to 1.17.2 only the second part was there. `build/release-notes.sh` puts the part of a version into the text of its release.
 
-## 1.1.19-1.27
+## 1.1.19-1.28
 
-1.1.19-1.20 to 1.1.19-1.26 were never released, so their changes are here too.
+1.1.19-1.20 to 1.1.19-1.27 were never released, so their changes are here too.
 
 - **Checksum file next to the ISO:** the full check of "Check ISOs" uses checksum files in the folder of the ISO, such as `SHA256SUMS`, and checks their signature with the keys of 12 distributions. This is for ISO files that are newer than the list or not in it. See "Checksum files next to an ISO" in the README.
+- **Signed or not:** if an ISO does not have the known checksum, the installers and the boot menu now say if that checksum was signed. The boot log says it for each ISO that was checked, also when nothing is wrong.
 - **EndeavourOS and Slackware** can be in the list of known ISO files. They publish no SHA-256, so their entries have SHA-512 or MD5.
 - **Boot menu:** the version at the bottom no longer touches the keys next to it.
 - **Date of the list of known ISO files:** the main window of the installers and the boot menu (right below the list) show when the checksums were last updated, as day/month/year. A theme of your own can show it with a label that has the text `@@VTLANG_ISO_LIST_DATE`.

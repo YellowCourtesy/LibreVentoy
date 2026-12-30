@@ -17,7 +17,9 @@ It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and bo
 
 * **Quick** takes seconds. It checks if an ISO is shorter than it should be, and if the system image inside it (squashfs or EROFS) is complete.
 * **Full** reads every ISO completely, which can take many minutes. It also checks the checksums that some ISO files contain, such as those of Debian and Fedora. It saves the SHA-256 of each one on the stick in `ventoy/iso_checksums.sha256`. The next full check says if one has changed since then.
-* **Is it the original?** The full check also compares each ISO with the checksums that 38 distributions publish. The list is part of the package, so this works offline. See [Known ISO files](#known-iso-files).
+* **Is it the original?** The full check also compares each ISO with the checksums that 40 distributions publish. The list is part of the package, so this works offline. See [Known ISO files](#known-iso-files).
+
+> **Two depths of verification:** the list has 12,740 ISO files (30 December 2026). For 9,311 of them, the build workflow verified the signature of the distribution on the checksum. For the other 3,429 it could not, mostly because the distribution does not sign its checksums. More than half of those are Alpine Linux. Such a checksum is only what the official server had when the list was made. It shows a damaged or exchanged file, but not if the server itself was hacked. The full check, the warning of the boot menu and the boot log always say which of the two it is.
 
 In the window it is "Option", "Check ISOs". On the command line it is `sudo sh LibreVentoy2Disk.sh -k /dev/sdX` (quick) or `-K` (full) on Linux, where `/dev/sdX` is your stick, and `LibreVentoy2Disk.exe VTOYCLI /ISO /PhyDrive:N` or `/ISOFULL` on Windows, where `N` is the number of the disk. It never changes an ISO file. It only looks at files that end in `.iso`.
 
@@ -33,7 +35,7 @@ The list has the checksums of more than 12,000 ISO files, old versions included:
 |---|---|
 | Original | The checksum is in the list, and the signature of the distribution was verified when the list was made |
 | Published | The checksum is in the list, but the distribution did not sign it, or its signature could not be checked, for example because it is on the ISO file and not on the checksum |
-| Not the original | The file has the name of a file in the list, but another checksum |
+| Not the original | The file has the name of a file in the list, but another checksum. The next line says if the checksum in the list is signed |
 | Not in the list | Nothing is known about it. It can be newer than the list, or from a distribution that is not in it. The menu says nothing about these |
 
 * Some distributions use the same name for each new version, such as `archlinux-x86_64.iso`. With such a name, another checksum is "not in the list" and not "not the original".

@@ -57,6 +57,8 @@ typedef struct menu_check
     int percent;                /* what is on the screen */
     int skipped;
     stickcheck_text problem;    /* SC_MAX if nothing is wrong */
+    stickcheck_text origin;     /* what the list of known ISO files says, SC_MAX if nothing */
+    char distro[64];
     int details;
     char detail[MAX_DETAILS][MAX_SHOW + 1];
 } menu_check;
@@ -78,9 +80,17 @@ static void menu_check_print(void *ctx, stickcheck_text id, const char *arg)
     {
         c->problem = id;
     }
+    else if (id == SC_ISO_ORIGINAL || id == SC_ISO_PUBLISHED || id == SC_ISO_NOT_LISTED || id == SC_ISO_OTHER_SIGNED || id == SC_ISO_OTHER_UNSIGNED)
+    {
+        c->origin = id;
+    }
     else if ((id == SC_ISO_INSIDE || id == SC_ISO_SUM || id == SC_ISO_OTHER_NOTE) && c->details < MAX_DETAILS)
     {
         grub_snprintf(c->detail[c->details++], MAX_SHOW + 1, id == SC_ISO_OTHER_NOTE ? "(%s)" : "%s", arg);
+    }
+    if (id == SC_ISO_ORIGINAL || id == SC_ISO_PUBLISHED || id == SC_ISO_OTHER_NOTE)
+    {
+        grub_snprintf(c->distro, sizeof(c->distro), "%s", arg);
     }
 }
 
@@ -170,6 +180,31 @@ static char *menu_known(void)
     return text;
 }
 
+/* For the boot log, so it is in English: how sure it is that this is the original. */
+static void log_origin(const menu_check *c)
+{
+    switch (c->origin)
+    {
+        case SC_ISO_ORIGINAL:
+            grub_printf("ISO check: original file, the checksum was signed by %s\n", c->distro);
+            break;
+        case SC_ISO_PUBLISHED:
+            grub_printf("ISO check: has the checksum that %s publishes, NOT confirmed by a signature\n", c->distro);
+            break;
+        case SC_ISO_OTHER_SIGNED:
+            grub_printf("ISO check: not the original, the checksum from %s is another one and was signed\n", c->distro);
+            break;
+        case SC_ISO_OTHER_UNSIGNED:
+            grub_printf("ISO check: not the original, the checksum from %s is another one, NOT confirmed by a signature\n", c->distro);
+            break;
+        case SC_ISO_NOT_LISTED:
+            grub_printf("ISO check: not in the list of known ISO files, so nothing says if it is the original\n");
+            break;
+        default:
+            break;
+    }
+}
+
 static const char *menu_text(const char *name)
 {
     const char *text = ventoy_get_vmenu_title(name);
@@ -221,6 +256,7 @@ grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **arg
 
     c->percent = -1;
     c->problem = SC_MAX;
+    c->origin = SC_MAX;
     s->print = menu_check_print;
     s->progress = menu_check_progress;
     s->ctx = c;
@@ -245,10 +281,12 @@ grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **arg
         else
         {
             grub_printf("ISO check: nothing wrong found\n");
+            log_origin(c);
         }
         goto end;
     }
 
+    log_origin(c);
     grub_cls();
     grub_printf("\n%s\n\n", iso.path);
     grub_setcolorstate(GRUB_TERM_COLOR_HIGHLIGHT);
@@ -260,6 +298,10 @@ grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **arg
     for (i = 0; i < c->details; i++)
     {
         grub_printf("  %s\n", c->detail[i]);
+    }
+    if (c->problem == SC_ISO_OTHER)
+    {
+        grub_printf("\n%s\n", menu_text(c->origin == SC_ISO_OTHER_SIGNED ? "VTLANG_ISO_CHECK_SIGNED" : "VTLANG_ISO_CHECK_UNSIGNED"));
     }
     grub_printf("\n%s\n", menu_text("VTLANG_ISO_CHECK_KEYS"));
     grub_refresh();

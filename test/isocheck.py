@@ -143,9 +143,12 @@ UNKNOWN, OTHER = 'not in the list of known ISO files', 'NOT THE ORIGINAL: '
 expect('original, signed', {'live.iso': live}, 0, FINE, ORIGINAL, without=[PUBLISHED, UNKNOWN])
 expect('original with another name', {'x/my copy.iso': live}, 0, FINE, ORIGINAL)
 expect('original, not signed', {'debian.iso': debian}, 0, FINE, PUBLISHED, without=[ORIGINAL])
-expect('not the original', {'x/FEDORA.iso': fedora}, 1, OTHER + 'x/FEDORA.iso', 'The file that Example Linux publishes', without=['No damage found: '])
+expect('not the original', {'x/FEDORA.iso': fedora}, 1, 'That other checksum is signed', OTHER + 'x/FEDORA.iso', 'The file that Example Linux publishes', without=['No damage found: '])
 expect('not the original, second time', None, 1, OTHER)
 expect('not the original, quick', None, 0, FINE, mode='quick', without=[OTHER])
+known('= A', f'{other} U fedora.iso', '= B', f'{other[1:]}1 S fedora.iso')
+expect('two in the list, the signed one counts', {'fedora.iso': fedora}, 1, OTHER, 'that B publishes', 'That other checksum is signed')
+known('= Example Linux', f'{other} s moving.iso', f'{other} S fedora.iso')
 expect('name of several files', {'moving.iso': fedora}, 0, FINE, UNKNOWN, without=[OTHER])
 expect('longer name', {'afedora.iso': fedora, 'fedora.iso.iso': fedora}, 0, FINE, UNKNOWN, without=[OTHER])
 plain = fedora[:32768 + 883] + b' ' * 512 + fedora[32768 + 883 + 512:]
@@ -166,7 +169,7 @@ sha512, md5 = (lambda d: hashlib.sha512(d).hexdigest()), (lambda d: hashlib.md5(
 known('= Example Linux', f'{sha512(live)} U live.iso', f'{md5(debian)} U debian.iso', f'{sha512(live)} U fedora.iso', f'{md5(live)} U other.iso')
 expect('SHA-512', {'live.iso': live}, 0, FINE, PUBLISHED, sha(live))
 expect('MD5', {'debian.iso': debian}, 0, FINE, PUBLISHED)
-expect('another SHA-512', {'fedora.iso': fedora}, 1, OTHER + 'fedora.iso')
+expect('another SHA-512', {'fedora.iso': fedora}, 1, 'No signature confirms that other checksum', OTHER + 'fedora.iso')
 expect('another MD5', {'other.iso': fedora}, 1, OTHER + 'other.iso')
 
 # Checksum files next to the ISO
@@ -222,7 +225,7 @@ near('changed list, signed inside', {'live.iso': live, 'CHECKSUM': clear.replace
 near('text in front of the signed one', {'live.iso': live, 'CHECKSUM': sums.encode() + sign('x\n', 'alpha', '--clear-sign')}, 0, UNKNOWN)
 near('text after the signed one', {'live.iso': live, 'CHECKSUM': sign('x\n', 'alpha', '--clear-sign') + sums.encode()}, 0, UNKNOWN)
 near('checksum in the header', {'live.iso': live, 'CHECKSUM': sign('x\n', 'alpha', '--clear-sign').replace(b'\n\n', b'\n' + sums.encode() + b'\n', 1)}, 0, UNKNOWN)
-near('signed, but another file', {'live.iso': live, 'SHA256SUMS': wrong, 'SHA256SUMS.gpg': sign(wrong, 'gamma', '--detach-sign')}, 1, OTHER + 'live.iso', 'The file that Gamma Linux publishes')
+near('signed, but another file', {'live.iso': live, 'SHA256SUMS': wrong, 'SHA256SUMS.gpg': sign(wrong, 'gamma', '--detach-sign')}, 1, OTHER + 'live.iso', 'The file that Gamma Linux publishes', 'That other checksum is signed')
 near('not signed, another file', {'live.iso': live, 'SHA256SUMS': wrong}, 1, NOT_FIT + 'live.iso')
 near('the signed one counts', {'live.iso': live, 'SHA256SUMS': wrong, 'CHECKSUM': clear}, 0, SIGNED)
 near('SHA-512 file', {'live.iso': live, 'live.iso.sha512': f'{sha512(live)} *live.iso\r\n'}, 0, FITS + 'live.iso.sha512')

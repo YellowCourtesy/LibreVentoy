@@ -126,6 +126,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- يحتوي %s على مجموع اختباري مختلف له. نزّل ملف ISO مرة أخرى من الموقع الرسمي.",
         "STR_CHECK_ISO_FORGED":"لا تثق به: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- توقيع ملف المجاميع الاختبارية المجاور له، %s، غير صحيح. إما أن أحدًا غيّر ذلك الملف أو أنه تالف. نزّل الملفين مرة أخرى من الموقع الرسمي.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- ذلك المجموع الاختباري الآخر موقّع، وتم التحقق من التوقيع.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- لا يوجد توقيع يؤكد ذلك المجموع الاختباري الآخر. إنه فقط ما كان على الموقع الرسمي عند إعداد القائمة.",
 
         "STRXXX":""
     },
@@ -256,6 +258,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX": ""
     },
@@ -386,6 +390,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -516,6 +522,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -646,6 +654,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s 中它的校验和不同。请从官方网站重新下载此 ISO。",
         "STR_CHECK_ISO_FORGED":"不要信任：%s",
         "STR_CHECK_ISO_FORGED_NOTE":"- 它旁边的校验和文件 %s 的签名不正确。该文件被人改过或已损坏。请从官方网站重新下载这两个文件。",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- 那个不同的校验和有签名，并且签名已验证。",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- 没有签名确认那个不同的校验和。它只是制作列表时官方网站上的内容。",
 
         "STRXXX":""
     },
@@ -776,6 +786,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -906,6 +918,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -1036,6 +1050,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX": ""
     },
@@ -1166,6 +1182,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -1296,6 +1314,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -1426,6 +1446,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s tem outra soma de verificação para ele. Baixe a ISO de novo do site oficial.",
         "STR_CHECK_ISO_FORGED":"NÃO CONFIE: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- A assinatura do arquivo de somas de verificação ao lado dele, %s, está errada. Alguém alterou esse arquivo ou ele está danificado. Baixe os dois de novo do site oficial.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- Essa outra soma de verificação está assinada, e a assinatura foi verificada.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- Nenhuma assinatura confirma essa outra soma de verificação. É apenas o que o site oficial tinha quando a lista foi feita.",
 
         "STRXXX":""
     },
@@ -1556,6 +1578,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -1686,6 +1710,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -1816,6 +1842,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -1946,6 +1974,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -2076,6 +2106,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s contient une autre somme de contrôle pour lui. Téléchargez à nouveau l'ISO depuis le site officiel.",
         "STR_CHECK_ISO_FORGED":"NE PAS FAIRE CONFIANCE : %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- La signature du fichier de sommes de contrôle à côté de lui, %s, est fausse. Quelqu'un a modifié ce fichier ou il est endommagé. Téléchargez à nouveau les deux depuis le site officiel.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- Cette autre somme de contrôle est signée, et la signature a été vérifiée.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- Aucune signature ne confirme cette autre somme de contrôle. C'est seulement ce que le site officiel indiquait quand la liste a été créée.",
 
         "STRXXX":""
     },
@@ -2206,6 +2238,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -2336,6 +2370,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -2466,6 +2502,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s tiene otra suma de verificación para él. Descarga la ISO de nuevo del sitio oficial.",
         "STR_CHECK_ISO_FORGED":"NO TE FÍES: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- La firma del archivo de sumas de verificación que tiene al lado, %s, es incorrecta. Alguien cambió ese archivo o está dañado. Descarga los dos de nuevo del sitio oficial.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- Esa otra suma de verificación está firmada, y la firma se verificó.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- Ninguna firma confirma esa otra suma de verificación. Es solo lo que tenía el sitio oficial cuando se hizo la lista.",
 
         "STRXXX":""
     },
@@ -2596,6 +2634,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s tiene otra suma de verificación para él. Descarga la ISO de nuevo del sitio oficial.",
         "STR_CHECK_ISO_FORGED":"NO TE FÍES: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- La firma del archivo de sumas de verificación que tiene al lado, %s, es incorrecta. Alguien cambió ese archivo o está dañado. Descarga los dos de nuevo del sitio oficial.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- Esa otra suma de verificación está firmada, y la firma se verificó.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- Ninguna firma confirma esa otra suma de verificación. Es solo lo que tenía el sitio oficial cuando se hizo la lista.",
 
         "STRXXX":""
     },
@@ -2726,6 +2766,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- В %s для него другая контрольная сумма. Скачайте ISO ещё раз с официального сайта.",
         "STR_CHECK_ISO_FORGED":"НЕ ДОВЕРЯЙТЕ: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- Подпись файла контрольных сумм рядом с ним, %s, неверна. Кто-то изменил этот файл, или он повреждён. Скачайте оба файла ещё раз с официального сайта.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- Та другая контрольная сумма подписана, и подпись проверена.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- Подписи, подтверждающей ту другую контрольную сумму, нет. Это лишь то, что было на официальном сайте, когда создавался список.",
 
         "STRXXX":""
     },
@@ -2856,6 +2898,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s-এ এর জন্য অন্য চেকসাম আছে। অফিসিয়াল সাইট থেকে ISO আবার ডাউনলোড করুন।",
         "STR_CHECK_ISO_FORGED":"বিশ্বাস করবেন না: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- এর পাশের চেকসাম ফাইল %s-এর স্বাক্ষর ভুল। কেউ সেই ফাইল বদলেছে, অথবা সেটি ক্ষতিগ্রস্ত। অফিসিয়াল সাইট থেকে দুটিই আবার ডাউনলোড করুন।",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- সেই অন্য চেকসামটি স্বাক্ষরিত, এবং স্বাক্ষরটি যাচাই করা হয়েছে।",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- কোনো স্বাক্ষর সেই অন্য চেকসাম নিশ্চিত করে না। তালিকা তৈরির সময় অফিসিয়াল সাইটে যা ছিল, এটি শুধু তাই।",
 
         "STRXXX":""
     },
@@ -2986,6 +3030,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s में इसके लिए अलग चेकसम है। ISO को आधिकारिक साइट से फिर से डाउनलोड करें।",
         "STR_CHECK_ISO_FORGED":"भरोसा न करें: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- इसके साथ रखी चेकसम फ़ाइल %s का हस्ताक्षर गलत है। किसी ने वह फ़ाइल बदली है, या वह खराब है। दोनों को आधिकारिक साइट से फिर से डाउनलोड करें।",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- वह दूसरा चेकसम हस्ताक्षरित है, और हस्ताक्षर सत्यापित किया गया था।",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- कोई हस्ताक्षर उस दूसरे चेकसम की पुष्टि नहीं करता। यह केवल वही है जो सूची बनाते समय आधिकारिक साइट पर था।",
 
         "STRXXX":""
     },
@@ -3116,6 +3162,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -3246,6 +3294,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -3376,6 +3426,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -3506,6 +3558,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -3636,6 +3690,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -3766,6 +3822,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -3896,6 +3954,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s 中它的校驗和不同。請從官方網站重新下載此 ISO。",
         "STR_CHECK_ISO_FORGED":"不要信任：%s",
         "STR_CHECK_ISO_FORGED_NOTE":"- 它旁邊的校驗和檔案 %s 的簽章不正確。該檔案被人改過或已損毀。請從官方網站重新下載這兩個檔案。",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- 那個不同的校驗和有簽章，而且簽章已驗證。",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- 沒有簽章確認那個不同的校驗和。它只是製作清單時官方網站上的內容。",
 
         "STRXXX":""
     },
@@ -4026,6 +4086,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -4156,6 +4218,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -4286,6 +4350,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -4416,6 +4482,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -4546,6 +4614,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -4676,6 +4746,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -4806,6 +4878,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -4936,6 +5010,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -5066,6 +5142,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s tem outra soma de verificação para ele. Transfira a ISO novamente do site oficial.",
         "STR_CHECK_ISO_FORGED":"NÃO CONFIE: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- A assinatura do ficheiro de somas de verificação ao lado dele, %s, está errada. Alguém alterou esse ficheiro ou está danificado. Transfira os dois novamente do site oficial.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- Essa outra soma de verificação está assinada, e a assinatura foi verificada.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- Nenhuma assinatura confirma essa outra soma de verificação. É apenas o que o site oficial tinha quando a lista foi feita.",
 
         "STRXXX":""
     },
@@ -5196,6 +5274,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s memuat checksum lain untuknya. Unduh ISO lagi dari situs resmi.",
         "STR_CHECK_ISO_FORGED":"JANGAN DIPERCAYA: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- Tanda tangan berkas checksum di sebelahnya, %s, salah. Seseorang mengubah berkas itu, atau berkas itu rusak. Unduh keduanya lagi dari situs resmi.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- Checksum lain itu bertanda tangan, dan tanda tangannya sudah diverifikasi.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- Tidak ada tanda tangan yang memastikan checksum lain itu. Itu hanya yang ada di situs resmi saat daftar dibuat.",
 
         "STRXXX":""
     },
@@ -5326,6 +5406,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -5456,6 +5538,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -5586,6 +5670,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -5717,6 +5803,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },    
@@ -5847,6 +5935,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -5977,6 +6067,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -6107,6 +6199,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -6237,6 +6331,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -6367,6 +6463,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -6498,6 +6596,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -6628,6 +6728,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -6758,6 +6860,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     },
@@ -6888,6 +6992,8 @@
         "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
         "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
         "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
+        "STR_CHECK_ISO_OTHER_SIGNED":"- That other checksum is signed, and the signature was verified.",
+        "STR_CHECK_ISO_OTHER_UNSIGNED":"- No signature confirms that other checksum. It is only what the official site had when the list was made.",
 
         "STRXXX":""
     }

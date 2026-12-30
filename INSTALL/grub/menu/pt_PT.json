@@ -102,6 +102,8 @@
     "VTLANG_ISO_CHECK_READ": "Não é possível ler este ficheiro ISO por completo. Copie-o novamente para a pen USB. Se não ajudar, a pen pode estar avariada.",
     "VTLANG_ISO_CHECK_CHANGED": "Este ficheiro ISO não é igual ao da última verificação completa. Se não o substituiu, copie-o novamente para a pen USB.",
     "VTLANG_ISO_CHECK_OTHER": "Este ficheiro ISO não é o original. O ficheiro oficial com este nome tem outra soma de verificação. Transfira-o novamente do site oficial.",
+    "VTLANG_ISO_CHECK_SIGNED": "Essa outra soma de verificação está assinada, e a assinatura foi verificada.",
+    "VTLANG_ISO_CHECK_UNSIGNED": "Nenhuma assinatura confirma essa outra soma de verificação. É apenas o que o site oficial tinha quando a lista foi feita.",
     "VTLANG_ISO_CHECK_KEYS": "Prima Enter para o iniciar mesmo assim, ou Esc para voltar.",
     "VTLANG_ISO_LIST_DATE": "Última atualização dos hashes de ISO: @ISO_LIST_DATE@ (dd/mm/aaaa)",
     "VTLANG_LEFT_OUT_BOOTMGR": "Esta edição do LibreVentoy não inclui o gestor de arranque da Microsoft, de que este ficheiro ISO precisa no modo WIMBOOT. Será iniciado no modo normal. A edição LibreVentoy-MicrosoftBootmgr inclui-o.",

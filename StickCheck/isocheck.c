@@ -1730,7 +1730,8 @@ typedef enum
     KNOWN_NOT,          /* not in the list */
     KNOWN_SIGNED,       /* the checksum is in the list, and its signature was verified when the list was made */
     KNOWN_PUBLISHED,    /* the checksum is in the list, without a signature */
-    KNOWN_OTHER         /* a file with this name is in the list, but with another checksum */
+    KNOWN_OTHER,        /* a file with this name is in the list, but with another checksum, without a signature */
+    KNOWN_OTHER_SIGNED  /* the same, and the signature of that checksum was verified */
 } known_state;
 
 /* 1 if the text up to the end of the line is this name */
@@ -1808,9 +1809,10 @@ static known_state known_find(const char *list, const iso_sums *sums, const char
                 break;
             }
         }
-        else if (state == KNOWN_NOT && (line[len + 1] == 'S' || line[len + 1] == 'U') && line_is(line + len + 3, name))
+        else if ((state == KNOWN_NOT || (state == KNOWN_OTHER && line[len + 1] == 'S')) &&
+                 (line[len + 1] == 'S' || line[len + 1] == 'U') && line_is(line + len + 3, name))
         {
-            state = KNOWN_OTHER;
+            state = line[len + 1] == 'S' ? KNOWN_OTHER_SIGNED : KNOWN_OTHER;
             found = title;
         }
     }
@@ -2324,7 +2326,7 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
         }
         else if (near_best == NEAR_SIGNED_OTHER && known == KNOWN_NOT)
         {
-            known = KNOWN_OTHER;
+            known = KNOWN_OTHER_SIGNED;
             strcpy(distro, best->distro);
         }
         else if (known == KNOWN_NOT && (near_best == NEAR_DIFFERENT || near_best == NEAR_FORGED))
@@ -2337,10 +2339,11 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
             goto end;
         }
 #endif
-        if (known == KNOWN_OTHER)
+        if (known == KNOWN_OTHER || known == KNOWN_OTHER_SIGNED)
         {
             say(s, SC_ISO_OTHER, iso->path);
             say(s, SC_ISO_OTHER_NOTE, distro);
+            say(s, known == KNOWN_OTHER_SIGNED ? SC_ISO_OTHER_SIGNED : SC_ISO_OTHER_UNSIGNED, "");
             say(s, SC_ISO_SHA, iso->sha);
             iso->sha[0] = 0;
             rc = 1;

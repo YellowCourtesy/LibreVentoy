@@ -101,6 +101,8 @@
     "VTLANG_ISO_CHECK_READ": "無法完整讀取此 ISO 檔案。請重新複製到隨身碟。如果仍然無效，隨身碟可能有故障。",
     "VTLANG_ISO_CHECK_CHANGED": "此 ISO 檔案與上次完整檢查時不同。如果不是您自己替換的，請重新複製到隨身碟。",
     "VTLANG_ISO_CHECK_OTHER": "此 ISO 檔案不是原版。同名官方檔案的校驗和不同。請從官方網站重新下載。",
+    "VTLANG_ISO_CHECK_SIGNED": "那個不同的校驗和有簽章，而且簽章已驗證。",
+    "VTLANG_ISO_CHECK_UNSIGNED": "沒有簽章確認那個不同的校驗和。它只是製作清單時官方網站上的內容。",
     "VTLANG_ISO_CHECK_KEYS": "按 Enter 鍵仍然啟動，按 Esc 返回。",
     "VTLANG_ISO_LIST_DATE": "ISO 校驗值上次更新：@ISO_LIST_DATE@（日/月/年）",
     "VTLANG_LEFT_OUT_BOOTMGR": "此版本的 LibreVentoy 不包含微軟的開機管理程式，而該 ISO 檔案在 WIMBOOT 模式下需要它。將改用正常模式啟動。LibreVentoy-MicrosoftBootmgr 版本包含它。",

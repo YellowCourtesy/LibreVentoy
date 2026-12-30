@@ -102,6 +102,8 @@
     "VTLANG_ISO_CHECK_READ": "This ISO file cannot be read completely. Copy it to the stick again. If that does not help, the stick may be failing.",
     "VTLANG_ISO_CHECK_CHANGED": "This ISO file is not the same as at its last full check. If you did not replace it yourself, copy it to the stick again.",
     "VTLANG_ISO_CHECK_OTHER": "This ISO file is not the original. The official file with this name has another checksum. Download it again from the official site.",
+    "VTLANG_ISO_CHECK_SIGNED": "That other checksum is signed, and the signature was verified.",
+    "VTLANG_ISO_CHECK_UNSIGNED": "No signature confirms that other checksum. It is only what the official site had when the list was made.",
     "VTLANG_ISO_CHECK_KEYS": "Press Enter to start it anyway, or Esc to go back.",
     "VTLANG_ISO_LIST_DATE": "Last ISO verification hash update: @ISO_LIST_DATE@ (dd/mm/yyyy)",
     "VTLANG_LEFT_OUT_BOOTMGR": "This edition of LibreVentoy does not include Microsoft's boot manager, which this ISO file needs in WIMBOOT mode. It starts in normal mode instead. The edition LibreVentoy-MicrosoftBootmgr has it.",
