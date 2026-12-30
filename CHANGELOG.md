@@ -2,10 +2,12 @@
 
 What changed in each version of LibreVentoy. A version has two parts: 1.1.19-1.18 is version 1.18 of LibreVentoy, based on Ventoy 1.1.19. Up to 1.17.2 only the second part was there. `build/release-notes.sh` puts the part of a version into the text of its release.
 
-## 1.1.19-1.37
+## 1.1.19-1.38
 
-1.1.19-1.35 and 1.1.19-1.36 were never released, so their changes are here too.
+1.1.19-1.35 to 1.1.19-1.37 were never released, so their changes are here too.
 
+- **Result before the start:** the boot menu shows the result of the check for 10 seconds, with the reason and the colors of "Check ISOs", and then starts the ISO. Enter starts it at once, Esc goes back. If something is wrong, it still waits for your choice.
+- **Older Windows in the boot menu:** the menu also knows the Windows files from the MVS dump that have a SHA-256, see the next point.
 - **Older Windows, LTSC and Server:** with the next update of the list, the full check of "Check ISOs" knows about 55,000 more Windows ISO files, from Windows XP to 11, from the MVS dump, a third party's copy of Microsoft's catalog. They have an answer and a color of their own: "Matches a third-party copy of Microsoft's catalog", in red-orange. For older files the dump only has a SHA-1, and then the report says so. See "Known ISO files" in the README.
 - **Clearer answers in "Check ISOs":** "Origin unknown" and "Matches published hash, not signed" instead of "No damage found, origin unknown" and "Published, not signed".
 - **More known ISO files**, with the next update of the list: Windows 10 and 11 from Microsoft's download pages, secureblue (signed), Rescuezilla, and old versions of GParted Live.

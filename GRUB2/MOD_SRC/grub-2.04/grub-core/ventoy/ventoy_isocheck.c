@@ -8,8 +8,9 @@
  * source: build/recipes/grub.sh copies isocheck.c from StickCheck to this
  * folder. This file has what GRUB needs around it.
  *
- * It also compares the ISO with the checksums that the distributions publish. An
- * ISO that is not in that list starts without a message.
+ * It also compares the ISO with the checksums that the distributions publish, and
+ * with iso_copy.bin, which has the ones that a third party copied from Microsoft,
+ * see build/iso-copy.py. If nothing is wrong, it shows the result for 10 seconds.
  *
  * It remembers the checksum of each ISO in iso_sums.txt in partition 2, to
  * notice changes at the next start. GRUB cannot create files or make them longer,
@@ -29,6 +30,8 @@
 #include <grub/partition.h>
 #include <grub/env.h>
 #include <grub/term.h>
+#include <grub/time.h>
+#include <grub/video.h>
 #include <grub/command.h>
 #include <grub/extcmd.h>
 #include <grub/ventoy.h>
@@ -58,6 +61,9 @@ GRUB_MOD_LICENSE ("GPLv3+");
 #include "isocheck.c"
 
 #define MAX_DETAILS   8
+#define SHOW_SECONDS  10
+#define COPY_TITLE    64            /* iso_copy.bin: the name of the source, then the first 16 bytes of each SHA-256 */
+#define COPY_SUM      16
 #define SUMS_SECTOR   512
 #define SUMS_COUNT    512
 
@@ -67,6 +73,7 @@ typedef struct menu_check
     int skipped;
     stickcheck_text problem;    /* SC_MAX if nothing is wrong */
     stickcheck_text origin;     /* what the list of known ISO files says, SC_MAX if nothing */
+    int same;                   /* as at the last check */
     char distro[64];
     char sha[65];               /* of this file, empty if not all of it was read */
     int details;
@@ -98,6 +105,10 @@ static void menu_check_print(void *ctx, stickcheck_text id, const char *arg)
     else if ((id == SC_ISO_INSIDE || id == SC_ISO_SUM || id == SC_ISO_OTHER_NOTE) && c->details < MAX_DETAILS)
     {
         grub_snprintf(c->detail[c->details++], MAX_SHOW + 1, id == SC_ISO_OTHER_NOTE ? "(%s)" : "%s", arg);
+    }
+    if (id == SC_ISO_SAME)
+    {
+        c->same = 1;
     }
     if (id == SC_ISO_SHA)
     {
@@ -319,11 +330,11 @@ static int own_save(own_sums *own, const iso_entry *iso, const char *sha)
     return rc;
 }
 
-/* The list of published checksums is in partition 2. NULL if it cannot be read. */
-static char *menu_known(void)
+/* A file of partition 2, with a 0 behind it. NULL if it cannot be read. */
+static char *menu_file(const char *name, u32 *size)
 {
     const char *part = ventoy_get_env("vtoy_efi_part");
-    grub_file_t file = part ? ventoy_grub_file_open(VENTOY_FILE_TYPE, "%s/" ISOCHECK_KNOWN, part) : NULL;
+    grub_file_t file = part ? ventoy_grub_file_open(VENTOY_FILE_TYPE, "%s/%s", part, name) : NULL;
     char *text = NULL;
 
     if (file && file->size < MAX_SUM_FILE)
@@ -337,6 +348,7 @@ static char *menu_known(void)
         if (text)
         {
             text[file->size] = 0;
+            *size = (u32)file->size;
         }
     }
     if (file)
@@ -344,6 +356,32 @@ static char *menu_known(void)
         grub_file_close(file);
     }
     return text;
+}
+
+/* If the list does not have this ISO, a third party can have its checksum. */
+static void find_copy(menu_check *c)
+{
+    u32 size = 0, at;
+    u8 sum[32];
+    char *data;
+
+    if ((c->origin != SC_ISO_NOT_LISTED && c->origin != SC_MAX) || from_hex(sum, c->sha, 32))
+    {
+        return;
+    }
+    data = menu_file("ventoy/iso_copy.bin", &size);
+    for (at = COPY_TITLE; data && at + COPY_SUM <= size; at += COPY_SUM)
+    {
+        if (grub_memcmp(data + at, sum, COPY_SUM) == 0)
+        {
+            c->origin = SC_ISO_COPY;
+            data[COPY_TITLE - 1] = 0;
+            grub_snprintf(c->distro, sizeof(c->distro), "%s", data);
+            break;
+        }
+    }
+    grub_free(data);
+    grub_errno = GRUB_ERR_NONE;
 }
 
 /* For the boot log, so it is in English: how sure it is that this is the original. */
@@ -360,6 +398,9 @@ static void log_origin(const menu_check *c)
         case SC_ISO_PUBLISHED:
             grub_printf("ISO check: has the checksum that %s publishes, NOT confirmed by a signature\n", c->distro);
             break;
+        case SC_ISO_COPY:
+            grub_printf("ISO check: has a checksum that a third party copied from Microsoft (%s), NOT confirmed by Microsoft or a signature\n", c->distro);
+            break;
         case SC_ISO_OTHER_SIGNED:
             grub_printf("ISO check: not the original, the checksum from %s is another one and was signed\n", c->distro);
             break;
@@ -370,7 +411,7 @@ static void log_origin(const menu_check *c)
             grub_printf("ISO check: not the original, the checksum from %s is another one, NOT confirmed by a signature\n", c->distro);
             break;
         case SC_ISO_NOT_LISTED:
-            grub_printf("ISO check: not in the list of known ISO files, so nothing says if it is the original. The full check of the installers also knows older Windows files\n");
+            grub_printf("ISO check: not in the list of known ISO files, so nothing says if it is the original. The full check of the installers also knows Windows files that only have a SHA-1\n");
             break;
         default:
             break;
@@ -384,9 +425,126 @@ static const char *menu_text(const char *name)
     return text ? text : name;
 }
 
+/* Print a text of the menu with arg in place of its %s. The text is no format, because it is from a file. */
+static void print_text(const char *name, const char *arg)
+{
+    const char *text = menu_text(name), *place = grub_strstr(text, "%s");
+
+    if (place)
+    {
+        while (text < place)
+        {
+            grub_printf("%c", *text++);
+        }
+        grub_printf("%s", arg);
+        text = place + 2;
+    }
+    grub_printf("%s", text);
+}
+
+/*
+ * A line in a color. vga is one of the 16 colors of VGA, and rgb is what it looks
+ * like if the menu is a picture, because VGA has no orange. The palette stays changed
+ * until clear_color, because GRUB can draw a part of the text again later.
+ */
+static struct grub_video_palette_data g_palette;
+static int g_palette_vga = -1;
+
+static void print_color(int vga, grub_uint32_t rgb, const char *text)
+{
+    grub_uint8_t old = grub_term_normal_color;
+    struct grub_video_palette_data now = { rgb >> 16, (rgb >> 8) & 255, rgb & 255, 255 };
+
+    if (grub_video_get_palette(vga, 1, &g_palette) == GRUB_ERR_NONE && grub_video_set_palette(vga, 1, &now) == GRUB_ERR_NONE)
+    {
+        g_palette_vga = vga;
+    }
+    grub_term_normal_color = (old & 0xf0) | vga;
+    grub_setcolorstate(GRUB_TERM_COLOR_NORMAL);
+    grub_printf("%s", text);
+    grub_refresh();
+    grub_term_normal_color = old;
+    grub_setcolorstate(GRUB_TERM_COLOR_NORMAL);
+    grub_errno = GRUB_ERR_NONE;     /* a text screen has no palette */
+}
+
+/* Clear the screen, and put the color back that print_color changed. */
+static void clear_color(void)
+{
+    grub_cls();
+    if (g_palette_vga >= 0)
+    {
+        grub_video_set_palette(g_palette_vga, 1, &g_palette);
+        g_palette_vga = -1;
+        grub_errno = GRUB_ERR_NONE;
+    }
+}
+
+/*
+ * Nothing is wrong: show how well the ISO was verified, as "Check ISOs" does, and
+ * then start it. Returns 1 if the user wants to go back.
+ */
+static int show_result(const menu_check *c, const char *path)
+{
+    /* The colors are those of isocheck_color. In VGA, 6 is brown, and 13 is magenta, as red is for what is wrong. */
+    static const struct
+    {
+        stickcheck_text origin;
+        int vga;
+        grub_uint32_t rgb;
+        const char *title;
+        const char *note;
+    } level[] =
+    {
+        { SC_ISO_ORIGINAL,  10, 0x50d070, "VTLANG_ISO_RESULT_ORIGINAL",  "VTLANG_ISO_NOTE_ORIGINAL" },
+        { SC_ISO_DEVELOPER, 14, 0xe8d820, "VTLANG_ISO_RESULT_DEVELOPER", "VTLANG_ISO_NOTE_DEVELOPER" },
+        { SC_ISO_PUBLISHED, 6,  0xffa020, "VTLANG_ISO_RESULT_PUBLISHED", "VTLANG_ISO_NOTE_PUBLISHED" },
+        { SC_ISO_COPY,      13, 0xff7038, "VTLANG_ISO_RESULT_COPY",      "VTLANG_ISO_NOTE_COPY" },
+        { SC_MAX,           7,  0xa8a8a8, "VTLANG_ISO_RESULT_UNKNOWN",   "VTLANG_ISO_NOTE_UNKNOWN" }
+    };
+    int i, key = GRUB_TERM_NO_KEY, left, shown = -1;
+    grub_uint64_t now, end;
+
+    for (i = 0; level[i].origin != SC_MAX && level[i].origin != c->origin; i++)
+    {
+    }
+    ventoy_boot_log_pause(1);       /* log_origin wrote it already, in English */
+    grub_cls();
+    grub_printf("\n%s\n\n", path);
+    print_color(level[i].vga, level[i].rgb, menu_text(level[i].title));
+    grub_printf("\n\n- ");
+    print_text(level[i].note, c->distro);
+    if (c->same)
+    {
+        grub_printf("\n- %s", menu_text("VTLANG_ISO_NOTE_SAME"));
+    }
+    grub_printf("\n- SHA-256: %s\n\n%s\n\n", c->sha, menu_text("VTLANG_ISO_CHECK_STARTS"));
+
+    while (grub_getkey_noblock() != GRUB_TERM_NO_KEY)
+    {
+        /* keys from before do not count */
+    }
+    end = grub_get_time_ms() + SHOW_SECONDS * 1000;
+    while (key != GRUB_TERM_ESC && key != '\r' && key != '\n' && (now = grub_get_time_ms()) < end)
+    {
+        left = (int)((grub_uint32_t)(end - now + 999) / 1000);
+        if (left != shown)
+        {
+            shown = left;
+            grub_printf("\r%d ", left);
+            grub_refresh();
+        }
+        grub_millisleep(50);
+        key = grub_getkey_noblock();
+    }
+    clear_color();
+    ventoy_boot_log_pause(0);
+    return key == GRUB_TERM_ESC;
+}
+
 /*
  * vt_iso_check PARTITION PATH, for example "(hd0,1)" and "/folder/file.iso".
- * True if something is wrong with the ISO and the user does not want to start it.
+ * True if the user does not want to start it.
  */
 grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **args)
 {
@@ -400,6 +558,7 @@ grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **arg
     iso_entry iso, saved, mine;
     own_sums own;
     int has_saved, has_mine;
+    u32 known_size;
 
     (void)ctxt;
 
@@ -438,7 +597,7 @@ grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **arg
     s->ctx = c;
     s->full = 1;
     s->total = iso.size;
-    known = menu_known();
+    known = menu_file(ISOCHECK_KNOWN, &known_size);
     s->known = known;
 
     show_text("\n");
@@ -464,11 +623,17 @@ grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **arg
         }
         else
         {
+            find_copy(c);
             grub_printf("ISO check: nothing wrong found\n");
             log_origin(c);
             if (c->sha[0] && !(has_mine && same_name(mine.sha, c->sha)))
             {
                 grub_printf("ISO check: the checksum was %s for the next start\n", own_save(&own, &iso, c->sha) ? "NOT saved" : "saved");
+            }
+            back = c->sha[0] && show_result(c, iso.path);
+            if (back)
+            {
+                grub_printf("ISO check: not started\n");
             }
         }
         goto end;
@@ -477,11 +642,9 @@ grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **arg
     log_origin(c);
     grub_cls();
     grub_printf("\n%s\n\n", iso.path);
-    grub_setcolorstate(GRUB_TERM_COLOR_HIGHLIGHT);
-    grub_printf("%s", menu_text(c->problem == SC_ISO_DAMAGED ? "VTLANG_ISO_CHECK_DAMAGED" :
+    print_color(12, 0xff4040, menu_text(c->problem == SC_ISO_DAMAGED ? "VTLANG_ISO_CHECK_DAMAGED" :
                                 c->problem == SC_ISO_READ ? "VTLANG_ISO_CHECK_READ" :
                                 c->problem == SC_ISO_OTHER ? "VTLANG_ISO_CHECK_OTHER" : "VTLANG_ISO_CHECK_CHANGED"));
-    grub_setcolorstate(GRUB_TERM_COLOR_NORMAL);
     grub_printf("\n\n");
     for (i = 0; i < c->details; i++)
     {
@@ -504,6 +667,7 @@ grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **arg
         key = grub_getkey();
     } while (key != GRUB_TERM_ESC && key != '\r' && key != '\n');
     back = key == GRUB_TERM_ESC;
+    clear_color();
     grub_printf("%s\n", back ? "Not started" : "Started anyway");
     /* The user knows about the change. Do not ask again until the next one. */
     if (!back && c->problem == SC_ISO_CHANGED)
