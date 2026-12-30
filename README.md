@@ -20,7 +20,7 @@ It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and bo
 * **Is it the original?** The full check also compares each ISO with the checksums that 40 distributions publish. The list is part of the package, so this works offline. See [Known ISO files](#known-iso-files).
 * **Is there a newer one?** For an ISO in that list, the full check names newer files of the same kind, such as the same edition for the same processor, and says until when its version has updates. If that date has passed, it says END OF LIFE. See [Newer versions](#newer-versions).
 
-> **Two depths of verification:** the list has 12,740 ISO files (30 December 2026). For 9,311 of them, the build workflow verified the signature of the distribution on the checksum. For the other 3,429 it could not, mostly because the distribution does not sign its checksums. More than half of those are Alpine Linux. Such a checksum is only what the official server had when the list was made. It shows a damaged or exchanged file, but not if the server itself was hacked. From the next update of the list on, there is a third kind between the two: some of the checksums of Rocky Linux without a signature of the distribution are signed by one of its developers, with a personal key. The full check, the warning of the boot menu and the boot log always say which one it is.
+> **Two depths of verification:** the list has 12,751 ISO files (30 December 2026). For 9,317 of them, the build workflow verified the signature of the distribution on the checksum. For 3,104 it could not, mostly because the distribution does not sign its checksums. More than half of those are Alpine Linux. Such a checksum is only what the official server had when the list was made. It shows a damaged or exchanged file, but not if the server itself was hacked. There is a third kind between the two: 330 checksums of Rocky Linux without a signature of the distribution are signed by one of its developers, with a personal key. The full check, the warning of the boot menu and the boot log always say which one it is.
 
 In the window it is "Option", "Check ISOs". On the command line it is `sudo sh LibreVentoy2Disk.sh -k /dev/sdX` (quick) or `-K` (full) on Linux, where `/dev/sdX` is your stick, and `LibreVentoy2Disk.exe VTOYCLI /ISO /PhyDrive:N` or `/ISOFULL` on Windows, where `N` is the number of the disk. It never changes an ISO file. It only looks at files that end in `.iso`.
 
@@ -55,7 +55,7 @@ Neither the stick nor the installers use the internet for this.
 
 The full check of "Check ISOs" looks for newer ones only for an ISO whose checksum is in the list, and only in the list. So it does not know files that are newer than the list. It names the newest file of the same branch, such as Debian 12, and the newest of all. It decides by the name of the file, so an ISO without a version in its name has no answer. It never downloads an ISO.
 
-Until when a version has updates is from [endoflife.date](https://endoflife.date), for 16 distributions. The workflow on GitHub gets it together with the list, so the answer is as old as the list. It is in the package from the first update of the list after version 1.1.19-1.34 on.
+Until when a version has updates is from [endoflife.date](https://endoflife.date), for 16 distributions. The workflow on GitHub gets it together with the list, so the answer is as old as the list.
 
 ### Checksum files next to an ISO
 

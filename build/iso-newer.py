@@ -13,6 +13,8 @@ The output has blocks: "> NEWER FILES" (up to two, or none), "! DATE" until
 which the distribution has updates for this version (or none), and then the
 names of the files for which this is true.
 
+build/pack.sh runs it with Python 3.7 (Debian 10, see Dockerfile.pack).
+
 Written by Claude. SPDX-License-Identifier: GPL-3.0-or-later
 """
 import collections, os, re, sys
@@ -37,7 +39,7 @@ SAME = {
 
 def kind(distro, name):
     """(words, version, is it a test version), or None if the name has no version."""
-    text = name.lower().removesuffix('.iso')
+    text = re.sub(r'\.iso$', '', name.lower())
     if distro == 'openSUSE':
         text = re.sub(r'^(agama-installer\.\w+)-\d+\.\d+\.\d+-', r'\1-', text)      # the version of the installer
         text = re.sub(r'tumbleweed(.*)snapshot(\d{8})', r'tumbleweed\1\2', text)
