@@ -1179,6 +1179,27 @@ ventoy_copy_udev_auto_rules() {
     fi
 }
 
+# GRUB2 mode starts Linux with rdinit=/vtoy/vtoy, which must not end up in the
+# installed system. Agama, the installer of openSUSE and SUSE, copies the start
+# options with this service (live/live-root/etc/systemd/system in
+# github.com/agama-project/agama) into /run/agama/cmdline.d/kernel.conf.
+# Not by a mount over /proc/cmdline for every system: with one, the kernel
+# refuses a new /proc in a sandbox, and Flatpak programs do not start.
+ventoy_agama_cmdline() {
+    $GREP -q 'rdinit=/vtoy/vtoy' /proc/cmdline || return 0
+
+    vroot=$(ventoy_new_root_dir)
+    [ -n "$vroot" ] || return 0
+    [ -f $vroot/etc/systemd/system/agama-cmdline-process.service ] || [ -f $vroot/usr/lib/systemd/system/agama-cmdline-process.service ] || return 0
+
+    vtlog "agama: take rdinit out of the options for the installed system"
+    $BUSYBOX_PATH/mkdir -p $vroot/etc/systemd/system/agama-cmdline-process.service.d
+    {
+        echo '[Service]'
+        echo "ExecStartPost=-/usr/bin/sed -i 's# *rdinit=/vtoy/vtoy##g' /run/agama/cmdline.d/kernel.conf"
+    } > $vroot/etc/systemd/system/agama-cmdline-process.service.d/ventoy.conf
+}
+
 ventoy_dracut_pivot_udev_rule() {
     echo "#!/bin/sh" > $VT_DRACUT_HOOKS/pre-pivot/99-ventoy-udev-rules.sh
     echo "/ventoy/busybox/sh $VTOY_PATH/hook/default/ventoy-pivot-udev-rule.sh" >> $VT_DRACUT_HOOKS/pre-pivot/99-ventoy-udev-rules.sh
