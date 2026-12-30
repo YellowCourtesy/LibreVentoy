@@ -318,8 +318,8 @@ typedef struct ISO_JOB
 }ISO_JOB;
 
 /* The first character of a line with a color is this one, which IsoShowReport takes out again. */
-#define ISO_MARKS        5
-#define ISO_MARK(Color)  ((Color) == 'r' ? 1 : (Color) == 'y' ? 2 : (Color) == 'g' ? 3 : (Color) == 'o' ? 4 : 5)
+#define ISO_MARKS        6
+#define ISO_MARK(Color)  ((Color) == 'r' ? 1 : (Color) == 'y' ? 2 : (Color) == 'g' ? 3 : (Color) == 'o' ? 4 : (Color) == 't' ? 6 : 5)
 
 static void IsoPrint(void *ctx, stickcheck_text id, const char *arg)
 {
@@ -462,7 +462,7 @@ static void IsoShowReport(HWND hText, WCHAR *Report, BOOL Rich)
     CHARFORMATW Format;
     static const COLORREF Color[ISO_MARKS + 1] =
     {
-        0, RGB(0xD3, 0x2F, 0x2F), RGB(0x95, 0x80, 0x00), RGB(0x1E, 0x8E, 0x3E), RGB(0xC7, 0x50, 0x00), RGB(0x6B, 0x6B, 0x6B)
+        0, RGB(0xC6, 0x28, 0x28), RGB(0x95, 0x80, 0x00), RGB(0x1E, 0x8E, 0x3E), RGB(0xB3, 0x6B, 0x00), RGB(0x6B, 0x6B, 0x6B), RGB(0xCC, 0x44, 0x00)
     };
     struct ISO_PART { LONG Start; LONG End; int Mark; } *Part;
 

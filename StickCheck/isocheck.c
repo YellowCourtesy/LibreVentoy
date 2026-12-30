@@ -58,7 +58,7 @@ typedef unsigned long long u64;
 
 typedef struct hash_ctx
 {
-    int sha;            /* 1: SHA-256, 0: MD5 */
+    int sha;            /* 1: SHA-256, 0: MD5, 2: SHA-1 */
     u32 h[8];
     u64 len;
     u8 buf[64];
@@ -75,6 +75,7 @@ typedef struct hash512_ctx
 typedef struct iso_sums
 {
     char md5[33];
+    char sha1[41];
     char sha256[65];
     char sha512[129];
 } iso_sums;
@@ -141,6 +142,7 @@ typedef struct check_state
     int has_iso_md5;
     u8 iso_md5[16];
     u64 iso_md5_len;
+    int windows;        /* it can be a Windows ISO of Microsoft */
     int looked_inside;  /* something apart from the length was checked */
 
     const char *known;  /* the content of ISOCHECK_KNOWN, or NULL */
@@ -186,7 +188,7 @@ static void cut_line(char *line)
     *line = 0;
 }
 
-/* ---------- SHA-256 (FIPS 180-4) and MD5 (RFC 1321) ---------- */
+/* ---------- SHA-256 (FIPS 180-4), SHA-1 (RFC 3174) and MD5 (RFC 1321) ---------- */
 
 static const u32 g_sha_k[64] =
 {
@@ -255,6 +257,37 @@ static void sha_block(u32 *h, const u8 *p)
     }
 }
 
+static void sha1_block(u32 *h, const u8 *p)
+{
+    u32 w[80], a = h[0], b = h[1], c = h[2], d = h[3], e = h[4], t;
+    int i;
+
+    for (i = 0; i < 16; i++, p += 4)
+    {
+        w[i] = ((u32)p[0] << 24) | ((u32)p[1] << 16) | ((u32)p[2] << 8) | p[3];
+    }
+    for (; i < 80; i++)
+    {
+        t = w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16];
+        w[i] = ROL(t, 1);
+    }
+    for (i = 0; i < 80; i++)
+    {
+        t = ROL(a, 5) + e + w[i] + (i < 20 ? ((b & c) | (~b & d)) + 0x5a827999 : i < 40 ? (b ^ c ^ d) + 0x6ed9eba1 :
+                                    i < 60 ? ((b & c) | (b & d) | (c & d)) + 0x8f1bbcdc : (b ^ c ^ d) + 0xca62c1d6);
+        e = d;
+        d = c;
+        c = ROL(b, 30);
+        b = a;
+        a = t;
+    }
+    h[0] += a;
+    h[1] += b;
+    h[2] += c;
+    h[3] += d;
+    h[4] += e;
+}
+
 static void md5_block(u32 *h, const u8 *p)
 {
     static const u8 shift[4][4] = { { 7, 12, 17, 22 }, { 5, 9, 14, 20 }, { 4, 11, 16, 23 }, { 6, 10, 15, 21 } };
@@ -290,18 +323,22 @@ static void hash_init(hash_ctx *c, int sha)
         0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c,
         0x1f83d9ab, 0x5be0cd19
     };
-    static const u32 md5_h[4] = { 0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476 };
+    static const u32 md5_h[5] = { 0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0 };    /* SHA-1 has the fifth one too */
 
     memset(c, 0, sizeof(hash_ctx));
     c->sha = sha;
-    memcpy(c->h, sha ? sha_h : md5_h, sha ? sizeof(sha_h) : sizeof(md5_h));
+    memcpy(c->h, sha == 1 ? sha_h : md5_h, sha == 1 ? sizeof(sha_h) : sizeof(md5_h));
 }
 
 static void hash_block(hash_ctx *c, const u8 *p)
 {
-    if (c->sha)
+    if (c->sha == 1)
     {
         sha_block(c->h, p);
+    }
+    else if (c->sha)
+    {
+        sha1_block(c->h, p);
     }
     else
     {
@@ -333,7 +370,7 @@ static void hash_add(hash_ctx *c, const u8 *p, u32 n)
     memcpy(c->buf, p, n);
 }
 
-/* out has 32 bytes for SHA-256 and 16 for MD5 */
+/* out has 32 bytes for SHA-256, 20 for SHA-1 and 16 for MD5 */
 static void hash_end(hash_ctx *c, u8 *out)
 {
     static const u8 pad[64] = { 0x80 };
@@ -347,7 +384,7 @@ static void hash_end(hash_ctx *c, u8 *out)
         len[i] = (u8)(bits >> (c->sha ? 56 - 8 * i : 8 * i));
     }
     hash_add(c, len, 8);
-    for (i = 0; i < (c->sha ? 32 : 16); i++)
+    for (i = 0; i < (c->sha == 1 ? 32 : c->sha ? 20 : 16); i++)
     {
         out[i] = (u8)(c->h[i / 4] >> (c->sha ? 24 - 8 * (i % 4) : 8 * (i % 4)));
     }
@@ -1364,6 +1401,20 @@ static void find_iso_md5(check_state *s, const u8 *pvd, u64 length)
     }
 }
 
+static int field_has(const u8 *field, int len, const char *text)
+{
+    int i, n = (int)strlen(text);
+
+    for (i = 0; i + n <= len; i++)
+    {
+        if (memcmp(field + i, text, n) == 0)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 /*
  * How long the ISO has to be, from its own data. 0 if this is not a known kind
  * of image. Many ISOs are both ISO 9660 and UDF.
@@ -1385,6 +1436,8 @@ static u64 iso_length(check_state *s)
         {
             s->pvd = (u64)i * SECTOR;
             length = (u64)get32(b + 80) * SECTOR;
+            /* Microsoft's ISO files of Server 2012 R2 to 2025 and Windows 11 have both in the fields for the publisher and the program */
+            s->windows = field_has(b + 8, 694, "MICROSOFT") || field_has(b + 8, 694, "CDIMAGE");
             find_iso_md5(s, b, length);
             /* Only names, places and sizes, so a damaged one is no reason to stop. */
             iso_folder(s, (u64)get32(b + 156 + 2) * SECTOR, get32(b + 156 + 10), "", 0);
@@ -1486,7 +1539,7 @@ static void hash_range(hash_ctx *c, const u8 *data, u32 n, u64 off, u64 start, u
 }
 
 /* Read all of the ISO. Returns 0 if everything could be read. The checksums are complete then. md5 is for the one inside the ISO, and the others can be NULL. */
-static int read_all(check_state *s, hash_ctx *md5, hash_ctx *sha, hash512_ctx *sha512, hash_ctx *whole_md5)
+static int read_all(check_state *s, hash_ctx *md5, hash_ctx *sha, hash512_ctx *sha512, hash_ctx *whole_md5, hash_ctx *sha1)
 {
     static const u8 blank[] = "                                ";     /* 32 spaces */
     iso_file *f = &s->file;
@@ -1507,6 +1560,10 @@ static int read_all(check_state *s, hash_ctx *md5, hash_ctx *sha, hash512_ctx *s
         if (sha512)
         {
             hash512_add(sha512, f->buf, f->buf_len);
+        }
+        if (sha1)
+        {
+            hash_add(sha1, f->buf, f->buf_len);
         }
         if (whole_md5)
         {
@@ -1779,13 +1836,13 @@ static void copy_title(char *out, const char *title)
  * Look for a checksum. "= DISTRIBUTION" is a line in front of its files, and
  * each file is "CHECKSUM FLAG NAME". FLAG is S (signed), D (signed by a
  * developer with a personal key), U or t (from a copy of a third party, whose
- * names are not compared), and a small letter if other files can
+ * names are not compared. Some of these only have a SHA-1), and a small letter if other files can
  * have the same name. Most are SHA-256. SHA-512 and
  * MD5 are there for the distributions that publish nothing else, and only
  * calculated for files with a name from the list, see known_needs. distro has
- * room for 64 bytes.
+ * room for 64 bytes. by_sha1 gets 1 if the checksum that fits is a SHA-1.
  */
-static known_state known_find(const char *list, const iso_sums *sums, const char *path, char *distro)
+static known_state known_find(const char *list, const iso_sums *sums, const char *path, char *distro, int *by_sha1)
 {
     const char *line, *next, *sum, *title = NULL, *found = NULL, *name = base_name(path);
     known_state state = KNOWN_NOT, now;
@@ -1806,7 +1863,7 @@ static known_state known_find(const char *list, const iso_sums *sums, const char
             continue;
         }
         len = hex_len(line);
-        sum = sum_of_len(sums, len);
+        sum = len == 40 && sums->sha1[0] ? sums->sha1 : sum_of_len(sums, len);
         if (!sum || line[len] != ' ' || !line[len + 1] || line[len + 2] != ' ')
         {
             continue;
@@ -1819,6 +1876,7 @@ static known_state known_find(const char *list, const iso_sums *sums, const char
             {
                 state = now;
                 found = title;
+                *by_sha1 = len == 40;
             }
             if (state == KNOWN_SIGNED)
             {
@@ -2283,9 +2341,9 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
     known_state known = KNOWN_NOT;
     int i, rc = 0, sums = 0, sums_bad = 0;
     u64 length, before = s->done;
-    int need512 = 0, need_md5 = 0;
+    int need512 = 0, need_md5 = 0, need_sha1 = 0, by_sha1 = 0;
     u8 sum[64];
-    hash_ctx sha, md5, whole_md5;
+    hash_ctx sha, md5, whole_md5, sha1;
     hash512_ctx sha512;
     iso_sums own;
     stickcheck_text level;
@@ -2306,6 +2364,7 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
     s->pvd = 0;
     s->has_iso_md5 = 0;
     s->looked_inside = 0;
+    s->windows = 0;
 
     if (file_open(&s->file, root, iso->path) || !s->inner)
     {
@@ -2357,14 +2416,17 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
         hash_init(&sha, 1);
         hash_init(&md5, 0);
         hash_init(&whole_md5, 0);
+        hash_init(&sha1, 2);
         hash512_init(&sha512);
         known_needs(s->known, iso->path, &need512, &need_md5);
 #ifndef ISOCHECK_GRUB
+        /* The list only has SHA-1 for old files of Windows, and the menu does not have those. */
+        need_sha1 = s->known && (s->windows || !s->pvd || has_text(base_name(iso->path), "win"));
         beside = (near_file *)calloc(MAX_NEAR, sizeof(near_file));
         near_count = beside ? near_load(s, root, iso->path, beside, &need512, &need_md5) : 0;
         own_sig = own_load(s, root, iso->path, own_path, &own_len, &need512);
 #endif
-        if (read_all(s, &md5, &sha, need512 ? &sha512 : NULL, need_md5 ? &whole_md5 : NULL))
+        if (read_all(s, &md5, &sha, need512 ? &sha512 : NULL, need_md5 ? &whole_md5 : NULL, need_sha1 ? &sha1 : NULL))
         {
             if (!s->stop)
             {
@@ -2431,9 +2493,14 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
             hash_end(&whole_md5, sum);
             to_hex(own.md5, sum, 16);
         }
+        if (need_sha1)
+        {
+            hash_end(&sha1, sum);
+            to_hex(own.sha1, sum, 20);
+        }
 
         /* A published checksum says more than the one of the last check, which may be of another file. */
-        known = known_find(s->known, &own, iso->path, distro);
+        known = known_find(s->known, &own, iso->path, distro, &by_sha1);
 #ifndef ISOCHECK_GRUB
         /* What the package knows counts more than an old file next to the ISO. But a new signed one can know more. */
         for (i = 0; i < near_count && (known == KNOWN_NOT || known >= KNOWN_OTHER); i++)
@@ -2557,6 +2624,10 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
         if (s->known)
         {
             say(s, known == KNOWN_SIGNED ? SC_ISO_ORIGINAL : known == KNOWN_DEVELOPER ? SC_ISO_DEVELOPER : known == KNOWN_PUBLISHED ? SC_ISO_PUBLISHED : known == KNOWN_COPY ? SC_ISO_COPY : SC_ISO_NOT_LISTED, distro);
+            if (by_sha1 && known == KNOWN_COPY)
+            {
+                say(s, SC_ISO_SHA1, own.sha1);
+            }
         }
 #ifndef ISOCHECK_GRUB
         newer_say(s, &own);
@@ -2582,7 +2653,7 @@ end:
 #ifndef ISOCHECK_GRUB
 /*
  * The lines about the ISO files are kept until the end, to show the worst first:
- * red, grey, orange (a copy of a third party, then published), yellow, green, see isocheck_color.
+ * red, grey, red-orange, orange, yellow, green, see isocheck_color.
  */
 #define LEVELS 6
 
@@ -2611,7 +2682,8 @@ static int report_level(stickcheck_text id)
     switch (isocheck_color(id))
     {
         case 'r': return 0;
-        case 'o': return id == SC_ISO_IS_COPY ? 2 : 3;
+        case 't': return 2;
+        case 'o': return 3;
         case 'y': return 4;
         case 'g': return 5;
         default: return 1;
@@ -2849,10 +2921,11 @@ char isocheck_color(stickcheck_text id)
             return 'n';
         case SC_ISO_IS_PUBLISHED:
         case SC_ISO_COUNT_PUBLISHED:
-        case SC_ISO_IS_COPY:
-        case SC_ISO_COUNT_COPY:
         case SC_ISO_EOL:
             return 'o';
+        case SC_ISO_IS_COPY:
+        case SC_ISO_COUNT_COPY:
+            return 't';
         case SC_ISO_IS_DEVELOPER:
         case SC_ISO_COUNT_DEVELOPER:
             return 'y';

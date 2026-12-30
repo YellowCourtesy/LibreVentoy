@@ -13,7 +13,8 @@ signed if its signature is right:
 - build/iso-keys/NAME.sigstore: the first line is a pattern for the workflow on
   GitHub that signs. Its signature is next to the checksum file, or the second
   line is where GitHub has the attestation of a SHA-256. This needs cosign.
-All are SHA-256, apart from the distributions that publish only SHA-512 or MD5.
+All are SHA-256, apart from the distributions that publish only SHA-512 or MD5,
+and old files of Windows that only have a SHA-1.
 Those have "other" in the last column of iso-sources.tsv.
 
 Some distributions sign only a part of their checksums, but one of their
@@ -217,18 +218,19 @@ def from_microsoft(text, url):
 
 
 def from_dump(data):
-    """(checksum, name of the ISO) of Windows from the MVS dump, https://awuctl.github.io/mvs/. Its older files only have a SHA-1."""
+    """(checksum, name of the ISO) of Windows from the MVS dump, https://awuctl.github.io/mvs/. SHA-1 only for the files that have nothing else there."""
     with tempfile.TemporaryDirectory() as d:
         path = os.path.join(d, 'db')
         with gzip.open(io.BytesIO(data)) as f, open(path, 'wb') as out:
             out.write(f.read(MAX_FILE * 8))
         db = sqlite3.connect('file:%s?mode=ro' % path, uri=True)
         try:
-            rows = db.execute("SELECT DISTINCT lower(files.sha2), files.name FROM files JOIN products ON products.id = files.product "
+            rows = db.execute("SELECT DISTINCT lower(files.sha2), lower(files.sha1), files.name FROM files JOIN products ON products.id = files.product "
                               "WHERE files.name LIKE '%.iso' AND (trim(products.name) LIKE 'Windows%' OR trim(products.name) LIKE 'Hyper-V Server%')").fetchall()
         finally:
             db.close()
-    return [(sha, name) for sha, name in rows if re.fullmatch('[0-9a-f]{64}', sha or '') and re.fullmatch(r'[ -~]{5,200}', name)]
+    sums = [(sha2 if re.fullmatch('[0-9a-f]{64}', sha2 or '') else sha1, name) for sha2, sha1, name in rows]
+    return [(sha, name) for sha, name in sums if re.fullmatch('[0-9a-f]{64}|[0-9a-f]{40}', sha or '') and re.fullmatch(r'[ -~]{5,200}', name)]
 
 
 def from_json(node):
@@ -402,7 +404,7 @@ def load(path):
             line = line.rstrip('\n')
             if line.startswith('= '):
                 current = known.setdefault(line[2:], {})
-            elif re.match(r'([0-9a-f]{64}|[0-9a-f]{128}|[0-9a-f]{32}) [SsDdUut] ', line):
+            elif re.match(r'([0-9a-f]{64}|[0-9a-f]{128}|[0-9a-f]{40}|[0-9a-f]{32}) [SsDdUut] ', line):
                 sha, flag, name = line.split(' ', 2)
                 current[name, sha] = FLAGS.index(flag.upper())
     return known
@@ -424,7 +426,7 @@ def save(path, known):
         f.write('# Checksums of ISO files, as their distributions publish them. SHA-256 if there is one. Made by build/iso-hashes.py.\n'
                 '# S: the signature of the distribution was verified. U: there was none that could be verified.\n'
                 '# D: only the signature of a developer of the distribution was verified, made with a personal key.\n'
-                '# t: from a third party that copied the catalog of Microsoft. The names of these are not compared.\n'
+                '# t: from a third party that copied the catalog of Microsoft. The names of these are not compared. Some only have a SHA-1.\n'
                 '# Small letter: other files have or will get the same name, so another checksum means nothing.\n'
                 '# Updated: %s\n' % date)
         for distro in sorted(known, key=str.lower):

@@ -151,6 +151,7 @@
         "STR_CHECK_ISO_IS_COPY":"يطابق نسخة طرف ثالث من فهرس مايكروسوفت: %s",
         "STR_CHECK_ISO_COUNT_COPY":"تطابق نسخة طرف ثالث من فهرس مايكروسوفت: %s",
         "STR_CHECK_ISO_COPY":"- مجموعه الاختباري موجود في %s، الذي نسخه طرف ثالث من فهرس ملفات مايكروسوفت. لا مايكروسوفت ولا أي توقيع يؤكد هذه النسخة.",
+        "STR_CHECK_ISO_SHA1":"- يطابق حسب SHA-1 ‏(%s)، لأن تلك النسخة لا تحتوي على SHA-256 لهذا الملف. ‏SHA-1 أضعف من SHA-256.",
 
         "STRXXX":""
     },
@@ -306,6 +307,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX": ""
     },
@@ -461,6 +463,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -616,6 +619,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -771,6 +775,7 @@
         "STR_CHECK_ISO_IS_COPY":"与第三方的微软目录副本一致：%s",
         "STR_CHECK_ISO_COUNT_COPY":"与第三方的微软目录副本一致：%s",
         "STR_CHECK_ISO_COPY":"- 其校验和在 %s 中，这是第三方从微软文件目录复制的。微软和签名都没有确认该副本。",
+        "STR_CHECK_ISO_SHA1":"- 按 SHA-1 (%s) 匹配，因为该副本没有此文件的 SHA-256。SHA-1 比 SHA-256 弱。",
 
         "STRXXX":""
     },
@@ -926,6 +931,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -1081,6 +1087,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -1236,6 +1243,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX": ""
     },
@@ -1391,6 +1399,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -1546,6 +1555,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -1701,6 +1711,7 @@
         "STR_CHECK_ISO_IS_COPY":"CORRESPONDE A UMA CÓPIA DO CATÁLOGO DA MICROSOFT FEITA POR TERCEIROS: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Correspondem a uma cópia do catálogo da Microsoft feita por terceiros: %s",
         "STR_CHECK_ISO_COPY":"- Sua soma de verificação está em %s, que um terceiro copiou do catálogo de arquivos da Microsoft. Nem a Microsoft nem uma assinatura confirmam essa cópia.",
+        "STR_CHECK_ISO_SHA1":"- Corresponde por SHA-1 (%s), porque essa cópia não tem o SHA-256 deste arquivo. O SHA-1 é mais fraco que o SHA-256.",
 
         "STRXXX":""
     },
@@ -1856,6 +1867,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -2011,6 +2023,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -2166,6 +2179,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -2321,6 +2335,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -2476,6 +2491,7 @@
         "STR_CHECK_ISO_IS_COPY":"CORRESPOND À UNE COPIE TIERCE DU CATALOGUE DE MICROSOFT : %s",
         "STR_CHECK_ISO_COUNT_COPY":"Correspondent à une copie tierce du catalogue de Microsoft : %s",
         "STR_CHECK_ISO_COPY":"- Sa somme de contrôle est dans %s, qu'un tiers a copié du catalogue de fichiers de Microsoft. Ni Microsoft ni une signature ne confirment cette copie.",
+        "STR_CHECK_ISO_SHA1":"- Il correspond par SHA-1 (%s), car cette copie n'a pas le SHA-256 de ce fichier. SHA-1 est plus faible que SHA-256.",
 
         "STRXXX":""
     },
@@ -2631,6 +2647,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -2786,6 +2803,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -2941,6 +2959,7 @@
         "STR_CHECK_ISO_IS_COPY":"COINCIDE CON UNA COPIA DEL CATÁLOGO DE MICROSOFT HECHA POR TERCEROS: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Coinciden con una copia del catálogo de Microsoft hecha por terceros: %s",
         "STR_CHECK_ISO_COPY":"- Su suma de comprobación está en %s, que un tercero copió del catálogo de archivos de Microsoft. Ni Microsoft ni una firma confirman esa copia.",
+        "STR_CHECK_ISO_SHA1":"- Coincide por SHA-1 (%s), porque esa copia no tiene el SHA-256 de este archivo. SHA-1 es más débil que SHA-256.",
 
         "STRXXX":""
     },
@@ -3096,6 +3115,7 @@
         "STR_CHECK_ISO_IS_COPY":"COINCIDE CON UNA COPIA DEL CATÁLOGO DE MICROSOFT HECHA POR TERCEROS: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Coinciden con una copia del catálogo de Microsoft hecha por terceros: %s",
         "STR_CHECK_ISO_COPY":"- Su suma de comprobación está en %s, que un tercero copió del catálogo de archivos de Microsoft. Ni Microsoft ni una firma confirman esa copia.",
+        "STR_CHECK_ISO_SHA1":"- Coincide por SHA-1 (%s), porque esa copia no tiene el SHA-256 de este archivo. SHA-1 es más débil que SHA-256.",
 
         "STRXXX":""
     },
@@ -3251,6 +3271,7 @@
         "STR_CHECK_ISO_IS_COPY":"СОВПАДАЕТ СО СТОРОННЕЙ КОПИЕЙ КАТАЛОГА MICROSOFT: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Совпадают со сторонней копией каталога Microsoft: %s",
         "STR_CHECK_ISO_COPY":"- Его контрольная сумма есть в %s: третье лицо скопировало её из каталога файлов Microsoft. Ни Microsoft, ни подпись не подтверждают эту копию.",
+        "STR_CHECK_ISO_SHA1":"- Совпадение по SHA-1 (%s), так как в этой копии нет SHA-256 для этого файла. SHA-1 слабее, чем SHA-256.",
 
         "STRXXX":""
     },
@@ -3406,6 +3427,7 @@
         "STR_CHECK_ISO_IS_COPY":"Microsoft-এর তালিকার তৃতীয় পক্ষের অনুলিপির সঙ্গে মেলে: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Microsoft-এর তালিকার তৃতীয় পক্ষের অনুলিপির সঙ্গে মেলে: %s",
         "STR_CHECK_ISO_COPY":"- এর চেকসাম %s-এ আছে, যা একটি তৃতীয় পক্ষ Microsoft-এর ফাইল তালিকা থেকে অনুলিপি করেছে। Microsoft বা কোনো স্বাক্ষর এই অনুলিপি নিশ্চিত করে না।",
+        "STR_CHECK_ISO_SHA1":"- এটি SHA-1 (%s) দিয়ে মেলে, কারণ ওই অনুলিপিতে এই ফাইলের SHA-256 নেই। SHA-1, SHA-256-এর চেয়ে দুর্বল।",
 
         "STRXXX":""
     },
@@ -3561,6 +3583,7 @@
         "STR_CHECK_ISO_IS_COPY":"Microsoft की सूची की तृतीय-पक्ष प्रति से मेल खाती है: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Microsoft की सूची की तृतीय-पक्ष प्रति से मेल खाती हैं: %s",
         "STR_CHECK_ISO_COPY":"- इसका चेकसम %s में है, जिसे किसी तृतीय पक्ष ने Microsoft की फ़ाइल सूची से कॉपी किया है। न Microsoft और न कोई हस्ताक्षर इस प्रति की पुष्टि करता है।",
+        "STR_CHECK_ISO_SHA1":"- यह SHA-1 (%s) से मेल खाती है, क्योंकि उस प्रति में इस फ़ाइल का SHA-256 नहीं है। SHA-1, SHA-256 से कमज़ोर है।",
 
         "STRXXX":""
     },
@@ -3716,6 +3739,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -3871,6 +3895,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -4026,6 +4051,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -4181,6 +4207,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -4336,6 +4363,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -4491,6 +4519,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -4646,6 +4675,7 @@
         "STR_CHECK_ISO_IS_COPY":"與第三方的微軟目錄副本一致：%s",
         "STR_CHECK_ISO_COUNT_COPY":"與第三方的微軟目錄副本一致：%s",
         "STR_CHECK_ISO_COPY":"- 其總和檢查碼在 %s 中，這是第三方從微軟檔案目錄複製的。微軟和簽章都沒有確認該副本。",
+        "STR_CHECK_ISO_SHA1":"- 依 SHA-1 (%s) 相符，因為該副本沒有此檔案的 SHA-256。SHA-1 比 SHA-256 弱。",
 
         "STRXXX":""
     },
@@ -4801,6 +4831,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -4956,6 +4987,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -5111,6 +5143,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -5266,6 +5299,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -5421,6 +5455,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -5576,6 +5611,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -5731,6 +5767,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -5886,6 +5923,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -6041,6 +6079,7 @@
         "STR_CHECK_ISO_IS_COPY":"CORRESPONDE A UMA CÓPIA DO CATÁLOGO DA MICROSOFT FEITA POR TERCEIROS: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Correspondem a uma cópia do catálogo da Microsoft feita por terceiros: %s",
         "STR_CHECK_ISO_COPY":"- A sua soma de verificação está em %s, que um terceiro copiou do catálogo de ficheiros da Microsoft. Nem a Microsoft nem uma assinatura confirmam essa cópia.",
+        "STR_CHECK_ISO_SHA1":"- Corresponde por SHA-1 (%s), porque essa cópia não tem o SHA-256 deste ficheiro. O SHA-1 é mais fraco do que o SHA-256.",
 
         "STRXXX":""
     },
@@ -6196,6 +6235,7 @@
         "STR_CHECK_ISO_IS_COPY":"COCOK DENGAN SALINAN KATALOG MICROSOFT DARI PIHAK KETIGA: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Cocok dengan salinan katalog Microsoft dari pihak ketiga: %s",
         "STR_CHECK_ISO_COPY":"- Checksum-nya ada di %s, yang disalin pihak ketiga dari katalog berkas Microsoft. Baik Microsoft maupun tanda tangan tidak mengonfirmasi salinan itu.",
+        "STR_CHECK_ISO_SHA1":"- Cocok berdasarkan SHA-1 (%s), karena salinan itu tidak memiliki SHA-256 untuk berkas ini. SHA-1 lebih lemah daripada SHA-256.",
 
         "STRXXX":""
     },
@@ -6351,6 +6391,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -6506,6 +6547,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -6661,6 +6703,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -6817,6 +6860,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },    
@@ -6972,6 +7016,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -7127,6 +7172,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -7282,6 +7328,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -7437,6 +7484,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -7592,6 +7640,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -7748,6 +7797,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -7903,6 +7953,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -8058,6 +8109,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     },
@@ -8213,6 +8265,7 @@
         "STR_CHECK_ISO_IS_COPY":"MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s",
         "STR_CHECK_ISO_COUNT_COPY":"Matches a third-party copy of Microsoft's catalog: %s",
         "STR_CHECK_ISO_COPY":"- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.",
+        "STR_CHECK_ISO_SHA1":"- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.",
 
         "STRXXX":""
     }

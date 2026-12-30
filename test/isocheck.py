@@ -168,6 +168,15 @@ for flag, text in ('U', PUBLISHED), ('D', DEVELOPER), ('S', ORIGINAL):
         lists = [('= Dump', f'{sha(live)} t live.iso'), ('= Example Linux', f'{sha(live)} {flag} live.iso')][::order]
         known(*lists[0], *lists[1])
         expect('more than the copy, %s %d' % (flag, order), {'live.iso': live}, 0, text, without=[COPY])
+sha1 = lambda d: hashlib.sha1(d).hexdigest()
+microsoft = make_iso('microsoft.iso', {'x': noise.randbytes(70001)}, '-publisher', 'MICROSOFT CORPORATION')
+known('= Dump', *(f'{sha1(x)} t x.iso' for x in (microsoft, live)))
+expect('SHA-1 of an ISO from Microsoft', {'a.iso': microsoft}, 0, FINE, COPY, 'It matches by SHA-1 (' + sha1(microsoft))
+expect('SHA-1, Windows in the name', {'en_WinXP.iso': live}, 0, FINE, COPY, sha1(live))
+expect('no SHA-1 for others', {'live.iso': live}, 0, FINE, UNKNOWN, without=[COPY])
+known('= Dump', f'{sha1(microsoft)} t x.iso', f'{sha(microsoft)} t x.iso', '= Example Linux', f'{sha(microsoft)} U x.iso')
+expect('SHA-256 says more than SHA-1', {'a.iso': microsoft}, 0, PUBLISHED, without=[COPY, 'It matches by SHA-1'])
+expect('changed ISO from Microsoft', {'a.iso': flip(microsoft, len(microsoft) - 400000)}, 0, UNKNOWN, without=[COPY])
 known('= Example Linux', f'{other} D live.iso', f'{sha(live)} U live.iso')
 expect('another file and then this one', {'live.iso': live}, 0, PUBLISHED, without=[OTHER])
 known('= Example Linux', f'{other} s moving.iso', f'{other} S fedora.iso')
@@ -214,7 +223,7 @@ known('= Example Linux', f'{sha(live)} S live.iso', f'{sha(debian)} D debian.iso
 expect('end of life', {'live.iso': live}, 0, FINE, '\nORIGINAL: live.iso', EOL + '29/12/2026', without=[SUPPORT])
 fill({'0.iso': copy, '1.iso': live, '2.iso': debian, '3.iso': fedora, '4.iso': noise.randbytes(100000), '5.iso': make_iso('new.iso', {'x': b'new'}), 'wrong.iso': make_iso('new2.iso', {'x': b'new2'})})
 LEVELS = [(31, 'NOT THE ORIGINAL: wrong.iso', 'Damaged, changed, not the original or unreadable: 1'), (90, 'Not a kind of ISO that can be checked: 4.iso', 'Origin unknown: 2'),
-          ('38;5;208', "MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: 0.iso", "Matches a third-party copy of Microsoft's catalog: 1"),
+          ('38;5;202', "MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: 0.iso", "Matches a third-party copy of Microsoft's catalog: 1"),
           ('38;5;208', 'MATCHES PUBLISHED HASH, NOT SIGNED: 3.iso', 'Matches published hash, not signed: 1'), (33, 'SIGNED BY A DEVELOPER: 2.iso', 'Signed by a developer: 1'), (32, 'ORIGINAL: 1.iso', 'Original: 1')]
 parent, child = os.openpty()
 p = subprocess.Popen([vtoycli, 'isocheck', 'full', stick], stdin=subprocess.DEVNULL, stdout=child, stderr=subprocess.DEVNULL, cwd=work.name)

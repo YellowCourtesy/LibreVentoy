@@ -61,7 +61,7 @@ stickcheck_text isocheck_verdict(int result, int line);
 
 /*
  * How well a file was verified: 'g' green: signed by the distribution, 'y' yellow:
- * signed by a developer, 'o' orange: published, but not signed, 'n' grey: unknown,
+ * signed by a developer, 'o' orange: published, but not signed, 't' red-orange: only in a copy of a third party, 'n' grey: unknown,
  * 'r' red: damaged, changed or unreadable. 0 for a line without a color of its own.
  */
 char isocheck_color(stickcheck_text id);

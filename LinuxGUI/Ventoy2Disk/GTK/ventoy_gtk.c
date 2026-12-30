@@ -712,7 +712,8 @@ static void show_iso_report(GtkTextBuffer *buffer, const char *report)
 
     gtk_text_buffer_create_tag(buffer, "r", "foreground", "#e53935", "weight", PANGO_WEIGHT_BOLD, NULL);
     gtk_text_buffer_create_tag(buffer, "y", "foreground", "#b39700", "weight", PANGO_WEIGHT_BOLD, NULL);
-    gtk_text_buffer_create_tag(buffer, "o", "foreground", "#e06c00", "weight", PANGO_WEIGHT_BOLD, NULL);
+    gtk_text_buffer_create_tag(buffer, "o", "foreground", "#d48300", "weight", PANGO_WEIGHT_BOLD, NULL);
+    gtk_text_buffer_create_tag(buffer, "t", "foreground", "#e8561c", "weight", PANGO_WEIGHT_BOLD, NULL);
     gtk_text_buffer_create_tag(buffer, "n", "foreground", "#808080", "weight", PANGO_WEIGHT_BOLD, NULL);
     gtk_text_buffer_create_tag(buffer, "g", "foreground", "#2e9e4f", "weight", PANGO_WEIGHT_BOLD, NULL);
     for (i = 0; lines[i]; i++)

@@ -2,11 +2,11 @@
 
 What changed in each version of LibreVentoy. A version has two parts: 1.1.19-1.18 is version 1.18 of LibreVentoy, based on Ventoy 1.1.19. Up to 1.17.2 only the second part was there. `build/release-notes.sh` puts the part of a version into the text of its release.
 
-## 1.1.19-1.36
+## 1.1.19-1.37
 
-1.1.19-1.35 was never released, so its changes are here too.
+1.1.19-1.35 and 1.1.19-1.36 were never released, so their changes are here too.
 
-- **Older Windows, LTSC and Server:** with the next update of the list, the full check of "Check ISOs" knows about 45,000 more Windows ISO files, from the MVS dump, a third party's copy of Microsoft's catalog. They have an answer of their own: "Matches a third-party copy of Microsoft's catalog". See "Known ISO files" in the README.
+- **Older Windows, LTSC and Server:** with the next update of the list, the full check of "Check ISOs" knows about 55,000 more Windows ISO files, from Windows XP to 11, from the MVS dump, a third party's copy of Microsoft's catalog. They have an answer and a color of their own: "Matches a third-party copy of Microsoft's catalog", in red-orange. For older files the dump only has a SHA-1, and then the report says so. See "Known ISO files" in the README.
 - **Clearer answers in "Check ISOs":** "Origin unknown" and "Matches published hash, not signed" instead of "No damage found, origin unknown" and "Published, not signed".
 - **More known ISO files**, with the next update of the list: Windows 10 and 11 from Microsoft's download pages, secureblue (signed), Rescuezilla, and old versions of GParted Live.
 - **More of them are signed:** the workflow that makes the list now also verifies the signatures of Bazzite, Bluefin, Aurora, Clonezilla and GParted Live. This needs an update of the list too.
