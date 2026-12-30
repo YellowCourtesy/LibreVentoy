@@ -20,7 +20,7 @@ Gentoo	gentoo	1	autobuilds/(?!current-(install|livegui|admincd)|$)	https://distf
 GParted Live	gparted	0	-	https://gparted.org/gparted-live/stable/CHECKSUMS.TXT https://sourceforge.net/projects/gparted/files/gparted-live-stable/*/gparted-live-*-README.md/download
 Kali Linux	kali	2	arm-images	https://old.kali.org/kali-images/ https://cdimage.kali.org/
 Linux Mint	linuxmint	2	-	https://mirrors.edge.kernel.org/linuxmint/stable/ https://mirrors.edge.kernel.org/linuxmint/debian/ https://mirrors.edge.kernel.org/linuxmint/hwe/
-Manjaro	manjaro	0	-	page:https://manjaro.org/products/download/x86/_payload.json
+Manjaro	manjaro	4	ci-test	page:https://manjaro.org/products/download/x86/_payload.json https://sourceforge.net/projects/manjarolinux/files/
 Microsoft	microsoft	0	-	https://www.microsoft.com/en-us/software-download/windows11 https://www.microsoft.com/en-us/software-download/windows11arm64 https://www.microsoft.com/en-us/software-download/windows10ISO
 MVS dump (awuctl.github.io/mvs)	mvs	0	-	https://awuctl.github.io/mvs/mvs.sqlite.gz
 MX Linux	mx	4	-	https://mirrors.dotsrc.org/mx-isos/

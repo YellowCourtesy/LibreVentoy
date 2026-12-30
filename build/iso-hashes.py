@@ -52,6 +52,8 @@ OTHER = re.compile(r'(\.(torrent|zsync|jigdo|template|list|manifest|log|iso|img|
 ARCH = re.compile(r'(^|[^a-z0-9])(alpha|arm|armel|armhf|armv[567]\w*|hppa|ia64|mips|mipsel|powerpc|ppc|ppc64|ppc64el|ppc64le|s390|s390x|sparc|sparc64|m68k|riscv64|powerpcspe|source|src)([^a-z0-9]|$)', re.I)
 # Only the first disc of a set starts.
 LATER_DISC = re.compile(r'-(CD|DVD|BD|DLBD|BDDL)-?([2-9]|[1-9]\d+)\.iso$', re.I)
+# Its links to files end with "/download". Without that, it answers with a web page.
+SOURCEFORGE = re.compile(r'https://sourceforge\.net/projects/[^/]+/files/')
 COPY, UNSIGNED, DEVELOPER, SIGNED = 0, 1, 2, 3       # how a checksum was verified, the higher one counts
 FLAGS = 'TUDS'
 limits = {}
@@ -69,6 +71,8 @@ def get(url):
         limit = limits.setdefault(server, threading.Semaphore(4))
         requests[server] = requests.get(server, 0) + 1
     headers = {'User-Agent': 'iso-hashes/1.0'}
+    if SOURCEFORGE.match(url) and not url.endswith(('/', '/download')):
+        url += '/download'
     if server == 'api.github.com' and os.environ.get('GH_TOKEN'):       # without it, all runs of GitHub share a small limit
         headers['Authorization'] = 'Bearer ' + os.environ['GH_TOKEN']
     for wait in (2, 10, 30, 0):
@@ -106,9 +110,11 @@ def links(url):
         return None
     out = {}
     # Each part begins with an address and ends before the next one, so the date in it belongs to it.
-    for part in re.split(r'href=', data.decode('utf-8', 'replace'), flags=re.I)[1:]:
+    for part in re.split(r'(?<![:\w])href=', data.decode('utf-8', 'replace'), flags=re.I)[1:]:
         m = re.match(r'''["']?([^"'\s>?#]+)''', part)
         full = urllib.parse.urljoin(url, html.unescape(m[1])) if m else ''
+        if SOURCEFORGE.match(url):
+            full = '' if '{{' in full else full[:-len('/download')] if full.endswith('/download') else full     # {{ is in a template
         if full.startswith(url) and re.fullmatch(r'[^/]+/?', full[len(url):]):
             name = full[len(url):]
             # A name can have a date in it, which is not the one of the file.
@@ -323,7 +329,7 @@ def one(url, names, key, other=False):
     good = None
     if b'-----BEGIN PGP SIGNED MESSAGE-----' in data:
         good = verify(data, None, key)
-    else:
+    elif os.path.exists(key):
         for end in SIGNATURE:
             for sig in (name + end, os.path.splitext(name)[0] + end):
                 if good is None and sig in names and sig != name:

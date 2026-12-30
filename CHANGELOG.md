@@ -10,6 +10,7 @@ What changed in each version of LibreVentoy. A version has two parts: 1.1.19-1.1
 - **Older Windows in the boot menu:** the menu also knows the Windows files from the MVS dump that have a SHA-256. See "Known ISO files" in the README.
 - **The boot log survives an update:** the installers put the log of the last 16 starts back after an update of the stick, as they do with the saved checksums. This works from 1.1.19-1.18 on.
 - **Censored boot log:** "Check Boot Files" replaces serial numbers and MAC addresses in the `boot_log.txt` that it saves, and says in the file that LibreVentoy did it, and how often. The log on the stick itself stays complete. See "If something does not start" in the README.
+- **Old Manjaro versions:** with the next update of the list, it has about 1,100 more Manjaro ISO files, from 21.0 (2021) on. Manjaro does not sign the checksums, only the ISO files, so the answer is "Matches published hash, not signed". With the `.sig` file next to the ISO, the full check verifies the signature.
 
 ## 1.1.19-1.37
 
