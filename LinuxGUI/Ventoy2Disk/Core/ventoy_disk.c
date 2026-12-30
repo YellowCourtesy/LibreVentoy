@@ -375,7 +375,7 @@ static int fatlib_is_secure_boot_enable(void)
     return 0;
 }
 
-static int fatlib_get_ventoy_version(char *verbuf, int bufsize)
+static int fatlib_get_ventoy_version(char *verbuf, int bufsize, char *name)
 {
     int rc = 1;
     int size = 0;
@@ -397,6 +397,9 @@ static int fatlib_get_ventoy_version(char *verbuf, int bufsize)
         {
             fl_fread(buf, 1, size, flfile);
             buf[size] = 0;
+
+            /* First, because the next lines put a 0 after the version. */
+            stickcheck_product(name, buf);
 
             pos = strstr(buf, "VENTOY_VERSION=");
             if (pos)
@@ -551,7 +554,7 @@ int ventoy_get_vtoy_data(ventoy_disk *info, int *ppartstyle)
 
     if (0 == fl_attach_media(fatlib_media_sector_read, NULL))
     {
-        ret = fatlib_get_ventoy_version(vtoy->ventoy_ver, sizeof(vtoy->ventoy_ver));
+        ret = fatlib_get_ventoy_version(vtoy->ventoy_ver, sizeof(vtoy->ventoy_ver), vtoy->ventoy_name);
         if (ret == 0 && vtoy->ventoy_ver[0])
         {
             vtoy->secure_boot_flag = fatlib_is_secure_boot_enable();            
@@ -636,13 +639,14 @@ int ventoy_get_disk_info(const char *name, ventoy_disk *info)
 
     if (info->vtoydata.ventoy_valid)
     {
-        vdebug("%s Ventoy:<%s> %s secureboot:%d preserve:%llu\n", info->disk_path, info->vtoydata.ventoy_ver, 
+        vdebug("%s has <%s> <%s> %s secureboot:%d preserve:%llu\n", info->disk_path,
+            info->vtoydata.ventoy_name, info->vtoydata.ventoy_ver,
             info->vtoydata.partition_style == MBR_PART_STYLE ? "MBR" : "GPT",
             info->vtoydata.secure_boot_flag, (_ull)(info->vtoydata.preserved_space));
     }
     else
     {
-        vdebug("%s NO Ventoy detected\n", info->disk_path);
+        vdebug("%s NO LibreVentoy detected\n", info->disk_path);
     }
 
     return 0;
@@ -731,14 +735,15 @@ void ventoy_disk_dump(ventoy_disk *cur)
 {
     if (cur->vtoydata.ventoy_valid)
     {
-        vdebug("%s [%s] %s\tVentoy: %s %s secureboot:%d preserve:%llu\n", 
+        vdebug("%s [%s] %s\t%s: %s %s secureboot:%d preserve:%llu\n", 
             cur->disk_path, cur->human_readable_size, cur->disk_model,
-            cur->vtoydata.ventoy_ver, cur->vtoydata.partition_style == MBR_PART_STYLE ? "MBR" : "GPT",
+            cur->vtoydata.ventoy_name, cur->vtoydata.ventoy_ver,
+            cur->vtoydata.partition_style == MBR_PART_STYLE ? "MBR" : "GPT",
             cur->vtoydata.secure_boot_flag, (_ull)(cur->vtoydata.preserved_space));
     }
     else
     {
-        vdebug("%s [%s] %s\tVentoy: NA\n", cur->disk_path, cur->human_readable_size, cur->disk_model); 
+        vdebug("%s [%s] %s\tLibreVentoy: NA\n", cur->disk_path, cur->human_readable_size, cur->disk_model); 
     }
 }
 

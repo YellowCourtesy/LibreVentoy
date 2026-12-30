@@ -1,13 +1,19 @@
 #!/bin/sh
 
 if ! [ -f ./tool/ventoy_lib.sh ]; then
-    if [ -f ${0%Ventoy2Disk.sh}/tool/ventoy_lib.sh ]; then
-        cd ${0%Ventoy2Disk.sh}    
+    if [ -f ${0%LibreVentoy2Disk.sh}/tool/ventoy_lib.sh ]; then
+        cd ${0%LibreVentoy2Disk.sh}    
     fi
 fi
 
 if [ -f ./ventoy/version ]; then
     curver=$(cat ./ventoy/version) 
+    # Standard, MicrosoftBootmgr or Ultraparanoia
+    [ -f ./ventoy/edition ] && edition=" $(cat ./ventoy/edition)"
+fi
+
+if [ -f ./ventoy/iso_known.txt ]; then
+    isodate=$(head -n 9 ./ventoy/iso_known.txt | sed -n 's|^# Updated: \(....\)-\(..\)-\(..\)$|\3/\2/\1|p')
 fi
 
 if uname -m | grep -E -q 'aarch64|arm64'; then
@@ -24,23 +30,25 @@ export PATH="$(pwd)/tool/$TOOLDIR:$PATH"
 
 echo ''
 echo '**********************************************'
-echo "      Ventoy: $curver  $TOOLDIR"
-echo "      longpanda admin@ventoy.net"
-echo "      https://www.ventoy.net"
+echo "      LibreVentoy: $curver$edition  $TOOLDIR"
+echo "      A fork of Ventoy without unverified files"
+echo "      https://github.com/YellowCourtesy/LibreVentoy"
+[ -n "$isodate" ] && echo "      Last ISO verification hash update: $isodate (dd/mm/yyyy)"
 echo '**********************************************'
 echo ''
 
 
 if ! [ -f ./boot/boot.img ]; then
     if [ -d ./grub ]; then
-        echo "Don't run Ventoy2Disk.sh here, please download the released install package, and run the script in it."
+        echo "Don't run LibreVentoy2Disk.sh here, please download the released install package, and run the script in it."
     else
         echo "Please run under the correct directory!" 
     fi
     exit 1
 fi
 
-echo "############# Ventoy2Disk $* [$TOOLDIR] ################" >> ./log.txt
+echo "LibreVentoy $curver$edition, $(uname -srm)" >> ./log.txt
+echo "############# LibreVentoy2Disk $* [$TOOLDIR] ################" >> ./log.txt
 date >> ./log.txt
 
 #decompress tool
@@ -82,7 +90,7 @@ chmod +x -R ./tool/$TOOLDIR
 
 
 if [ -f /bin/bash ]; then
-    /bin/bash ./tool/VentoyWorker.sh $*
+    /bin/bash ./tool/LibreVentoyWorker.sh $*
 else
-    ash ./tool/VentoyWorker.sh $*
+    ash ./tool/LibreVentoyWorker.sh $*
 fi

@@ -43,7 +43,7 @@
     
     "VTLANG_THEME_SELECT": "Pilih Tema",
     
-    "VTLANG_UEFI_UTIL": "Utilitas UEFI Ventoy",
+    "VTLANG_UEFI_UTIL": "Utilitas UEFI LibreVentoy",
     "VTLANG_UTIL_SHOW_EFI_DRV": "Tampilkan Driver EFI",
     "VTLANG_UTIL_FIX_BLINIT_FAIL": "Memperbaiki Kegagalan Windows BlinitializeLibrary",
     
@@ -86,7 +86,7 @@
     "VTLANG_CTRL_TEMP_SET": "Pengaturan Kontrol Sementara",
     "VTLANG_WIN11_BYPASS_CHECK": "Melewati pemeriksaaan CPU/TPM/SecureBoot ketika memasang Windows 11",
     "VTLANG_WIN11_BYPASS_NRO": "Melewati persyaratan akun online ketika memasang Windows 11",
-    "VTLANG_LINUX_REMOUNT": "Memuat partisi Ventoy setelah boot ke Linux",
+    "VTLANG_LINUX_REMOUNT": "Memuat partisi LibreVentoy setelah boot ke Linux",
     "VTLANG_SECONDARY_BOOT_MENU": "Tampilkan menu boot sekunder",
     "VTLANG_WIN_UEFI_RES_LOCK": "Lock the resolution when UEFI boot Windows/WinPE",
     "VTLANG_UEFI_RES_LOCK_NONE": "None",
@@ -94,6 +94,19 @@
     "VTLANG_UEFI_RES_LOCK_1024_768": "Fixed 1024 x 768",
     "VTLANG_UEFI_RES_LOCK_BE1024_768": "At least 1024 x 768",
 
+
+    "VTLANG_BOOT_LOG_DETAIL": "Log boot terperinci di flashdisk",
+    "VTLANG_ISO_CHECK": "Periksa berkas ISO sebelum dijalankan",
+    "VTLANG_ISO_CHECK_RUNS": "Memeriksa berkas ISO. Tekan Esc untuk melewati.",
+    "VTLANG_ISO_CHECK_DAMAGED": "Berkas ISO ini rusak. Salin lagi ke flashdisk.",
+    "VTLANG_ISO_CHECK_READ": "Berkas ISO ini tidak dapat dibaca sepenuhnya. Salin lagi ke flashdisk. Jika tidak membantu, flashdisk mungkin rusak.",
+    "VTLANG_ISO_CHECK_CHANGED": "Berkas ISO ini tidak sama seperti pada pemeriksaan penuh terakhir. Jika Anda tidak menggantinya sendiri, salin lagi ke flashdisk.",
+    "VTLANG_ISO_CHECK_OTHER": "Berkas ISO ini bukan yang asli. Berkas resmi dengan nama ini memiliki checksum lain. Unduh lagi dari situs resmi.",
+    "VTLANG_ISO_CHECK_KEYS": "Tekan Enter untuk tetap menjalankannya, atau Esc untuk kembali.",
+    "VTLANG_ISO_LIST_DATE": "Pembaruan terakhir hash verifikasi ISO: @ISO_LIST_DATE@ (hh/bb/tttt)",
+    "VTLANG_LEFT_OUT_BOOTMGR": "Edisi LibreVentoy ini tidak menyertakan boot manager Microsoft, yang dibutuhkan berkas ISO ini dalam mode WIMBOOT. Berkas ini dijalankan dalam mode normal. Edisi LibreVentoy-MicrosoftBootmgr menyertakannya.",
+    "VTLANG_LEFT_OUT_WINDOWS": "Edisi LibreVentoy ini tidak mendukung berkas ISO Windows. Penyiapan Windows mungkin berjalan, tetapi tidak akan menemukan berkasnya. Gunakan edisi LibreVentoy lain.",
+    "VTLANG_LEFT_OUT_DRAGONFLY": "Edisi LibreVentoy ini tidak mendukung berkas ISO DragonFly. Sistem mungkin tidak berjalan sepenuhnya. Gunakan edisi LibreVentoy lain.",
 
     "MENU_STR_XXX": ""
 }

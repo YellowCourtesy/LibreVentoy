@@ -27,6 +27,7 @@
 #include <fcntl.h>
 
 #include <fat_filelib.h>
+#include "../StickCheck/stickcheck.h"
 
 static int g_disk_fd = 0;
 
@@ -52,7 +53,7 @@ static int check_secure_boot(void)
     return 1;
 }
 
-static int get_ventoy_version(void)
+static int get_ventoy_version(int only_name)
 {
     int rc = 1;
     int size = 0;
@@ -60,6 +61,7 @@ static int get_ventoy_version(void)
     char *pos = NULL;
     char *end = NULL;
     void *flfile = NULL;
+    char name[STICKCHECK_NAME_LEN];
 
     flfile = fl_fopen("/grub/grub.cfg", "rb");
     if (flfile)
@@ -76,7 +78,13 @@ static int get_ventoy_version(void)
             buf[size] = 0;
 
             pos = strstr(buf, "VENTOY_VERSION=");
-            if (pos)
+            if (pos && only_name)
+            {
+                stickcheck_product(name, buf);
+                printf("%s\n", name);
+                rc = 0;
+            }
+            else if (pos)
             {
                 pos += strlen("VENTOY_VERSION=");
                 if (*pos == '"')
@@ -114,6 +122,7 @@ int vtoyfat_main(int argc, char **argv)
     {   
         printf("Usage: vtoyfat /dev/sdbs \n");
         printf("Usage: vtoyfat -s /dev/sdbs \n");
+        printf("Usage: vtoyfat -n /dev/sdbs \n");
         return 1;
     }
     
@@ -128,6 +137,11 @@ int vtoyfat_main(int argc, char **argv)
         op = 1;
         disk = argv[2];
     } 
+    else if (argv[1][0] == '-' && argv[1][1] == 'n')
+    {
+        op = 2;
+        disk = argv[2];
+    }
     
     g_disk_fd = open(disk, O_RDONLY);
     if (g_disk_fd < 0)
@@ -140,9 +154,9 @@ int vtoyfat_main(int argc, char **argv)
 
     if (0 == fl_attach_media(vtoy_disk_read, NULL))
     {
-        if (op == 0)
+        if (op == 0 || op == 2)
         {
-            rc = get_ventoy_version();
+            rc = get_ventoy_version(op == 2);
         }
         else
         {

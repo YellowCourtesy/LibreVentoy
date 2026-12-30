@@ -43,7 +43,7 @@
     
     "VTLANG_THEME_SELECT": "اختر السمة",
     
-    "VTLANG_UEFI_UTIL": "أدوات Ventoy UEFI المساعدة",
+    "VTLANG_UEFI_UTIL": "أدوات LibreVentoy UEFI المساعدة",
     "VTLANG_UTIL_SHOW_EFI_DRV": "عرض برامج تشغيل EFI",
     "VTLANG_UTIL_FIX_BLINIT_FAIL": "إصلاح فشل تهيئة Windows BlinitializeLibrary",
     
@@ -86,13 +86,26 @@
     "VTLANG_CTRL_TEMP_SET": "إعدادات التحكم المؤقتة",
     "VTLANG_WIN11_BYPASS_CHECK": "تجاوز فحص CPU/TPM/SecureBoot عند تثبيت Windows 11",
     "VTLANG_WIN11_BYPASS_NRO": "تجاوز متطلبات الحساب عبر الإنترنت عند تثبيت Windows 11",
-    "VTLANG_LINUX_REMOUNT": "ضم قسم Ventoy بعد إقلاع Linux",
+    "VTLANG_LINUX_REMOUNT": "ضم قسم LibreVentoy بعد إقلاع Linux",
     "VTLANG_SECONDARY_BOOT_MENU": "اظهر قائمة الإقلاع الثانوية",
     "VTLANG_WIN_UEFI_RES_LOCK": "Lock the resolution when UEFI boot Windows/WinPE",
     "VTLANG_UEFI_RES_LOCK_NONE": "None",
     "VTLANG_UEFI_RES_LOCK_MAX": "Highest",
     "VTLANG_UEFI_RES_LOCK_1024_768": "Fixed 1024 x 768",
     "VTLANG_UEFI_RES_LOCK_BE1024_768": "At least 1024 x 768",
+
+    "VTLANG_BOOT_LOG_DETAIL": "سجل إقلاع مفصّل على وحدة USB",
+    "VTLANG_ISO_CHECK": "فحص ملفات ISO قبل تشغيلها",
+    "VTLANG_ISO_CHECK_RUNS": "جارٍ فحص ملف ISO. اضغط على Esc للتخطي.",
+    "VTLANG_ISO_CHECK_DAMAGED": "ملف ISO هذا تالف. انسخه إلى وحدة USB مرة أخرى.",
+    "VTLANG_ISO_CHECK_READ": "لا يمكن قراءة ملف ISO هذا بالكامل. انسخه إلى وحدة USB مرة أخرى. إذا لم يفد ذلك، فقد تكون وحدة USB معطوبة.",
+    "VTLANG_ISO_CHECK_CHANGED": "ملف ISO هذا ليس كما كان عند آخر فحص كامل. إذا لم تستبدله بنفسك، فانسخه إلى وحدة USB مرة أخرى.",
+    "VTLANG_ISO_CHECK_OTHER": "ملف ISO هذا ليس الأصلي. الملف الرسمي بهذا الاسم له مجموع اختباري مختلف. نزّله مرة أخرى من الموقع الرسمي.",
+    "VTLANG_ISO_CHECK_KEYS": "اضغط على Enter لتشغيله على أي حال، أو على Esc للرجوع.",
+    "VTLANG_ISO_LIST_DATE": "آخر تحديث لقيم التحقق من ISO: @ISO_LIST_DATE@ (يوم/شهر/سنة)",
+    "VTLANG_LEFT_OUT_BOOTMGR": "لا تتضمن هذه النسخة من LibreVentoy مدير الإقلاع من مايكروسوفت، الذي يحتاجه ملف ISO هذا في وضع WIMBOOT. سيبدأ في الوضع العادي. النسخة LibreVentoy-MicrosoftBootmgr تتضمنه.",
+    "VTLANG_LEFT_OUT_WINDOWS": "لا تدعم هذه النسخة من LibreVentoy ملفات ISO الخاصة بويندوز. قد يبدأ برنامج تثبيت ويندوز، لكنه لن يجد ملفاته. استخدم نسخة أخرى من LibreVentoy.",
+    "VTLANG_LEFT_OUT_DRAGONFLY": "لا تدعم هذه النسخة من LibreVentoy ملفات ISO الخاصة بنظام DragonFly. قد لا يبدأ النظام بالكامل. استخدم نسخة أخرى من LibreVentoy.",
 
     "MENU_STR_XXX": ""
 }

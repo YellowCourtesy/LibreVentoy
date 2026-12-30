@@ -43,7 +43,7 @@
     
     "VTLANG_THEME_SELECT": "主题选择",
     
-    "VTLANG_UEFI_UTIL": "Ventoy UEFI 工具",
+    "VTLANG_UEFI_UTIL": "LibreVentoy UEFI 工具",
     "VTLANG_UTIL_SHOW_EFI_DRV": "显示 UEFI 驱动",
     "VTLANG_UTIL_FIX_BLINIT_FAIL": "修复 Windows BlinitializeLibrary 错误",
     
@@ -86,7 +86,7 @@
     "VTLANG_CTRL_TEMP_SET": "控制变量设置",
     "VTLANG_WIN11_BYPASS_CHECK": "安装 Windows 11 时绕过 TPM/安全启动 等硬件检查",
     "VTLANG_WIN11_BYPASS_NRO": "安装 Windows 11 时绕过在线账户的要求",
-    "VTLANG_LINUX_REMOUNT": "启动 Linux 系统后挂载 Ventoy 分区",
+    "VTLANG_LINUX_REMOUNT": "启动 Linux 系统后挂载 LibreVentoy 分区",
     "VTLANG_SECONDARY_BOOT_MENU": "显示二级启动菜单",
     "VTLANG_WIN_UEFI_RES_LOCK": "UEFI启动 Windows/WinPE 时锁定分辨率",
     "VTLANG_UEFI_RES_LOCK_NONE": "不锁定",
@@ -94,5 +94,18 @@
     "VTLANG_UEFI_RES_LOCK_1024_768": "锁定 1024 x 768",
     "VTLANG_UEFI_RES_LOCK_BE1024_768": "锁定 1024 x 768 及以上",
     
+    "VTLANG_BOOT_LOG_DETAIL": "在 U 盘上记录详细启动日志",
+    "VTLANG_ISO_CHECK": "启动前检查 ISO 文件",
+    "VTLANG_ISO_CHECK_RUNS": "正在检查 ISO 文件。按 Esc 跳过。",
+    "VTLANG_ISO_CHECK_DAMAGED": "此 ISO 文件已损坏。请重新复制到 U 盘。",
+    "VTLANG_ISO_CHECK_READ": "无法完整读取此 ISO 文件。请重新复制到 U 盘。如果仍然无效，U 盘可能有故障。",
+    "VTLANG_ISO_CHECK_CHANGED": "此 ISO 文件与上次完整检查时不同。如果不是您自己替换的，请重新复制到 U 盘。",
+    "VTLANG_ISO_CHECK_OTHER": "此 ISO 文件不是原版。同名官方文件的校验和不同。请从官方网站重新下载。",
+    "VTLANG_ISO_CHECK_KEYS": "按回车键仍然启动，按 Esc 返回。",
+    "VTLANG_ISO_LIST_DATE": "ISO 校验值上次更新：@ISO_LIST_DATE@（日/月/年）",
+    "VTLANG_LEFT_OUT_BOOTMGR": "此版本的 LibreVentoy 不包含微软的启动管理器，而该 ISO 文件在 WIMBOOT 模式下需要它。将改用正常模式启动。LibreVentoy-MicrosoftBootmgr 版本包含它。",
+    "VTLANG_LEFT_OUT_WINDOWS": "此版本的 LibreVentoy 不支持 Windows ISO 文件。Windows 安装程序可能会启动，但找不到所需文件。请使用其他版本的 LibreVentoy。",
+    "VTLANG_LEFT_OUT_DRAGONFLY": "此版本的 LibreVentoy 不支持 DragonFly ISO 文件。系统可能无法完全启动。请使用其他版本的 LibreVentoy。",
+
     "MENU_STR_XXX": ""
 }

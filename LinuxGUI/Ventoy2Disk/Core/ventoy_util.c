@@ -192,6 +192,85 @@ static int ventoy_mount_path_escape(char *src, char *dst, int len)
     return 0;
 }
 
+/* Write to the log which programs have mntpt or something in it open. */
+static void ventoy_log_mount_users(const char *mntpt)
+{
+    int len;
+    int found;
+    FILE *fp = NULL;
+    DIR *proc = NULL;
+    DIR *fds = NULL;
+    struct dirent *p = NULL;
+    struct dirent *f = NULL;
+    char path[600];
+    char target[1024];
+    char name[64];
+    size_t mntlen = strlen(mntpt);
+
+    proc = opendir("/proc");
+    if (!proc)
+    {
+        return;
+    }
+
+    while ((p = readdir(proc)) != NULL)
+    {
+        if (p->d_name[0] < '1' || p->d_name[0] > '9')
+        {
+            continue;
+        }
+
+        snprintf(path, sizeof(path), "/proc/%s/fd", p->d_name);
+        fds = opendir(path);
+
+        /* The current folder of the program first, then its open files. */
+        snprintf(path, sizeof(path), "/proc/%s/cwd", p->d_name);
+        found = 0;
+        do
+        {
+            len = (int)readlink(path, target, sizeof(target) - 1);
+            if (len > 0)
+            {
+                target[len] = 0;
+                if (strncmp(target, mntpt, mntlen) == 0 && (target[mntlen] == 0 || target[mntlen] == '/'))
+                {
+                    found = 1;
+                    break;
+                }
+            }
+
+            f = fds ? readdir(fds) : NULL;
+            if (f)
+            {
+                snprintf(path, sizeof(path), "/proc/%s/fd/%s", p->d_name, f->d_name);
+            }
+        } while (f);
+
+        if (fds)
+        {
+            closedir(fds);
+        }
+
+        if (found)
+        {
+            name[0] = 0;
+            snprintf(path, sizeof(path), "/proc/%s/comm", p->d_name);
+            fp = fopen(path, "r");
+            if (fp)
+            {
+                if (fgets(name, sizeof(name), fp))
+                {
+                    name[strcspn(name, "\n")] = 0;
+                }
+                fclose(fp);
+            }
+            vlog("in use by program <%s> pid:%s path:<%s>\n", name, p->d_name, target);
+        }
+    }
+
+    closedir(proc);
+}
+
 int ventoy_try_umount_disk(const char *devpath)
 {
     int rc;
@@ -227,6 +306,7 @@ int ventoy_try_umount_disk(const char *devpath)
                 if (rc)
                 {
                     vdebug("umount <%s> <%s> [ failed ] error:%d\n", devpath, mntpt, errno);                                        
+                    ventoy_log_mount_users(mntpt);
                 }
                 else
                 {
@@ -305,6 +385,31 @@ const char * ventoy_get_local_version(void)
     }
     
     return LocalVersion;
+}
+
+/* LibreVentoy- and the edition: build/pack.sh writes ventoy/edition */
+const char * ventoy_get_local_name(void)
+{
+    int FileSize = 0;
+    char *Buf = NULL;
+    static char LocalName[STICKCHECK_NAME_LEN] = { 0 };
+
+    if (LocalName[0] == 0)
+    {
+        if (access("ventoy/edition", F_OK) == 0 && 
+            ventoy_read_file_to_buf("ventoy/edition", 1, (void **)&Buf, &FileSize) == 0)
+        {
+            Buf[FileSize] = 0;
+            stickcheck_package(LocalName, Buf);
+            free(Buf);
+        }
+        else
+        {
+            stickcheck_package(LocalName, "");
+        }
+    }
+
+    return LocalName;
 }
 
 int VentoyGetLocalBootImg(MBR_HEAD *pMBR)

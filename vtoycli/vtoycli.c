@@ -112,6 +112,14 @@ int main(int argc, char **argv)
     {
         return partresize_main(argc - 1, argv + 1);
     }
+    else if (strcmp(argv[1], "check") == 0)
+    {
+        return stickcheck_main(argc - 1, argv + 1);
+    }
+    else if (strcmp(argv[1], "isocheck") == 0)
+    {
+        return isocheck_main(argc - 1, argv + 1);
+    }
     else
     {
         return 1;

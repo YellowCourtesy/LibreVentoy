@@ -43,7 +43,7 @@
     
     "VTLANG_THEME_SELECT": "Выбор темы",
     
-    "VTLANG_UEFI_UTIL": "Утилиты UEFI Ventoy",
+    "VTLANG_UEFI_UTIL": "Утилиты UEFI LibreVentoy",
     "VTLANG_UTIL_SHOW_EFI_DRV": "Показать драйверы EFI",
     "VTLANG_UTIL_FIX_BLINIT_FAIL": "Исправить ошибку Windows «BlinitializeLibrary»",
     
@@ -86,7 +86,7 @@
     "VTLANG_CTRL_TEMP_SET": "Настройки временного управления",
     "VTLANG_WIN11_BYPASS_CHECK": "Обойти проверку CPU/TPM/SecureBoot при установке Windows 11",
     "VTLANG_WIN11_BYPASS_NRO": "Обойти требование сетевой учётной записи при установке Windows 11",
-    "VTLANG_LINUX_REMOUNT": "Смонтировать раздел Ventoy после загрузки Linux",
+    "VTLANG_LINUX_REMOUNT": "Смонтировать раздел LibreVentoy после загрузки Linux",
     "VTLANG_SECONDARY_BOOT_MENU": "Показать вторичное загрузочное меню",
     "VTLANG_WIN_UEFI_RES_LOCK": "Lock the resolution when UEFI boot Windows/WinPE",
     "VTLANG_UEFI_RES_LOCK_NONE": "None",
@@ -94,6 +94,19 @@
     "VTLANG_UEFI_RES_LOCK_1024_768": "Fixed 1024 x 768",
     "VTLANG_UEFI_RES_LOCK_BE1024_768": "At least 1024 x 768",
 
+
+    "VTLANG_BOOT_LOG_DETAIL": "Подробный журнал загрузки на флешке",
+    "VTLANG_ISO_CHECK": "Проверять ISO-файлы перед запуском",
+    "VTLANG_ISO_CHECK_RUNS": "Проверка ISO-файла. Нажмите Esc, чтобы пропустить.",
+    "VTLANG_ISO_CHECK_DAMAGED": "Этот ISO-файл повреждён. Скопируйте его на флешку ещё раз.",
+    "VTLANG_ISO_CHECK_READ": "Этот ISO-файл не удаётся прочитать полностью. Скопируйте его на флешку ещё раз. Если это не поможет, возможно, флешка неисправна.",
+    "VTLANG_ISO_CHECK_CHANGED": "Этот ISO-файл отличается от того, каким он был при последней полной проверке. Если вы не заменяли его сами, скопируйте его на флешку ещё раз.",
+    "VTLANG_ISO_CHECK_OTHER": "Этот ISO-файл не оригинальный. У официального файла с этим именем другая контрольная сумма. Скачайте его ещё раз с официального сайта.",
+    "VTLANG_ISO_CHECK_KEYS": "Нажмите Enter, чтобы всё равно запустить, или Esc, чтобы вернуться.",
+    "VTLANG_ISO_LIST_DATE": "Последнее обновление хешей ISO: @ISO_LIST_DATE@ (дд/мм/гггг)",
+    "VTLANG_LEFT_OUT_BOOTMGR": "В этой редакции LibreVentoy нет загрузчика Microsoft, который нужен этому ISO-файлу в режиме WIMBOOT. Он запустится в обычном режиме. Он есть в редакции LibreVentoy-MicrosoftBootmgr.",
+    "VTLANG_LEFT_OUT_WINDOWS": "Эта редакция LibreVentoy не поддерживает ISO-файлы Windows. Программа установки Windows может запуститься, но не найдёт свои файлы. Используйте другую редакцию LibreVentoy.",
+    "VTLANG_LEFT_OUT_DRAGONFLY": "Эта редакция LibreVentoy не поддерживает ISO-файлы DragonFly. Система может запуститься не полностью. Используйте другую редакцию LibreVentoy.",
 
     "MENU_STR_XXX": ""
 }

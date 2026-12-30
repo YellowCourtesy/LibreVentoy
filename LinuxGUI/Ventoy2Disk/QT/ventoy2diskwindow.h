@@ -66,6 +66,8 @@ public:
     void LoadLanguages();
     int lang_string(const QString &id, QString &str);
     void update_ui_language();
+    void update_disk_title();
+    void update_iso_list_date();
     void set_percent(int percent);
 protected:
     void showEvent(QShowEvent *ev);
@@ -88,6 +90,9 @@ private slots:
     void on_actionPartition_Configuration_triggered();
 
     void on_actionClear_Ventoy_triggered();
+    void on_actionCheck_Boot_Files_triggered();
+    void on_actionCheck_ISOs_Quick_triggered();
+    void on_actionCheck_ISOs_Full_triggered();
 
     void on_actionShow_All_Devices_toggled(bool arg1);
 
@@ -96,10 +101,13 @@ private slots:
 private:
     Ui::Ventoy2DiskWindow *ui;
 
+    QString check_report_text(const char *report, bool html);
+    void check_isos(int full);
+
 
 };
 
 #define _LANG_STR(id) obj.value(id).toString()
-#define VERSION_FMT "<html><head/><body><p><span style=\" font-size:20pt; font-weight:600; color:#ff0000;\">%s</span></p></body></html>"
+#define VERSION_FMT "<html><head/><body><p><span style=\" font-size:13pt; font-weight:600; color:#ff0000;\">%s</span></p></body></html>"
 
 #endif // VENTOY2DISKWINDOW_H

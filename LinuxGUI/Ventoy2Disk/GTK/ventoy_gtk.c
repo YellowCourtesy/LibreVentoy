@@ -33,6 +33,8 @@
 #include <ventoy_util.h>
 #include <ventoy_disk.h>
 #include <ventoy_http.h>
+#include <stickcheck.h>
+#include <isocheck.h>
 
 #include <gtk/gtk.h>
 #include <gdk/gdkkeysyms.h>
@@ -56,6 +58,8 @@ GtkLabel *g_label_local_part_style = NULL;
 GtkLabel *g_label_dev_part_style = NULL;
 GtkLabel *g_label_local_ver = NULL;
 GtkLabel *g_label_disk_ver = NULL;
+GtkLabel *g_label_local_name = NULL;
+GtkLabel *g_label_disk_name = NULL;
 GtkLabel *g_label_status = NULL;
 GtkImage *g_image_secure_local = NULL;
 GtkImage *g_image_secure_device = NULL;
@@ -110,6 +114,28 @@ int msgbox(GtkMessageType type, GtkButtonsType buttons, const char *strid)
 }
 
 
+/* The title of the box about the disk. It says "Ventoy" if the disk has the original one. */
+static void update_disk_title(void)
+{
+    const char *title = language_string("STR_DISK_VER");
+    const char *libre = title ? strstr(title, "LibreVentoy") : NULL;
+    char *text = NULL;
+
+    if (title == NULL)
+    {
+        return;
+    }
+
+    if (libre && strcmp(gtk_label_get_text(g_label_disk_name), "Ventoy") == 0)
+    {
+        text = g_strdup_printf("%.*s%s", (int)(libre - title), title, libre + strlen("Libre"));
+        title = text;
+    }
+
+    gtk_label_set_text(BUILDER_ITEM(GtkLabel, "label_device_ver"), title);
+    g_free(text);
+}
+
 static void set_item_visible(const char *id, int visible)
 {
     GtkWidget *pWidget = NULL;
@@ -133,6 +159,23 @@ static void init_part_style_menu(void)
     gtk_check_menu_item_set_active(g_menu_item_mbr, (0 == style));
     gtk_check_menu_item_set_active(g_menu_item_gpt, (1 == style)); 
     gtk_label_set_text(g_label_local_part_style, style ? "GPT" : "MBR");
+}
+
+/* When the list of known ISO files in this package was updated */
+static void update_iso_list_date(void)
+{
+    char date[11];
+    const char *format = language_string("STR_CHECK_ISO_LIST_DATE");
+    const char *pos = format ? strstr(format, "%s") : NULL;
+    char *text = NULL;
+
+    isocheck_list_date(date);
+    if (pos && date[0])
+    {
+        text = g_strdup_printf("%.*s%s%s", (int)(pos - format), format, date, pos + 2);
+    }
+    gtk_label_set_text(BUILDER_ITEM(GtkLabel, "label_iso_list_date"), text ? text : "");
+    g_free(text);
 }
 
 static void select_language(const char *lang)
@@ -169,7 +212,8 @@ static void select_language(const char *lang)
     }
     
     LANG_LABEL_TEXT("label_local_ver", "STR_LOCAL_VER");
-    LANG_LABEL_TEXT("label_device_ver", "STR_DISK_VER");
+    update_disk_title();
+    update_iso_list_date();
     
     LANG_LABEL_TEXT("label_status", "STR_STATUS");
     
@@ -181,6 +225,9 @@ static void select_language(const char *lang)
     LANG_MENU_ITEM_TEXT("menu_part_style", "STR_MENU_PART_STYLE");
     LANG_MENU_ITEM_TEXT("menu_item_part_cfg", "STR_MENU_PART_CFG");
     LANG_MENU_ITEM_TEXT("menu_item_clear", "STR_MENU_CLEAR");
+    LANG_MENU_ITEM_TEXT("menu_item_check", "STR_CHECK_TITLE");
+    LANG_MENU_ITEM_TEXT("menu_item_iso_quick", "STR_CHECK_ISO_TITLE_QUICK");
+    LANG_MENU_ITEM_TEXT("menu_item_iso_full", "STR_CHECK_ISO_TITLE_FULL");
     LANG_MENU_ITEM_TEXT("menu_item_show_all", "STR_SHOW_ALL_DEV");
 
     LANG_BUTTON_TEXT("space_check_btn", "STR_PRESERVE_SPACE");
@@ -228,7 +275,9 @@ void on_devlist_changed(GtkWidget *widget, gpointer data)
 
     gtk_widget_hide((GtkWidget *)g_image_secure_device);
     gtk_label_set_markup(g_label_disk_ver, "");
+    gtk_label_set_text(g_label_disk_name, "");
     gtk_label_set_text(g_label_dev_part_style, "");
+    update_disk_title();
 
     active = gtk_combo_box_get_active((GtkComboBox *)g_dev_combobox);
     if (active < 0 || active >= g_disk_num)
@@ -256,6 +305,8 @@ void on_devlist_changed(GtkWidget *widget, gpointer data)
 
         g_snprintf(version, sizeof(version), VTOY_VER_FMT, cur->vtoydata.ventoy_ver);
         gtk_label_set_markup(g_label_disk_ver, version);
+        gtk_label_set_text(g_label_disk_name, cur->vtoydata.ventoy_name);
+        update_disk_title();
         gtk_label_set_text(g_label_dev_part_style, cur->vtoydata.partition_style ? "GPT" : "MBR");
 
         gtk_widget_set_sensitive(GTK_WIDGET(g_update_button), TRUE);
@@ -527,7 +578,7 @@ void on_clear_ventoy(GtkMenuItem *menuItem, gpointer data)
     }
     else
     {
-        ret = 1;
+        ret = strstr(out, "inuse") ? VTOY_RESULT_INUSE : 1;
     }
 
     if (ret == 0)
@@ -536,7 +587,7 @@ void on_clear_ventoy(GtkMenuItem *menuItem, gpointer data)
     }
     else
     {
-        msgbox(GTK_MESSAGE_ERROR, GTK_BUTTONS_OK, "STR_CLEAR_FAILED");
+        msgbox(GTK_MESSAGE_ERROR, GTK_BUTTONS_OK, (ret == VTOY_RESULT_INUSE) ? "STR_DISK_IN_USE" : "STR_CLEAR_FAILED");
     }
 
     set_progress_bar_percent(0);
@@ -546,6 +597,220 @@ void on_clear_ventoy(GtkMenuItem *menuItem, gpointer data)
 
     fill_dev_list(disk_name);
     g_thread_run = FALSE;
+}
+
+/*
+ * Put the text of the language into one line of the report of a check, which
+ * is changed by this. Returns 'r', 'y' or 'g' if the line has a color, else 0.
+ */
+static char check_report_line(char *line, GString *text)
+{
+    char color = 0;
+    char *arg = NULL;
+    const char *format = NULL;
+    const char *place = NULL;
+
+    if (line[0] && line[1] == ':')
+    {
+        color = line[0];
+        line += 2;
+    }
+    arg = strchr(line, '=');
+    if (arg)
+    {
+        *arg++ = 0;
+        format = language_string(line);
+        format = format ? format : line;
+        place = strstr(format, "%s");
+        if (place)
+        {
+            g_string_append_len(text, format, place - format);
+            g_string_append(text, arg);
+            format = place + 2;
+        }
+        g_string_append(text, format);
+    }
+    g_string_append_c(text, '\n');
+    return color;
+}
+
+void on_check_stick(GtkMenuItem *menuItem, gpointer data) 
+{
+    int ret;
+    int active;
+    int i;
+    char *report = NULL;
+    char **lines = NULL;
+    GString *text = NULL;
+    GtkWidget *dialog = NULL;
+
+    if (g_thread_run || ventoy_code_is_busy())
+    {
+        msgbox(GTK_MESSAGE_INFO, GTK_BUTTONS_OK, "STR_WAIT_PROCESS");
+        return;
+    }
+
+    active = gtk_combo_box_get_active((GtkComboBox *)g_dev_combobox);
+    if (active < 0 || active >= g_disk_num)
+    {
+        vlog("invalid active combox id %d\n", active);
+        return;
+    }
+
+    report = malloc(VTOY_CHECK_REPORT_LEN);
+    if (!report)
+    {
+        return;
+    }
+
+    ret = ventoy_stick_check(g_disk_list[active].disk_path, report, VTOY_CHECK_REPORT_LEN);
+    text = g_string_new(NULL);
+    lines = g_strsplit(report, "\n", -1);
+    for (i = 0; lines[i]; i++)
+    {
+        check_report_line(lines[i], text);
+    }
+    g_strfreev(lines);
+
+    dialog = gtk_message_dialog_new(NULL, GTK_DIALOG_MODAL, (ret == 0) ? GTK_MESSAGE_INFO : GTK_MESSAGE_WARNING, 
+        GTK_BUTTONS_OK, "%s", text->str);
+    gtk_window_set_title(GTK_WINDOW(dialog), language_string("STR_CHECK_TITLE"));
+    gtk_dialog_run(GTK_DIALOG(dialog));
+    gtk_widget_destroy(dialog);
+
+    g_string_free(text, TRUE);
+    free(report);
+}
+
+/* The bar of the window that on_check_iso shows while the check runs. */
+static GtkWidget *g_iso_bar = NULL;
+
+static gboolean iso_check_timer(gpointer data)
+{
+    int percent = 0;
+    char text[32];
+
+    if (!ventoy_iso_check_running(&percent))
+    {
+        gtk_dialog_response(GTK_DIALOG(data), GTK_RESPONSE_OK);
+        return TRUE;    /* on_check_iso removes it */
+    }
+    g_snprintf(text, sizeof(text), "%d%%", percent);
+    gtk_progress_bar_set_fraction(GTK_PROGRESS_BAR(g_iso_bar), percent / 100.0);
+    gtk_progress_bar_set_text(GTK_PROGRESS_BAR(g_iso_bar), text);
+    return TRUE;
+}
+
+/* Colors that can be read on a light and on a dark background. */
+static void show_iso_report(GtkTextBuffer *buffer, const char *report)
+{
+    int i;
+    char tag[2] = { 0 };
+    char **lines = g_strsplit(report, "\n", -1);
+    GString *text = g_string_new(NULL);
+    GtkTextIter end;
+
+    gtk_text_buffer_create_tag(buffer, "r", "foreground", "#e53935", "weight", PANGO_WEIGHT_BOLD, NULL);
+    gtk_text_buffer_create_tag(buffer, "y", "foreground", "#c07d00", "weight", PANGO_WEIGHT_BOLD, NULL);
+    gtk_text_buffer_create_tag(buffer, "g", "foreground", "#2e9e4f", "weight", PANGO_WEIGHT_BOLD, NULL);
+    for (i = 0; lines[i]; i++)
+    {
+        g_string_truncate(text, 0);
+        tag[0] = check_report_line(lines[i], text);
+        gtk_text_buffer_get_end_iter(buffer, &end);
+        if (tag[0])
+        {
+            gtk_text_buffer_insert_with_tags_by_name(buffer, &end, text->str, -1, tag, NULL);
+        }
+        else
+        {
+            gtk_text_buffer_insert(buffer, &end, text->str, -1);
+        }
+    }
+    g_string_free(text, TRUE);
+    g_strfreev(lines);
+}
+
+static void on_check_iso(int full)
+{
+    int active;
+    guint timer;
+    char *report = NULL;
+    const char *title = language_string(full ? "STR_CHECK_ISO_TITLE_FULL" : "STR_CHECK_ISO_TITLE_QUICK");
+    GtkWidget *dialog = NULL;
+    GtkWidget *scroll = NULL;
+    GtkWidget *view = NULL;
+
+    if (g_thread_run || ventoy_code_is_busy())
+    {
+        msgbox(GTK_MESSAGE_INFO, GTK_BUTTONS_OK, "STR_WAIT_PROCESS");
+        return;
+    }
+
+    active = gtk_combo_box_get_active((GtkComboBox *)g_dev_combobox);
+    if (active < 0 || active >= g_disk_num)
+    {
+        vlog("invalid active combox id %d\n", active);
+        return;
+    }
+
+    report = malloc(VTOY_ISO_REPORT_LEN);
+    if (!report || ventoy_iso_check_start(g_disk_list[active].part1_path, full))
+    {
+        free(report);
+        msgbox(GTK_MESSAGE_ERROR, GTK_BUTTONS_OK, "STR_CHECK_ISO_FAILED");
+        return;
+    }
+
+    dialog = gtk_dialog_new_with_buttons(title, GTK_WINDOW(g_topWindow), GTK_DIALOG_MODAL, 
+        language_string("STR_BTN_CANCEL"), GTK_RESPONSE_CANCEL, NULL);
+    gtk_window_set_default_size(GTK_WINDOW(dialog), 400, -1);
+    g_iso_bar = gtk_progress_bar_new();
+#if GTK_CHECK_VERSION(3, 0, 0)
+    gtk_progress_bar_set_show_text(GTK_PROGRESS_BAR(g_iso_bar), TRUE);
+#endif
+    gtk_box_pack_start(GTK_BOX(gtk_dialog_get_content_area(GTK_DIALOG(dialog))), g_iso_bar, TRUE, TRUE, 12);
+    gtk_widget_show_all(dialog);
+
+    /* Cancel and the X of the window only ask the check to stop. The window stays until it did. */
+    timer = g_timeout_add(200, iso_check_timer, dialog);
+    while (gtk_dialog_run(GTK_DIALOG(dialog)) != GTK_RESPONSE_OK)
+    {
+        ventoy_iso_check_stop();
+    }
+    g_source_remove(timer);
+    gtk_widget_destroy(dialog);
+    g_iso_bar = NULL;
+
+    /* A window that scrolls, because there can be many ISO files. */
+    ventoy_iso_check_result(report);
+    dialog = gtk_dialog_new_with_buttons(title, GTK_WINDOW(g_topWindow), GTK_DIALOG_MODAL, 
+        language_string("STR_BTN_OK"), GTK_RESPONSE_OK, NULL);
+    gtk_window_set_default_size(GTK_WINDOW(dialog), 640, 420);
+    view = gtk_text_view_new();
+    gtk_text_view_set_editable(GTK_TEXT_VIEW(view), FALSE);
+    gtk_text_view_set_cursor_visible(GTK_TEXT_VIEW(view), FALSE);
+    gtk_text_view_set_wrap_mode(GTK_TEXT_VIEW(view), GTK_WRAP_WORD_CHAR);
+    show_iso_report(gtk_text_view_get_buffer(GTK_TEXT_VIEW(view)), report);
+    scroll = gtk_scrolled_window_new(NULL, NULL);
+    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(scroll), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+    gtk_container_add(GTK_CONTAINER(scroll), view);
+    gtk_box_pack_start(GTK_BOX(gtk_dialog_get_content_area(GTK_DIALOG(dialog))), scroll, TRUE, TRUE, 0);
+    gtk_widget_show_all(dialog);
+    gtk_dialog_run(GTK_DIALOG(dialog));
+    gtk_widget_destroy(dialog);
+
+    free(report);
+}
+
+void on_check_iso_quick(GtkMenuItem *menuItem, gpointer data) 
+{
+    on_check_iso(0);
+}
+
+void on_check_iso_full(GtkMenuItem *menuItem, gpointer data) 
+{
+    on_check_iso(1);
 }
 
 static int install_proc(ventoy_disk *cur)
@@ -616,12 +881,12 @@ static int install_proc(ventoy_disk *cur)
     }
     else
     {
-        ret = 1;
+        ret = strstr(out, "inuse") ? VTOY_RESULT_INUSE : 1;
     }
 
     if (ret)
     {
-        msgbox(GTK_MESSAGE_ERROR, GTK_BUTTONS_OK, "STR_INSTALL_FAILED");
+        msgbox(GTK_MESSAGE_ERROR, GTK_BUTTONS_OK, (ret == VTOY_RESULT_INUSE) ? "STR_DISK_IN_USE" : "STR_INSTALL_FAILED");
     }
     else
     {   
@@ -746,12 +1011,12 @@ static int update_proc(ventoy_disk *cur)
     }
     else
     {
-        ret = 1;
+        ret = strstr(out, "inuse") ? VTOY_RESULT_INUSE : 1;
     }
 
     if (ret)
     {
-        msgbox(GTK_MESSAGE_ERROR, GTK_BUTTONS_OK, "STR_UPDATE_FAILED");
+        msgbox(GTK_MESSAGE_ERROR, GTK_BUTTONS_OK, (ret == VTOY_RESULT_INUSE) ? "STR_DISK_IN_USE" : "STR_UPDATE_FAILED");
     }
     else
     {   
@@ -1062,6 +1327,8 @@ void on_init_window(GtkBuilder *pBuilder)
     
     g_label_local_ver = BUILDER_ITEM(GtkLabel, "label_local_ver_value");
     g_label_disk_ver = BUILDER_ITEM(GtkLabel, "label_dev_ver_value");
+    g_label_local_name = BUILDER_ITEM(GtkLabel, "label_local_name");
+    g_label_disk_name = BUILDER_ITEM(GtkLabel, "label_dev_name");
     
     g_label_status = BUILDER_ITEM(GtkLabel, "label_status");
     
@@ -1091,6 +1358,7 @@ void on_init_window(GtkBuilder *pBuilder)
 
     g_snprintf(version, sizeof(version), VTOY_VER_FMT, ventoy_get_local_version());
     gtk_label_set_markup(g_label_local_ver, version);
+    gtk_label_set_text(g_label_local_name, ventoy_get_local_name());
 
     init_part_style_menu();
     gtk_check_menu_item_set_active(g_menu_item_show_all, ventoy_code_get_cur_show_all());
@@ -1109,6 +1377,9 @@ void on_init_window(GtkBuilder *pBuilder)
     
     SIGNAL("menu_item_part_cfg", "activate",  on_part_config);
     SIGNAL("menu_item_clear", "activate",  on_clear_ventoy);
+    SIGNAL("menu_item_check", "activate",  on_check_stick);
+    SIGNAL("menu_item_iso_quick", "activate",  on_check_iso_quick);
+    SIGNAL("menu_item_iso_full", "activate",  on_check_iso_full);
 
     agMain = gtk_accel_group_new();
     gtk_window_add_accel_group(GTK_WINDOW(g_topWindow), agMain);

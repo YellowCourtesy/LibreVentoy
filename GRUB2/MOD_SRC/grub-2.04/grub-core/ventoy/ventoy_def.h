@@ -21,6 +21,8 @@
 #ifndef __VENTOY_DEF_H__
 #define __VENTOY_DEF_H__
 
+#include <stdarg.h>
+
 #define VTOY_MAX_DIR_DEPTH  32
 
 #define VTOY_MAX_SCRIPT_BUF    (4 * 1024 * 1024)
@@ -372,8 +374,9 @@ extern char g_arch_mode_suffix[64];
 extern const char *g_menu_prefix[img_type_max];
 
 extern int g_ventoy_debug;
+extern int g_ventoy_log_detail;
 void ventoy_debug(const char *fmt, ...);
-#define debug(fmt, args...) if (g_ventoy_debug) ventoy_debug("[VTOY]: "fmt, ##args)
+#define debug(fmt, args...) if (g_ventoy_debug || g_ventoy_log_detail) ventoy_debug("[VTOY]: "fmt, ##args)
 
 #define vtoy_ssprintf(buf, pos, fmt, args...) \
     pos += grub_snprintf(buf + pos, VTOY_MAX_SCRIPT_BUF - pos, fmt, ##args)
@@ -668,6 +671,13 @@ int ventoy_str_chrcnt(const char *str, char c);
 int ventoy_strcmp(const char *pattern, const char *str);
 int ventoy_strncmp (const char *pattern, const char *str, grub_size_t n);
 void ventoy_fill_os_param(grub_file_t file, ventoy_os_param *param);
+void ventoy_log_fill_os_param(ventoy_os_param *param);
+void ventoy_log_debug(const char *fmt, va_list args);
+void ventoy_log_init(void);
+void ventoy_log_fini(void);
+grub_err_t ventoy_cmd_boot_log(grub_extcmd_context_t ctxt, int argc, char **args);
+void ventoy_boot_log_pause(int pause);
+grub_err_t ventoy_cmd_iso_check(grub_extcmd_context_t ctxt, int argc, char **args);
 grub_err_t ventoy_cmd_isolinux_initrd_collect(grub_extcmd_context_t ctxt, int argc, char **args);
 grub_err_t ventoy_cmd_grub_initrd_collect(grub_extcmd_context_t ctxt, int argc, char **args);
 grub_err_t ventoy_cmd_specify_initrd_file(grub_extcmd_context_t ctxt, int argc, char **args);

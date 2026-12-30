@@ -52,6 +52,8 @@ typedef enum PROGRESS_POINT
     PT_FINISH
 }PROGRESS_POINT;
 
+int ventoy_code_is_busy(void);
+
 typedef int (*ventoy_json_callback)(struct mg_connection *conn, VTOY_JSON *json);
 typedef struct JSON_CB
 {

@@ -484,6 +484,20 @@ static grub_err_t ventoy_grub_cfg_initrd_collect(const char *fileName)
                 debug("Remove quotation <%s>\n", img->name);
             }
 
+            /* ($root)/boot/initramfs.img --> /boot/initramfs.img, as in the ISO of Razorfin */
+            if (img->name[0] == '(')
+            {
+                char *path = grub_strchr(img->name, ')');
+
+                if (path && path[1] == '/')
+                {
+                    path++;
+                    grub_memmove(img->name, path, grub_strlen(path) + 1);
+                    dollar = grub_strchr(img->name, '$') ? 1 : 0;
+                    debug("Remove device <%s>\n", img->name);
+                }
+            }
+
             /* special process for /boot/initrd$XXX.img */
             if (dollar == 1)
             {

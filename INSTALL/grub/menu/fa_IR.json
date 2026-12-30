@@ -43,7 +43,7 @@
     
     "VTLANG_THEME_SELECT": "انتخاب تم",
     
-    "VTLANG_UEFI_UTIL": "ابزار های کمکی Ventoy UEFI",
+    "VTLANG_UEFI_UTIL": "ابزار های کمکی LibreVentoy UEFI",
     "VTLANG_UTIL_SHOW_EFI_DRV": "نمایش درایور های EFI",
     "VTLANG_UTIL_FIX_BLINIT_FAIL": "رفع خطای Windows BlinitializeLibrary",
     
@@ -86,7 +86,7 @@
     "VTLANG_CTRL_TEMP_SET": "تنظیمات کنترل موقت",
     "VTLANG_WIN11_BYPASS_CHECK": "دور زدن بررسی CPU/TPM/SecureBoot در هنگام نصب ویندوز 11",
     "VTLANG_WIN11_BYPASS_NRO": "دور زدن نیاز به حساب کاربری آنلاین هنگام نصب ویندوز 11",
-    "VTLANG_LINUX_REMOUNT": "اتصال پارتیشن Ventoy بعد از بوت لینوکس",
+    "VTLANG_LINUX_REMOUNT": "اتصال پارتیشن LibreVentoy بعد از بوت لینوکس",
     "VTLANG_SECONDARY_BOOT_MENU": "نمایش منوی بوت ثانویه",
     "VTLANG_WIN_UEFI_RES_LOCK": "Lock the resolution when UEFI boot Windows/WinPE",
     "VTLANG_UEFI_RES_LOCK_NONE": "None",
@@ -94,6 +94,19 @@
     "VTLANG_UEFI_RES_LOCK_1024_768": "Fixed 1024 x 768",
     "VTLANG_UEFI_RES_LOCK_BE1024_768": "At least 1024 x 768",
 
+
+    "VTLANG_BOOT_LOG_DETAIL": "Detailed boot log on the stick",
+    "VTLANG_ISO_CHECK": "Check ISO files before they start",
+    "VTLANG_ISO_CHECK_RUNS": "Checking the ISO file. Press Esc to skip this.",
+    "VTLANG_ISO_CHECK_DAMAGED": "This ISO file is damaged. Copy it to the stick again.",
+    "VTLANG_ISO_CHECK_READ": "This ISO file cannot be read completely. Copy it to the stick again. If that does not help, the stick may be failing.",
+    "VTLANG_ISO_CHECK_CHANGED": "This ISO file is not the same as at its last full check. If you did not replace it yourself, copy it to the stick again.",
+    "VTLANG_ISO_CHECK_OTHER": "This ISO file is not the original. The official file with this name has another checksum. Download it again from the official site.",
+    "VTLANG_ISO_CHECK_KEYS": "Press Enter to start it anyway, or Esc to go back.",
+    "VTLANG_ISO_LIST_DATE": "Last ISO verification hash update: @ISO_LIST_DATE@ (dd/mm/yyyy)",
+    "VTLANG_LEFT_OUT_BOOTMGR": "This edition of LibreVentoy does not include Microsoft's boot manager, which this ISO file needs in WIMBOOT mode. It starts in normal mode instead. The edition LibreVentoy-MicrosoftBootmgr has it.",
+    "VTLANG_LEFT_OUT_WINDOWS": "This edition of LibreVentoy does not support Windows ISO files. Windows Setup may start, but will not find its files. Use another edition of LibreVentoy.",
+    "VTLANG_LEFT_OUT_DRAGONFLY": "This edition of LibreVentoy does not support DragonFly ISO files. The system may not start completely. Use another edition of LibreVentoy.",
 
     "MENU_STR_XXX": ""
 }

@@ -120,7 +120,7 @@ void ventoy_syslog(int level, const char *Fmt, ...)
     if (fp)
     {
         fprintf(fp, "[%04u/%02u/%02u %02u:%02u:%02u] %s", 
-           ttm.tm_year + 1900, ttm.tm_mon, ttm.tm_mday,
+           ttm.tm_year + 1900, ttm.tm_mon + 1, ttm.tm_mday,
            ttm.tm_hour, ttm.tm_min, ttm.tm_sec,
            buf);
         fclose(fp);
@@ -128,7 +128,7 @@ void ventoy_syslog(int level, const char *Fmt, ...)
 
     #if 0
     printf("[%04u/%02u/%02u %02u:%02u:%02u] %s", 
-           ttm.tm_year + 1900, ttm.tm_mon, ttm.tm_mday,
+           ttm.tm_year + 1900, ttm.tm_mon + 1, ttm.tm_mday,
            ttm.tm_hour, ttm.tm_min, ttm.tm_sec,
            buf);
     #endif
@@ -431,7 +431,7 @@ int pre_check(void)
 
     if (bit != buildbit)
     {
-        vlog("Current system is %d bit (%s). Please run the correct VentoyGUI.\n", bit, VTOY_GUI_ARCH);
+        vlog("Current system is %d bit (%s). Please run the correct LibreVentoyGUI.\n", bit, VTOY_GUI_ARCH);
         return 1;
     }
 
@@ -1187,7 +1187,7 @@ static int detect_gui_exe_path(int argc, char **argv, const char *curpath, char 
         }
     }
 
-    snprintf(pathbuf, buflen, "%s/tool/%s/Ventoy2Disk.%s%d", curpath, VTOY_GUI_ARCH, guitype, ver);
+    snprintf(pathbuf, buflen, "%s/tool/%s/LibreVentoy2Disk.%s%d", curpath, VTOY_GUI_ARCH, guitype, ver);
 
     vlog("This is %s%d X environment.\n", guitype, ver);
     vlog("exe = %s\n", pathbuf);
@@ -1225,12 +1225,25 @@ int real_main(int argc, char **argv)
     char path[PATH_MAX];
     char curpath[PATH_MAX];
 
+    char version[64] = "?";
+    FILE *fp = NULL;
+
     ret = adjust_cur_dir(argv[0]);
+
+    fp = fopen("./ventoy/version", "r");
+    if (fp)
+    {
+        if (fgets(version, sizeof(version), fp))
+        {
+            version[strcspn(version, "\r\n")] = 0;
+        }
+        fclose(fp);
+    }
 
     vlog("\n");
     vlog("=========================================================\n");
     vlog("=========================================================\n");
-    vlog("=============== VentoyGui %s ===============\n", VTOY_GUI_ARCH);
+    vlog("=============== VentoyGui %s %s ===============\n", version, VTOY_GUI_ARCH);
     vlog("=========================================================\n");
     vlog("=========================================================\n");
     vlog("log file is <%s>\n", g_log_file);
@@ -1346,7 +1359,7 @@ int main(int argc, char **argv)
             if (env)
             {
                 g_xdg_ini = 1;
-                snprintf(g_ini_file, sizeof(g_ini_file), "%s/ventoy/Ventoy2Disk.ini", env);
+                snprintf(g_ini_file, sizeof(g_ini_file), "%s/ventoy/LibreVentoy2Disk.ini", env);
                 touch_new_file(g_ini_file);
             }
             else
@@ -1355,7 +1368,7 @@ int main(int argc, char **argv)
                 if (env && is_dir_exist("%s/.config", env))
                 {
                     g_xdg_ini = 1;
-                    snprintf(g_ini_file, sizeof(g_ini_file), "%s/.config/ventoy/Ventoy2Disk.ini", env);
+                    snprintf(g_ini_file, sizeof(g_ini_file), "%s/.config/ventoy/LibreVentoy2Disk.ini", env);
                     touch_new_file(g_ini_file);
                 }
             }

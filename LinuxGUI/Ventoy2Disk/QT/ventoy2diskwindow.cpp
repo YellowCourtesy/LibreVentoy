@@ -2,7 +2,13 @@
 #include "ui_ventoy2diskwindow.h"
 #include "partcfgdialog.h"
 
+#include <QCoreApplication>
 #include <QMessageBox>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QTextEdit>
+#include <QProgressDialog>
+#include <QVBoxLayout>
 
 extern "C" {
 #include "ventoy_define.h"
@@ -11,6 +17,8 @@ extern "C" {
 #include "ventoy_json.h"
 #include "ventoy_http.h"
 #include "ventoy_qt.h"
+#include "stickcheck.h"
+#include "isocheck.h"
 }
 
 MyQThread::MyQThread(QObject *parent) : QThread(parent)
@@ -69,7 +77,7 @@ void MyQThread::install_run()
     }
     else
     {
-        ret = 1;
+        ret = strstr(out, "inuse") ? VTOY_RESULT_INUSE : 1;
     }
 
     emit thread_event(THREAD_MSG_INSTALL_FINISH, ret);
@@ -110,7 +118,7 @@ void MyQThread::update_run()
     }
     else
     {
-        ret = 1;
+        ret = strstr(out, "inuse") ? VTOY_RESULT_INUSE : 1;
     }
 
     emit thread_event(THREAD_MSG_UPDATE_FINISH, ret);
@@ -208,6 +216,9 @@ void Ventoy2DiskWindow::update_ui_language()
     ui->menuPartition_Style->setTitle(_LANG_STR("STR_MENU_PART_STYLE"));
     ui->actionPartition_Configuration->setText(_LANG_STR("STR_MENU_PART_CFG"));
     ui->actionClear_Ventoy->setText(_LANG_STR("STR_MENU_CLEAR"));
+    ui->actionCheck_Boot_Files->setText(_LANG_STR("STR_CHECK_TITLE"));
+    ui->actionCheck_ISOs_Quick->setText(_LANG_STR("STR_CHECK_ISO_TITLE_QUICK"));
+    ui->actionCheck_ISOs_Full->setText(_LANG_STR("STR_CHECK_ISO_TITLE_FULL"));
     ui->actionShow_All_Devices->setText(_LANG_STR("STR_SHOW_ALL_DEV"));
 
     dev = _LANG_STR("STR_DEVICE");
@@ -223,12 +234,41 @@ void Ventoy2DiskWindow::update_ui_language()
     }
 
     ui->groupBoxVentoyLocal->setTitle(_LANG_STR("STR_LOCAL_VER"));
-    ui->groupBoxVentoyDevice->setTitle(_LANG_STR("STR_DISK_VER"));
+    update_disk_title();
+    update_iso_list_date();
     ui->groupBoxStatus->setTitle(_LANG_STR("STR_STATUS"));
     ui->ButtonInstall->setText(_LANG_STR("STR_INSTALL"));
     ui->ButtonUpdate->setText(_LANG_STR("STR_UPDATE"));
     m_partcfg->update_language_ui(obj);
     m_partcfg->setWindowTitle(_LANG_STR("STR_MENU_PART_CFG"));
+}
+
+/* When the list of known ISO files in this package was updated */
+void Ventoy2DiskWindow::update_iso_list_date()
+{
+    char date[11];
+    QString text;
+
+    isocheck_list_date(date);
+    if (date[0])
+    {
+        lang_string("STR_CHECK_ISO_LIST_DATE", text);
+        text.replace("%s", date);
+    }
+    ui->labelIsoListDate->setText(text);
+}
+
+/* The title of the box about the disk. It says "Ventoy" if the disk has the original one. */
+void Ventoy2DiskWindow::update_disk_title()
+{
+    QString title;
+
+    lang_string("STR_DISK_VER", title);
+    if (ui->labelVentoyDeviceName->text() == "Ventoy")
+    {
+        title.replace("LibreVentoy", "Ventoy");
+    }
+    ui->groupBoxVentoyDevice->setTitle(title);
 }
 
 void Ventoy2DiskWindow::lang_check_action(QAction *act)
@@ -455,6 +495,7 @@ void Ventoy2DiskWindow::OnInitWindow(void)
 
     snprintf(ver, sizeof(ver), VERSION_FMT, ventoy_get_local_version());
     ui->labelVentoyLocalVer->setText(QApplication::translate("Ventoy2DiskWindow", ver, nullptr));
+    ui->labelVentoyLocalName->setText(ventoy_get_local_name());
 
     LoadLanguages();
 
@@ -470,7 +511,9 @@ void Ventoy2DiskWindow::OnInitWindow(void)
 
     ui->labelVentoyDeviceSecure->setHidden(true);
     ui->labelVentoyDeviceVer->setText("");
+    ui->labelVentoyDeviceName->setText("");
     ui->labelVentoyDevicePartStyle->setText("");
+    update_disk_title();
 
     ui->actionSecure_Boot_Support->trigger();
 
@@ -643,7 +686,9 @@ void Ventoy2DiskWindow::on_comboBoxDevice_currentIndexChanged(int index)
 
     ui->labelVentoyDeviceSecure->setHidden(true);
     ui->labelVentoyDeviceVer->setText("");
+    ui->labelVentoyDeviceName->setText("");
     ui->labelVentoyDevicePartStyle->setText("");
+    update_disk_title();
 
     if (index < 0 || index > g_disk_num)
     {
@@ -670,6 +715,8 @@ void Ventoy2DiskWindow::on_comboBoxDevice_currentIndexChanged(int index)
 
         snprintf(ver, sizeof(ver), VERSION_FMT, cur->vtoydata.ventoy_ver);
         ui->labelVentoyDeviceVer->setText(QApplication::translate("Ventoy2DiskWindow", ver, nullptr));
+        ui->labelVentoyDeviceName->setText(cur->vtoydata.ventoy_name);
+        update_disk_title();
         ui->labelVentoyDevicePartStyle->setText(cur->vtoydata.partition_style ? "GPT" : "MBR");
     }
     else
@@ -759,7 +806,7 @@ void Ventoy2DiskWindow::on_actionClear_Ventoy_triggered()
     }
     else
     {
-        ret = 1;
+        ret = strstr(out, "inuse") ? VTOY_RESULT_INUSE : 1;
     }
 
     if (ret == 0)
@@ -769,11 +816,176 @@ void Ventoy2DiskWindow::on_actionClear_Ventoy_triggered()
     }
     else
     {
-        lang_string("STR_CLEAR_FAILED", msg);
+        lang_string((ret == VTOY_RESULT_INUSE) ? "STR_DISK_IN_USE" : "STR_CLEAR_FAILED", msg);
         QMessageBox::critical(NULL, title_err, msg);
     }
 
     FillDeviceList(disk_name);
+}
+
+/* Put the texts of the language into the report of a check. As HTML, some lines have a color. */
+QString Ventoy2DiskWindow::check_report_text(const char *report, bool html)
+{
+    QString msg, text;
+
+    foreach (QString line, QString(report).split('\n'))
+    {
+        QString color;
+        if (line.size() > 1 && line.at(1) == ':')
+        {
+            /* These can be read on a light and on a dark background. */
+            color = (line.at(0) == 'r') ? "#e53935" : (line.at(0) == 'y') ? "#c07d00" : "#2e9e4f";
+            line = line.mid(2);
+        }
+        int pos = line.indexOf('=');
+        if (pos > 0)
+        {
+            lang_string(line.left(pos), msg);
+            pos = msg.indexOf("%s");
+            if (pos >= 0)
+            {
+                msg.replace(pos, 2, line.mid(line.indexOf('=') + 1));
+            }
+            if (html)
+            {
+                msg = msg.toHtmlEscaped();
+            }
+            if (html && !color.isEmpty())
+            {
+                msg = "<b style=\"color:" + color + "\">" + msg + "</b>";
+            }
+            text += msg;
+        }
+        text += html ? "<br>" : "\n";
+    }
+    return text;
+}
+
+void Ventoy2DiskWindow::on_actionCheck_Boot_Files_triggered()
+{
+    int ret;
+    int index;
+    char *report;
+    QString title_warn, title, msg, text;
+
+    if (m_thread->m_running || ventoy_code_is_busy())
+    {
+        lang_string("STR_WARNING", title_warn);
+        lang_string("STR_WAIT_PROCESS", msg);
+        QMessageBox::warning(NULL, title_warn, msg);
+        return;
+    }
+
+    index = ui->comboBoxDevice->currentIndex();
+    if (index < 0 || index >= g_disk_num)
+    {
+        vlog("Invalid combobox current index %d\n", index);
+        return;
+    }
+
+    report = (char *)malloc(VTOY_CHECK_REPORT_LEN);
+    if (!report)
+    {
+        return;
+    }
+
+    ret = ventoy_stick_check(g_disk_list[index].disk_path, report, VTOY_CHECK_REPORT_LEN);
+    text = check_report_text(report, false);
+
+    lang_string("STR_CHECK_TITLE", title);
+    if (ret == 0)
+    {
+        QMessageBox::information(NULL, title, text);
+    }
+    else
+    {
+        QMessageBox::warning(NULL, title, text);
+    }
+    free(report);
+}
+
+void Ventoy2DiskWindow::check_isos(int full)
+{
+    int index;
+    int percent = 0;
+    char *report;
+    QString title_warn, title, msg;
+
+    if (m_thread->m_running || ventoy_code_is_busy())
+    {
+        lang_string("STR_WARNING", title_warn);
+        lang_string("STR_WAIT_PROCESS", msg);
+        QMessageBox::warning(NULL, title_warn, msg);
+        return;
+    }
+
+    index = ui->comboBoxDevice->currentIndex();
+    if (index < 0 || index >= g_disk_num)
+    {
+        vlog("Invalid combobox current index %d\n", index);
+        return;
+    }
+
+    lang_string(full ? "STR_CHECK_ISO_TITLE_FULL" : "STR_CHECK_ISO_TITLE_QUICK", title);
+    report = (char *)malloc(VTOY_ISO_REPORT_LEN);
+    if (!report || ventoy_iso_check_start(g_disk_list[index].part1_path, full))
+    {
+        free(report);
+        lang_string("STR_CHECK_ISO_FAILED", msg);
+        QMessageBox::critical(NULL, title, msg);
+        return;
+    }
+
+    lang_string("STR_BTN_CANCEL", msg);
+    QProgressDialog wait(title, msg, 0, 100, this);
+    wait.setWindowTitle(title);
+    wait.setWindowModality(Qt::ApplicationModal);
+    wait.setAutoClose(false);
+    wait.setAutoReset(false);
+    wait.setMinimumDuration(0);
+    wait.setValue(0);
+    while (ventoy_iso_check_running(&percent))
+    {
+        if (wait.wasCanceled())
+        {
+            ventoy_iso_check_stop();
+        }
+        else
+        {
+            wait.setValue(percent);
+        }
+        QCoreApplication::processEvents(QEventLoop::AllEvents, 50);
+        QThread::msleep(50);
+    }
+    wait.close();
+
+    /* A window that scrolls, because there can be many ISO files. */
+    ventoy_iso_check_result(report);
+    QDialog dialog(this);
+    QVBoxLayout layout(&dialog);
+    QTextEdit text;
+    QDialogButtonBox buttons;
+    lang_string("STR_BTN_OK", msg);
+    buttons.addButton(msg, QDialogButtonBox::AcceptRole);
+    connect(&buttons, SIGNAL(accepted()), &dialog, SLOT(accept()));
+    text.setReadOnly(true);
+    text.setHtml(check_report_text(report, true));
+    layout.addWidget(&text);
+    layout.addWidget(&buttons);
+    dialog.setWindowTitle(title);
+    dialog.resize(640, 420);
+    dialog.exec();
+    free(report);
+}
+
+void Ventoy2DiskWindow::on_actionCheck_ISOs_Quick_triggered()
+{
+    check_isos(0);
+}
+
+void Ventoy2DiskWindow::on_actionCheck_ISOs_Full_triggered()
+{
+    check_isos(1);
 }
 
 void Ventoy2DiskWindow::on_actionShow_All_Devices_toggled(bool arg1)
@@ -787,7 +999,7 @@ void Ventoy2DiskWindow::closeEvent(QCloseEvent *event)
 {
     vlog("On closeEvent ...\n");
 
-    if (m_thread->m_running)
+    if (m_thread->m_running || ventoy_iso_check_running(NULL))
     {
         QString title;
         QString msg;
@@ -852,7 +1064,7 @@ void Ventoy2DiskWindow::thread_event(int msg, int data)
         }
         else
         {
-            lang_string("STR_INSTALL_FAILED", tipmsg);
+            lang_string((data == VTOY_RESULT_INUSE) ? "STR_DISK_IN_USE" : "STR_INSTALL_FAILED", tipmsg);
             QMessageBox::critical(NULL, title_err, tipmsg);
         }
 
@@ -876,7 +1088,7 @@ void Ventoy2DiskWindow::thread_event(int msg, int data)
         }
         else
         {
-            lang_string("STR_UPDATE_FAILED", tipmsg);
+            lang_string((data == VTOY_RESULT_INUSE) ? "STR_DISK_IN_USE" : "STR_UPDATE_FAILED", tipmsg);
             QMessageBox::critical(NULL, title_err, tipmsg);
         }
 

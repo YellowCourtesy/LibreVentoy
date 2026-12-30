@@ -1,10 +1,21 @@
+# Colours: Catppuccin Mocha, from palette.json in github.com/catppuccin/palette
+# (License/license-catppuccin.txt). build/theme.py makes the pictures.
 
-desktop-image: "background.png"
+desktop-color: "#1e1e2e"
 title-text: " "
-title-color: "#ffffff"
-message-color: "#f2f2f2"
+title-color: "#cdd6f4"
+message-color: "#cdd6f4"
+message-bg-color: "#181825"
 
 terminal-box: "terminal_box_*.png"
+
++ image {
+  left = 50%-200
+  top = 11%
+  width = 400
+  height = 72
+  file = "name.png"
+}
 
 + boot_menu {
   left = 10%
@@ -14,13 +25,13 @@ terminal-box: "terminal_box_*.png"
 
   menu_pixmap_style = "menu_*.png"
 
-  item_color = "#ffffff"  
+  item_color = "#cdd6f4"
   item_height = 30
-  
+
   item_spacing = 1
   item_padding = 1
 
-  selected_item_color= "#f2f2f2"
+  selected_item_color = "#cba6f7"
   selected_item_pixmap_style = "select_*.png"
 
   item_icon_space = 0
@@ -34,21 +45,21 @@ terminal-box: "terminal_box_*.png"
   id = "__timeout__"
   text = "@TIMEOUT_NOTIFICATION_SHORT@"
 
-  left = 20%
-  width = 60%
-  top = 85%
+  left = 90%
+  width = 10%
+  top = 90%
 
-  text_color = "red"
+  text_color = "#f38ba8"
   bar_style = "*"
   highlight_style = "*"
 }
 
 + hbox{ 
-    left = 30%
+    left = 28%
     top = 95%
     width = 10%
     height = 25
-    + label {text = "@VTOY_HOTKEY_TIP@" color = "blue" align = "left"} 
+    + label {text = "@VTOY_HOTKEY_TIP@" color = "#89b4fa" align = "left"} 
 }
 
 
@@ -57,7 +68,7 @@ terminal-box: "terminal_box_*.png"
     top = 95%-25
     width = 10%
     height = 25
-    + label {text = "@VTOY_MEM_DISK@" color = "red" align = "left"} 
+    + label {text = "@VTOY_MEM_DISK@" color = "#f38ba8" align = "left"} 
 }
 
 
@@ -66,7 +77,7 @@ terminal-box: "terminal_box_*.png"
     top = 95%-50
     width = 10%
     height = 25
-    + label {text = "@VTOY_ISO_RAW@" color = "red" align = "left"} 
+    + label {text = "@VTOY_ISO_RAW@" color = "#f38ba8" align = "left"} 
 }
 
 
@@ -75,7 +86,7 @@ terminal-box: "terminal_box_*.png"
     top = 95%-50
     width = 10%
     height = 25
-    + label {text = "@VTOY_GRUB2_MODE@" color = "red" align = "left"} 
+    + label {text = "@VTOY_GRUB2_MODE@" color = "#f38ba8" align = "left"} 
 }
 
 + hbox{ 
@@ -83,7 +94,7 @@ terminal-box: "terminal_box_*.png"
     top = 95%-25
     width = 10%
     height = 25
-    + label {text = "@VTOY_WIMBOOT_MODE@" color = "red" align = "left"} 
+    + label {text = "@VTOY_WIMBOOT_MODE@" color = "#f38ba8" align = "left"} 
 }
 
 + hbox{ 
@@ -91,6 +102,5 @@ terminal-box: "terminal_box_*.png"
     top = 55 
     width = 10%
     height = 25
-    + label {text = "@VTOY_ISO_UEFI_DRV@" color = "red" align = "left"} 
+    + label {text = "@VTOY_ISO_UEFI_DRV@" color = "#f38ba8" align = "left"} 
 }
-

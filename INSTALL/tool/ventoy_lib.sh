@@ -201,13 +201,27 @@ get_disk_ventoy_version() {
     
     ParseVer=$(vtoycli fat $PART2)
     if [ $? -eq 0 ]; then
-        vtdebug "Ventoy version in $PART2 is $ParseVer"
+        vtdebug "LibreVentoy version in $PART2 is $ParseVer"
         echo $ParseVer
         ventoy_true
         return
     fi
     
     ventoy_false
+}
+
+# Whose files are on the disk: Ventoy, LibreVentoy-Standard, LibreVentoy-MicrosoftBootmgr or LibreVentoy-Ultraparanoia
+get_disk_ventoy_name() {
+    vtoycli fat -n $(get_disk_part_name $1 2) || echo "LibreVentoy"
+}
+
+# The same for this package. build/pack.sh writes ventoy/edition.
+get_package_ventoy_name() {
+    if [ -f ./ventoy/edition ]; then
+        echo "LibreVentoy-$(cat ./ventoy/edition)"
+    else
+        echo "LibreVentoy"
+    fi
 }
 
 wait_and_create_part() {

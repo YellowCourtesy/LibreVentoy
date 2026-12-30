@@ -35,6 +35,15 @@ vine_wait_for_exist /proc/ide
 
 
 while [ -n "Y" ]; do
+    # The installer makes no device files for disks, but the search needs them.
+    for vtsysdev in /sys/block/*/dev; do
+        vtdev=${vtsysdev%/dev}
+        vtdev=/dev/${vtdev##*/}
+        if [ -e $vtsysdev ] && ! [ -e $vtdev ]; then
+            $BUSYBOX_PATH/mknod -m 0660 $vtdev b $($SED 's/:/ /g' $vtsysdev)
+        fi
+    done
+
     vtdiskname=$(get_ventoy_disk_name)
     if [ "$vtdiskname" != "unknown" ]; then
         break

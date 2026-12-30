@@ -295,7 +295,7 @@ static BOOL CALLBACK EnumWindowsProcFunc(HWND hWnd, LPARAM lParam)
 }
 
 
-static CHAR FindWindowsInstallDstDrive(void)
+static CHAR FindWindowsInstallDstDrive(BOOL Quiet)
 {
     CHAR ret = 0;
     CHAR Drv = 'A';
@@ -314,7 +314,10 @@ static CHAR FindWindowsInstallDstDrive(void)
     memcpy(&Time2, &sysftime, 8);
 
     Drives = GetLogicalDrives();
-    Log("Find Windows: Logical Drives: 0x%x", Drives);
+    if (!Quiet)
+    {
+        Log("Find Windows: Logical Drives: 0x%x", Drives);
+    }
 
     while ((Drives > 0) && (ret == 0))
     {
@@ -324,23 +327,32 @@ static CHAR FindWindowsInstallDstDrive(void)
             hFile = CreateFileA(ChkFilePath, FILE_READ_EA, FILE_SHARE_READ, 0, OPEN_EXISTING, 0, 0);
             if (hFile != INVALID_HANDLE_VALUE)
             {
-                Log("%s Exist", ChkFilePath);
+                if (!Quiet)
+                {
+                    Log("%s Exist", ChkFilePath);
+                }
 
                 if (GetFileTime(hFile, NULL, NULL, &fTime))
                 {
                     memcpy(&Time3, &fTime, 8);
 
-                    Log("### %s %llu %llu %llu", ChkFilePath, Time1, Time2, Time3);
+                    if (!Quiet)
+                    {
+                        Log("### %s %llu %llu %llu", ChkFilePath, Time1, Time2, Time3);
+                    }
 
                     if (Time3 > Time1 && Time3 < Time2)
                     {
-                        Log("Detect Windows11 install drive:<%C>", Drv);
+                        if (!Quiet)
+                        {
+                            Log("Detect Windows11 install drive:<%C>", Drv);
+                        }
                         ret = Drv;
                     }
                 }
                 CloseHandle(hFile);
             }
-            else
+            else if (!Quiet)
             {
                 Log("%s NOT Exist %u", ChkFilePath, LASTERR);
             }
@@ -433,6 +445,9 @@ static int AddBypassNROReg(const CHAR* OfflineRegPath)
     Status = RegSetValueExA(hSubKey, "BypassNRO", 0, REG_DWORD, (LPBYTE)&dwValue, sizeof(DWORD));
     Log("Create BypassNRO registry %s %u", (Status == ERROR_SUCCESS) ? "SUCCESS" : "FAILED", Status);
 
+    Status = RegSetValueExA(hSubKey, "HideOnlineAccountScreens", 0, REG_DWORD, (LPBYTE)&dwValue, sizeof(DWORD));
+    Log("Create HideOnlineAccountScreens registry %s %u", (Status == ERROR_SUCCESS) ? "SUCCESS" : "FAILED", Status);
+
     Status = RegFlushKey(hSubKey);
     Status += RegCloseKey(hSubKey);
     Log("Flush and close subkey %s %u", (Status == ERROR_SUCCESS) ? "SUCCESS" : "FAILED", Status);
@@ -473,7 +488,7 @@ static DWORD WINAPI WaitSetupFinishThread(void* Param)
     Log("### Setup finish detected");
 
     // Add HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE\BypassNRO
-    Drv = FindWindowsInstallDstDrive();
+    Drv = FindWindowsInstallDstDrive(FALSE);
     Log("Find Windows install drive %d", Drv);
     if (Drv)
     {
@@ -484,7 +499,114 @@ static DWORD WINAPI WaitSetupFinishThread(void* Param)
     return 0;
 }
 
-int SetupMonNroStart(const char *isopath)
+/*
+ * An answer file for the first start of the installed Windows. Setup needs no
+ * answer file for itself, so all its questions stay.
+ *
+ * Windows looks for Windows\Panther\unattend.xml in all later steps:
+ * https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-setup-automation-overview
+ * HideOnlineAccountScreens in the answer file:
+ * https://learn.microsoft.com/en-us/windows-hardware/customize/desktop/unattend/microsoft-windows-shell-setup-oobe-hideonlineaccountscreens
+ * BypassNRO with "reg add", and the attributes of <component>, are as in src/wue.c of Rufus.
+ */
+#ifdef _WIN64
+#define ANSWER_ARCH "amd64"
+#else
+#define ANSWER_ARCH "x86"
+#endif
+
+#define ANSWER_COMPONENT(Name) \
+    "    <component name=\"" Name "\" processorArchitecture=\"" ANSWER_ARCH "\" language=\"neutral\"" \
+    " xmlns:wcm=\"http://schemas.microsoft.com/WMIConfig/2002/State\"" \
+    " xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"" \
+    " publicKeyToken=\"31bf3856ad364e35\" versionScope=\"nonSxS\">\r\n"
+
+#define ANSWER_REG(Order, Value) \
+    "        <RunSynchronousCommand wcm:action=\"add\">\r\n" \
+    "          <Order>" Order "</Order>\r\n" \
+    "          <Path>reg add HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\OOBE /v " Value " /t REG_DWORD /d 1 /f</Path>\r\n" \
+    "        </RunSynchronousCommand>\r\n"
+
+static const CHAR g_AnswerFile[] =
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n"
+    "<unattend xmlns=\"urn:schemas-microsoft-com:unattend\">\r\n"
+    "  <settings pass=\"specialize\">\r\n"
+    ANSWER_COMPONENT("Microsoft-Windows-Deployment")
+    "      <RunSynchronous>\r\n"
+    ANSWER_REG("1", "BypassNRO")
+    ANSWER_REG("2", "HideOnlineAccountScreens")
+    "      </RunSynchronous>\r\n"
+    "    </component>\r\n"
+    "  </settings>\r\n"
+    "  <settings pass=\"oobeSystem\">\r\n"
+    ANSWER_COMPONENT("Microsoft-Windows-Shell-Setup")
+    "      <OOBE>\r\n"
+    "        <HideOnlineAccountScreens>true</HideOnlineAccountScreens>\r\n"
+    "      </OOBE>\r\n"
+    "    </component>\r\n"
+    "  </settings>\r\n"
+    "</unattend>\r\n";
+
+// Folder is the Windows folder that Setup is writing.
+static void AddAnswerFile(const CHAR* Folder)
+{
+    BOOL bRet;
+    DWORD dwSize = 0;
+    HANDLE hFile;
+    CHAR Path[MAX_PATH];
+
+    // Not IsFileExist, because that fails while another program writes the file.
+    sprintf_s(Path, sizeof(Path), "%s\\System32\\config\\SOFTWARE", Folder);
+    if (GetFileAttributesA(Path) == INVALID_FILE_ATTRIBUTES)
+    {
+        return;
+    }
+
+    sprintf_s(Path, sizeof(Path), "%s\\Panther", Folder);
+    CreateDirectoryA(Path, NULL);
+
+    // CREATE_NEW never replaces an answer file that is there already.
+    sprintf_s(Path, sizeof(Path), "%s\\Panther\\unattend.xml", Folder);
+    hFile = CreateFileA(Path, GENERIC_WRITE, 0, 0, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, 0);
+    if (hFile == INVALID_HANDLE_VALUE)
+    {
+        return;
+    }
+
+    bRet = WriteFile(hFile, g_AnswerFile, (DWORD)(sizeof(g_AnswerFile) - 1), &dwSize, NULL);
+    bRet = bRet && FlushFileBuffers(hFile);
+    CloseHandle(hFile);
+
+    Log("Write answer file <%s> %s %u", Path, bRet ? "SUCCESS" : "FAILED", dwSize);
+}
+
+/*
+ * Setup of Windows 11 24H2 and later does not have to show the dialog that
+ * WaitSetupFinishThread waits for, so this one looks at the disk instead. It
+ * goes on after the file is written, because Setup can move an old Windows
+ * folder away and make a new one. The thread ends with vtoyjump.
+ */
+static DWORD WINAPI AnswerFileThread(void* Param)
+{
+    CHAR Drv;
+    CHAR Folder[MAX_PATH];
+
+    while (TRUE)
+    {
+        Sleep(1000);
+
+        Drv = FindWindowsInstallDstDrive(TRUE);
+        if (Drv)
+        {
+            sprintf_s(Folder, sizeof(Folder), "%C:\\Windows", Drv);
+            AddAnswerFile(Folder);
+        }
+    }
+
+    return 0;
+}
+
+int SetupMonNroStart(const char *isopath, BOOL WriteAnswerFile)
 {
     SYSTEMTIME systime;
 
@@ -508,6 +630,16 @@ int SetupMonNroStart(const char *isopath)
     SystemTimeToFileTime(&systime, &g_SetupMonStartTime);
 
     CreateThread(NULL, 0, WaitSetupFinishThread, NULL, 0, NULL);
+
+    if (WriteAnswerFile)
+    {
+        Log("Start answer file thread ...");
+        CreateThread(NULL, 0, AnswerFileThread, NULL, 0, NULL);
+    }
+    else
+    {
+        Log("Setup has an answer file already, don't add one.");
+    }
 
     return 0;
 }

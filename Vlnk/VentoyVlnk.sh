@@ -1,7 +1,7 @@
 #!/bin/sh
 
 print_usage() {    
-    echo 'Usage:  sudo sh VentoyVlnk.sh CMD FILE'
+    echo 'Usage:  sudo sh LibreVentoyVlnk.sh CMD FILE'
     echo '  CMD:'
     echo '   -c FILE      create vlnk for FILE'
     echo '   -l VLNK      parse vlnk file'

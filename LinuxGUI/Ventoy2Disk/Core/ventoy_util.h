@@ -48,9 +48,24 @@ int unxz(unsigned char *in, int in_size,
 	 void (*error)(char *x));
 int ventoy_read_file_to_buf(const char *FileName, int ExtLen, void **Bufer, int *BufLen);
 const char * ventoy_get_local_version(void);
+const char * ventoy_get_local_name(void);
+
+/* Result of an install, update or clear: 0 is success and 1 is a failure. With
+   this one a program uses the disk, so it was left as it is. */
+#define VTOY_RESULT_INUSE  2
 int ventoy_fill_gpt(uint64_t size, uint64_t reserve, int align4k, VTOY_GPT_INFO *gpt);
 int ventoy_fill_mbr(uint64_t size, uint64_t reserve, int align4k, MBR_HEAD *pMBR);
 int VentoyGetLocalBootImg(MBR_HEAD *pMBR);
+
+#define VTOY_CHECK_REPORT_LEN  32768
+int ventoy_stick_check(const char *devpath, char *report, int len);
+int ventoy_iso_check_start(const char *partpath, int full);
+/* A stick can have many ISO files. */
+#define VTOY_ISO_REPORT_LEN  262144
+int ventoy_iso_check_running(int *percent);
+int ventoy_iso_check_is_full(void);
+void ventoy_iso_check_stop(void);
+int ventoy_iso_check_result(char *report);
 int ventoy_fill_mbr_4k(uint64_t size, uint64_t reserve, int align4k, MBR_HEAD *pMBR);
 
 #endif /* __VENTOY_UTIL_H__ */

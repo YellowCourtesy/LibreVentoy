@@ -546,9 +546,9 @@ static int ventoy_set_check_result(int ret, const char *msg)
         grub_printf(VTOY_WARNING"\n");
         grub_printf(VTOY_WARNING"\n\n\n");
 
-        grub_printf("This is NOT a standard Ventoy device and is NOT supported (%d).\n", ret);
+        grub_printf("This is NOT a standard LibreVentoy device and is NOT supported (%d).\n", ret);
         grub_printf("Error message: <%s>\n\n", msg);
-        grub_printf("You should follow the instructions in https://www.ventoy.net to use Ventoy.\n");
+        grub_printf("You should follow the instructions in https://github.com/YellowCourtesy/LibreVentoy to use LibreVentoy.\n");
         grub_refresh();
     }
 
@@ -620,7 +620,7 @@ static int ventoy_check_official_device(grub_device_t dev)
     partition = dev->disk->partition;
     if (partition->number != 0 || partition->start != 2048)
     {
-        return ventoy_set_check_result(5, "Ventoy partition is not start at 1MB");
+        return ventoy_set_check_result(5, "LibreVentoy partition is not start at 1MB");
     }
 
     if (workaround)
@@ -1548,7 +1548,7 @@ static grub_err_t ventoy_cmd_check_compatible(grub_extcmd_context_t ctxt, int ar
             if (g_img_swap_tmp_buf[i] == 'V' &&
                 0 == grub_strncmp(g_img_swap_tmp_buf + i, VENTOY_COMPATIBLE_STR, VENTOY_COMPATIBLE_STR_LEN))
             {
-                debug("Ventoy compatible string exist at  %d, ventoy_compatible YES\n", i);
+                debug("LibreVentoy compatible string exist at  %d, ventoy_compatible YES\n", i);
                 grub_env_set("ventoy_compatible", "YES");
                 VENTOY_CMD_RETURN(GRUB_ERR_NONE);
             }
@@ -1925,7 +1925,7 @@ static int ventoy_collect_img_files(const char *filename, const struct grub_dirh
         if ((g_enumerate_finish_time_ms - g_enumerate_start_time_ms) >= 3000)
         {
             grub_cls();
-            grub_printf("\n\n Ventoy scanning files, please wait...\n");
+            grub_printf("\n\n LibreVentoy scanning files, please wait...\n");
             grub_refresh();
             g_enumerate_time_checked = 1;
         }
@@ -2242,7 +2242,8 @@ int ventoy_fill_data(grub_uint32_t buflen, char *buffer)
     puint[0] = grub_swap_bytes32(0x56544c45);
     fmt3 = ventoy_get_env(name);
 
-    grub_memcpy(guidstr, &guid, sizeof(guid));
+    (void)guid;
+    grub_snprintf(guidstr, sizeof(guidstr), "  LibreVentoy");
 
     puint2[0] = grub_swap_bytes32(g_ventoy_plat_data);
 
@@ -2539,7 +2540,7 @@ static int ventoy_dynamic_tree_menu(img_iterator_node *node)
         {
             vtoy_ssprintf(g_tree_script_buf, g_tree_script_pos,
                           "menuentry \"%-10s %s%s\" --class=\"%s\" --id=\"VID_%p\" {\n"
-                          "  %s_%s \n"
+                          "  ventoy_log_start\n  %s_%s \n  vt_boot_log stop\n"
                           "}\n",
                           grub_get_human_size(img->size, GRUB_HUMAN_SIZE_SHORT),
                           img->unsupport ? "[***********] " : "",
@@ -2551,7 +2552,7 @@ static int ventoy_dynamic_tree_menu(img_iterator_node *node)
         {
             vtoy_ssprintf(g_tree_script_buf, g_tree_script_pos,
                           "menuentry \"%s%s\" --class=\"%s\" --id=\"VID_%p\" {\n"
-                          "  %s_%s \n"
+                          "  ventoy_log_start\n  %s_%s \n  vt_boot_log stop\n"
                           "}\n",
                           img->unsupport ? "[***********] " : "",
                           img->alias ? img->alias : img->name, img->class, img,
@@ -3055,7 +3056,7 @@ static grub_err_t ventoy_cmd_list_img(grub_extcmd_context_t ctxt, int argc, char
     {
         vtoy_ssprintf(g_list_script_buf, g_list_script_pos,
                   "menuentry \"%s%s\" --class=\"%s\" --id=\"VID_%p\" {\n"
-                  "  %s_%s \n"
+                  "  ventoy_log_start\n  %s_%s \n  vt_boot_log stop\n"
                   "}\n",
                   cur->unsupport ? "[***********] " : "",
                   cur->alias ? cur->alias : cur->name, cur->class, cur,
@@ -3293,6 +3294,8 @@ void ventoy_fill_os_param(grub_file_t file, ventoy_os_param *param)
         }
     }
 
+
+    ventoy_log_fill_os_param(param);
 
     /* calculate checksum */
     for (i = 0; i < sizeof(ventoy_os_param); i++)
@@ -6511,7 +6514,7 @@ static grub_err_t ventoy_cmd_sb_info(grub_extcmd_context_t ctxt, int argc, char 
 
     grub_printf("UEFI Security           %s\n", grub_efi_locate_protocol(&security, NULL) ? "Yes" : "No");
     grub_printf("UEFI Security2          %s\n", grub_efi_locate_protocol(&security2, NULL) ? "Yes" : "No");
-    grub_printf("Ventoy Secure Policy    %s\n", policy);
+    grub_printf("LibreVentoy Secure Policy    %s\n", policy);
 
 #else
     grub_printf("Non EFI mode!\n");
@@ -7012,6 +7015,8 @@ static cmd_para ventoy_cmds[] =
     { "vt_str_casebegin",  ventoy_cmd_strcasebegin,  0, NULL, "",   "",    NULL },
     { "vt_debug", ventoy_cmd_debug, 0, NULL, "{on|off}",   "turn debug on/off",    NULL },
     { "vtdebug", ventoy_cmd_debug, 0, NULL, "{on|off}",   "turn debug on/off",    NULL },
+    { "vt_boot_log", ventoy_cmd_boot_log, 0, NULL, "{start|add|stop}",   "log on the stick",    NULL },
+    { "vt_iso_check", ventoy_cmd_iso_check, 0, NULL, "{partition} {path}",   "check an ISO before the start",    NULL },
     { "vtbreak", ventoy_cmd_break, 0, NULL, "{level}",   "set debug break",    NULL },
     { "vt_cmp",   ventoy_cmd_cmp, 0, NULL, "{Int1} { eq|ne|gt|lt|ge|le } {Int2}", "Comare two integers", NULL },
     { "vt_device", ventoy_cmd_device, 0, NULL, "path var", "", NULL },

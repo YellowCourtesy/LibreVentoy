@@ -108,11 +108,14 @@ typedef struct VTOY_GPT_INFO
 #define MBR_PART_STYLE  0
 #define GPT_PART_STYLE  1
 
+#include "stickcheck.h"
+
 typedef struct disk_ventoy_data
 {
     int ventoy_valid;
     
     char ventoy_ver[32];  // 1.0.33 ...
+    char ventoy_name[STICKCHECK_NAME_LEN];  // Ventoy, LibreVentoy, LibreVentoy-Ultraparanoia ...
     int  secure_boot_flag;
     uint64_t preserved_space;
 

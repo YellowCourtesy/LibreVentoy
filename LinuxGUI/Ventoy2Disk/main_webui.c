@@ -57,7 +57,7 @@ int main(int argc, char **argv)
     }
 
     snprintf(g_log_file, sizeof(g_log_file), "log.txt");
-    snprintf(g_ini_file, sizeof(g_ini_file), "./Ventoy2Disk.ini");
+    snprintf(g_ini_file, sizeof(g_ini_file), "./LibreVentoy2Disk.ini");
     for (i = 0; i < argc; i++)
     {
         if (argv[i] && argv[i + 1] && strcmp(argv[i], "-l") == 0)
@@ -73,7 +73,7 @@ int main(int argc, char **argv)
     ventoy_log_init();
 
     vlog("===============================================\n");
-    vlog("===== Ventoy2Disk %s %s:%s =====\n", ventoy_get_local_version(), ip, port);
+    vlog("===== LibreVentoy2Disk %s %s:%s =====\n", ventoy_get_local_version(), ip, port);
     vlog("===============================================\n");
 
     ventoy_disk_init();
@@ -83,7 +83,7 @@ int main(int argc, char **argv)
     rc = ventoy_http_start(ip, port);
     if (rc)
     {
-        printf("Ventoy failed to start http server, check log.txt for detail\n");
+        printf("LibreVentoy failed to start http server, check log.txt for detail\n");
     }
     else
     {

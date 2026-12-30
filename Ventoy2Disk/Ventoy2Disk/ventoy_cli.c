@@ -194,6 +194,18 @@ static int CLI_CheckParam(int argc, char** argv, PHY_DRIVE_INFO* pDrvInfo, CLI_C
         {
             op = 1;
         }
+        else if (_stricmp(opt, "/C") == 0)
+        {
+            op = 2;
+        }
+        else if (_stricmp(opt, "/ISO") == 0)
+        {
+            op = 3;
+        }
+        else if (_stricmp(opt, "/ISOFULL") == 0)
+        {
+            op = 4;
+        }
         else if (_stricmp(opt, "/GPT") == 0)
         {
             PartStyle = 1;
@@ -246,8 +258,8 @@ static int CLI_CheckParam(int argc, char** argv, PHY_DRIVE_INFO* pDrvInfo, CLI_C
         return 1;
     }
 
-    Log("Ventoy CLI %s PhyDrive:%d %s SecureBoot:%d ReserveSpace:%dMB USBCheck:%u FS:%s NonDest:%d",
-        op == 0 ? "install" : "update",
+    Log("LibreVentoy CLI %s PhyDrive:%d %s SecureBoot:%d ReserveSpace:%dMB USBCheck:%u FS:%s NonDest:%d",
+        op == 0 ? "install" : (op == 1 ? "update" : (op == 2 ? "check" : (op == 3 ? "quick ISO check" : "full ISO check"))),
         PhyDrive, PartStyle ? "GPT" : "MBR",
         g_SecureBoot, ReserveMB, USBCheck, GetVentoyFsFmtNameByTypeA(fstype), NonDest
         );
@@ -268,15 +280,15 @@ static int CLI_CheckParam(int argc, char** argv, PHY_DRIVE_INFO* pDrvInfo, CLI_C
         memcpy(&(pDrvInfo->MBR), &MBR, sizeof(MBR));
         pDrvInfo->PartStyle = (MBR.PartTbl[0].FsFlag == 0xEE) ? 1 : 0;
         pDrvInfo->Part2GPTAttr = Part2GPTAttr;
-        GetVentoyVerInPhyDrive(pDrvInfo, Part2StartSector, pDrvInfo->VentoyVersion, sizeof(pDrvInfo->VentoyVersion), &(pDrvInfo->SecureBootSupport));
-        Log("PhyDrive %d is Ventoy Disk ver:%s SecureBoot:%u", pDrvInfo->PhyDrive, pDrvInfo->VentoyVersion, pDrvInfo->SecureBootSupport);
+        GetVentoyVerInPhyDrive(pDrvInfo, Part2StartSector, pDrvInfo->VentoyVersion, sizeof(pDrvInfo->VentoyVersion), pDrvInfo->VentoyName, &(pDrvInfo->SecureBootSupport));
+        Log("PhyDrive %d is LibreVentoy Disk ver:%s SecureBoot:%u", pDrvInfo->PhyDrive, pDrvInfo->VentoyVersion, pDrvInfo->SecureBootSupport);
 
         GetVentoyFsNameInPhyDrive(pDrvInfo);
 
         if (pDrvInfo->VentoyVersion[0] == 0)
         {
             pDrvInfo->VentoyVersion[0] = '?';
-            Log("Unknown Ventoy Version");
+            Log("Unknown LibreVentoy Version");
         }
     }
 
@@ -300,11 +312,11 @@ static int Ventoy_CLI_NonDestInstall(PHY_DRIVE_INFO* pDrvInfo, CLI_CFG* pCfg)
     int rc;
     int TryId = 1;
 
-    Log("Ventoy_CLI_NonDestInstall start ...");
+    Log("LibreVentoy_CLI_NonDestInstall start ...");
 
     if (pDrvInfo->BytesPerLogicalSector == 4096 && pDrvInfo->BytesPerPhysicalSector == 4096)
     {
-        Log("Ventoy does not support 4k native disk.");
+        Log("LibreVentoy does not support 4k native disk.");
         rc = 1;
         goto out;
     }
@@ -319,7 +331,7 @@ static int Ventoy_CLI_NonDestInstall(PHY_DRIVE_INFO* pDrvInfo, CLI_CFG* pCfg)
     rc = PartitionResizeForVentoy(pDrvInfo);
 
 out:
-    Log("Ventoy_CLI_NonDestInstall [%s]", rc == 0 ? "SUCCESS" : "FAILED");
+    Log("LibreVentoy_CLI_NonDestInstall [%s]", rc == 0 ? "SUCCESS" : "FAILED");
 
     return rc;
 }
@@ -330,11 +342,11 @@ static int Ventoy_CLI_Install(PHY_DRIVE_INFO* pDrvInfo, CLI_CFG *pCfg)
     int rc; 
     int TryId = 1;    
 
-    Log("Ventoy_CLI_Install start ...");
+    Log("LibreVentoy_CLI_Install start ...");
     
     if (pDrvInfo->BytesPerLogicalSector == 4096 && pDrvInfo->BytesPerPhysicalSector == 4096)
     {
-        Log("Ventoy does not support 4k native disk.");
+        Log("LibreVentoy does not support 4k native disk.");
         rc = 1;
         goto out;
     }
@@ -372,7 +384,7 @@ static int Ventoy_CLI_Install(PHY_DRIVE_INFO* pDrvInfo, CLI_CFG *pCfg)
     SetVentoyFsType(VTOY_FS_EXFAT);
 
 out:
-    Log("Ventoy_CLI_Install [%s]", rc == 0 ? "SUCCESS" : "FAILED");
+    Log("LibreVentoy_CLI_Install [%s]", rc == 0 ? "SUCCESS" : "FAILED");
 
     return rc;
 }
@@ -382,7 +394,7 @@ static int Ventoy_CLI_Update(PHY_DRIVE_INFO* pDrvInfo, CLI_CFG* pCfg)
     int rc; 
     int TryId = 1;
     
-    Log("Ventoy_CLI_Update start ...");
+    Log("LibreVentoy_CLI_Update start ...");
 
     rc = UpdateVentoy2PhyDrive(pDrvInfo, TryId++);
     if (rc)
@@ -409,7 +421,7 @@ static int Ventoy_CLI_Update(PHY_DRIVE_INFO* pDrvInfo, CLI_CFG* pCfg)
         }
     }
 
-    Log("Ventoy_CLI_Update [%s]", rc == 0 ? "SUCCESS" : "FAILED");
+    Log("LibreVentoy_CLI_Update [%s]", rc == 0 ? "SUCCESS" : "FAILED");
 
     return rc;
 }
@@ -455,7 +467,9 @@ PHY_DRIVE_INFO* CLI_PhyDrvInfo(void)
 }
 
 /*
- * Ventoy2Disk.exe VTOYCLI  { /I | /U }  { /Drive:F: | /PhyDrive:1 }  /GPT  /NoSB  /R:4096 /NoUSBCheck
+ * /C checks if the boot files on the stick are the same as in this package. It changes nothing.
+ * /ISO checks the ISO files on the stick for damage, /ISOFULL reads all of them and saves their checksums on the stick.
+ * Ventoy2Disk.exe VTOYCLI  { /I | /U | /C | /ISO | /ISOFULL }  { /Drive:F: | /PhyDrive:1 }  /GPT  /NoSB  /R:4096 /NoUSBCheck
  * 
  */
 int VentoyCLIMain(int argc, char** argv)
@@ -476,6 +490,23 @@ int VentoyCLIMain(int argc, char** argv)
 
     if (CLI_CheckParam(argc, argv, pDrvInfo, &CliCfg))
     {
+        goto end;
+    }
+
+    if (CliCfg.op == 2)
+    {
+        WCHAR *Report = malloc(VTOY_CHECK_REPORT_LEN * sizeof(WCHAR));
+        if (Report)
+        {
+            ret = StickCheckPhyDrive(pDrvInfo->PhyDrive, Report, VTOY_CHECK_REPORT_LEN);
+            free(Report);
+        }
+        goto end;
+    }
+
+    if (CliCfg.op == 3 || CliCfg.op == 4)
+    {
+        ret = IsoCheckPhyDrive(pDrvInfo->PhyDrive, CliCfg.op == 4);
         goto end;
     }
 
@@ -506,7 +537,7 @@ int VentoyCLIMain(int argc, char** argv)
     {
         if (pDrvInfo->VentoyVersion[0] == 0)
         {
-            Log("[ERROR] No Ventoy information detected in PhyDrive %d, so can not do update", pDrvInfo->PhyDrive);
+            Log("[ERROR] No LibreVentoy information detected in PhyDrive %d, so can not do update", pDrvInfo->PhyDrive);
             goto end;
         }
 

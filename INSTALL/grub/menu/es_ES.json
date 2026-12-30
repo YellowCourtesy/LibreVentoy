@@ -43,7 +43,7 @@
     
     "VTLANG_THEME_SELECT": "Selección de tema",
     
-    "VTLANG_UEFI_UTIL": "Utilidades UEFI de Ventoy",
+    "VTLANG_UEFI_UTIL": "Utilidades UEFI de LibreVentoy",
     "VTLANG_UTIL_SHOW_EFI_DRV": "Mostrar controladores EFI",
     "VTLANG_UTIL_FIX_BLINIT_FAIL": "Reparar error BlinitializeLibrary de Windows",
     
@@ -86,7 +86,7 @@
     "VTLANG_CTRL_TEMP_SET": "Ajustes de control temporales",
     "VTLANG_WIN11_BYPASS_CHECK": "Omitir comprobación de CPU/TPM/SecureBoot al instalar Windows 11",
     "VTLANG_WIN11_BYPASS_NRO": "Omitir requisito de cuenta en línea al instalar Windows 11",
-    "VTLANG_LINUX_REMOUNT": "Montar partición de Ventoy después de arrancar Linux",
+    "VTLANG_LINUX_REMOUNT": "Montar partición de LibreVentoy después de arrancar Linux",
     "VTLANG_SECONDARY_BOOT_MENU": "Mostrar menú de arranque secundario",
     "VTLANG_WIN_UEFI_RES_LOCK": "Bloquear la resolución al arrancar Windows/WinPE en modo UEFI",
     "VTLANG_UEFI_RES_LOCK_NONE": "Ninguno",
@@ -94,6 +94,19 @@
     "VTLANG_UEFI_RES_LOCK_1024_768": "Fija 1024 x 768",
     "VTLANG_UEFI_RES_LOCK_BE1024_768": "Al menos 1024 x 768",
 
+
+    "VTLANG_BOOT_LOG_DETAIL": "Registro de arranque detallado en la memoria USB",
+    "VTLANG_ISO_CHECK": "Comprobar los archivos ISO antes de iniciarlos",
+    "VTLANG_ISO_CHECK_RUNS": "Comprobando el archivo ISO. Pulsa Esc para omitirlo.",
+    "VTLANG_ISO_CHECK_DAMAGED": "Este archivo ISO está dañado. Vuelve a copiarlo a la memoria USB.",
+    "VTLANG_ISO_CHECK_READ": "Este archivo ISO no se puede leer por completo. Vuelve a copiarlo a la memoria USB. Si no ayuda, puede que la memoria esté fallando.",
+    "VTLANG_ISO_CHECK_CHANGED": "Este archivo ISO no es igual que en su última comprobación completa. Si no lo has sustituido tú, vuelve a copiarlo a la memoria USB.",
+    "VTLANG_ISO_CHECK_OTHER": "Este archivo ISO no es el original. El archivo oficial con este nombre tiene otra suma de verificación. Descárgalo de nuevo del sitio oficial.",
+    "VTLANG_ISO_CHECK_KEYS": "Pulsa Entrar para iniciarlo de todos modos, o Esc para volver.",
+    "VTLANG_ISO_LIST_DATE": "Última actualización de los hashes de ISO: @ISO_LIST_DATE@ (dd/mm/aaaa)",
+    "VTLANG_LEFT_OUT_BOOTMGR": "Esta edición de LibreVentoy no incluye el gestor de arranque de Microsoft, que este archivo ISO necesita en el modo WIMBOOT. Se iniciará en modo normal. La edición LibreVentoy-MicrosoftBootmgr sí lo incluye.",
+    "VTLANG_LEFT_OUT_WINDOWS": "Esta edición de LibreVentoy no admite archivos ISO de Windows. El instalador de Windows puede iniciarse, pero no encontrará sus archivos. Use otra edición de LibreVentoy.",
+    "VTLANG_LEFT_OUT_DRAGONFLY": "Esta edición de LibreVentoy no admite archivos ISO de DragonFly. Es posible que el sistema no se inicie por completo. Use otra edición de LibreVentoy.",
 
     "MENU_STR_XXX": ""
 }

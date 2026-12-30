@@ -1,55 +1,115 @@
-<h1 align="center">
-  <a href=https://www.ventoy.net/>Ventoy</a>
-</h1>
+# LibreVentoy
 
-<p align="center">
-  <img src="https://img.shields.io/github/release/ventoy/Ventoy.svg?style=for-the-badge">
-  <img src="https://img.shields.io/github/license/ventoy/Ventoy?style=for-the-badge">
-  <img src="https://img.shields.io/github/stars/ventoy/Ventoy?style=for-the-badge">
-  <img src="https://img.shields.io/github/downloads/ventoy/Ventoy/total.svg?style=for-the-badge">
-  <img src="https://img.shields.io/github/actions/workflow/status/ventoy/Ventoy/ci.yml?label=actions&logo=github&style=for-the-badge">
-</p>
+LibreVentoy makes a USB stick that starts the ISO files you copy to it. It is a fork of [Ventoy](https://github.com/ventoy/Ventoy) by longpanda, without unverified files: every program in it is built from source in this repository's workflow, or comes from Microsoft or Rocky Linux and is checked against their signatures. It is not made or supported by the author of Ventoy.
 
-<h4 align="left">
-Ventoy is an open source tool to create bootable USB drive for ISO/WIM/IMG/VHD(x)/EFI files. <br/>
-With Ventoy, you don't need to format the disk over and over, just copy the image files to the USB drive and boot them.   
-You can copy many image files at a time and Ventoy will give you a boot menu to select them. <br/> 
-You can also browse ISO/WIM/IMG/VHD(x)/EFI files in local disk and boot them.<br/>
-x86 Legacy BIOS, IA32 UEFI, x86_64 UEFI, ARM64 UEFI and MIPS64EL UEFI are supported in the same way.<br/>
-Both MBR and GPT partition style are supported in the same way.<br/>
-Most type of OS supported(Windows/WinPE/Linux/Unix/ChromeOS/Vmware/Xen...) <br/>
-  1300+ ISO files are tested (<a href="https://www.ventoy.net/en/isolist.html">List</a>). 90%+ distros in <a href="https://distrowatch.com/">distrowatch.com</a> supported (<a href="https://www.ventoy.net/en/distrowatch.html">Details</a>). <br/>
-<br/>Official Website: <a href=https://www.ventoy.net>https://www.ventoy.net</a>
-</h4>
+It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and boots Linux, Windows and BSD ISOs. It works without an internet connection. Secure Boot works on 64-bit x86.
 
-# Tested OS
-**Windows**  
-Windows 7, Windows 8, Windows 8.1, Windows 10, Windows 11, Windows Server 2012, Windows Server 2012 R2, Windows Server 2016, Windows Server 2019, Windows Server 2022, Windows Server 2025, WinPE
+- [REMOVED.md](REMOVED.md): every file taken out or replaced, and what that breaks
+- [MICROSOFT.md](MICROSOFT.md): the one file that the build downloads from Microsoft
+- [SecureBoot.md](SecureBoot.md): what to do at the first start with Secure Boot on
+- [build/README.md](build/README.md): how it is built and checked
+- [UPDATING.md](UPDATING.md): how new versions of Ventoy are taken over
+- [PLAN.md](PLAN.md): features that may come later
 
-**Linux**  
-Debian, Ubuntu, CentOS(6/7/8/9/10), RHEL(6/7/8/9/10), Deepin, Fedora, Rocky Linux, AlmaLinux, EuroLinux(6/7/8/9), openEuler, OpenAnolis, SLES, openSUSE, MX Linux, Manjaro, Linux Mint, Endless OS, Elementary OS, Solus, Linx, Zorin, antiX, PClinuxOS, Arch, ArcoLinux, ArchLabs, BlackArch, Obarun, Artix Linux, Puppy Linux, Tails, Slax, Kali, Mageia, Slackware, Q4OS, Archman, Gentoo, Pentoo, NixOS, Kylin, openKylin, Ubuntu Kylin, KylinSec, Lubuntu, Xubuntu, Kubuntu, Ubuntu MATE, Ubuntu Budgie, Ubuntu Studio, Bluestar, OpenMandriva, ExTiX, Netrunner, ALT Linux, Nitrux, Peppermint, KDE neon, Linux Lite, Parrot OS, Qubes, Pop OS, ROSA, Void Linux, Star Linux, EndeavourOS, MakuluLinux, Voyager, Feren, ArchBang, LXLE, Knoppix, Calculate Linux, Clear Linux, Pure OS, Oracle Linux, Trident, Septor, Porteus, Devuan, GoboLinux, 4MLinux, Simplicity Linux, Zeroshell, Android-x86, netboot.xyz, Slitaz, SuperGrub2Disk, Proxmox VE, Kaspersky Rescue, SystemRescueCD, MemTest86, MemTest86+, MiniTool Partition Wizard, Parted Magic, veket, Sabayon, Scientific, alpine, ClearOS, CloneZilla, Berry Linux, Trisquel, Ataraxia Linux, Minimal Linux Live, BackBox Linux, Emmabuntüs, ESET SysRescue Live,Nova Linux, AV Linux, RoboLinux, NuTyX, IPFire, SELKS, ZStack, Enso Linux, Security Onion, Network Security Toolkit, Absolute Linux, TinyCore, Springdale Linux, Frost Linux, Shark Linux, LinuxFX, Snail Linux, Astra Linux, Namib Linux, Resilient Linux, Virage Linux, Blackweb Security OS, R-DriveImage, O-O.DiskImage, Macrium, ToOpPy LINUX, GNU Guix, YunoHost, foxclone, siduction, Adelie Linux, Elive, Pardus, CDlinux, AcademiX, Austrumi, Zenwalk, Anarchy, DuZeru, BigLinux, OpenMediaVault, Ubuntu DP, Exe GNU/Linux, 3CX Phone System, KANOTIX, Grml, Karoshi, PrimTux, ArchStrike, CAELinux, Cucumber, Fatdog, ForLEx, Hanthana, Kwort, MiniNo, Redcore, Runtu, Asianux, Clu Linux Live, Uruk, OB2D, BlueOnyx, Finnix, HamoniKR, Parabola, LinHES, LinuxConsole, BEE free, Untangle, Pearl, Thinstation, TurnKey, tuxtrans, Neptune, HefftorLinux, GeckoLinux, Mabox Linux, Zentyal, Maui, Reborn OS, SereneLinux , SkyWave Linux, Kaisen Linux, Regata OS, TROM-Jaro, DRBL Linux, Chalet OS, Chapeau, Desa OS, BlankOn, OpenMamba, Frugalware, Kibojoe Linux, Revenge OS, Tsurugi Linux, Drauger OS, Hash Linux, gNewSense, Ikki Boot, SteamOS, Hyperbola, VyOS, EasyNAS, SuperGamer, Live Raizo, Swift Linux, RebeccaBlackOS, Daphile, CRUX, Univention, Ufficio Zero, Rescuezilla, Phoenix OS, Garuda Linux, Mll, NethServer, OSGeoLive, Easy OS, Volumio, FreedomBox, paldo, UBOS, Recalbox, batocera, Lakka, LibreELEC, Pardus Topluluk, Pinguy, KolibriOS, Elastix, Arya, Omoikane, Omarine, Endian Firewall, Hamara, Rocks Cluster, MorpheusArch, Redo, Slackel, SME Server, APODIO, Smoothwall, Dragora, Linspire, Secure-K OS, Peach OSI, Photon, Plamo, SuperX, Bicom, Ploplinux, HP SPP, LliureX, Freespire, DietPi, BOSS, Webconverger, Lunar, TENS, Source Mage, RancherOS, T2, Vine, Pisi, blackPanther, mAid, Acronis, Active.Boot, AOMEI, Boot.Repair, CAINE, DaRT, EasyUEFI, R-Drive, PrimeOS, Avira Rescue System, bitdefender, Checkra1n Linux, Lenovo Diagnostics, Clover, Bliss-OS, Lenovo BIOS Update, Arcabit Rescue Disk, MiyoLinux, TeLOS, Kerio Control, RED OS, OpenWrt, MocaccinoOS, EasyStartup, Pyabr, Refracta, Eset SysRescue, Linpack Xtreme, Archcraft, NHVBOOT, pearOS, SeaTools, Easy Recovery Essentional, iKuai, StorageCraft SCRE, ZFSBootMenu, TROMjaro, BunsenLabs, Todo en Uno, ChallengerOS, Nobara, Holo, CachyOS, Peux OS, Vanilla OS, ShredOS, paladin, Palen1x, dban, ReviOS, HelenOS, XeroLinux, Tiny 11, chimera linux, CuteFish, DragonOs, Rhino Linux, vanilladpup, crystal, IGELOS, MiniOS, gnoppix, PikaOS, UwUntu, Noble, PocketHandyBox, DiskGenius, Commodore, Talos, Shebang Linux, hrmpf, Bazzite, ManualLinux, nyarchlinux, ultramarine, TempleOS, bluefin, Damn Small Linux, Kicksecure, SerentiyOS, AerynOS, ......
+**Check boot files**: plugged your stick into a computer you don't trust? The installers can compare everything that starts from it with the package, and change nothing. Use a computer that you trust, and the package of the version that is on the stick. In the window it is "Option", "Check Boot Files". On the command line it is `sudo sh LibreVentoy2Disk.sh -c /dev/sdX` on Linux, and `LibreVentoy2Disk.exe VTOYCLI /C /PhyDrive:N` on Windows, which writes the answer to `cli_log.txt`. It does not check your ISO files or your settings.
 
-**Unix**  
-DragonFly, FreeBSD, pfSense, OPNsense, GhostBSD, FreeNAS, TrueNAS, XigmaNAS, FuryBSD, HardenedBSD, MidnightBSD, ClonOS, EmergencyBootKit, helloSystem
+**Check ISOs**: a download or a copy can go wrong, and then the system often stops while it starts, without a clear message. The installers can look for that, without internet:
 
-**ChromeOS**  
-FydeOS, CloudReady, ChromeOS Flex, ThoriumOS
+* **Quick** takes seconds. It checks if an ISO is shorter than it should be, and if the system image inside it (squashfs or EROFS) is complete.
+* **Full** reads every ISO completely, which can take many minutes. It also checks the checksums that some ISO files contain, such as those of Debian and Fedora. It saves the SHA-256 of each one on the stick in `ventoy/iso_checksums.sha256`. The next full check says if one has changed since then.
+* **Is it the original?** The full check also compares each ISO with the checksums that 38 distributions publish. The list is part of the package, so this works offline. See [Known ISO files](#known-iso-files).
 
-**Other**  
-VMware ESXi, Citrix XenServer, Xen XCP-ng
+In the window it is "Option", "Check ISOs". On the command line it is `sudo sh LibreVentoy2Disk.sh -k /dev/sdX` (quick) or `-K` (full) on Linux, where `/dev/sdX` is your stick, and `LibreVentoy2Disk.exe VTOYCLI /ISO /PhyDrive:N` or `/ISOFULL` on Windows, where `N` is the number of the disk. It never changes an ISO file. It only looks at files that end in `.iso`.
 
+**Check before the start**: the menu also runs the full check on an ISO each time you start it, and only says something if it finds a problem, or if the ISO is not the original. You can then start it anyway or go back. It reads the whole file, which can take minutes. Press Esc to skip it. The menu can only read the saved checksums, not add one. So an ISO that has no checksum of its own and is not in the list of known ISO files is only compared after "Full" in the installers has saved one. If you replaced such an ISO by another one with the same name and size, the menu says that it changed, until you run "Full" again. To turn the check off, set `VTOY_ISO_CHECK` to `0` in the global control plugin.
 
-# Tested Image Report
-[【How to report a successfully tested image file】](https://github.com/ventoy/Ventoy/issues/1195)
+Settings files and folders on the stick keep Ventoy's names, such as `ventoy/ventoy.json`. So Ventoy's documentation applies here too.
 
-# Ventoy Browser
-With Ventoy, you can also browse ISO/WIM/IMG/VHD(x)/EFI files in local disk and boot them. [Notes](https://www.ventoy.net/en/doc_browser.html)
+### Known ISO files
+
+The list has the SHA-256 of more than 11,000 ISO files, old versions included: [INSTALL/ventoy/iso_known.txt](INSTALL/ventoy/iso_known.txt). The answers of the full check:
+
+| Answer | Meaning |
+|---|---|
+| Original | The checksum is in the list, and the signature of the distribution was verified when the list was made |
+| Published | The checksum is in the list, but the distribution did not sign it, or its signature could not be checked, for example because it is on the ISO file and not on the checksum |
+| Not the original | The file has the name of a file in the list, but another checksum |
+| Not in the list | Nothing is known about it. It can be newer than the list, or from a distribution that is not in it. The menu says nothing about these |
+
+* Some distributions use the same name for each new version, such as `archlinux-x86_64.iso`. With such a name, another checksum is "not in the list" and not "not the original".
+* Someone who changed an ISO can also change its name. Then it is "not in the list".
+* Not in the list: Windows, because Microsoft's download page refuses automatic requests, and ISO files whose distribution does not publish a SHA-256.
+
+The main window of the installers and the boot menu show the date of the last update that added something to the list.
+
+Neither the stick nor the installers use the internet for this. `build/iso-hashes.py` makes the list from the addresses in `build/iso-sources.tsv`. It also runs on GitHub: Actions, "LibreVentoy CI", "Run workflow", branch `Testing`, and tick "Only update the list of known ISO files".
+
+The systems tested with this fork are in [build/README.md](build/README.md).
+
+## How everything is verified
+
+### The Secure Boot signature
+
+Ventoy asks you to enroll its key. Your computer then accepts everything that the owner of that key signs, now and later. LibreVentoy has no such key, so there is nothing that its owner could use for another project:
+
+1. **You accept one file, not a key.** With Secure Boot on, you enroll the hash of `fbx64.efi` once on each computer. It is LibreVentoy's own loader, and the hash fits nothing else.
+2. **That file only starts the boot files of this repository.** They must be in a signed list, `fbx64.lst`. If GRUB or the list was changed or is missing, it does not start.
+3. **Each signature has its own key, which is thrown away.** The build makes a new key, signs the list with it and deletes it when the job ends. Nobody gets to keep it, the owner included.
+4. **The signature says where it was made.** GitHub confirms to [Sigstore](https://www.sigstore.dev), an independent signing service, which repository and workflow is running. Sigstore writes that into a certificate for the key. `fbx64.efi` compares it with values that are fixed inside it:
+   - the number of this repository, which a new repository with the same name does not get
+   - the workflow [ci.yml](.github/workflows/ci.yml), on a computer of GitHub
+   - the approval step "signing", which the owner has to confirm by hand for each version
+
+**Why the owner cannot use it elsewhere:** a signature made for another project names another repository, so `fbx64.efi` refuses it. Changing these values in `fbx64.efi` changes its hash, and your computer refuses the file until you accept it yourself. The certificate means nothing to the computer's firmware or to other programs.
+
+**What it does not prevent:** the owner can still put bad code into this repository and sign that, or change the build so that it keeps a key. Even then the key would only work with this `fbx64.efi`. It cannot be hidden either, because every certificate names the exact commit and is listed in a public log. You also have to trust GitHub and Sigstore. And once LibreVentoy has started, it starts any ISO without a Secure Boot check by default, as Ventoy does. [SecureBoot.md](SecureBoot.md) has the details and the setting that changes this.
+
+### The programs
+
+- **Sources:** every downloaded source has a fixed SHA-256 in [build/sources.tsv](build/sources.tsv). If a file differs, the build stops. [build/README.md](build/README.md) says for each project what else was checked, such as the signature of its developers or a comparison with the official code.
+- **Built twice:** every component is compiled twice, and the packages are put together twice. If the two results are not identical, nothing is kept. Linux, BSD and boot programs are built in fixed containers without network access. Windows programs are built with Microsoft's compiler on GitHub's computers, where neither is possible.
+- **Stored results:** a finished component is used again until its source, recipe or build environment changes. GitHub signs a record of where it was built, and the build checks that record each time.
+- **Files signed by others:** a signature cannot be built from source, so two boot files come from Rocky Linux. The build compiles Rocky's source and checks that the result is the same apart from the signatures. One file, only in the edition LibreVentoy-MicrosoftBootmgr, comes from Microsoft, whose source is not public. Its hash and signature are checked, see [MICROSOFT.md](MICROSOFT.md).
+- **Removed files:** see [REMOVED.md](REMOVED.md).
+
+The compilers come from Debian, Rocky Linux and Microsoft, and are trusted as they are.
+
+### Your USB stick
+
+"Check Boot Files", described above, compares the stick with the package. GitHub signs a record of where the packages of a release were built, which `gh attestation verify` checks. To check a package yourself, build the same commit with [build/all.sh](build/all.sh) and compare the result. That script takes the Windows programs from the stored results, because Microsoft's compiler does not run on Linux.
+
+## Editions
+
+- **LibreVentoy:** the normal one. It has no file whose source is closed.
+- **LibreVentoy-MicrosoftBootmgr:** also has Microsoft's `bootmgr`, whose source is closed. Only some WinPE ISOs on old BIOS computers need it.
+- **LibreVentoy-Ultraparanoia:** the normal one without the files that others signed or compiled. No Secure Boot, no Windows installer, and no Windows or DragonFly BSD ISOs.
+
+# LibreVentoy Browser
+With LibreVentoy, you can also browse ISO/WIM/IMG/VHD(x)/EFI files in local disk and boot them. [Notes](https://www.ventoy.net/en/doc_browser.html)
   
-# VentoyPlugson
-A GUI Ventoy plugin configurator. [VentoyPlugson](https://www.ventoy.net/en/plugin_plugson.html)
+# LibreVentoyPlugson
+A GUI LibreVentoy plugin configurator. [LibreVentoyPlugson](https://www.ventoy.net/en/plugin_plugson.html)
 
 # Features
-* 100% open source
+
+**New in LibreVentoy**
+
+* Every program built from source, or checked against the signature of Microsoft or Rocky Linux
+* Secure Boot without a permanent key: you accept one file, once for each computer
+* "Check Boot Files" finds changes to the boot files on a stick, in all installers
+* "Check ISOs" finds damaged ISO files on a stick, in all installers, and the menu checks an ISO before it starts
+* The installers show whether a stick has Ventoy or LibreVentoy, and which edition
+* A boot log on the stick shows why something does not start, see [below](#if-something-does-not-start)
+* Windows 11 can be set up without a Microsoft account. LibreVentoy sets `BypassNRO` and hides the sign-in screen, in the registry and with an answer file, unless you use your own. You can still add an account later in Settings. To turn this off, set `VTOY_WIN11_BYPASS_NRO` to `0` in the global control plugin.
+* Dark menu theme in the colours of [Catppuccin Mocha](https://github.com/catppuccin/catppuccin), without a background image
+* MidnightBSD 3 and 4 supported
+* The "virt" edition of Alpine Linux starts
+* Fixed: some systems failed to start from an ISO file stored in several pieces on the stick
+* Fixed: LibreELEC and Lakka did not get the module they need
+
+**From Ventoy**
+
+* Open source. Only the edition LibreVentoy-MicrosoftBootmgr has one closed file, see [MICROSOFT.md](MICROSOFT.md)
 * Simple to use
 * Fast (limited only by the speed of copying iso file)
 * Can be installed in USB/Local Disk/SSD/NVMe/SD Card
@@ -58,7 +118,7 @@ A GUI Ventoy plugin configurator. [VentoyPlugson](https://www.ventoy.net/en/plug
 * No need to be continuous in disk for ISO/WIM/IMG/VHD(x)/EFI files
 * MBR and GPT partition style supported (1.0.15+)
 * x86 Legacy BIOS, IA32 UEFI, x86_64 UEFI, ARM64 UEFI, MIPS64EL UEFI supported
-* IA32/x86_64 UEFI Secure Boot supported (1.0.07+)
+* x86_64 UEFI Secure Boot supported, see [SecureBoot.md](SecureBoot.md)
 * Linux Persistence supported (1.0.11+)
 * Windows auto installation supported (1.0.09+)
 * Linux auto installation supported (1.0.09+)
@@ -68,7 +128,7 @@ A GUI Ventoy plugin configurator. [VentoyPlugson](https://www.ventoy.net/en/plug
 * Menu alias, Menu tip message supported
 * Password protect supported
 * Native boot menu style for Legacy & UEFI
-* Most types of OS supported, 1300+ iso files tested
+* Most types of OS supported
 * Linux vDisk boot supported
 * Not only boot but also complete installation process
 * Menu dynamically switchable between List/TreeView mode
@@ -80,13 +140,26 @@ A GUI Ventoy plugin configurator. [VentoyPlugson](https://www.ventoy.net/en/plug
 * USB drive write-protected support
 * USB normal use unaffected
 * Data nondestructive during version upgrade
-* No need to update Ventoy when a new distro is released
+* No need to update LibreVentoy when a new distro is released
 
-![avatar](https://www.ventoy.net/static/img/screen/screen_uefi.png)
+![The boot menu of LibreVentoy](DOC/img/menu.png)
 
 
 # Installation Instructions
 See [https://www.ventoy.net/en/doc_start.html](https://www.ventoy.net/en/doc_start.html) for detailed instructions. 
+
+# If something does not start
+
+If only one ISO does not start, run "Check ISOs" first, described at the top of this page. A damaged copy is a common reason.
+
+The stick records its last 16 starts in `boot_log.txt`, in its small second partition. Start the ISO again, then plug the stick into a computer that works:
+
+* **Windows:** in LibreVentoy2Disk, choose "Option", "Check Boot Files". It saves `boot_log.txt` next to the program.
+* **Linux:** the same in the window, or `sudo sh LibreVentoy2Disk.sh -c /dev/sdX`, where `/dev/sdX` is your stick. You can also copy the file from the partition `VTOYEFI`.
+
+For more details, press F5 in the menu, choose "Temporary Control Settings" and turn on "Detailed boot log on the stick" before you start the ISO. It is off again after a restart.
+
+A record has the computer model, the firmware, the name of the ISO, the messages of the menu, and the log of LibreVentoy's part inside Linux or Windows. If that last part is missing, the system stopped before it found the stick. BSD and other systems only have the part of the menu. LibreVentoy sends the log nowhere. To turn it off, set `VTOY_BOOT_LOG` to `0` in the global control plugin. An update of the stick empties it.
 
 # Compile Instructions
 Please refer to [BuildVentoyFromSource.txt](DOC/BuildVentoyFromSource.txt)
@@ -96,7 +169,7 @@ Title | Link
 -|-
 **Install & Update** | [https://www.ventoy.net/en/doc_start.html](https://www.ventoy.net/en/doc_start.html)
 **Browse/Boot Files In Local Disk** | [https://www.ventoy.net/en/doc_browser.html](https://www.ventoy.net/en/doc_browser.html)
-**Secure Boot** | [https://www.ventoy.net/en/doc_secure.html](https://www.ventoy.net/en/doc_secure.html)
+**Secure Boot** | [SecureBoot.md](SecureBoot.md)
 **Customize Theme** | [https://www.ventoy.net/en/plugin_theme.html](https://www.ventoy.net/en/plugin_theme.html)  
 **Global Control** | [https://www.ventoy.net/en/plugin_control.html](https://www.ventoy.net/en/plugin_control.html)  
 **Image List** | [https://www.ventoy.net/en/plugin_imagelist.html](https://www.ventoy.net/en/plugin_imagelist.html)  
@@ -127,7 +200,14 @@ See [https://www.ventoy.net/en/faq.html](https://www.ventoy.net/en/faq.html) for
 [https://forums.ventoy.net](https://forums.ventoy.net)
 
 # Donation
-It would be much appreciated if you want to make a small donation to support my work!  
+
+## LibreVentoy
+
+<!-- Details of LibreVentoy go here -->
+
+## Ventoy
+
+It would be much appreciated if you want to make a small donation to support the work of longpanda, the author of Ventoy!  
 Alipay, WeChat Pay, PayPal and Bitcoin are available for donation. You can choose any of them.  
 
 Alipay | WeChat Pay
@@ -135,15 +215,7 @@ Alipay | WeChat Pay
 <img src="https://www.ventoy.net/static/img/AliPay.png" width="250" height="250">|<img src="https://www.ventoy.net/static/img/WeChatPay.png" width="250" height="250">
 
 **PayPal**  
-You can transfer to my paypal account `admin@ventoy.net` or just click [https://www.paypal.me/ventoy](https://www.paypal.me/ventoy)  
+You can transfer to the PayPal account `admin@ventoy.net` or just click [https://www.paypal.me/ventoy](https://www.paypal.me/ventoy)  
 
 **Bitcoin**  
 Bitcoin Address `19mZDWzZgzkHCi9YX9H3fYCUuCHq3W6wfT`
-
-
-
-
-
-
-
-

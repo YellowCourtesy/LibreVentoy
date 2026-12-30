@@ -205,11 +205,11 @@
   <object class="GtkWindow" id="window">
     <property name="can_focus">False</property>
     <property name="resizable">False</property>
-    <property name="title" translatable="yes">Ventoy2Disk</property>
+    <property name="title" translatable="yes">LibreVentoy2Disk</property>
     <property name="modal">False</property>
     <property name="window_position">center</property>
     <property name="default_width">480</property>
-    <property name="default_height">365</property>
+    <property name="default_height">403</property>
     <child>
       <object class="GtkFixed" id="fixed_main">
         <property name="visible">True</property>
@@ -281,7 +281,31 @@
                     </child>
                     <child>
                       <object class="GtkMenuItem" id="menu_item_clear">
-                        <property name="label">Clear Ventoy</property>
+                        <property name="label">Clear LibreVentoy</property>
+                        <property name="visible">True</property>
+                        <property name="can_focus">False</property>
+                        <property name="use_underline">True</property>                        
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkMenuItem" id="menu_item_check">
+                        <property name="label">Check Boot Files</property>
+                        <property name="visible">True</property>
+                        <property name="can_focus">False</property>
+                        <property name="use_underline">True</property>                        
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkMenuItem" id="menu_item_iso_quick">
+                        <property name="label">Check ISOs (quick)</property>
+                        <property name="visible">True</property>
+                        <property name="can_focus">False</property>
+                        <property name="use_underline">True</property>                        
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkMenuItem" id="menu_item_iso_full">
+                        <property name="label">Check ISOs (full)</property>
                         <property name="visible">True</property>
                         <property name="can_focus">False</property>
                         <property name="use_underline">True</property>                        
@@ -371,7 +395,7 @@
         <child>
           <object class="GtkFrame" id="frame_pkg_ver">
             <property name="width_request">228</property>
-            <property name="height_request">70</property>
+            <property name="height_request">88</property>
             <property name="visible">True</property>
             <property name="can_focus">False</property>
             <property name="label_xalign">0.5</property>
@@ -379,6 +403,19 @@
               <object class="GtkFixed" id="fixed3">
                 <property name="visible">True</property>
                 <property name="can_focus">False</property>
+                <child>
+                  <object class="GtkLabel" id="label_local_name">
+                    <property name="width_request">218</property>
+                    <property name="height_request">20</property>
+                    <property name="visible">True</property>
+                    <property name="can_focus">False</property>
+                    <property name="label"></property>
+                  </object>
+                  <packing>
+                    <property name="x">5</property>
+                    <property name="y">50</property>
+                  </packing>
+                </child>
                 <child>
                   <object class="GtkImage" id="image_secure_local">
                     <property name="width_request">10</property>
@@ -423,7 +460,7 @@
               <object class="GtkLabel" id="label_local_ver">
                 <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="label" translatable="yes"> Ventoy In Package </property>
+                <property name="label" translatable="yes"> LibreVentoy In Package </property>
                 <property name="use_markup">True</property>
               </object>
             </child>
@@ -436,7 +473,7 @@
         <child>
           <object class="GtkFrame" id="frame3">
             <property name="width_request">228</property>
-            <property name="height_request">70</property>
+            <property name="height_request">88</property>
             <property name="visible">True</property>
             <property name="can_focus">False</property>
             <property name="label_xalign">0.5</property>
@@ -444,6 +481,19 @@
               <object class="GtkFixed" id="fixed4">
                 <property name="visible">True</property>
                 <property name="can_focus">False</property>
+                <child>
+                  <object class="GtkLabel" id="label_dev_name">
+                    <property name="width_request">218</property>
+                    <property name="height_request">20</property>
+                    <property name="visible">True</property>
+                    <property name="can_focus">False</property>
+                    <property name="label"></property>
+                  </object>
+                  <packing>
+                    <property name="x">5</property>
+                    <property name="y">50</property>
+                  </packing>
+                </child>
                 <child>
                   <object class="GtkImage" id="image_secure_dev">
                     <property name="width_request">10</property>
@@ -488,7 +538,7 @@
               <object class="GtkLabel" id="label_device_ver">
                 <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="label" translatable="yes"> Ventoy In Device </property>
+                <property name="label" translatable="yes"> LibreVentoy In Device </property>
                 <property name="use_markup">True</property>
               </object>
             </child>
@@ -533,7 +583,7 @@
           </object>
           <packing>
             <property name="x">10</property>
-            <property name="y">215</property>
+            <property name="y">233</property>
           </packing>
         </child>
         <child>
@@ -547,7 +597,7 @@
           </object>
           <packing>
             <property name="x">100</property>
-            <property name="y">300</property>
+            <property name="y">318</property>
           </packing>
         </child>
         <child>
@@ -561,7 +611,7 @@
           </object>
           <packing>
             <property name="x">280</property>
-            <property name="y">300</property>
+            <property name="y">318</property>
           </packing>
         </child>
         
@@ -575,7 +625,20 @@
           </object>
           <packing>
             <property name="x">10</property>
-            <property name="y">345</property>
+            <property name="y">383</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkLabel" id="label_iso_list_date">
+            <property name="width_request">460</property>
+            <property name="height_request">20</property>
+            <property name="visible">True</property>
+            <property name="can_focus">False</property>
+            <property name="label"></property>
+          </object>
+          <packing>
+            <property name="x">10</property>
+            <property name="y">363</property>
           </packing>
         </child>
         

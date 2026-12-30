@@ -1,0 +1,121 @@
+# The boot configuration (BCD) that wimboot gives to Windows Boot Manager when
+# it starts a WinPE ISO. make-bcd.py turns this file into common_bcd.
+# The entries are those of upstream Ventoy's INSTALL/ventoy/common_bcd.xz
+# (commit a54d7d29), written out with hivexml. Element names follow Microsoft's
+# BCD reference: https://learn.microsoft.com/previous-versions/windows/desktop/bcd/bcd-enumerations
+#
+# object GUID TYPE
+# ELEMENT KIND VALUE...
+#   string    text
+#   list      GUIDs
+#   integer   64-bit number
+#   short     number of 1 to 4 bytes, written as BYTES:NUMBER
+#   boolean   true or false
+#   device    boot, or: ramdisk PATH OPTIONS_GUID
+
+# EMS settings
+object {0ce4991b-e6b3-4b16-b23c-5e0d9250e5d9} 0x20100000
+# Boot emergency management
+16000020 boolean false
+
+# Debugger settings
+object {4636856e-540f-4170-a130-a84776f4c654} 0x20100000
+# Debugger type: serial
+15000011 short 1:0
+# Debugger port
+15000013 short 1:1
+# Debugger baud rate
+15000014 short 3:115200
+
+# Boot loader settings
+object {6efb52bf-1766-41db-a6b3-0ee5eff72bd7} 0x20200003
+# Inherit
+14000006 list {7ea2e1ac-2e61-4728-aaa3-896d9d0a9f0e} {7ff607e0-4395-11db-b0de-0800200c9a66}
+
+# Ramdisk options
+object {7619dcc8-fafe-11d9-b411-000476eba25f} 0x30000000
+# Ramdisk SDI device
+31000003 device boot
+# Ramdisk SDI path
+32000004 string \boot\boot.sdi
+
+# The entry that starts boot.wim
+object {7619dcc9-fafe-11d9-b411-000476eba25f} 0x10200003
+# Device
+11000001 device ramdisk \sources\boot.wim {7619dcc8-fafe-11d9-b411-000476eba25f}
+# Path
+12000002 string \windows\system32\boot\winload.exe
+# Description
+12000004 string VentoyWim
+# Locale
+12000005 string en-US
+# Load options
+12000030 string DISABLE_INTEGRITY_CHECKS
+# Inherit
+14000006 list {6efb52bf-1766-41db-a6b3-0ee5eff72bd7}
+# Disable integrity checks
+16000048 boolean true
+# OS device
+21000001 device ramdisk \sources\boot.wim {7619dcc8-fafe-11d9-b411-000476eba25f}
+# System root
+22000002 string \windows
+# Boot menu policy: legacy
+250000c2 integer 0
+# Detect kernel and HAL
+26000010 boolean true
+# WinPE
+26000022 boolean true
+# EMS enabled
+260000b0 boolean false
+
+# Global settings
+object {7ea2e1ac-2e61-4728-aaa3-896d9d0a9f0e} 0x20100000
+# Inherit
+14000006 list {4636856e-540f-4170-a130-a84776f4c654} {0ce4991b-e6b3-4b16-b23c-5e0d9250e5d9}
+
+# Hypervisor settings
+object {7ff607e0-4395-11db-b0de-0800200c9a66} 0x20200003
+# Description
+12000004 string Hypervisor Settings
+# Hypervisor debugger type
+250000f3 integer 0
+# Hypervisor debugger port
+250000f4 integer 1
+# Hypervisor baud rate
+250000f5 integer 115200
+
+# Windows Boot Manager
+object {9dea862c-5cdd-4e70-acc1-f32b344d4795} 0x10100002
+# Description
+12000004 string Windows Boot Manager
+# Locale
+12000005 string en-US
+# Inherit
+14000006 list {7ea2e1ac-2e61-4728-aaa3-896d9d0a9f0e}
+# Disable integrity checks
+16000048 boolean true
+# Default entry
+23000003 string {7619dcc9-fafe-11d9-b411-000476eba25f}
+# Display order
+24000001 list {7619dcc9-fafe-11d9-b411-000476eba25f}
+# Tools display order
+24000010 list {b2721d73-1db4-4c62-bf78-c548a880142d}
+# Menu timeout in seconds
+25000004 integer 1
+# Display boot menu
+26000020 boolean false
+
+# Windows Memory Diagnostic
+object {b2721d73-1db4-4c62-bf78-c548a880142d} 0x10200005
+# Device
+11000001 device boot
+# Path
+12000002 string \boot\memtest.exe
+# Description
+12000004 string Windows Memory Diagnostic
+# Locale
+12000005 string en-US
+# Inherit
+14000006 list {7ea2e1ac-2e61-4728-aaa3-896d9d0a9f0e}
+# Disable integrity checks
+16000048 boolean true

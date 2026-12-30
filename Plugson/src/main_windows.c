@@ -47,7 +47,7 @@ const WCHAR *g_msg_cn[MSGID_BUTT] =
 {
     L"错误",
 	L"提醒",
-    L"请在 Ventoy 盘根目录下运行本程序！（存放ISO文件的位置）",
+    L"请在 LibreVentoy 盘根目录下运行本程序！（存放ISO文件的位置）",
 	L"创建 ventoy 目录失败，无法继续！",
 	L"ventoy 目录存在，但是大小写不匹配，请先将其重命名！",
 	L"内部错误，程序即将退出！",
@@ -59,14 +59,14 @@ const WCHAR *g_msg_cn[MSGID_BUTT] =
 
 	L"停止运行后浏览器页面将会关闭，是否继续？",
 	L"当前服务正在运行，是否退出？",
-	L"请先关闭正在运行的 VentoyPlugson 程序！",
+	L"请先关闭正在运行的 LibreVentoyPlugson 程序！",
 	L"ventoy\\plugson.tar.xz 文件不存在，请在正确的目录下运行！",
 };
 const WCHAR *g_msg_en[MSGID_BUTT] =
 {
     L"Error",
 	L"Info",
-    L"Please run me at the root of Ventoy partition.",
+    L"Please run me at the root of LibreVentoy partition.",
 	L"Failed to create ventoy directory!",
 	L"ventoy directory case mismatch, please rename it first!",
 	L"Internal error, the program will exit!",
@@ -78,7 +78,7 @@ const WCHAR *g_msg_en[MSGID_BUTT] =
 
 	L"The browser page will close after stop, continue?",
 	L"Service is running, continue?",
-	L"Please close another running VentoyPlugson instance!",
+	L"Please close another running LibreVentoyPlugson instance!",
 	L"ventoy\\plugson.tar.xz does not exist, please run under the correct directory!",
 };
 
@@ -361,7 +361,7 @@ INT_PTR CALLBACK DialogProc(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lPara
 							rc = VentoyStartService(nCurSel);
     						if (rc)
     						{
-    							vlog("Ventoy failed to start http server, check %s for detail\n", g_log_file);
+    							vlog("LibreVentoy failed to start http server, check %s for detail\n", g_log_file);
                                 MessageBoxW(NULL, g_msg_lang[MSGID_INTERNAL_ERR], g_msg_lang[MSGID_ERROR], MB_OK | MB_ICONERROR);
     						}
     						else
@@ -619,7 +619,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 	sprintf_s(g_log_file, sizeof(g_log_file), "%s", LOG_FILE);
 	ventoy_log_init();
 
-	vlog("====================== Ventoy Plugson =========================\n");
+	vlog("====================== LibreVentoy Plugson =========================\n");
 
 	UTF8_Log("Current Directory <%s>\n", CurDirBk);
 	UTF8_Log("Exe file path <%s>\n", ExePathBk);
@@ -655,7 +655,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 	}
 
 	vlog("===============================================\n");
-	vlog("========= Ventoy Plugson %s:%s =========\n", g_sysinfo.ip, g_sysinfo.port);
+	vlog("========= LibreVentoy Plugson %s:%s =========\n", g_sysinfo.ip, g_sysinfo.port);
 	vlog("===============================================\n");
 
 

@@ -126,6 +126,10 @@ typedef struct ventoy_os_param
      * vtoy_reserved[6]: vtoy_vlnk
      * vtoy_reserved[7~10]: vtoy_disk_sig[4] used for vlnk
      * vtoy_reserved[11]: vtoy_win_uefi_max_res
+     * vtoy_reserved[12]: vtoy_boot_log         0:off      1:on, see ventoy_bootlog.c
+     * vtoy_reserved[13]: vtoy_boot_log_detail
+     * vtoy_reserved[14]: vtoy_boot_log_slot
+     * vtoy_reserved[16~19]: first sector in partition 2 for the log of the system, little endian
      *
      */
     grub_uint8_t   vtoy_reserved[32];    // Internal use by ventoy

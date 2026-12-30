@@ -55,7 +55,7 @@ const WCHAR *g_msg_cn[MSGID_BUTT] =
     L"不支持的文件后缀名",
     L"获取磁盘信息时发生错误",
     L"Vlnk 文件创建成功。",
-    L"请先关闭正在运行的 VentoyVlnk 程序！",
+    L"请先关闭正在运行的 LibreVentoyVlnk 程序！",
     L"创建文件失败",
     L"此文件已经是一个vlnk文件了！",
     L"非法的vlnk文件!",
@@ -76,7 +76,7 @@ const WCHAR *g_msg_en[MSGID_BUTT] =
     L"Unsupported file suffix!",
     L"Error when getting disk info",
     L"Vlnk file successfully created!",
-    L"Please close another running VentoyVlnk instance!",
+    L"Please close another running LibreVentoyVlnk instance!",
     L"Failed to create file!",
     L"This file is already a vlnk file!",
     L"Invalid vlnk file!",
@@ -911,7 +911,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 
     GetCurrentDirectoryA(MAX_PATH, g_CurDirA);
     GetCurrentDirectoryW(MAX_PATH, g_CurDirW);
-    sprintf_s(g_LogFile, sizeof(g_LogFile), "%s\\VentoyVlnk.log", g_CurDirA);
+    sprintf_s(g_LogFile, sizeof(g_LogFile), "%s\\LibreVentoyVlnk.log", g_CurDirA);
 
     ParseCmdLine(lpCmdLine);
     
@@ -919,12 +919,12 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 
     if (g_ShowHelp)
     {
-        VtoyMessageBox(NULL, L"VentoyVlnk.exe  CMD\r\n  -i  Input file path\r\n  -o  Output vlnk file path\r\n  -q  Quite mode (no log)", L"Tip", MB_OK);
+        VtoyMessageBox(NULL, L"LibreVentoyVlnk.exe  CMD\r\n  -i  Input file path\r\n  -o  Output vlnk file path\r\n  -q  Quite mode (no log)", L"Tip", MB_OK);
         return 0;
     }
     else if (g_CmdInFile[0] && g_CmdOutFile[0])
     {
-        LogA("========= VentoyVlnk Cmdline Mode =========\n");
+        LogA("========= LibreVentoyVlnk Cmdline Mode =========\n");
 
         dwAttrib = GetFileAttributesW(g_CmdInFile);
         if (dwAttrib == INVALID_FILE_ATTRIBUTES || (dwAttrib & FILE_ATTRIBUTE_DIRECTORY))
@@ -945,7 +945,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
     }
     else
     {
-        LogA("========= VentoyVlnk GUI Mode =========\n");
+        LogA("========= LibreVentoyVlnk GUI Mode =========\n");
 
         DialogBoxA(hInstance, MAKEINTRESOURCEA(IDD_DIALOG1), NULL, DialogProc);
         return 0;

@@ -21,6 +21,8 @@
 #ifndef __LANGUAGE_H__
 #define __LANGUAGE_H__
 
+#include "stickcheck.h"
+
 
 typedef enum STR_ID
 {
@@ -96,6 +98,13 @@ typedef enum STR_ID
 
 	STR_4KN_UNSUPPORTED, //55
 
+	STR_DISK_IN_USE, //56, only in the Linux programs
+
+	/* STR_CHECK_TITLE and so on, from 57 */
+#define STICKCHECK_X(Name, Text) STR_CHECK_##Name,
+	STICKCHECK_TEXTS(STICKCHECK_X)
+#undef STICKCHECK_X
+
 	STR_ID_MAX
 }STR_ID;
 
@@ -110,6 +119,9 @@ extern BOOL g_SecureBoot;
 #define VTOY_MENU_ALL_DEV         0xA006
 #define VTOY_MENU_VTSI            0xA007
 #define VTOY_MENU_PART_RESIZE     0xA008
+#define VTOY_MENU_CHECK_STICK     0xA009
+#define VTOY_MENU_CHECK_ISO_QUICK 0xA00A
+#define VTOY_MENU_CHECK_ISO_FULL  0xA00B
 
 
 typedef enum OPT_SUBMENU
@@ -134,8 +146,8 @@ typedef enum OPT_SUBMENU
 #define VENTOY_LANGUAGE_INI_A   ".\\ventoy\\languages.ini"
 #define VENTOY_LANGUAGE_JSON_A  ".\\ventoy\\languages.json"
 
-#define VENTOY_CFG_INI     TEXT(".\\Ventoy2Disk.ini")
-#define VENTOY_CFG_INI_A   ".\\Ventoy2Disk.ini"
+#define VENTOY_CFG_INI     TEXT(".\\LibreVentoy2Disk.ini")
+#define VENTOY_CFG_INI_A   ".\\LibreVentoy2Disk.ini"
 #define VENTOY_MAX_LANGUAGE	 200
 
 #define GET_INI_STRING(Section, Key, Buf) GetPrivateProfileString(Section, Key, TEXT("#"), Buf, sizeof(Buf), VENTOY_LANGUAGE_INI)

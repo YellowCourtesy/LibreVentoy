@@ -61,6 +61,60 @@ vterr() {
         echo -e "\n\033[31m $* \033[0m" > $VTLOG
         $SLEEP 30
     fi
+    ventoy_save_boot_log
+}
+
+# Write the log of this start to the stick, next to what the menu wrote there.
+# See GRUB2/MOD_SRC/grub-2.04/grub-core/ventoy/ventoy_bootlog.c, which also
+# describes the place. The bytes are those in include/grub/ventoy.h: 461 is
+# vtoy_reserved[12], and so on.
+ventoy_save_boot_log() {
+    [ "$($BUSYBOX_PATH/hexdump -n 1 -s 461 -e '1/1 "%02x"' $VTOY_PATH/ventoy_os_param)" = "01" ] || return 0
+
+    # Closing the partition makes udev run the hooks again, so not without a limit.
+    vtBlCount=$($CAT $VTOY_PATH/boot_log_count 2>/dev/null)
+    vtBlCount=$((${vtBlCount:-0} + 1))
+    [ $vtBlCount -le 8 ] || return 0
+    echo $vtBlCount > $VTOY_PATH/boot_log_count
+
+    vtBlDetail=$($BUSYBOX_PATH/hexdump -n 1 -s 462 -e '1/1 "%02x"' $VTOY_PATH/ventoy_os_param)
+    vtBlSector=$($BUSYBOX_PATH/hexdump -n 4 -s 465 -e '1/4 "%u"' $VTOY_PATH/ventoy_os_param)
+    [ "${vtBlSector:-0}" -gt 24 ] || return 0
+
+    vtBlDisk=$(get_ventoy_disk_name 2>/dev/null)
+    case "$vtBlDisk" in
+        /dev/*[0-9]) vtBlPart=${vtBlDisk}p2 ;;
+        /dev/*)      vtBlPart=${vtBlDisk}2 ;;
+        *)           return 0 ;;
+    esac
+    [ -b "$vtBlPart" ] || return 0
+
+    # Only if the text of the menu is in front of it.
+    $BUSYBOX_PATH/dd if=$vtBlPart bs=512 skip=$((vtBlSector - 24)) count=1 2>/dev/null | $GREP -q '^=== LibreVentoy start ' || return 0
+
+    vtBlLog=16000
+    [ "$vtBlDetail" = "01" ] && vtBlLog=6000
+    {
+        echo ""
+        echo "--- Linux of the ISO, part $vtBlCount"
+        {
+            $CAT /proc/version /proc/cmdline /proc/partitions
+        } 2>/dev/null | $HEAD -c 3500
+        echo "--- Log of the start scripts"
+        $BUSYBOX_PATH/tail -c $vtBlLog $VTOY_PATH/log 2>/dev/null
+        if [ "$vtBlDetail" = "01" ]; then
+            echo "--- Messages of the kernel"
+            $BUSYBOX_PATH/dmesg 2>/dev/null | $BUSYBOX_PATH/tail -c 10000
+        fi
+        echo ""
+    } > $VTOY_PATH/boot_log_text
+    # 40 sectors, the rest of the place is empty lines
+    { $CAT $VTOY_PATH/boot_log_text; $BUSYBOX_PATH/yes '' 2>/dev/null | $HEAD -c 20480; } | $HEAD -c 20480 > $VTOY_PATH/boot_log_part
+    if [ $($CAT $VTOY_PATH/boot_log_part | $BUSYBOX_PATH/wc -c) -eq 20480 ]; then
+        $BUSYBOX_PATH/dd if=$VTOY_PATH/boot_log_part of=$vtBlPart bs=512 seek=$vtBlSector conv=notrunc,fsync 2>/dev/null
+    fi
+    $BUSYBOX_PATH/rm -f $VTOY_PATH/boot_log_text $VTOY_PATH/boot_log_part
+    return 0
 }
 
 
@@ -87,6 +141,8 @@ set_ventoy_hook_finish() {
         $BUSYBOX_PATH/sh /ventoy/ventoy_iso_part_dm_cmd >>$VTLOG 2>&1        
         $BUSYBOX_PATH/mv /ventoy/ventoy_iso_part_dm_cmd  /ventoy/ventoy_iso_part_dm_cmd_bk
     fi
+
+    ventoy_save_boot_log
 }
 
 get_ventoy_disk_name() {
@@ -1121,6 +1177,27 @@ ventoy_copy_udev_auto_rules() {
     else
         vtlog "unsupported init system"
     fi
+}
+
+# GRUB2 mode starts Linux with rdinit=/vtoy/vtoy, which must not end up in the
+# installed system. Agama, the installer of openSUSE and SUSE, copies the start
+# options with this service (live/live-root/etc/systemd/system in
+# github.com/agama-project/agama) into /run/agama/cmdline.d/kernel.conf.
+# Not by a mount over /proc/cmdline for every system: with one, the kernel
+# refuses a new /proc in a sandbox, and Flatpak programs do not start.
+ventoy_agama_cmdline() {
+    $GREP -q 'rdinit=/vtoy/vtoy' /proc/cmdline || return 0
+
+    vroot=$(ventoy_new_root_dir)
+    [ -n "$vroot" ] || return 0
+    [ -f $vroot/etc/systemd/system/agama-cmdline-process.service ] || [ -f $vroot/usr/lib/systemd/system/agama-cmdline-process.service ] || return 0
+
+    vtlog "agama: take rdinit out of the options for the installed system"
+    $BUSYBOX_PATH/mkdir -p $vroot/etc/systemd/system/agama-cmdline-process.service.d
+    {
+        echo '[Service]'
+        echo "ExecStartPost=-/usr/bin/sed -i 's# *rdinit=/vtoy/vtoy##g' /run/agama/cmdline.d/kernel.conf"
+    } > $vroot/etc/systemd/system/agama-cmdline-process.service.d/ventoy.conf
 }
 
 ventoy_dracut_pivot_udev_rule() {

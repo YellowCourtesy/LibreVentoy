@@ -1,4 +1,4 @@
-name: Ventoy CI
+name: LibreVentoy CI
 
 # Started by hand only.
 #
@@ -9,8 +9,33 @@ name: Ventoy CI
 on:
   workflow_dispatch:
     inputs:
+      check_updates:
+        description: Only report what is new in Ventoy since the version used here. Builds nothing
+        type: boolean
+        default: false
+      update_iso_list:
+        description: Only update the list of known ISO files, and commit it to this branch. Builds nothing
+        type: boolean
+        default: false
       ignore_cache:
         description: Build everything again, even if nothing changed
+        type: boolean
+        default: false
+      test_windows:
+        description: Also start Windows Server 2022 from a virtual USB stick and take pictures
+        type: boolean
+        default: false
+      test_windows_installer:
+        description: Also run the Windows package on a virtual disk and start the result
+        type: boolean
+        default: false
+
+      sign:
+        description: Make a signed package for users. Waits until the owner approves it
+        type: boolean
+        default: false
+      release:
+        description: Make a signed package of every edition and a draft release with them. Waits until the owner approves the signing
         type: boolean
         default: false
 
@@ -24,33 +49,87 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The first step of UPDATING.md.
+  updates:
+    if: inputs.check_updates
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - run: build/check-updates.sh | tee "$GITHUB_STEP_SUMMARY"
+
+  # The only part of this project that asks the servers of distributions, see "Known ISO files" in README.md.
+  iso-list:
+    if: ${{ inputs.update_iso_list && !inputs.check_updates }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - name: Collect the checksums
+      run: |
+        # A server that does not answer is no reason to lose the rest. Old entries stay in the list.
+        python3 build/iso-hashes.py 2>&1 | tee "$GITHUB_STEP_SUMMARY" || echo "Some distributions had nothing, see above."
+    - name: Commit the list
+      run: |
+        if git diff --quiet INSTALL/ventoy/iso_known.txt; then echo "Nothing new"; exit 0; fi
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git commit -m "Update the list of known ISO files" INSTALL/ventoy/iso_known.txt
+        git push origin "HEAD:$GITHUB_REF_NAME"
+
+  # All other jobs need this one, so none of them runs without it.
   list:
+    if: ${{ !inputs.check_updates && !inputs.update_iso_list }}
     runs-on: ubuntu-24.04
     outputs:
       components: ${{ steps.list.outputs.components }}
     steps:
     - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - name: Stop early if this version already has a release
+      if: inputs.release
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        version=$(sed -n 's/^set VENTOY_VERSION="\(.*\)"$/\1/p' INSTALL/grub/grub.cfg)
+        # Drafts have no tag yet, so they only show up in the list.
+        if gh release list -R "$GITHUB_REPOSITORY" --limit 1000 --json tagName -q '.[].tagName' | grep -qxF "v$version"; then
+          echo "There is already a release or a draft for v$version. Raise the version, or delete the draft." >&2
+          exit 1
+        fi
+        # Stops here if the changelog has nothing about this version.
+        build/release-notes.sh "$version"
     - id: list
-      run: echo "components=$(grep -v '^#' build/components.tsv | cut -f1 | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+      run: |
+        echo "components=$(grep -v '^#' build/components.tsv | cut -f1,2 | jq -Rnc \
+          '[inputs | split("\t") | {name: .[0], os: ({windows: "windows-2022", toolsaa64: "ubuntu-24.04-arm", guiaa64: "ubuntu-24.04-arm"}[.[1]] // "ubuntu-24.04")}]')" >> "$GITHUB_OUTPUT"
     - name: Make sure the cache release exists
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
         gh release view build-cache -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
           gh release create build-cache -R "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
-            --title "Build cache" --notes "Finished build results, used by the build workflow. Not a Ventoy release."
+            --title "Build cache" --notes "Finished build results, used by the build workflow. Not a release."
 
   component:
     needs: list
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        name: ${{ fromJSON(needs.list.outputs.components) }}
+        include: ${{ fromJSON(needs.list.outputs.components) }}
     env:
       GH_TOKEN: ${{ github.token }}
       NAME: ${{ matrix.name }}
+    defaults:
+      run:
+        shell: bash
     steps:
+    - name: Keep line endings as committed
+      run: git config --global core.autocrlf false
     - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
     - name: Look for an earlier result
       id: cache
@@ -65,12 +144,26 @@ jobs:
           rm -f "$file"
           echo "hit=false" >> "$GITHUB_OUTPUT"
         fi
+    - name: Build twice and compare (Windows)
+      if: steps.cache.outputs.hit == 'false' && runner.os == 'Windows'
+      run: |
+        DOWNLOADS=$(cygpath -u "$RUNNER_TEMP")
+        export DOWNLOADS
+        build/fetch-sources.sh "$DOWNLOADS/dl" "$NAME"
+        build/build-windows.sh "$NAME" out
     - name: Build twice and compare
+      if: steps.cache.outputs.hit == 'false' && runner.os == 'Linux'
+      run: |
+        # GitHub has no MIPS64 computers. This runs their programs through QEMU.
+        case $NAME in *-m64e) sudo apt-get update && sudo apt-get install -y qemu-user-static ;; esac
+        build/image.sh "$(grep -P "^$NAME\t" build/components.tsv | cut -f2)"
+        build/fetch-sources.sh sources "$NAME"
+        build/build.sh "$NAME" sources out
+    - name: Pack the result
       if: steps.cache.outputs.hit == 'false'
       run: |
-        docker build -t libreventoy-build build
-        build/fetch-sources.sh sources
-        build/build.sh "$NAME" sources out
+        # xz on the Windows runner is in MSYS2.
+        [ "$RUNNER_OS" = Linux ] || PATH="$PATH:/c/msys64/usr/bin"
         tar --sort=name --owner=0 --group=0 --numeric-owner --mtime=@0 -cJf "${{ steps.cache.outputs.file }}" -C out .
     - name: Record where the file was built
       if: steps.cache.outputs.hit == 'false'
@@ -80,16 +173,240 @@ jobs:
     - name: Store the result
       if: steps.cache.outputs.hit == 'false'
       run: gh release upload build-cache "${{ steps.cache.outputs.file }}" -R "$GITHUB_REPOSITORY" --clobber
-    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: ${{ matrix.name }}
         path: ${{ steps.cache.outputs.file }}
 
-  microsoft:
+  # What the owner is asked to sign, see SecureBoot.md.
+  boot-files:
+    if: inputs.sign || inputs.release
+    needs: component
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
     - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-    - name: Download the Microsoft files and check their signatures
-      run: sudo apt-get update && sudo apt-get install -y osslsigncode && bash microsoft/fetch.sh
+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        path: parts
+        merge-multiple: true
+    - name: List the hashes of the boot files
+      run: |
+        sudo apt-get update && sudo apt-get install -y osslsigncode
+        LIST_ONLY=1 build/pack-twice.sh parts list
+        {
+          echo "To sign: the boot files of $(sed -n 's/^set VENTOY_VERSION="\(.*\)"$/\1/p' INSTALL/grub/grub.cfg), commit $GITHUB_SHA"
+          echo
+          echo "SHA-256 of the list: $(sha256sum < list/fbx64.list | cut -d' ' -f1)"
+        } | tee "$GITHUB_STEP_SUMMARY"
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: boot-files
+        path: list/fbx64.list
+
+  # GitHub starts this job after the owner has approved it. Only then does
+  # GitHub confirm that it belongs to the environment "signing", and the loader
+  # accepts nothing without that. See build/sign-list.py.
+  sign:
+    needs: boot-files
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: signing
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: boot-files
+    - run: build/sign-list.py fbx64.list fbx64.sig
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: signature
+        path: fbx64.sig
+
+  # The jobs before this one are skipped if the package is not to be signed.
+  # GitHub then skips all later ones too, unless they have such a condition.
+  pack:
+    needs: [component, sign]
+    if: ${{ !cancelled() && needs.component.result == 'success' && (needs.sign.result == 'success' || !(inputs.sign || inputs.release)) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        path: parts
+        merge-multiple: true
+    - name: Pack the installers twice and compare
+      run: |
+        sudo apt-get update && sudo apt-get install -y osslsigncode
+        build/pack-twice.sh parts package ${{ (inputs.sign || inputs.release) && 'parts/fbx64.sig' || '' }}
+    - name: Test the check of the signed list
+      run: |
+        IFS=$'\t' read -r file hash address < <(grep '^bearssl' build/sources.tsv)
+        curl -fsSL --retry 3 -o "$file" "$address"
+        echo "$hash  $file" | sha256sum -c
+        test/bootlist.py "$file" 500
+    - name: Test the check of the boot files
+      run: |
+        sudo apt-get install -y mtools
+        mkdir test-package
+        tar xzf package/LibreVentoy-[0-9]*-linux.tar.gz -C test-package --strip-components=1
+        unxz test-package/tool/x86_64/vtoycli.xz
+        chmod +x test-package/tool/x86_64/vtoycli
+        test/stickcheck.py test-package test-package/tool/x86_64/vtoycli 200
+        # The edition without Secure Boot has other files.
+        mkdir test-ultraparanoia
+        tar xzf package/LibreVentoy-Ultraparanoia-*-linux.tar.gz -C test-ultraparanoia --strip-components=1
+        test/stickcheck.py test-ultraparanoia test-package/tool/x86_64/vtoycli 50
+    - name: Test the check of ISO files
+      run: |
+        sudo apt-get install -y xorriso squashfs-tools
+        test/isocheck.py test-package/tool/x86_64/vtoycli 500
+    - name: Test what is in each edition
+      run: test/editions.sh package
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: installer
+        path: package
+
+  # Only a draft, which nobody else can see. The owner publishes it on GitHub.
+  release:
+    if: ${{ !cancelled() && needs.pack.result == 'success' && inputs.release }}
+    needs: pack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: installer
+        path: package
+    - name: Record where the packages were built
+      uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
+      with:
+        subject-path: package/LibreVentoy-*
+    - name: Make the draft
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        version=$(sed -n 's/^set VENTOY_VERSION="\(.*\)"$/\1/p' INSTALL/grub/grub.cfg)
+        (cd package && sha256sum -c sha256.txt)
+        build/release-notes.sh "$version" > release.md
+        gh release create "v$version" package/* -R "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" \
+          --title "LibreVentoy $version" --notes-file release.md
+
+  # Uses the runner's hardware virtualization. The result is a set of pictures
+  # to look at. The job does not judge them.
+  windows-test:
+    if: ${{ !cancelled() && needs.pack.result == 'success' && inputs.test_windows }}
+    needs: pack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        firmware: [bios, uefi]
+    steps:
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: installer
+        path: installer
+    - name: Get Windows Server 2022 (evaluation) from Microsoft and make the stick
+      run: |
+        sudo apt-get update && sudo apt-get install -y qemu-system-x86 ovmf p7zip-full xorriso
+        sudo chmod 666 /dev/kvm
+        # Link from Microsoft's Evaluation Center.
+        curl -fsSL --retry 3 -o windows.iso 'https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US'
+        # A WinPE ISO without the installation files, to test common_bcd.
+        mkdir pe
+        7z x -y -ope windows.iso boot efi bootmgr bootmgr.efi sources/boot.wim > /dev/null
+        xorriso -as mkisofs -quiet -iso-level 3 -J -R -V WINPE -b boot/etfsboot.com -no-emul-boot -boot-load-size 8 \
+          -eltorito-alt-boot -e efi/microsoft/boot/efisys_noprompt.bin -no-emul-boot -o pe.iso pe
+        sudo test/make-stick.sh installer/LibreVentoy-[0-9]*.tar.gz windows.img MBR windows.iso
+        # On BIOS this needs Microsoft's boot manager, which only this edition has.
+        sudo test/make-stick.sh installer/LibreVentoy-MicrosoftBootmgr-*.tar.gz pe.img GPT pe.iso
+        sudo chown "$USER" ./*.img
+    - name: Start both
+      run: |
+        # Menu: first ISO, normal mode. Windows: Next, Install now, and wait
+        # for the list of editions, which comes from the ISO.
+        test/boot.py windows.img ${{ matrix.firmware }} pictures/windows 25:ret 8:ret \
+          30:- 30:- 30:- 30:alt-n 10:alt-i 20:- 40:- 60:- 90:- 90:-
+        # Menu: first ISO, wimboot mode, first WIM file.
+        test/boot.py pe.img ${{ matrix.firmware }} pictures/pe 25:ret 8:down,ret 10:ret \
+          30:- 30:- 30:- 30:- 30:-
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      if: always()
+      with:
+        name: windows-test-${{ matrix.firmware }}
+        path: pictures
+
+  # Installs with the Windows package and opens its programs.
+  windows-installer-test:
+    if: ${{ !cancelled() && needs.pack.result == 'success' && inputs.test_windows_installer }}
+    needs: pack
+    runs-on: windows-2022
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: installer
+        path: installer
+    - name: Install, update and open the programs
+      shell: pwsh
+      run: |
+        $iso = 'alpine-standard-3.20.3-x86_64.iso'
+        curl.exe -fsSL --retry 3 -O "https://dl-cdn.alpinelinux.org/alpine/v3.20/releases/x86_64/$iso"
+        # From the .sha256 file next to it.
+        if ((Get-FileHash $iso).Hash -ne 'c66fc1e0470781f8ecbab8eb9cc8d906066171a5e0c6c1ab20aedc7061836d27') { throw 'wrong hash' }
+        test/windows-installer.ps1 (Get-Item installer/LibreVentoy-[0-9]*-windows.zip).FullName $iso result
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      if: always()
+      with:
+        name: windows-installer-test
+        path: result
+
+  windows-installer-boot:
+    if: ${{ !cancelled() && needs.windows-installer-test.result == 'success' }}
+    needs: windows-installer-test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: windows-installer-test
+        path: result
+    - name: Start the disk that Windows made
+      run: |
+        sudo apt-get update && sudo apt-get install -y qemu-system-x86 ovmf
+        sudo chmod 666 /dev/kvm
+        # The last 512 bytes are the description of the VHD.
+        truncate -s -512 result/stick.vhd
+        for firmware in bios uefi; do
+          test/boot.py result/stick.vhd "$firmware" "pictures/$firmware" 25:ret 8:ret 40:- 30:-
+        done
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      if: always()
+      with:
+        name: windows-installer-boot
+        path: pictures

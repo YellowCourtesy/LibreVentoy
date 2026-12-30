@@ -196,7 +196,7 @@ int unxz(unsigned char *in, int in_size,
     void(*error)(char *x));
 
 void Log(const char* Fmt, ...);
-int SetupMonNroStart(const char* isopath);
+int SetupMonNroStart(const char* isopath, BOOL WriteAnswerFile);
 BOOL IsFileExist(const char* Fmt, ...);
 BOOL IsDirExist(const char* Fmt, ...);
 

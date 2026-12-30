@@ -1,0 +1,67 @@
+# name	environment	recipe and arguments	repository files it uses
+grub-x86_64-efi	boot	grub x86_64-efi	GRUB2/MOD_SRC StickCheck
+grub-i386-efi	boot	grub i386-efi	GRUB2/MOD_SRC StickCheck
+grub-i386-pc	boot	grub i386-pc	GRUB2/MOD_SRC StickCheck
+fonts	boot	fonts
+shim-x64	rocky	shim	EDK2/edk2_mod/edk2-edk2-stable201911/MdeModulePkg/Application/VtoyShim/VtoyShim.h
+edk2-x64	boot	edk2 x64	EDK2
+edk2-ia32	boot	edk2 ia32	EDK2
+efifs-x64	boot	efifs x64	EDK2/efiffs
+efifs-ia32	boot	efifs ia32	EDK2/efiffs
+ipxe	boot	ipxe	IPXE
+wimboot	boot	wimboot	wimboot
+memdisk	boot	memdisk	
+efiboot	boot	efiboot	EfiISO/ISO
+busybox-64	tools64	busybox 64	BUSYBOX
+busybox-32	tools32	busybox 32	BUSYBOX
+small-tools-64	tools64	small-tools 64	BUSYBOX/chmod Ventoy2Disk/Ventoy2Disk/xz-embedded-20130513 LZIP VtoyTool VBLADE ZSTD
+small-tools-32	tools32	small-tools 32	BUSYBOX/chmod Ventoy2Disk/Ventoy2Disk/xz-embedded-20130513 LZIP VtoyTool VBLADE ZSTD
+dmsetup-64	tools64	dmsetup 64	
+dmsetup-32	tools32	dmsetup 32	
+unsquashfs-64	tools64	unsquashfs 64	SQUASHFS
+unsquashfs-32	tools32	unsquashfs 32	SQUASHFS
+fuseiso-64	tools64	fuseiso 64	FUSEISO
+fuseiso-32	tools32	fuseiso 32	FUSEISO
+veritysetup-64	tools64	veritysetup 64	
+veritysetup-32	tools32	veritysetup 32	
+exfat-64	tools64	exfat 64	
+exfat-32	tools32	exfat 32	
+vtoycli-64	tools64	vtoycli 64	vtoycli StickCheck
+vtoycli-32	tools32	vtoycli 32	vtoycli StickCheck
+vtoyjump-64	windows	vtoyjump 64	vtoyjump/vtoyjump
+vtoyjump-32	windows	vtoyjump 32	vtoyjump/vtoyjump
+7za-64	windows	7za 64
+7za-32	windows	7za 32
+grub-arm64-efi	boot-arm64	grub arm64-efi	GRUB2/MOD_SRC StickCheck
+edk2-aa64	boot-arm64	edk2 aa64	EDK2
+efifs-aa64	boot-arm64	efifs aa64	EDK2/efiffs
+busybox-aa64	toolsaa64	busybox aa64	BUSYBOX
+small-tools-aa64	toolsaa64	small-tools aa64	BUSYBOX/chmod Ventoy2Disk/Ventoy2Disk/xz-embedded-20130513 LZIP VtoyTool VBLADE ZSTD
+dmsetup-aa64	toolsaa64	dmsetup aa64	
+unsquashfs-aa64	toolsaa64	unsquashfs aa64	SQUASHFS
+fuseiso-aa64	toolsaa64	fuseiso aa64	FUSEISO
+exfat-aa64	toolsaa64	exfat aa64	
+vtoycli-aa64	toolsaa64	vtoycli aa64	vtoycli StickCheck
+gui-tools-64	tools64	gui-tools 64	Plugson/src LinuxGUI/Ventoy2Disk Vlnk/src StickCheck
+gui-tools-32	tools32	gui-tools 32	Plugson/src LinuxGUI/Ventoy2Disk Vlnk/src StickCheck
+gui-tools-aa64	toolsaa64	gui-tools aa64	Plugson/src LinuxGUI/Ventoy2Disk Vlnk/src StickCheck
+ventoy2disk-x86	windows	windows-program Ventoy2Disk x86	Ventoy2Disk/Ventoy2Disk StickCheck
+ventoy2disk-x64	windows	windows-program Ventoy2Disk x64	Ventoy2Disk/Ventoy2Disk StickCheck
+ventoy2disk-arm64	windows	windows-program Ventoy2Disk arm64	Ventoy2Disk/Ventoy2Disk StickCheck
+plugson-x86	windows	windows-program VentoyPlugson x86	Plugson/src Plugson/vs/VentoyPlugson/VentoyPlugson
+plugson-x64	windows	windows-program VentoyPlugson x64	Plugson/src Plugson/vs/VentoyPlugson/VentoyPlugson
+vlnk-x86	windows	windows-program VentoyVlnk x86	Vlnk/src Vlnk/vs/VentoyVlnk/VentoyVlnk
+freebsd-kmod	freebsd	freebsd-kmod	Unix/ventoy_unix_src/FreeBSD
+desktop-64	gui64	desktop 64	LinuxGUI/Ventoy2Disk StickCheck
+desktop-32	gui32	desktop 32	LinuxGUI/Ventoy2Disk StickCheck
+desktop-aa64	guiaa64	desktop aa64	LinuxGUI/Ventoy2Disk StickCheck
+dm-modules	boot	dm-modules	build/kernel-configs
+dragonfly	dragonfly	dragonfly	Unix/ventoy_unix_src/DragonFly Unix/ventoy_unix/DragonFly
+grub-mips64el-efi	boot-mips64	grub mips64el-efi	GRUB2/MOD_SRC StickCheck
+busybox-m64e	toolsmips64	busybox m64e	BUSYBOX
+small-tools-m64e	toolsmips64	small-tools m64e	BUSYBOX/chmod Ventoy2Disk/Ventoy2Disk/xz-embedded-20130513 LZIP VtoyTool VBLADE ZSTD
+dmsetup-m64e	toolsmips64	dmsetup m64e	
+exfat-m64e	toolsmips64	exfat m64e	
+vtoycli-m64e	toolsmips64	vtoycli m64e	vtoycli StickCheck
+gui-tools-m64e	toolsmips64	gui-tools m64e	Plugson/src LinuxGUI/Ventoy2Disk Vlnk/src StickCheck
+desktop-m64e	guimips64	desktop m64e	LinuxGUI/Ventoy2Disk StickCheck

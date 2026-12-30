@@ -6,7 +6,7 @@
     <meta http-equiv="pragma" content="no-cache">  
     <!-- HTTP 1.0 -->  
     <meta http-equiv="cache-control" content="no-cache">  
-    <title>Ventoy2Disk</title>
+    <title>LibreVentoy2Disk</title>
     <!-- Tell the browser to be responsive to screen width -->
     <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
     <!-- Bootstrap 3.3.5 -->
@@ -20,12 +20,6 @@
     <!-- AdminLTE Skins. Choose a skin from the css/skins
          folder instead of downloading all of them to reduce the load. -->    
     
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
     
     <!-- ./wrapper -->
     <!-- jQuery 2.1.4 -->
@@ -53,11 +47,16 @@
     }
     span.vtoy_ver {
         display:inline-block;
-        font-size:28px;
+        font-size:20px;
         font-weight:bold;
         color:red; 
         width:60%; 
         text-align:center;
+    }
+    div.vtoy_name {
+        font-size:13px;
+        text-align:center;
+        clear:both;
     }
     span.vtoy_part {
         display:inline-block;
@@ -248,7 +247,10 @@
                 </ul>
               </li>              
               <li role="presentation"><a role="menuitem" onclick="on_config_partition()"><span class="fa fa-check select"></span><span id='vtoy_menu_part_config'>分区设置</span><span class="fa fa-check select"></span></a></li>              
-              <li role="presentation"><a role="menuitem" onclick="on_clean_ventoy()"><span class="fa fa-check select"></span><span id='vtoy_menu_clean_ventoy'>清除 Ventoy</span><span class="fa fa-check select"></span></a></li>              
+              <li role="presentation"><a role="menuitem" onclick="on_clean_ventoy()"><span class="fa fa-check select"></span><span id='vtoy_menu_clean_ventoy'>清除 LibreVentoy</span><span class="fa fa-check select"></span></a></li>              
+              <li role="presentation"><a role="menuitem" onclick="on_check_stick()"><span class="fa fa-check select"></span><span id='vtoy_menu_check_stick'>Check Boot Files</span><span class="fa fa-check select"></span></a></li>              
+              <li role="presentation"><a role="menuitem" onclick="on_check_iso(0)"><span class="fa fa-check select"></span><span id='vtoy_menu_iso_quick'>Check ISOs (quick)</span><span class="fa fa-check select"></span></a></li>              
+              <li role="presentation"><a role="menuitem" onclick="on_check_iso(1)"><span class="fa fa-check select"></span><span id='vtoy_menu_iso_full'>Check ISOs (full)</span><span class="fa fa-check select"></span></a></li>              
               <li role="presentation"><a role="menuitem" onclick="on_show_all_device()"><span id='vtoy_check_show_all_dev' class="fa fa-check select"></span><span id='vtoy_menu_show_all_device'>显示所有设备</span><span class="fa fa-check select"></span></a></li>              
             </ul>
           </li>
@@ -279,23 +281,25 @@
         <div class="row" style="width:520px;margin-top:20px;">          
               <div class="box box-primary box-solid" style="float:left; width:250px;">
                 <div class="box-header with-border" style="text-align:center;">
-                  <h3 class="box-title" id="vtoy_local_ver_title" style="font-size: 14px;font-weight: bold;" >安装包内 Ventoy 版本</h3>              
+                  <h3 class="box-title" id="vtoy_local_ver_title" style="font-size: 14px;font-weight: bold;" >安装包内 LibreVentoy 版本</h3>              
                 </div>
-                <div class="box-body no-padding" style="height:40px;">
+                <div class="box-body no-padding" style="height:60px;">
                 <span class="vtoy_secure fa fa-lock" id="vtoy_select_secure_icon"></span>
                     <span class="vtoy_ver" id="vtoy_local_ver"></span>
                     <span class="vtoy_part" id="vtoy_local_part_style"></span>
+                    <div class="vtoy_name" id="vtoy_local_name"></div>
                 </div>
               </div>
               
               <div class="box box-primary box-solid" style="float:right; width:250px;">
                 <div class="box-header with-border" style="text-align:center;">
-                  <h3 class="box-title" id="vtoy_dev_ver_title" style="font-size: 14px;font-weight: bold;" >设备内部 Ventoy 版本</h3>              
+                  <h3 class="box-title" id="vtoy_dev_ver_title" style="font-size: 14px;font-weight: bold;" >设备内部 LibreVentoy 版本</h3>              
                 </div>
-                <div class="box-body no-padding" style="height:40px;">
+                <div class="box-body no-padding" style="height:60px;">
                     <span class="vtoy_secure fa fa-lock" id="vtoy_dev_secure_icon"></span>
                     <span class="vtoy_ver" id="vtoy_dev_ver"></span>
                     <span class="vtoy_part" id="vtoy_dev_part_style"></span>
+                    <div class="vtoy_name" id="vtoy_dev_name"></div>
                 </div>
               </div>
         </div>
@@ -312,6 +316,7 @@
             <button id="VtoyBtnInstall" onclick="on_vtoy_install()" class="btn btn-default" style="font-weight:bold; width:150px;margin-left:70px;">安装</button>
             <button id="VtoyBtnUpdate" onclick="on_vtoy_update()" class="btn btn-default" style="font-weight:bold; width:150px;margin-left:70px;">升级</button>
         </div>
+        <div class="row" id="vtoy_iso_list_date" style="width:520px;margin-top:12px;font-size:13px;font-weight:normal;text-align:center;"></div>
     </div>    
     
     
@@ -332,8 +337,9 @@
     
     var vtoy_in_progress = false;
     var vtoy_app_width = 550;
-    var vtoy_app_height = 400;
+    var vtoy_app_height = 425;
     var vtoy_cur_language;
+    var vtoy_iso_list_date = '';
     var vtoy_cur_lang_index = -1;
     var vtoy_client_language;
     var vtoy_selected_part_style = 0;
@@ -370,6 +376,19 @@
         }
     }
 
+    // When the list of known ISO files in this package was updated
+    function show_iso_list_date() {
+        var text = vtoy_cur_language ? vtoy_cur_language.STR_CHECK_ISO_LIST_DATE : '';
+        $('div#vtoy_iso_list_date').text(vtoy_iso_list_date && text ? text.replace('%s', vtoy_iso_list_date) : '');
+    }
+
+    // The title of the box says "Ventoy" if the disk has the original one.
+    function show_dev_name(name) {
+        var title = vtoy_cur_language.STR_DISK_VER;
+        $('div#vtoy_dev_name').text(name);
+        $('h3#vtoy_dev_ver_title').text(name === 'Ventoy' ? title.replace('LibreVentoy', name) : title);
+    }
+
     function update_language(lastIndex, newIndex) {
         if (lastIndex >= 0) {
             $('span#vtoy_check_' + lastIndex).css("visibility","hidden");
@@ -380,7 +399,8 @@
         
         $('a#vtoy_option').html(vtoy_cur_language.STR_MENU_OPTION + ' <span class="caret"></span>');
         $('h3#vtoy_local_ver_title').text(vtoy_cur_language.STR_LOCAL_VER);
-        $('h3#vtoy_dev_ver_title').text(vtoy_cur_language.STR_DISK_VER);
+        show_iso_list_date();
+        show_dev_name($('div#vtoy_dev_name').text());
         $('span#vtoy_status_title').text(vtoy_cur_language.STR_STATUS);
         
         if ($('#vtoy_preserve_space_checkbox').is(':checked')) {
@@ -398,6 +418,9 @@
         $('span#vtoy_menu_part_style').text(vtoy_cur_language.STR_MENU_PART_STYLE);
         $('span#vtoy_menu_part_config').text(vtoy_cur_language.STR_MENU_PART_CFG);
         $('span#vtoy_menu_clean_ventoy').text(vtoy_cur_language.STR_MENU_CLEAR);
+        $('span#vtoy_menu_check_stick').text(vtoy_cur_language.STR_CHECK_TITLE);
+        $('span#vtoy_menu_iso_quick').text(vtoy_cur_language.STR_CHECK_ISO_TITLE_QUICK);
+        $('span#vtoy_menu_iso_full').text(vtoy_cur_language.STR_CHECK_ISO_TITLE_FULL);
         $('span#vtoy_menu_show_all_device').text(vtoy_cur_language.STR_SHOW_ALL_DEV);
         
         $('span#vtoy_preserve_space_tip').text(vtoy_cur_language.STR_PRESERVE_SPACE);        
@@ -524,7 +547,7 @@
             }
             
             if (document.body.clientHeight > 400) {
-                $("#vtoy_set_part_cfg_modal_dlg").css("top", (document.body.clientHeight - 400) / 2);
+                $("#vtoy_set_part_cfg_modal_dlg").css("top", (document.body.clientHeight - 425) / 2);
             }
         }
         
@@ -594,7 +617,7 @@
 
     function MoveMainDivToCenter() {
         $('#vtoy_main_div').css("left", (document.body.clientWidth - 550) / 2);
-        $('#vtoy_main_div').css("top",(document.body.clientHeight - 400) / 2);
+        $('#vtoy_main_div').css("top",(document.body.clientHeight - 425) / 2);
     }
 
     // disable F5
@@ -615,6 +638,7 @@
         
         if (vtoy_cur_dev_list[index].vtoy_valid > 0) {
             $('span#vtoy_dev_ver').text(vtoy_cur_dev_list[index].vtoy_ver);
+            show_dev_name(vtoy_cur_dev_list[index].vtoy_name);
             $('span#vtoy_dev_part_style').text(vtoy_cur_dev_list[index].vtoy_partstyle ? 'GPT' : 'MBR');
             if (vtoy_cur_dev_list[index].vtoy_secure_boot) {
                 $('span#vtoy_dev_secure_icon').css("visibility","visible");
@@ -626,6 +650,7 @@
             
         } else {
             $('span#vtoy_dev_ver').text('');
+            show_dev_name('');
             $('span#vtoy_dev_part_style').text('');
             $('button#VtoyBtnUpdate').prop("disabled", true);
         }
@@ -725,7 +750,7 @@
                 } else if (data.result === 'reserve_invalid') {
                     ventoy_display_alert('error', vtoy_cur_language.STR_SPACE_VAL_INVALID);
                 } else {
-                    ventoy_display_alert('error', (op === 1) ? vtoy_cur_language.STR_INSTALL_FAILED : vtoy_cur_language.STR_UPDATE_FAILED);
+                    ventoy_display_alert('error', (data.result === 'inuse') ? vtoy_cur_language.STR_DISK_IN_USE : (op === 1) ? vtoy_cur_language.STR_INSTALL_FAILED : vtoy_cur_language.STR_UPDATE_FAILED);
                 }
                 
                 vtoy_in_progress = false;
@@ -764,7 +789,7 @@
             }else if (data.result === '4kn') {
                 ventoy_display_alert('error', vtoy_cur_language.STR_4KN_UNSUPPORTED);
             } else {
-                ventoy_display_alert('error', vtoy_cur_language.STR_INSTALL_FAILED);
+                ventoy_display_alert('error', (data.result === 'inuse') ? vtoy_cur_language.STR_DISK_IN_USE : vtoy_cur_language.STR_INSTALL_FAILED);
             }
         });
     }
@@ -844,7 +869,7 @@
                 progressDisableItem(vtoy_in_progress);
                 queryProgress(2);
             } else {
-                ventoy_display_alert('error', vtoy_cur_language.STR_UPDATE_FAILED);
+                ventoy_display_alert('error', (data.result === 'inuse') ? vtoy_cur_language.STR_DISK_IN_USE : vtoy_cur_language.STR_UPDATE_FAILED);
             }
         });
     }
@@ -873,6 +898,111 @@
                 update_ventoy(index);
             }
         });
+    }
+    
+    function on_check_stick() {
+        var index = $("#vtoy_dev_list").val();
+        
+        if (vtoy_cur_dev_list.length <= 0 || index < 0 || index >= vtoy_cur_dev_list.length) {
+            return;
+        }
+        
+        if (vtoy_in_progress) {
+            return;
+        }
+        
+        callVtoy({
+            method : 'check',
+            token : vtoy_current_token,
+            disk : vtoy_cur_dev_list[index].name
+        }, function(data) {
+            show_check_report(vtoy_cur_language.STR_CHECK_TITLE, data);
+        });
+    }
+    
+    // title is the title of the window, data has "check" and "report".
+    function show_check_report(title, data) {
+        var icon = (data.check === 0) ? 'fa-check-circle" style="color:green;' : 'fa-warning" style="color:#f39c12;';
+        // Each line is the name of a text, "=" and what to put in place of the %s. Some have a color and ":" in front.
+        var colors = {r : '#d32f2f', y : '#a86a00', g : '#1e8e3e'};
+        var report = (data.report ? data.report : 'STR_CHECK_FAILED=').split('|').map(function(line) {
+            var color = line.charAt(1) === ':' ? colors[line.charAt(0)] : '';
+            line = color ? line.substr(2) : line;
+            var pos = line.indexOf('=');
+            var text = pos < 0 ? line : vtoy_cur_language[line.substr(0, pos)].replace('%s', function() {
+                return line.substr(pos + 1);
+            });
+            return color ? '<b style="color:' + color + ';">' + text + '</b>' : text;
+        }).join('<br/>');
+        
+        Modal.alert({
+            title:'<span class="fa ' + icon + ' font-weight:bold;"> ' + title + '</span>', 
+            msg:'<div style="font-size:14px; max-height:400px; overflow:auto;">' + report + '</div>', 
+            btnok:vtoy_cur_language.STR_BTN_OK
+        });
+    }
+    
+    function on_check_iso(full) {
+        var index = $("#vtoy_dev_list").val();
+        
+        if (vtoy_cur_dev_list.length <= 0 || index < 0 || index >= vtoy_cur_dev_list.length) {
+            return;
+        }
+        
+        if (vtoy_in_progress) {
+            return;
+        }
+        
+        callVtoySync({
+            method : 'check_iso',
+            token : vtoy_current_token,
+            disk : vtoy_cur_dev_list[index].name,
+            full : full
+        }, function(data) {
+            if (data.result === 'success') {
+                vtoy_in_progress = true;
+                progressDisableItem(vtoy_in_progress);
+                watch_iso_check(full);
+            } else {
+                show_check_report(full ? vtoy_cur_language.STR_CHECK_ISO_TITLE_FULL : vtoy_cur_language.STR_CHECK_ISO_TITLE_QUICK, {report : 'STR_CHECK_ISO_FAILED='});
+            }
+        });
+    }
+    
+    // Shows how far the check is, with a button to stop it, and then the result.
+    function watch_iso_check(full) {
+        var stop = 0;
+        var title = full ? vtoy_cur_language.STR_CHECK_ISO_TITLE_FULL : vtoy_cur_language.STR_CHECK_ISO_TITLE_QUICK;
+        
+        Modal.alert({
+            title:title,
+            msg:'<div style="font-size:14px; font-weight:bold;" id="vtoy_iso_percent">0%</div>',
+            btnok:vtoy_cur_language.STR_BTN_CANCEL
+        }).on(function(e) {
+            stop = 1;
+        });
+        $('#msgAlertDiv .close').hide();
+        
+        var ask = function() {
+            callVtoy({
+                method : 'check_iso_state',
+                token : vtoy_current_token,
+                stop : stop
+            }, function(data) {
+                if (data.running === 1) {
+                    $('#vtoy_iso_percent').text(data.percent + '%');
+                    set_progress_bar(data.percent);
+                    setTimeout(ask, 500);
+                    return;
+                }
+                
+                vtoy_in_progress = false;
+                progressDisableItem(vtoy_in_progress);
+                set_progress_bar(0);
+                show_check_report(title, data.report ? data : {report : 'STR_CHECK_ISO_FAILED='});
+            });
+        };
+        setTimeout(ask, 500);
     }
     
     function on_clean_ventoy() {
@@ -924,7 +1054,7 @@
                                 });
                                 
                             } else {
-                                ventoy_display_alert('error', vtoy_cur_language.STR_CLEAR_FAILED);
+                                ventoy_display_alert('error', (data.result === 'inuse') ? vtoy_cur_language.STR_DISK_IN_USE : vtoy_cur_language.STR_CLEAR_FAILED);
                             }
                         });
                     }
@@ -946,11 +1076,13 @@
         }
         
         $('span#vtoy_dev_ver').text('');
+        show_dev_name('');
         $('span#vtoy_dev_part_style').text('');
         
         if (vtoy_cur_dev_list.length > 0) {
             if (vtoy_cur_dev_list[0].vtoy_valid > 0) {
                 $('span#vtoy_dev_ver').text(vtoy_cur_dev_list[0].vtoy_ver);
+                show_dev_name(vtoy_cur_dev_list[0].vtoy_name);
                 $('span#vtoy_dev_part_style').text(vtoy_cur_dev_list[0].vtoy_partstyle ? 'GPT' : 'MBR');
                 if (vtoy_cur_dev_list[0].vtoy_secure_boot) {
                     $('span#vtoy_dev_secure_icon').css("visibility","visible");
@@ -1071,6 +1203,9 @@
         }
         
         $('span#vtoy_local_ver').text(data.ventoy_ver);
+        $('div#vtoy_local_name').text(data.ventoy_name);
+        vtoy_iso_list_date = data.iso_list_date;
+        show_iso_list_date();
         
         callVtoySync({
             method : 'refresh_device',
@@ -1093,6 +1228,13 @@
                 queryProgress(1);
             } else if (data.process_type === 'update') {
                 queryProgress(2);
+            } else if (data.process_type === 'check_iso') {
+                callVtoySync({
+                    method : 'check_iso_state',
+                    token : vtoy_current_token
+                }, function(state) {
+                    watch_iso_check(state.full);
+                });
             }
         }
     });

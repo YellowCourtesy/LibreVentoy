@@ -740,7 +740,7 @@ out:
 
 static HANDLE g_FatPhyDrive;
 static UINT64 g_Part2StartSec;
-static int GetVentoyVersionFromFatFile(CHAR *VerBuf, size_t BufLen)
+static int GetVentoyVersionFromFatFile(CHAR *VerBuf, size_t BufLen, CHAR *NameBuf)
 {
     int rc = 1;
     int size = 0;
@@ -762,6 +762,8 @@ static int GetVentoyVersionFromFatFile(CHAR *VerBuf, size_t BufLen)
             buf[size] = 0;
 
             rc = 0;
+            // First, because ParseVentoyVersionFromString puts a 0 after the version.
+            stickcheck_product(NameBuf, buf);
             sprintf_s(VerBuf, BufLen, "%s", ParseVentoyVersionFromString(buf));
             free(buf);
         }
@@ -795,7 +797,7 @@ static int VentoyFatDiskRead(uint32 Sector, uint8 *Buffer, uint32 SectorCount)
 }
 
 
-int GetVentoyVerInPhyDrive(const PHY_DRIVE_INFO *pDriveInfo, UINT64 Part2StartSector, CHAR *VerBuf, size_t BufLen, BOOL *pSecureBoot)
+int GetVentoyVerInPhyDrive(const PHY_DRIVE_INFO *pDriveInfo, UINT64 Part2StartSector, CHAR *VerBuf, size_t BufLen, CHAR *NameBuf, BOOL *pSecureBoot)
 {
     int rc = 0;
     HANDLE hDrive;
@@ -817,7 +819,7 @@ int GetVentoyVerInPhyDrive(const PHY_DRIVE_INFO *pDriveInfo, UINT64 Part2StartSe
     if (0 == fl_attach_media(VentoyFatDiskRead, NULL))
     {
         Log("attach media success...");
-        rc = GetVentoyVersionFromFatFile(VerBuf, BufLen);
+        rc = GetVentoyVersionFromFatFile(VerBuf, BufLen, NameBuf);
     }
     else
     {
@@ -828,7 +830,7 @@ int GetVentoyVerInPhyDrive(const PHY_DRIVE_INFO *pDriveInfo, UINT64 Part2StartSe
     Log("GetVentoyVerInPhyDrive rc=%d...", rc);
     if (rc == 0)
     {
-        Log("VentoyVerInPhyDrive %d is <%s>...", pDriveInfo->PhyDrive, VerBuf);
+        Log("VentoyVerInPhyDrive %d is <%s> <%s>...", pDriveInfo->PhyDrive, NameBuf, VerBuf);
 
         flfile = fl_fopen("/EFI/BOOT/grubx64_real.efi", "rb");
         if (flfile)
@@ -948,6 +950,8 @@ int VentoyProcSecureBoot(BOOL SecureBoot)
 			fl_remove("/EFI/BOOT/grubx64_real.efi");
 			fl_remove("/EFI/BOOT/MokManager.efi");
 			fl_remove("/EFI/BOOT/mmx64.efi");
+			fl_remove("/EFI/BOOT/fbx64.efi");
+			fl_remove("/EFI/BOOT/fbx64.lst");
             fl_remove("/ENROLL_THIS_KEY_IN_MOKMANAGER.cer");
             fl_remove("/EFI/BOOT/grub.efi");
 
@@ -1373,7 +1377,7 @@ static int FormatPart1LargeFAT32(UINT64 DiskSizeBytes, int CluserSize)
         if (FR_OK == Ret)
         {
             Log("f_mount SUCCESS");
-            Ret = f_setlabel(TEXT("0:Ventoy"));
+            Ret = f_setlabel(TEXT("0:LibreVentoy"));
             if (FR_OK == Ret)
             {
                 Log("f_setlabel SUCCESS");
@@ -1659,7 +1663,7 @@ int ClearVentoyFromPhyDrive(HWND hWnd, PHY_DRIVE_INFO *pPhyDrive, char *pDrvLett
         }
     }
 
-    Log("Clear Ventoy successfully finished");
+    Log("Clear LibreVentoy successfully finished");
 
 	//Refresh Drive Layout
 	DeviceIoControl(hDrive, IOCTL_DISK_UPDATE_PROPERTIES, NULL, 0, NULL, 0, &dwSize, NULL);
@@ -1676,7 +1680,7 @@ End:
 
     if (rc == 0)
     {
-        Log("Mounting Ventoy Partition ....................... ");
+        Log("Mounting LibreVentoy Partition ....................... ");
         Sleep(1000);
 
         state = 0;
@@ -1840,7 +1844,7 @@ int InstallVentoy2FileImage(PHY_DRIVE_INFO *pPhyDrive, int PartStyle)
     fopen_s(&fp, "VentoySparseImg.vtsi", "wb+");
     if (!fp)
     {
-        Log("Failed to create Ventoy img file");
+        Log("Failed to create LibreVentoy img file");
         goto End;
     }
 
@@ -1932,7 +1936,7 @@ int InstallVentoy2FileImage(PHY_DRIVE_INFO *pPhyDrive, int PartStyle)
     fwrite(pImgFooter, 1, sizeof(VTSI_FOOTER), fp);
     fclose(fp);
 
-    Log("Writing Ventoy image file finished, the file size should be %llu .", data_offset + 512 + ((dataLen + 511) / 512 * 512));
+    Log("Writing LibreVentoy image file finished, the file size should be %llu .", data_offset + 512 + ((dataLen + 511) / 512 * 512));
 
     rc = 0;
 
@@ -2186,7 +2190,7 @@ End:
 
     if (rc == 0)
     {
-        Log("Mounting Ventoy Partition ....................... ");
+        Log("Mounting LibreVentoy Partition ....................... ");
         Sleep(1000);
 
         state = 0;
@@ -2563,7 +2567,7 @@ int PartitionResizeForVentoy(PHY_DRIVE_INFO *pPhyDrive)
 
     if (g_CLI_Mode)
     {
-        Log("### Ventoy non-destructive CLI installation successfully finished.");
+        Log("### LibreVentoy non-destructive CLI installation successfully finished.");
     }
     else
     {
@@ -2579,15 +2583,15 @@ int PartitionResizeForVentoy(PHY_DRIVE_INFO *pPhyDrive)
         {
             if (pPhyDrive->VentoyVersion[0] == 0)
             {
-                Log("After process the Ventoy version is still invalid");
+                Log("After process the LibreVentoy version is still invalid");
                 goto End;
             }
 
-            Log("### Ventoy non-destructive installation successfully finished <%s>", pPhyDrive->VentoyVersion);
+            Log("### LibreVentoy non-destructive installation successfully finished <%s>", pPhyDrive->VentoyVersion);
         }
         else
         {
-            Log("### Ventoy non-destructive installation successfully finished <not found>");
+            Log("### LibreVentoy non-destructive installation successfully finished <not found>");
         }
 
         InitComboxCtrl(g_DialogHwnd, PhyDrive);
@@ -3124,7 +3128,7 @@ int UpdateVentoy2PhyDrive(PHY_DRIVE_INFO *pPhyDrive, int TryId)
 
     PROGRESS_BAR_SET_POS(PT_FORMAT_PART2);
 
-    Log("Write Ventoy to disk ............................ ");
+    Log("Write LibreVentoy to disk ............................ ");
     if (0 != FormatPart2Fat(hDrive, StartSector))
     {
         rc = 1;

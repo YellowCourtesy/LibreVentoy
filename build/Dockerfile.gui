@@ -1,0 +1,8 @@
+# The build environment of the Linux programs plus GTK and Qt. The desktop
+# installers use the libraries of the system they run on, so they are compiled
+# against the old versions in Debian 10.
+ARG BASE
+FROM $BASE
+RUN apt-get -o Acquire::Check-Valid-Until=false -o Acquire::Retries=5 update \
+ && apt-get install -y --no-install-recommends libgtk-3-dev libgtk2.0-dev libglade2-dev qtbase5-dev \
+ && rm -rf /var/lib/apt/lists/*
