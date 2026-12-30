@@ -68,7 +68,7 @@ If the ISO is in the list of known ISO files, the list counts more than a checks
 
 Some distributions sign the whole ISO file and not its checksum. Put that signature file next to the ISO on the stick, with the name of the ISO and `.sig`, `.asc`, `.gpg` or `.sign` at the end, such as `archlinux-2026.12.01-x86_64.iso.sig`. Then run the full check of "Check ISOs". The boot menu does not use it.
 
-The installers have the keys of Alpine Linux, Arch Linux, Artix Linux, CachyOS, EndeavourOS, Manjaro, Proxmox and Tails for this, and also those of the distributions above, such as Gentoo. RSA and Ed25519 signatures with SHA-256 or SHA-512 count. For Arch Linux before 2023 and EndeavourOS before 2022, the distributions do not trust the old keys any more, so they are not included.
+The installers have the keys of Alpine Linux, Arch Linux, Artix Linux, CachyOS, EndeavourOS, Manjaro, Proxmox and Tails for this, and also those of the distributions above, such as Gentoo. RSA and Ed25519 signatures with SHA-256 or SHA-512 count. Arch Linux ISO files from before 2023 were signed with an older key, which is now in the list of revoked keys of Arch's `archlinux-keyring` package. So it is not included.
 
 | Answer | Meaning |
 |---|---|

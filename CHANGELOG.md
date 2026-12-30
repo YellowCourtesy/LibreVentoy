@@ -2,9 +2,9 @@
 
 What changed in each version of LibreVentoy. A version has two parts: 1.1.19-1.18 is version 1.18 of LibreVentoy, based on Ventoy 1.1.19. Up to 1.17.2 only the second part was there. `build/release-notes.sh` puts the part of a version into the text of its release.
 
-## 1.1.19-1.30
+## 1.1.19-1.31
 
-1.1.19-1.29 was never released, so its changes are here too.
+1.1.19-1.29 and 1.1.19-1.30 were never released, so their changes are here too.
 
 - **Signature of the ISO file itself:** put the signature file of an ISO next to it, such as `x.iso.sig`, and the full check of "Check ISOs" verifies the whole ISO file with it, without internet. For Alpine Linux, Arch Linux, Artix Linux, CachyOS, EndeavourOS, Gentoo, Manjaro, Proxmox and Tails. See "Signature of an ISO file" in the README.
 - **Ed25519 signatures** count too, also for checksum files. Arch Linux and Tails use them.
