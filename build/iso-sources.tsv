@@ -1,5 +1,5 @@
 # Where distributions publish the SHA-256 of their ISO files, for build/iso-hashes.py.
-# name	key in iso-keys (no file: signature not checked)	depth of folders	folders to skip	addresses (page: a web page with links, {4..6}: 4, 5 and 6)
+# name	key in iso-keys (no file: signature not checked)	depth of folders	folders to skip	addresses (page: a web page with links, {4..6}: 4, 5 and 6)	other (only if there is no SHA-256: take SHA-512 and MD5)
 AlmaLinux	almalinux	3	vault/[^/]+/(?!isos|$)|almalinux/[^/]+/(?!isos|$)	https://repo.almalinux.org/vault/ https://repo.almalinux.org/almalinux/
 Alpine Linux	alpine	3	alpine/[^/]+/(?!releases|$)|releases/(?!x86|aarch64|loong|$)	https://dl-cdn.alpinelinux.org/alpine/
 Arch Linux	arch	1	-	https://archive.archlinux.org/iso/ https://geo.mirror.pkgbuild.com/iso/
@@ -12,6 +12,7 @@ CentOS Stream	centos	4	org/(?!\d+-stream)|stream/(?!BaseOS|$)|BaseOS/[^/]+/(?!is
 Clonezilla	clonezilla	0	-	https://clonezilla.org/downloads/stable/checksums-contents.php
 Debian	debian	4	/(list|bt|log|source)-|/(jigdo|iso|list)-(bd|dlbd)|/(log|project|source|trace|tarball|webboot|hd-media)/	https://cdimage.debian.org/cdimage/archive/ https://cdimage.debian.org/debian-cd/ https://cdimage.debian.org/cdimage/unofficial/non-free/cd-including-firmware/archive/
 deepin	deepin	2	-	https://cdimage.deepin.com/releases/
+EndeavourOS	endeavouros	0	-	https://mirror.alpix.eu/endeavouros/iso/	other
 Fedora	fedora	5	/(os|tree|debug|jigdo|Packages|drpms|images|repodata|Docker|Container|Cloud|Vagrant|CloudImages|WSL|ostree|test)/|/[1-9]/	https://archive.fedoraproject.org/pub/archive/fedora/linux/releases/ https://dl.fedoraproject.org/pub/fedora/linux/releases/
 FreeBSD	freebsd	1	-	https://download.freebsd.org/releases/ISO-IMAGES/
 Garuda Linux	garuda	1	-	https://iso.builds.garudalinux.org/iso/latest/garuda/
@@ -32,6 +33,7 @@ Proxmox	proxmox	0	-	https://enterprise.proxmox.com/iso/
 Qubes OS	qubes	1	-	https://mirrors.edge.kernel.org/qubes/iso/
 Razorfin	razorfin	0	-	https://download.razorfin.org/razorfin-live-amd64.iso.sha256
 Rocky Linux	rocky	4	rocky/[^/]+/(?!isos|live|$)|/images/	https://dl.rockylinux.org/vault/rocky/ https://dl.rockylinux.org/pub/rocky/
+Slackware	slackware	1	-	https://mirrors.slackware.com/slackware/slackware-iso/	other
 Solus	solus	1	crew|staff|releasetesters	https://downloads.getsol.us/isos/
 SystemRescue	systemrescue	0	-	page:https://www.system-rescue.org/Download/
 Tails	tails	0	-	https://tails.net/install/v2/Tails/amd64/stable/latest.json

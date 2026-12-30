@@ -120,6 +120,12 @@
         "STR_CHECK_ISO_OTHER":"ليس الأصلي: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- الملف الذي ينشره %s بهذا الاسم له مجموع اختباري مختلف. نزّله مرة أخرى من الموقع الرسمي.",
         "STR_CHECK_ISO_LIST_DATE":"آخر تحديث لقيم التحقق من ISO: %s (يوم/شهر/سنة)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- هذا هو الملف الأصلي. وهو موجود في ملف المجاميع الاختبارية المجاور له، الموقع من %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- يطابق ملف المجاميع الاختبارية المجاور له، %s. لا يوجد توقيع يؤكد ذلك الملف.",
+        "STR_CHECK_ISO_NEAR_OTHER":"لا يطابق ملف المجاميع الاختبارية المجاور له: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- يحتوي %s على مجموع اختباري مختلف له. نزّل ملف ISO مرة أخرى من الموقع الرسمي.",
+        "STR_CHECK_ISO_FORGED":"لا تثق به: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- توقيع ملف المجاميع الاختبارية المجاور له، %s، غير صحيح. إما أن أحدًا غيّر ذلك الملف أو أنه تالف. نزّل الملفين مرة أخرى من الموقع الرسمي.",
 
         "STRXXX":""
     },
@@ -244,6 +250,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX": ""
     },
@@ -368,6 +380,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -492,6 +510,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -616,6 +640,12 @@
         "STR_CHECK_ISO_OTHER":"不是原版：%s",
         "STR_CHECK_ISO_OTHER_NOTE":"- %s 以此名称发布的文件校验和不同。请从官方网站重新下载。",
         "STR_CHECK_ISO_LIST_DATE":"ISO 校验值上次更新：%s（日/月/年）",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- 这是原版文件。它旁边的校验和文件中有它，该文件由 %s 签名。",
+        "STR_CHECK_ISO_NEAR_FITS":"- 它与旁边的校验和文件 %s 一致。但没有签名确认该文件。",
+        "STR_CHECK_ISO_NEAR_OTHER":"与旁边的校验和文件不符：%s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s 中它的校验和不同。请从官方网站重新下载此 ISO。",
+        "STR_CHECK_ISO_FORGED":"不要信任：%s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- 它旁边的校验和文件 %s 的签名不正确。该文件被人改过或已损坏。请从官方网站重新下载这两个文件。",
 
         "STRXXX":""
     },
@@ -740,6 +770,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -864,6 +900,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -988,6 +1030,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX": ""
     },
@@ -1112,6 +1160,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -1236,6 +1290,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -1360,6 +1420,12 @@
         "STR_CHECK_ISO_OTHER":"NÃO É O ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- O arquivo que %s publica com este nome tem outra soma de verificação. Baixe-o de novo do site oficial.",
         "STR_CHECK_ISO_LIST_DATE":"Última atualização dos hashes de ISO: %s (dd/mm/aaaa)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- É o arquivo original. Está no arquivo de somas de verificação ao lado dele, assinado por %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- Confere com o arquivo de somas de verificação ao lado dele, %s. Nenhuma assinatura confirma esse arquivo.",
+        "STR_CHECK_ISO_NEAR_OTHER":"NÃO CONFERE COM O ARQUIVO DE SOMAS DE VERIFICAÇÃO AO LADO: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s tem outra soma de verificação para ele. Baixe a ISO de novo do site oficial.",
+        "STR_CHECK_ISO_FORGED":"NÃO CONFIE: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- A assinatura do arquivo de somas de verificação ao lado dele, %s, está errada. Alguém alterou esse arquivo ou ele está danificado. Baixe os dois de novo do site oficial.",
 
         "STRXXX":""
     },
@@ -1484,6 +1550,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -1608,6 +1680,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -1732,6 +1810,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -1856,6 +1940,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -1980,6 +2070,12 @@
         "STR_CHECK_ISO_OTHER":"PAS L'ORIGINAL : %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- Le fichier que %s publie sous ce nom a une autre somme de contrôle. Téléchargez-le à nouveau depuis le site officiel.",
         "STR_CHECK_ISO_LIST_DATE":"Dernière mise à jour des hachages ISO : %s (jj/mm/aaaa)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- C'est le fichier original. Il figure dans le fichier de sommes de contrôle à côté de lui, signé par %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- Il correspond au fichier de sommes de contrôle à côté de lui, %s. Aucune signature ne confirme ce fichier.",
+        "STR_CHECK_ISO_NEAR_OTHER":"NE CORRESPOND PAS AU FICHIER DE SOMMES DE CONTRÔLE À CÔTÉ : %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s contient une autre somme de contrôle pour lui. Téléchargez à nouveau l'ISO depuis le site officiel.",
+        "STR_CHECK_ISO_FORGED":"NE PAS FAIRE CONFIANCE : %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- La signature du fichier de sommes de contrôle à côté de lui, %s, est fausse. Quelqu'un a modifié ce fichier ou il est endommagé. Téléchargez à nouveau les deux depuis le site officiel.",
 
         "STRXXX":""
     },
@@ -2104,6 +2200,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -2228,6 +2330,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -2352,6 +2460,12 @@
         "STR_CHECK_ISO_OTHER":"NO ES EL ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- El archivo que %s publica con este nombre tiene otra suma de verificación. Descárgalo de nuevo del sitio oficial.",
         "STR_CHECK_ISO_LIST_DATE":"Última actualización de los hashes de ISO: %s (dd/mm/aaaa)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- Es el archivo original. Está en el archivo de sumas de verificación que tiene al lado, firmado por %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- Coincide con el archivo de sumas de verificación que tiene al lado, %s. Ninguna firma confirma ese archivo.",
+        "STR_CHECK_ISO_NEAR_OTHER":"NO COINCIDE CON EL ARCHIVO DE SUMAS DE VERIFICACIÓN QUE TIENE AL LADO: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s tiene otra suma de verificación para él. Descarga la ISO de nuevo del sitio oficial.",
+        "STR_CHECK_ISO_FORGED":"NO TE FÍES: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- La firma del archivo de sumas de verificación que tiene al lado, %s, es incorrecta. Alguien cambió ese archivo o está dañado. Descarga los dos de nuevo del sitio oficial.",
 
         "STRXXX":""
     },
@@ -2476,6 +2590,12 @@
         "STR_CHECK_ISO_OTHER":"NO ES EL ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- El archivo que %s publica con este nombre tiene otra suma de verificación. Descárgalo de nuevo del sitio oficial.",
         "STR_CHECK_ISO_LIST_DATE":"Última actualización de los hashes de ISO: %s (dd/mm/aaaa)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- Es el archivo original. Está en el archivo de sumas de verificación que tiene al lado, firmado por %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- Coincide con el archivo de sumas de verificación que tiene al lado, %s. Ninguna firma confirma ese archivo.",
+        "STR_CHECK_ISO_NEAR_OTHER":"NO COINCIDE CON EL ARCHIVO DE SUMAS DE VERIFICACIÓN QUE TIENE AL LADO: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s tiene otra suma de verificación para él. Descarga la ISO de nuevo del sitio oficial.",
+        "STR_CHECK_ISO_FORGED":"NO TE FÍES: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- La firma del archivo de sumas de verificación que tiene al lado, %s, es incorrecta. Alguien cambió ese archivo o está dañado. Descarga los dos de nuevo del sitio oficial.",
 
         "STRXXX":""
     },
@@ -2600,6 +2720,12 @@
         "STR_CHECK_ISO_OTHER":"НЕ ОРИГИНАЛ: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- У файла, который %s публикует под этим именем, другая контрольная сумма. Скачайте его ещё раз с официального сайта.",
         "STR_CHECK_ISO_LIST_DATE":"Последнее обновление хешей ISO: %s (дд/мм/гггг)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- Это оригинальный файл. Он есть в файле контрольных сумм рядом с ним, подпись: %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- Он соответствует файлу контрольных сумм рядом с ним, %s. Подписи, подтверждающей этот файл, нет.",
+        "STR_CHECK_ISO_NEAR_OTHER":"НЕ СООТВЕТСТВУЕТ ФАЙЛУ КОНТРОЛЬНЫХ СУММ РЯДОМ: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- В %s для него другая контрольная сумма. Скачайте ISO ещё раз с официального сайта.",
+        "STR_CHECK_ISO_FORGED":"НЕ ДОВЕРЯЙТЕ: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- Подпись файла контрольных сумм рядом с ним, %s, неверна. Кто-то изменил этот файл, или он повреждён. Скачайте оба файла ещё раз с официального сайта.",
 
         "STRXXX":""
     },
@@ -2724,6 +2850,12 @@
         "STR_CHECK_ISO_OTHER":"আসল নয়: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- %s এই নামে যে ফাইল প্রকাশ করে তার চেকসাম আলাদা। অফিসিয়াল সাইট থেকে এটি আবার ডাউনলোড করুন।",
         "STR_CHECK_ISO_LIST_DATE":"ISO যাচাই হ্যাশের সর্বশেষ আপডেট: %s (দিন/মাস/বছর)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- এটি আসল ফাইল। এর পাশের চেকসাম ফাইলে এটি আছে, যা %s স্বাক্ষর করেছে।",
+        "STR_CHECK_ISO_NEAR_FITS":"- এটি এর পাশের চেকসাম ফাইল %s-এর সঙ্গে মেলে। কোনো স্বাক্ষর সেই ফাইল নিশ্চিত করে না।",
+        "STR_CHECK_ISO_NEAR_OTHER":"পাশের চেকসাম ফাইলের সঙ্গে মেলে না: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s-এ এর জন্য অন্য চেকসাম আছে। অফিসিয়াল সাইট থেকে ISO আবার ডাউনলোড করুন।",
+        "STR_CHECK_ISO_FORGED":"বিশ্বাস করবেন না: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- এর পাশের চেকসাম ফাইল %s-এর স্বাক্ষর ভুল। কেউ সেই ফাইল বদলেছে, অথবা সেটি ক্ষতিগ্রস্ত। অফিসিয়াল সাইট থেকে দুটিই আবার ডাউনলোড করুন।",
 
         "STRXXX":""
     },
@@ -2848,6 +2980,12 @@
         "STR_CHECK_ISO_OTHER":"मूल फ़ाइल नहीं: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- %s इस नाम से जो फ़ाइल प्रकाशित करता है उसका चेकसम अलग है। इसे आधिकारिक साइट से फिर से डाउनलोड करें।",
         "STR_CHECK_ISO_LIST_DATE":"ISO सत्यापन हैश का पिछला अपडेट: %s (दिन/माह/वर्ष)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- यह मूल फ़ाइल है। यह इसके साथ रखी चेकसम फ़ाइल में है, जिस पर %s के हस्ताक्षर हैं।",
+        "STR_CHECK_ISO_NEAR_FITS":"- यह इसके साथ रखी चेकसम फ़ाइल %s से मेल खाती है। कोई हस्ताक्षर उस फ़ाइल की पुष्टि नहीं करता।",
+        "STR_CHECK_ISO_NEAR_OTHER":"साथ रखी चेकसम फ़ाइल से मेल नहीं खाती: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s में इसके लिए अलग चेकसम है। ISO को आधिकारिक साइट से फिर से डाउनलोड करें।",
+        "STR_CHECK_ISO_FORGED":"भरोसा न करें: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- इसके साथ रखी चेकसम फ़ाइल %s का हस्ताक्षर गलत है। किसी ने वह फ़ाइल बदली है, या वह खराब है। दोनों को आधिकारिक साइट से फिर से डाउनलोड करें।",
 
         "STRXXX":""
     },
@@ -2972,6 +3110,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -3096,6 +3240,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -3220,6 +3370,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -3344,6 +3500,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -3468,6 +3630,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -3592,6 +3760,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -3716,6 +3890,12 @@
         "STR_CHECK_ISO_OTHER":"不是原版：%s",
         "STR_CHECK_ISO_OTHER_NOTE":"- %s 以此名稱發布的檔案校驗和不同。請從官方網站重新下載。",
         "STR_CHECK_ISO_LIST_DATE":"ISO 校驗值上次更新：%s（日/月/年）",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- 這是原版檔案。它旁邊的校驗和檔案中有它，該檔案由 %s 簽章。",
+        "STR_CHECK_ISO_NEAR_FITS":"- 它與旁邊的校驗和檔案 %s 一致。但沒有簽章確認該檔案。",
+        "STR_CHECK_ISO_NEAR_OTHER":"與旁邊的校驗和檔案不符：%s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s 中它的校驗和不同。請從官方網站重新下載此 ISO。",
+        "STR_CHECK_ISO_FORGED":"不要信任：%s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- 它旁邊的校驗和檔案 %s 的簽章不正確。該檔案被人改過或已損毀。請從官方網站重新下載這兩個檔案。",
 
         "STRXXX":""
     },
@@ -3840,6 +4020,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -3964,6 +4150,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -4088,6 +4280,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -4212,6 +4410,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -4336,6 +4540,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -4460,6 +4670,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -4584,6 +4800,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -4708,6 +4930,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -4832,6 +5060,12 @@
         "STR_CHECK_ISO_OTHER":"NÃO É O ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- O ficheiro que %s publica com este nome tem outra soma de verificação. Transfira-o novamente do site oficial.",
         "STR_CHECK_ISO_LIST_DATE":"Última atualização dos hashes de ISO: %s (dd/mm/aaaa)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- É o ficheiro original. Está no ficheiro de somas de verificação ao lado dele, assinado por %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- Corresponde ao ficheiro de somas de verificação ao lado dele, %s. Nenhuma assinatura confirma esse ficheiro.",
+        "STR_CHECK_ISO_NEAR_OTHER":"NÃO CORRESPONDE AO FICHEIRO DE SOMAS DE VERIFICAÇÃO AO LADO: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s tem outra soma de verificação para ele. Transfira a ISO novamente do site oficial.",
+        "STR_CHECK_ISO_FORGED":"NÃO CONFIE: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- A assinatura do ficheiro de somas de verificação ao lado dele, %s, está errada. Alguém alterou esse ficheiro ou está danificado. Transfira os dois novamente do site oficial.",
 
         "STRXXX":""
     },
@@ -4956,6 +5190,12 @@
         "STR_CHECK_ISO_OTHER":"BUKAN YANG ASLI: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- Berkas yang diterbitkan %s dengan nama ini memiliki checksum lain. Unduh lagi dari situs resmi.",
         "STR_CHECK_ISO_LIST_DATE":"Pembaruan terakhir hash verifikasi ISO: %s (hh/bb/tttt)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- Ini berkas asli. Berkas checksum di sebelahnya memuatnya, ditandatangani oleh %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- Cocok dengan berkas checksum di sebelahnya, %s. Tidak ada tanda tangan yang memastikan berkas itu.",
+        "STR_CHECK_ISO_NEAR_OTHER":"TIDAK COCOK DENGAN BERKAS CHECKSUM DI SEBELAHNYA: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s memuat checksum lain untuknya. Unduh ISO lagi dari situs resmi.",
+        "STR_CHECK_ISO_FORGED":"JANGAN DIPERCAYA: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- Tanda tangan berkas checksum di sebelahnya, %s, salah. Seseorang mengubah berkas itu, atau berkas itu rusak. Unduh keduanya lagi dari situs resmi.",
 
         "STRXXX":""
     },
@@ -5080,6 +5320,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -5204,6 +5450,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -5328,6 +5580,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -5453,6 +5711,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },    
@@ -5577,6 +5841,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -5701,6 +5971,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -5825,6 +6101,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -5949,6 +6231,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -6073,6 +6361,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -6198,6 +6492,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -6322,6 +6622,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -6446,6 +6752,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     },
@@ -6570,6 +6882,12 @@
         "STR_CHECK_ISO_OTHER":"NOT THE ORIGINAL: %s",
         "STR_CHECK_ISO_OTHER_NOTE":"- The file that %s publishes under this name has another checksum. Download it again from the official site.",
         "STR_CHECK_ISO_LIST_DATE":"Last ISO verification hash update: %s (dd/mm/yyyy)",
+        "STR_CHECK_ISO_NEAR_SIGNED":"- It is the original file. The checksum file next to it has it, signed by %s.",
+        "STR_CHECK_ISO_NEAR_FITS":"- It fits the checksum file next to it, %s. No signature confirms that file.",
+        "STR_CHECK_ISO_NEAR_OTHER":"DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s",
+        "STR_CHECK_ISO_NEAR_OTHER_NOTE":"- %s has another checksum for it. Download the ISO again from the official site.",
+        "STR_CHECK_ISO_FORGED":"DO NOT TRUST: %s",
+        "STR_CHECK_ISO_FORGED_NOTE":"- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.",
 
         "STRXXX":""
     }

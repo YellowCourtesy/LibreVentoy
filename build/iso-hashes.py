@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect the SHA-256 checksums that distributions publish for their ISO files.
+"""Collect the checksums that distributions publish for their ISO files.
 
 build/iso-hashes.py [NAME...]    all distributions of build/iso-sources.tsv, or only these
 
@@ -7,6 +7,8 @@ Writes INSTALL/ventoy/iso_known.txt, which "Check ISOs" and the boot menu use
 without internet. Entries that are already there stay, because many mirrors
 delete old versions. It never downloads an ISO. A checksum only counts as
 signed if gpgv accepts its signature with the keys in build/iso-keys/NAME.gpg.
+All are SHA-256, apart from the distributions that publish only SHA-512 or MD5.
+Those have "other" in the last column of iso-sources.tsv.
 
 build/iso-done.txt has the folders of old releases, which the next run skips:
 everything in them was read, and nothing in them changed for a year. A folder
@@ -28,6 +30,7 @@ OLD = (datetime.date.today() - datetime.timedelta(days=365)).isoformat()
 MONTHS = 'JanFebMarAprMayJunJulAugSepOctNovDec'
 MAX_FILE = 16 << 20
 SUMS = re.compile(r'(sha-?256|checksum|digests|signed-hashes)', re.I)
+SUMS_OTHER = re.compile(r'\.iso\.(sha512|md5)(sum)?$', re.I)
 SIGNATURE = ('.gpg', '.sign', '.asc', '.sig')
 OTHER = re.compile(r'(\.(torrent|zsync|jigdo|template|list|manifest|log|iso|img|xz|zst|gz|bz2|zip|rpm|packages|json|txt\.mirrorlist|mirrorlist|metalink|meta4)$)|sha512|sha1|md5|b2sum', re.I)
 # LibreVentoy starts nothing on these, so their files would only make the list longer.
@@ -46,7 +49,7 @@ def get(url):
     with lock:
         limit = limits.setdefault(server, threading.Semaphore(4))
         requests[server] = requests.get(server, 0) + 1
-    for wait in (2, 10, 0):
+    for wait in (2, 10, 30, 0):
         try:
             with limit, urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'iso-hashes/1.0'}), timeout=40) as r:
                 data = r.read(MAX_FILE + 1)
@@ -100,7 +103,13 @@ def page(url):
             not u.endswith(SIGNATURE) and not OTHER.search(re.sub(r'\.iso(?=[.-])', '', u.rsplit('/', 1)[-1]))}
 
 
-def find(pool, tops, skip, depth, done, seen):
+def wanted(name, other):
+    """True if this is a checksum file. other: also take SHA-512 and MD5."""
+    return bool(other and SUMS_OTHER.search(name) or SUMS.search(name) and not name.lower().endswith(SIGNATURE) and
+                not OTHER.search(re.sub(r'\.iso(?=[.-])', '', name)))
+
+
+def find(pool, tops, skip, depth, done, seen, other=False):
     """Yield (address of a checksum file, names next to it) below the folders. seen gets all folders that were read."""
     todo = {pool.submit(links, u): (u, 0) for u in tops}
     while todo:
@@ -114,7 +123,7 @@ def find(pool, tops, skip, depth, done, seen):
                         continue
                     if level < depth and not ARCH.search(n) and not (skip and re.search(skip, urllib.parse.unquote(url + n))):
                         todo[pool.submit(links, url + n)] = (url + n, level + 1)
-                elif SUMS.search(n) and not n.lower().endswith(SIGNATURE) and not OTHER.search(re.sub(r'\.iso(?=[.-])', '', n)):
+                elif wanted(n, other):
                     yield url + n, names
 
 
@@ -147,18 +156,19 @@ def from_json(node):
         yield from from_json(v)
 
 
-def parse(text, source):
-    """Yield (SHA-256, name of the ISO)."""
+def parse(text, source, other=False):
+    """Yield (checksum, name of the ISO)."""
+    digits = '[0-9a-fA-F]{64}' + ('|[0-9a-fA-F]{128}|[0-9a-fA-F]{32}' if other else '')
     if text.lstrip().startswith('{'):
         text = '\n'.join(from_json(json.loads(text)))
-    alone = re.sub(r'([.-](sha256(sums?)?(\.txt)?|checksum))+$', '', urllib.parse.unquote(source.rsplit('/', 1)[1]), flags=re.I)
+    alone = re.sub(r'([.-](sha256(sums?)?(\.txt)?|checksum|sha512(sum)?|md5(sum)?))+$', '', urllib.parse.unquote(source.rsplit('/', 1)[1]), flags=re.I)
     for line in text.splitlines():
         line = re.sub(r'<[^>]+>', ' ', line).strip()
-        m = (re.fullmatch(r'([0-9a-fA-F]{64})\s+[* ]?(.+)', line) or
+        m = (re.fullmatch(r'(' + digits + r')\s+[* ]?(.+)', line) or
              re.fullmatch(r'SHA256\s*\((?P<n>.+)\)\s*=\s*(?P<h>[0-9a-fA-F]{64})', line))
         if m:
             sha, name = (m['h'], m['n']) if 'h' in m.groupdict() else m.groups()
-        elif re.fullmatch(r'[0-9a-fA-F]{64}', line):
+        elif re.fullmatch(digits, line):
             sha, name = line, alone
         else:
             continue
@@ -203,8 +213,8 @@ def save_done(done):
     os.replace(DONE + '.new', DONE)
 
 
-def one(url, names, key):
-    """A list of (SHA-256, name of the ISO, signed), and if everything could be read."""
+def one(url, names, key, other=False):
+    """A list of (checksum, name of the ISO, signed), and if everything could be read."""
     data = get(url)
     if data is None:
         return [], False
@@ -222,7 +232,7 @@ def one(url, names, key):
                     content = content or b''
                     # CentOS signs a copy of the list.
                     good = verify(content, None, key) if b'PGP SIGNED MESSAGE' in content else verify(data, content, key)
-    return [(sha, iso, good is not None) for sha, iso in parse((data if good is None else good).decode('utf-8', 'replace'), url)], complete
+    return [(sha, iso, good is not None) for sha, iso in parse((data if good is None else good).decode('utf-8', 'replace'), url, other)], complete
 
 
 def moving(name):
@@ -240,8 +250,9 @@ def load(path):
             line = line.rstrip('\n')
             if line.startswith('= '):
                 current = known.setdefault(line[2:], {})
-            elif re.match(r'[0-9a-f]{64} [SsUu] ', line):
-                current[line[67:], line[:64]] = line[65] in 'Ss'
+            elif re.match(r'([0-9a-f]{64}|[0-9a-f]{128}|[0-9a-f]{32}) [SsUu] ', line):
+                sha, flag, name = line.split(' ', 2)
+                current[name, sha] = flag in 'Ss'
     return known
 
 
@@ -249,7 +260,7 @@ def save(path, known):
     count = {}
     for entries in known.values():
         for name, sha in entries:
-            count.setdefault(name.lower(), set()).add(sha)
+            count.setdefault((name.lower(), len(sha)), set()).add(sha)
     # The installers and the menu show this date. It stays if there is nothing new.
     date = time.strftime('%Y-%m-%d', time.gmtime())
     if os.path.exists(path) and known == load(path):
@@ -258,7 +269,7 @@ def save(path, known):
         date = old[1] if old else date
     # First next to it, so that a cancelled run never leaves half a file.
     with open(path + '.new', 'w', encoding='ascii', newline='\n') as f:
-        f.write('# SHA-256 checksums of ISO files, as their distributions publish them. Made by build/iso-hashes.py.\n'
+        f.write('# Checksums of ISO files, as their distributions publish them. SHA-256 if there is one. Made by build/iso-hashes.py.\n'
                 '# S: the signature of the checksum was verified. U: there was none that could be verified.\n'
                 '# Small letter: other files have or will get the same name, so another checksum means nothing.\n'
                 '# Updated: %s\n' % date)
@@ -266,7 +277,7 @@ def save(path, known):
             f.write('= %s\n' % distro)
             for (name, sha), signed in sorted(known[distro].items()):
                 flag = 'S' if signed else 'U'
-                f.write('%s %s %s\n' % (sha, flag.lower() if moving(name) or len(count[name.lower()]) > 1 else flag, name))
+                f.write('%s %s %s\n' % (sha, flag.lower() if moving(name) or len(count[name.lower(), len(sha)]) > 1 else flag, name))
     os.replace(path + '.new', path)
 
 
@@ -292,7 +303,7 @@ def report():
 
 
 def collect(line, known, all_done):
-    name, key, depth, skip, tops = line.rstrip('\n').split('\t')
+    name, key, depth, skip, tops, *other = line.rstrip('\n').split('\t')
     with lock:
         running.add(name)
     key = os.path.join(HERE, 'iso-keys', key + '.gpg')
@@ -301,8 +312,8 @@ def collect(line, known, all_done):
     done = all_done[name][1] if name in known and all_done.get(name, ('',))[0] == mark else set()
     with concurrent.futures.ThreadPoolExecutor(8) as walk, concurrent.futures.ThreadPoolExecutor(8) as read:
         tops = [t for top in tops.split() for t in expand(top)]
-        for url, names in find(walk, [t for t in tops if t.endswith('/') and not t.startswith('page:')], '' if skip == '-' else skip, int(depth), done, seen):
-            files[url] = read.submit(one, url, names, key)
+        for url, names in find(walk, [t for t in tops if t.endswith('/') and not t.startswith('page:')], '' if skip == '-' else skip, int(depth), done, seen, other):
+            files[url] = read.submit(one, url, names, key, other)
         for url in tops:
             for u in page(url[5:]) if url.startswith('page:') else () if url.endswith('/') else (url,):
                 files[u] = read.submit(one, u, {u.rsplit('/', 1)[1] + e for e in SIGNATURE}, key)

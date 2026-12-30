@@ -27,7 +27,7 @@ Settings files and folders on the stick keep Ventoy's names, such as `ventoy/ven
 
 ### Known ISO files
 
-The list has the SHA-256 of more than 11,000 ISO files, old versions included: [INSTALL/ventoy/iso_known.txt](INSTALL/ventoy/iso_known.txt). The answers of the full check:
+The list has the checksums of more than 12,000 ISO files, old versions included: [INSTALL/ventoy/iso_known.txt](INSTALL/ventoy/iso_known.txt). The answers of the full check:
 
 | Answer | Meaning |
 |---|---|
@@ -38,11 +38,28 @@ The list has the SHA-256 of more than 11,000 ISO files, old versions included: [
 
 * Some distributions use the same name for each new version, such as `archlinux-x86_64.iso`. With such a name, another checksum is "not in the list" and not "not the original".
 * Someone who changed an ISO can also change its name. Then it is "not in the list".
-* Not in the list: Windows, because Microsoft's download page refuses automatic requests, and ISO files whose distribution does not publish a SHA-256.
+* Not in the list: Windows, because Microsoft's download page refuses automatic requests, and ISO files whose distribution does not publish a checksum.
+* EndeavourOS and Slackware publish only SHA-512 or MD5. Those are only compared if the file still has its original name.
 
 The main window of the installers and the boot menu show the date of the last update that added something to the list.
 
 Neither the stick nor the installers use the internet for this.
+
+### Checksum files next to an ISO
+
+For an ISO that is newer than the list or not in it: download the checksum file of the distribution and its signature, and put them in the same folder of the stick as the ISO. Then run the full check of "Check ISOs". The boot menu does not use these files.
+
+* **Checksum file:** names like `SHA256SUMS`, `sha256sum.txt`, `...-CHECKSUM`, `....iso.sha512`, `....iso.md5` or `....iso.DIGESTS`, up to 1 MB. SHA-256, SHA-512 and MD5 count, SHA-1 does not.
+* **Signature:** a file with the same name and `.gpg`, `.sign`, `.asc` or `.sig` at the end, or inside the checksum file. The installers have the keys of AlmaLinux, CentOS, Debian, Fedora, Gentoo, Kali Linux, Linux Mint, openSUSE, Oracle Linux, Qubes OS, Rocky Linux and Ubuntu. Only RSA signatures with SHA-256 or SHA-512 count.
+
+| Answer | Meaning |
+|---|---|
+| Original | The checksum fits, and one of these distributions signed it |
+| Fits the checksum file | The checksum fits, but no known key signed it. That proves that the download is complete, not that it is the original |
+| Does not fit the checksum file, or not the original | The file has another checksum |
+| Do not trust | The signature is wrong. The checksum file was changed or is damaged |
+
+If the ISO is in the list of known ISO files, the list counts more than a checksum file next to it. If the list has another checksum for its name, only a signed file can change the answer.
 
 Only the workflow on GitHub makes the list, from the addresses in `build/iso-sources.tsv`, with the script `build/iso-hashes.py`: Actions, "LibreVentoy CI", "Run workflow", branch `Testing`, and tick "Only update the list of known ISO files". It checks the signatures of the distributions with the keys in `build/iso-keys/`. GitHub and Sigstore confirm which run and which commit made the file (an attestation), and no build starts with a list that has no such proof. `build/iso-proof.sh` checks it on your computer, it needs the program `gh`. The first run reads everything. Later ones skip folders of old releases that they have already read and that have not changed for a year, see `build/iso-done.txt`.
 

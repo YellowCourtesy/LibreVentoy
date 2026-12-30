@@ -176,6 +176,7 @@ pkg=$work/$dir
 mkdir -p "$pkg/boot" "$pkg/ventoy" "$pkg/tool"
 echo "$version" > "$pkg/ventoy/version"
 cp "$inst/ventoy/iso_known.txt" "$pkg/ventoy/"
+python3 "$here/iso-keys.py" "$pkg/ventoy/iso_keys.txt"
 # Only the installers show the name "Standard".
 echo "${edition:-Standard}" > "$pkg/ventoy/edition"
 xz32 "$img" > "$pkg/ventoy/ventoy.disk.img.xz"

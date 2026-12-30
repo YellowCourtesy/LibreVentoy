@@ -3,10 +3,10 @@
 
 Usage: test/isocheck.py VTOYCLI [NUMBER_OF_RANDOM_TESTS]
 
-Makes small ISO files in memory (/dev/shm). Needs xorriso and mksquashfs, and
-no root.
+Makes small ISO files in memory (/dev/shm). Needs xorriso, mksquashfs and gpg,
+and no root.
 """
-import hashlib, os, random, shutil, subprocess, sys, tempfile
+import hashlib, importlib.util, os, random, shutil, subprocess, sys, tempfile
 
 vtoycli = os.path.abspath(sys.argv[1])
 rounds = int(sys.argv[2]) if len(sys.argv) > 2 else 200
@@ -61,7 +61,7 @@ def fill(files):
     os.mkdir(stick)
     for path, data in files.items():
         os.makedirs(os.path.dirname(f'{stick}/{path}'), exist_ok=True)
-        open(f'{stick}/{path}', 'wb').write(data)
+        open(f'{stick}/{path}', 'wb').write(data.encode() if isinstance(data, str) else data)
 
 
 def expect(name, files, code, *texts, mode='full', without=()):
@@ -159,6 +159,117 @@ expect('replaced by the original, same time', None, 0, FINE, ORIGINAL, without=[
 for broken in (b'', b'= ', f'= X\n{sha(fedora)}'.encode(), b'= X\n' + noise.randbytes(5000), f'{sha(fedora)} S live.iso'.encode()):
     open(work.name + '/ventoy/iso_known.txt', 'wb').write(broken)
     expect('broken list', {'live.iso': fedora}, 0, FINE)
+
+# Distributions without SHA-256
+sha512, md5 = (lambda d: hashlib.sha512(d).hexdigest()), (lambda d: hashlib.md5(d).hexdigest())
+known('= Example Linux', f'{sha512(live)} U live.iso', f'{md5(debian)} U debian.iso', f'{sha512(live)} U fedora.iso', f'{md5(live)} U other.iso')
+expect('SHA-512', {'live.iso': live}, 0, FINE, PUBLISHED, sha(live))
+expect('MD5', {'debian.iso': debian}, 0, FINE, PUBLISHED)
+expect('another SHA-512', {'fedora.iso': fedora}, 1, OTHER + 'fedora.iso')
+expect('another MD5', {'other.iso': fedora}, 1, OTHER + 'other.iso')
+
+# Checksum files next to the ISO
+known('= Example Linux')
+home = work.name + '/gpg'
+os.mkdir(home, 0o700)
+gpg = lambda *a: run('gpg', '--homedir', home, '--batch', '--yes', '--pinentry-mode', 'loopback', '--passphrase', '', *a)
+spec = importlib.util.spec_from_file_location('iso_keys', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'build', 'iso-keys.py'))
+iso_keys = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(iso_keys)
+keys = '# comment\n'
+for user, bits in ('alpha', 2048), ('beta', 3072), ('gamma', 4096), ('stranger', 2048):
+    gpg('--quick-gen-key', user, f'rsa{bits}', 'sign', 'never')
+    gpg('--output', f'{home}/{user}.key', '--export', user)
+    if user != 'stranger':
+        keys += f'= {user.title()} Linux\n' + ''.join(k + '\n' for k in iso_keys.keys(f'{home}/{user}.key'))
+open(work.name + '/ventoy/iso_keys.txt', 'w').write(keys)
+
+
+def sign(data, user, how, *options):
+    """how: --detach-sign or --clear-sign"""
+    open(home + '/data', 'wb').write(data.encode() if isinstance(data, str) else data)
+    gpg('--local-user', user, *options, '--output', home + '/out', how, home + '/data')
+    return open(home + '/out', 'rb').read()
+
+
+SIGNED, FITS, NOT_FIT, FORGED = 'The checksum file next to it has it, signed by ', 'It fits the checksum file next to it, ', 'DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: ', 'DO NOT TRUST: '
+ALL = (SIGNED, FITS, NOT_FIT, FORGED, OTHER)
+def near(name, files, code, *texts):
+    expect(name, files, code, *texts, without=[t for t in ALL if not any(t in x for x in texts)])
+
+sums = f'{other}  other.iso\n{sha(live)}  live.iso\n'
+wrong = f'{other}  live.iso\n'
+for user, name in ('alpha', 'Alpha Linux'), ('beta', 'Beta Linux'), ('gamma', 'Gamma Linux'):
+    for digest in 'SHA256', 'SHA512':
+        for options in ([], ['--armor'], ['--textmode']):
+            near(f'signed by {name}, {digest} {options}', {'x/live.iso': live, 'x/SHA256SUMS': sums,
+                 'x/SHA256SUMS.gpg': sign(sums, user, '--detach-sign', '--digest-algo', digest, *options)}, 0, FINE, SIGNED + name)
+        near(f'signed inside, {name}, {digest}', {'live.iso': live, 'live-CHECKSUM': sign(sums, user, '--clear-sign', '--digest-algo', digest)}, 0, FINE, SIGNED + name)
+good_sig = sign(sums, 'alpha', '--detach-sign')
+clear = sign('- dashes  \n\n' + sums + '\n\n', 'alpha', '--clear-sign')
+near('signed inside, with dashes and spaces', {'live.iso': live, 'CHECKSUM': clear}, 0, SIGNED + 'Alpha Linux')
+near('signed inside, lines from Windows', {'live.iso': live, 'CHECKSUM': clear.replace(b'\n', b'\r\n')}, 0, SIGNED + 'Alpha Linux')
+near('signed copy of the list', {'live.iso': live, 'sha256sum.txt': sums, 'sha256sum.txt.asc': sign(sums, 'beta', '--clear-sign')}, 0, SIGNED + 'Beta Linux')
+near('signature without .txt', {'live.iso': live, 'sha256sum.txt': sums, 'sha256sum.gpg': good_sig}, 0, SIGNED + 'Alpha Linux')
+near('second signature', {'live.iso': live, 'SHA256SUMS': sums, 'SHA256SUMS.sign': sign(sums, 'stranger', '--detach-sign') + good_sig}, 0, SIGNED + 'Alpha Linux')
+near('SHA-1 signature', {'live.iso': live, 'SHA256SUMS': sums, 'SHA256SUMS.sign': sign(sums, 'alpha', '--detach-sign', '--digest-algo', 'SHA1', '--allow-weak-digest-algos')}, 0, FITS + 'SHA256SUMS')
+near('unknown key', {'live.iso': live, 'SHA256SUMS': sums, 'SHA256SUMS.sign': sign(sums, 'stranger', '--detach-sign')}, 0, FITS + 'SHA256SUMS')
+near('no signature', {'live.iso': live, 'SHA256SUMS': sums}, 0, FITS + 'SHA256SUMS')
+near('no key list', {'live.iso': live, 'SHA256SUMS': sums, 'SHA256SUMS.sign': b''}, 0, FITS + 'SHA256SUMS')
+near('changed list', {'live.iso': live, 'SHA256SUMS': sums + ' ', 'SHA256SUMS.sign': good_sig}, 1, FORGED + 'live.iso')
+near('changed list, signed inside', {'live.iso': live, 'CHECKSUM': clear.replace(b'dashes', b'Dashes')}, 1, FORGED + 'live.iso')
+near('text in front of the signed one', {'live.iso': live, 'CHECKSUM': sums.encode() + sign('x\n', 'alpha', '--clear-sign')}, 0, UNKNOWN)
+near('text after the signed one', {'live.iso': live, 'CHECKSUM': sign('x\n', 'alpha', '--clear-sign') + sums.encode()}, 0, UNKNOWN)
+near('checksum in the header', {'live.iso': live, 'CHECKSUM': sign('x\n', 'alpha', '--clear-sign').replace(b'\n\n', b'\n' + sums.encode() + b'\n', 1)}, 0, UNKNOWN)
+near('signed, but another file', {'live.iso': live, 'SHA256SUMS': wrong, 'SHA256SUMS.gpg': sign(wrong, 'gamma', '--detach-sign')}, 1, OTHER + 'live.iso', 'The file that Gamma Linux publishes')
+near('not signed, another file', {'live.iso': live, 'SHA256SUMS': wrong}, 1, NOT_FIT + 'live.iso')
+near('the signed one counts', {'live.iso': live, 'SHA256SUMS': wrong, 'CHECKSUM': clear}, 0, SIGNED)
+near('SHA-512 file', {'live.iso': live, 'live.iso.sha512': f'{sha512(live)} *live.iso\r\n'}, 0, FITS + 'live.iso.sha512')
+near('MD5 file', {'live.iso': live, 'live.iso.md5': f'{md5(live)}  ./a/live.iso\n'}, 0, FITS)
+near('the best checksum counts', {'live.iso': live, 'live.iso.DIGESTS': f'{md5(live)}  live.iso\n{sha512(debian)}  live.iso\n'}, 1, NOT_FIT)
+near('BSD style', {'live.iso': live, 'CHECKSUM': f'# x\nSHA256 (live.iso) = {sha(live).upper()}\n'}, 0, FITS)
+near('BSD style, other', {'live.iso': live, 'CHECKSUM': f'SHA256 (live.iso) = {other}'}, 1, NOT_FIT)
+near('only a checksum', {'live.iso': live, 'live.iso.sha256': sha(live)}, 0, FITS)
+near('only another checksum', {'live.iso': live, 'live.iso.sha256': other}, 1, NOT_FIT)
+near('checksum file of another ISO', {'live.iso': live, 'other.iso.sha256': other, 'live2.iso.sha256': f'{other}  live.iso', 'y/SHA256SUMS': wrong}, 0, UNKNOWN)
+near('another name', {'my copy.iso': live, 'SHA256SUMS': sums}, 0, FITS)
+known('= Example Linux', f'{sha(live)} U live.iso', f'{other} S debian.iso')
+near('the package counts more', {'live.iso': live, 'SHA256SUMS': wrong}, 0, PUBLISHED)
+near('a newer file, signed', {'debian.iso': debian, 'SHA256SUMS': (d := f'{sha(debian)}  debian.iso\n'), 'SHA256SUMS.gpg': sign(d, 'alpha', '--detach-sign')}, 0, SIGNED)
+near('a newer file, not signed', {'debian.iso': debian, 'SHA256SUMS': d}, 1, OTHER)
+known('= Example Linux')
+near('quick check', {'live.iso': live, 'SHA256SUMS': sums}, 0, FITS)
+expect('quick check', None, 0, FINE, mode='quick', without=ALL)
+expect('hundred checksum files', {'live.iso': live, 'SHA256SUMS': wrong, **{f'{i}-CHECKSUM': 'x' for i in range(100)}}, 0, FINE)
+
+def signed_part(d):
+    """The lines that a signature covers, without the spaces at their ends, which do not count."""
+    part = bytes(d).split(b'-----BEGIN PGP SIGNATURE-----')[0].split(b'-----BEGIN PGP SIGNED MESSAGE-----')[-1].split(b'\n')
+    first = next((i for i, x in enumerate(part) if i and not x.strip(b'\r')), 0)
+    return [x.rstrip(b' \t\r') for x in part[first + 1:]]
+
+
+# Damaged signatures. None may count as good unless the signed part is the same.
+crashed = 0
+for i in range(rounds):
+    rng = random.Random(i)
+    inside = rng.random() < 0.5
+    d = bytearray(clear if inside else rng.choice((good_sig, sign(sums, 'alpha', '--detach-sign', '--armor') if i < 5 else good_sig)))
+    for _ in range(rng.choice((1, 1, 5))):
+        if rng.random() < 0.2:
+            del d[rng.randrange(len(d)):]
+            d += b' '
+        else:
+            d[rng.randrange(len(d))] = rng.choice((0, 0xff, 0x80, 10, rng.randrange(256)))
+    text = sums if rng.random() < 0.5 else sums.replace('other.iso', 'Other.iso')
+    fill({'live.iso': live, 'CHECKSUM': d} if inside else {'live.iso': live, 'SHA256SUMS': text, 'SHA256SUMS.gpg': d})
+    rc, out = check()
+    same = signed_part(d) == signed_part(clear) if inside else text == sums
+    if rc not in (0, 1) or 'ISO files' not in out or (SIGNED in out and not same):
+        crashed += 1
+        print(f'FAILED random signature {i}: exit code {rc}\n{out}')
+print(f'{rounds - crashed} of {rounds} random signatures ok')
+failed += crashed
 shutil.rmtree(work.name + '/ventoy')
 
 # Damaged

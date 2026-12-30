@@ -19,7 +19,14 @@
  */
 #define ISOCHECK_KNOWN     "ventoy/iso_known.txt"
 
-/* When that list was updated, as day/month/year. Needs 11 bytes. Empty if there is no list. */
+/*
+ * The keys with which distributions sign their checksum files, made by
+ * build/iso-keys.py. Only in the folder of the package, for checksum files that
+ * are next to an ISO.
+ */
+#define ISOCHECK_KEYS      "ventoy/iso_keys.txt"
+
+/* When ISOCHECK_KNOWN was updated, as day/month/year. Needs 11 bytes. Empty if there is no list. */
 void isocheck_list_date(char *date);
 
 /*
@@ -34,7 +41,9 @@ typedef int (*isocheck_progress_pf)(void *ctx, int percent);
  * The quick check reads the parts of each ISO that say how long it is and
  * where things are. The full check also reads all of it, compares it with the
  * checksums that some ISO files contain, with the ones that the distributions
- * publish (ISOCHECK_KNOWN), and with the ones that the last full check saved. Only then it writes to the stick, and only that one file.
+ * publish (ISOCHECK_KNOWN), with checksum files that are next to it, like
+ * SHA256SUMS and SHA256SUMS.gpg, and with the ones that the last full check
+ * saved. Only then it writes to the stick, and only that one file.
  *
  * Returns STICKCHECK_OK, STICKCHECK_DIFFERENT (something is damaged or
  * changed) or STICKCHECK_FAILED (nothing to check, or stopped).
