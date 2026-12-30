@@ -42,7 +42,9 @@ The list has the SHA-256 of more than 11,000 ISO files, old versions included: [
 
 The main window of the installers and the boot menu show the date of the last update that added something to the list.
 
-Neither the stick nor the installers use the internet for this. `build/iso-hashes.py` makes the list from the addresses in `build/iso-sources.tsv`. It also runs on GitHub: Actions, "LibreVentoy CI", "Run workflow", branch `Testing`, and tick "Only update the list of known ISO files".
+Neither the stick nor the installers use the internet for this.
+
+Only the workflow on GitHub makes the list, from the addresses in `build/iso-sources.tsv`, with the script `build/iso-hashes.py`: Actions, "LibreVentoy CI", "Run workflow", branch `Testing`, and tick "Only update the list of known ISO files". It checks the signatures of the distributions with the keys in `build/iso-keys/`. GitHub and Sigstore confirm which run and which commit made the file (an attestation), and no build starts with a list that has no such proof. `build/iso-proof.sh` checks it on your computer, it needs the program `gh`. The first run reads everything. Later ones skip folders of old releases that they have already read and that have not changed for a year, see `build/iso-done.txt`.
 
 The systems tested with this fork are in [build/README.md](build/README.md).
 

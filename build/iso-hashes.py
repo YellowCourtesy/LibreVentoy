@@ -8,12 +8,24 @@ without internet. Entries that are already there stay, because many mirrors
 delete old versions. It never downloads an ISO. A checksum only counts as
 signed if gpgv accepts its signature with the keys in build/iso-keys/NAME.gpg.
 
+build/iso-done.txt has the folders of old releases, which the next run skips:
+everything in them was read, and nothing in them changed for a year. A folder
+is read again if its server shows a newer date for it. All folders of a
+distribution are read again if its line in iso-sources.tsv or its keys change.
+After a change of this script that finds more files, delete iso-done.txt.
+
+The two files in the repository come only from the workflow on GitHub, which
+proves it, see build/iso-proof.sh. Do not commit the ones of a run elsewhere.
+
 Written by Claude. SPDX-License-Identifier: GPL-3.0-or-later
 """
-import concurrent.futures, html, json, os, re, subprocess, sys, tempfile, threading, time, urllib.parse, urllib.request
+import concurrent.futures, datetime, hashlib, html, json, os, re, subprocess, sys, tempfile, threading, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'INSTALL', 'ventoy', 'iso_known.txt')
+DONE = os.path.join(HERE, 'iso-done.txt')
+OLD = (datetime.date.today() - datetime.timedelta(days=365)).isoformat()
+MONTHS = 'JanFebMarAprMayJunJulAugSepOctNovDec'
 MAX_FILE = 16 << 20
 SUMS = re.compile(r'(sha-?256|checksum|digests|signed-hashes)', re.I)
 SIGNATURE = ('.gpg', '.sign', '.asc', '.sig')
@@ -23,13 +35,17 @@ ARCH = re.compile(r'(^|[^a-z0-9])(alpha|arm|armel|armhf|armv[567]\w*|hppa|ia64|m
 # Only the first disc of a set starts.
 LATER_DISC = re.compile(r'-(CD|DVD|BD|DLBD|BDDL)-?([2-9]|[1-9]\d+)\.iso$', re.I)
 limits = {}
+requests = {}       # for the messages about the progress
+running = set()
 lock = threading.Lock()
 
 
 def get(url):
     """The content of url, or None. At most 4 requests to one server at a time."""
+    server = urllib.parse.urlsplit(url).netloc
     with lock:
-        limit = limits.setdefault(urllib.parse.urlsplit(url).netloc, threading.Semaphore(4))
+        limit = limits.setdefault(server, threading.Semaphore(4))
+        requests[server] = requests.get(server, 0) + 1
     for wait in (2, 10, 0):
         try:
             with limit, urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'iso-hashes/1.0'}), timeout=40) as r:
@@ -45,14 +61,34 @@ def get(url):
     return None
 
 
+def day(text):
+    """The first date in the text as 2026-12-30, or '' if there is none. Servers write 2026-12-30, 2026-Dec-30 or 30-Dec-2026."""
+    m = re.search(r'\b(\d{4})-(\d\d|[A-Z][a-z]{2})-(\d\d)\b|\b(\d\d)-([A-Z][a-z]{2})-(\d{4})\b', text)
+    if not m:
+        return ''
+    y, mon, d = (m[1], m[2], m[3]) if m[1] else (m[6], m[5], m[4])
+    if not mon.isdigit():
+        if MONTHS.find(mon) % 3:
+            return ''
+        mon = '%02d' % (MONTHS.index(mon) // 3 + 1)
+    return '%s-%s-%s' % (y, mon, d)
+
+
 def links(url):
-    """Names of the files and folders (with "/") in a folder of a web server."""
+    """Names of the files and folders (with "/") in a folder of a web server, each with its date. None if there is no answer."""
     data = get(url)
-    out = set()
-    for link in re.findall(r'''href=["']?([^"'\s>?#]+)''', (data or b'').decode('utf-8', 'replace'), re.I):
-        full = urllib.parse.urljoin(url, html.unescape(link))
+    if data is None:
+        return None
+    out = {}
+    # Each part begins with an address and ends before the next one, so the date in it belongs to it.
+    for part in re.split(r'href=', data.decode('utf-8', 'replace'), flags=re.I)[1:]:
+        m = re.match(r'''["']?([^"'\s>?#]+)''', part)
+        full = urllib.parse.urljoin(url, html.unescape(m[1])) if m else ''
         if full.startswith(url) and re.fullmatch(r'[^/]+/?', full[len(url):]):
-            out.add(full[len(url):])
+            name = full[len(url):]
+            # A name can have a date in it, which is not the one of the file.
+            rest = re.sub(r'^.*?(</a>|$)', '', part[m.end():], count=1, flags=re.S | re.I)
+            out[name] = max(out.get(name, ''), day(rest))
     return out
 
 
@@ -64,15 +100,18 @@ def page(url):
             not u.endswith(SIGNATURE) and not OTHER.search(re.sub(r'\.iso(?=[.-])', '', u.rsplit('/', 1)[-1]))}
 
 
-def find(pool, tops, skip, depth):
-    """Yield (address of a checksum file, names next to it) below the folders."""
+def find(pool, tops, skip, depth, done, seen):
+    """Yield (address of a checksum file, names next to it) below the folders. seen gets all folders that were read."""
     todo = {pool.submit(links, u): (u, 0) for u in tops}
     while todo:
         for f in concurrent.futures.wait(todo, return_when=concurrent.futures.FIRST_COMPLETED)[0]:
             url, level = todo.pop(f)
             names = f.result()
-            for n in names:
+            seen[url] = (level, names)
+            for n in names or ():
                 if n.endswith('/'):
+                    if url + n in done and '' < names[n] < OLD:
+                        continue
                     if level < depth and not ARCH.search(n) and not (skip and re.search(skip, urllib.parse.unquote(url + n))):
                         todo[pool.submit(links, url + n)] = (url + n, level + 1)
                 elif SUMS.search(n) and not n.lower().endswith(SIGNATURE) and not OTHER.search(re.sub(r'\.iso(?=[.-])', '', n)):
@@ -128,10 +167,48 @@ def parse(text, source):
             yield sha.lower(), name
 
 
+def finished(seen, failed, done):
+    """The folders to skip next time: all in them is old and was read. Only the highest ones."""
+    good = {}
+    for url in sorted(seen, key=len, reverse=True):     # what is inside comes first
+        level, names = seen[url]
+        # Kali makes the torrents again and again, also for old releases.
+        good[url] = bool(level and names) and not any(f.startswith(url) for f in failed) and all(
+            n.endswith('.torrent') or '' < date < OLD and good.get(url + n, True) for n, date in names.items())
+    # Folders in it that were already done and skipped are not in seen.
+    new = {u for u, ok in good.items() if ok} | (done - set(seen))
+    return {u for u in new if not any(u != v and u.startswith(v) for v in new)}
+
+
+def load_done():
+    done, current = {}, None
+    if os.path.exists(DONE):
+        for line in open(DONE, encoding='ascii'):
+            line = line.rstrip('\n')
+            if line.startswith('= '):
+                name, mark = line[2:].rsplit(' ', 1)
+                current = done.setdefault(name, (mark, set()))[1]
+            elif line.startswith('http'):
+                current.add(line)
+    return done
+
+
+def save_done(done):
+    with open(DONE + '.new', 'w', encoding='ascii', newline='\n') as f:
+        f.write('# Folders of old releases that iso-hashes.py has read and skips. Made by build/iso-hashes.py.\n'
+                '# After the name: a checksum of its line in iso-sources.tsv and its keys.\n')
+        for name in sorted(done, key=str.lower):
+            if done[name][1]:
+                f.write('= %s %s\n' % (name, done[name][0]) + ''.join(u + '\n' for u in sorted(done[name][1])))
+    os.replace(DONE + '.new', DONE)
+
+
 def one(url, names, key):
+    """A list of (SHA-256, name of the ISO, signed), and if everything could be read."""
     data = get(url)
     if data is None:
-        return []
+        return [], False
+    complete = True
     name = url.rsplit('/', 1)[1]
     good = None
     if b'-----BEGIN PGP SIGNED MESSAGE-----' in data:
@@ -140,10 +217,12 @@ def one(url, names, key):
         for end in SIGNATURE:
             for sig in (name + end, os.path.splitext(name)[0] + end):
                 if good is None and sig in names and sig != name:
-                    content = get(url[:-len(name)] + sig) or b''
+                    content = get(url[:-len(name)] + sig)
+                    complete = complete and content is not None
+                    content = content or b''
                     # CentOS signs a copy of the list.
                     good = verify(content, None, key) if b'PGP SIGNED MESSAGE' in content else verify(data, content, key)
-    return [(sha, iso, good is not None) for sha, iso in parse((data if good is None else good).decode('utf-8', 'replace'), url)]
+    return [(sha, iso, good is not None) for sha, iso in parse((data if good is None else good).decode('utf-8', 'replace'), url)], complete
 
 
 def moving(name):
@@ -177,7 +256,8 @@ def save(path, known):
         with open(path, encoding='ascii') as f:
             old = re.search(r'^# Updated: (\d{4}-\d\d-\d\d)$', f.read(1000), re.M)
         date = old[1] if old else date
-    with open(path, 'w', encoding='ascii', newline='\n') as f:
+    # First next to it, so that a cancelled run never leaves half a file.
+    with open(path + '.new', 'w', encoding='ascii', newline='\n') as f:
         f.write('# SHA-256 checksums of ISO files, as their distributions publish them. Made by build/iso-hashes.py.\n'
                 '# S: the signature of the checksum was verified. U: there was none that could be verified.\n'
                 '# Small letter: other files have or will get the same name, so another checksum means nothing.\n'
@@ -187,6 +267,7 @@ def save(path, known):
             for (name, sha), signed in sorted(known[distro].items()):
                 flag = 'S' if signed else 'U'
                 f.write('%s %s %s\n' % (sha, flag.lower() if moving(name) or len(count[name.lower()]) > 1 else flag, name))
+    os.replace(path + '.new', path)
 
 
 def expand(address):
@@ -197,21 +278,42 @@ def expand(address):
     return [a for i in range(int(m[1]), int(m[2]) + 1) for a in expand(address[:m.start()] + str(i) + address[m.end():])]
 
 
-def collect(line, known):
+def report():
+    """A line each minute with what is still running, so that a long run does not look like a stuck one."""
+    start, before = time.time(), {}
+    while True:
+        time.sleep(60)
+        with lock:
+            now, names = dict(requests), sorted(running)
+        busy = sorted(((n - before.get(s, 0), s, n) for s, n in now.items() if n > before.get(s, 0)), reverse=True)
+        print('%3d min, still running: %s. %s' % ((time.time() - start) / 60, ', '.join(names),
+              ', '.join('%s: %d requests' % (s, n) for _, s, n in busy[:3]) or 'No new requests'), file=sys.stderr, flush=True)
+        before = now
+
+
+def collect(line, known, all_done):
     name, key, depth, skip, tops = line.rstrip('\n').split('\t')
+    with lock:
+        running.add(name)
     key = os.path.join(HERE, 'iso-keys', key + '.gpg')
-    start, entries, files = time.time(), {}, {}
+    start, entries, files, seen, failed = time.time(), {}, {}, {}, []
+    mark = hashlib.sha256(line.encode() + (open(key, 'rb').read() if os.path.exists(key) else b'')).hexdigest()[:16]
+    done = all_done[name][1] if name in known and all_done.get(name, ('',))[0] == mark else set()
     with concurrent.futures.ThreadPoolExecutor(8) as walk, concurrent.futures.ThreadPoolExecutor(8) as read:
         tops = [t for top in tops.split() for t in expand(top)]
-        for url, names in find(walk, [t for t in tops if t.endswith('/') and not t.startswith('page:')], '' if skip == '-' else skip, int(depth)):
+        for url, names in find(walk, [t for t in tops if t.endswith('/') and not t.startswith('page:')], '' if skip == '-' else skip, int(depth), done, seen):
             files[url] = read.submit(one, url, names, key)
         for url in tops:
             for u in page(url[5:]) if url.startswith('page:') else () if url.endswith('/') else (url,):
                 files[u] = read.submit(one, u, {u.rsplit('/', 1)[1] + e for e in SIGNATURE}, key)
-        for f in files.values():
-            for sha, iso, signed in f.result():
+        for url, f in files.items():
+            found, complete = f.result()
+            if not complete:
+                failed.append(url)
+            for sha, iso, signed in found:
                 entries[iso, sha] = entries.get((iso, sha), False) or signed
     with lock:
+        running.discard(name)
         old = known.setdefault(name, {})
         new = len(set(entries) - set(old))
         for k, signed in entries.items():
@@ -219,18 +321,21 @@ def collect(line, known):
         if not old:
             del known[name]
         save(OUT, known)
-    print('%-16s %5d ISO files, %5d new, %5d signed, %4d checksum files, %3d s%s' %
-          (name, len(old), new, sum(old.values()), len(files), time.time() - start, '' if entries else '   NOTHING FOUND'), flush=True)
-    return bool(entries)
+        all_done[name] = (mark, finished(seen, failed, done))
+        save_done(all_done)
+    print('%-16s %5d ISO files, %5d new, %5d signed, %4d checksum files, %3d old folders skipped, %2d files failed, %3d s%s' %
+          (name, len(old), new, sum(old.values()), len(files), len(done - set(seen)), len(failed), time.time() - start, '' if entries or done else '   NOTHING FOUND'), flush=True)
+    return bool(entries or done)
 
 
 def main():
-    known = load(OUT)
+    known, done = load(OUT), load_done()
+    threading.Thread(target=report, daemon=True).start()
     lines = [x for x in open(os.path.join(HERE, 'iso-sources.tsv'), encoding='utf-8') if x.strip() and not x.startswith('#')]
     if len(sys.argv) > 1:
         lines = [x for x in lines if x.split('\t')[0] in sys.argv[1:]]
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
-        good = list(pool.map(lambda x: collect(x, known), lines))
+        good = list(pool.map(lambda x: collect(x, known, done), lines))
     return 0 if good and all(good) else 1
 
 
