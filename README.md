@@ -18,7 +18,7 @@ It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and bo
 * **Quick** takes seconds. It checks if an ISO is shorter than it should be, and if the system image inside it (squashfs or EROFS) is complete.
 * **Full** reads every ISO completely, which can take many minutes. It also checks the checksums that some ISO files contain, such as those of Debian and Fedora. It saves the SHA-256 of each one on the stick in `ventoy/iso_checksums.sha256`. The next full check says if one has changed since then.
 * **Is it the original?** The full check also compares each ISO with the checksums that 40 distributions publish. The list is part of the package, so this works offline. See [Known ISO files](#known-iso-files).
-* **Is there a newer one?** For an ISO in that list, the full check names newer files of the same kind, such as the same edition for the same processor, and says until when its version has updates. See [Newer versions](#newer-versions).
+* **Is there a newer one?** For an ISO in that list, the full check names newer files of the same kind, such as the same edition for the same processor, and says until when its version has updates. If that date has passed, it says END OF LIFE. See [Newer versions](#newer-versions).
 
 > **Two depths of verification:** the list has 12,740 ISO files (30 December 2026). For 9,311 of them, the build workflow verified the signature of the distribution on the checksum. For the other 3,429 it could not, mostly because the distribution does not sign its checksums. More than half of those are Alpine Linux. Such a checksum is only what the official server had when the list was made. It shows a damaged or exchanged file, but not if the server itself was hacked. From the next update of the list on, there is a third kind between the two: some of the checksums of Rocky Linux without a signature of the distribution are signed by one of its developers, with a personal key. The full check, the warning of the boot menu and the boot log always say which one it is.
 
@@ -32,13 +32,15 @@ Settings files and folders on the stick keep Ventoy's names, such as `ventoy/ven
 
 The list has the checksums of more than 12,000 ISO files, old versions included: [INSTALL/ventoy/iso_known.txt](INSTALL/ventoy/iso_known.txt). The answers of the full check:
 
-| Answer | Meaning |
-|---|---|
-| Original | The checksum is in the list, and the signature of the distribution was verified when the list was made |
-| Published, signed by a developer | The checksum is in the list. The distribution did not sign it, but one of its developers did, with a personal key, and that signature was verified. This says less than the key of the distribution, because it depends on one person |
-| Published | The checksum is in the list, but the distribution did not sign it, or its signature could not be checked, for example because it is on the ISO file and not on the checksum |
-| Not the original | The file has the name of a file in the list, but another checksum. The next line says if the checksum in the list is signed |
-| Not in the list | Nothing is known about it. It can be newer than the list, or from a distribution that is not in it. The menu says nothing about these |
+| Color | Answer | Meaning |
+|---|---|---|
+| Green | Original | The checksum is in the list, and the signature of the distribution was verified when the list was made |
+| Yellow | Published, signed by a developer | The checksum is in the list. The distribution did not sign it, but one of its developers did, with a personal key, and that signature was verified. This says less than the key of the distribution, because it depends on one person |
+| Orange | Published | The checksum is in the list, but the distribution did not sign it, or its signature could not be checked, for example because it is on the ISO file and not on the checksum |
+| Red | Not the original | The file has the name of a file in the list, but another checksum. The next line says if the checksum in the list is signed |
+| Grey | Not in the list | Nothing is known about it. It can be newer than the list, or from a distribution that is not in it. The menu says nothing about these |
+
+Red is also for files that are damaged, changed since the last full check, or cannot be read. Green, yellow and orange say who confirms the file, not how old it is. The report shows red files first, then grey, orange, yellow and green, with the number of each at the top. The quick check does not look at the origin, so its answers are only grey or red.
 
 * Some distributions use the same name for each new version, such as `archlinux-x86_64.iso`. With such a name, another checksum is "not in the list" and not "not the original".
 * Someone who changed an ISO can also change its name. Then it is "not in the list".
@@ -53,7 +55,7 @@ Neither the stick nor the installers use the internet for this.
 
 The full check of "Check ISOs" looks for newer ones only for an ISO whose checksum is in the list, and only in the list. So it does not know files that are newer than the list. It names the newest file of the same branch, such as Debian 12, and the newest of all. It decides by the name of the file, so an ISO without a version in its name has no answer. It never downloads an ISO.
 
-Until when a version has updates is from [endoflife.date](https://endoflife.date), for 16 distributions. The workflow on GitHub gets it together with the list, so the answer is as old as the list. It is in the package from the first update of the list after version 1.1.19-1.33 on.
+Until when a version has updates is from [endoflife.date](https://endoflife.date), for 16 distributions. The workflow on GitHub gets it together with the list, so the answer is as old as the list. It is in the package from the first update of the list after version 1.1.19-1.34 on.
 
 ### Checksum files next to an ISO
 
@@ -64,10 +66,10 @@ For an ISO that is newer than the list or not in it: download the checksum file 
 
 | Answer | Meaning |
 |---|---|
-| Original | The checksum fits, and one of these distributions signed it |
-| Fits the checksum file | The checksum fits, but no known key signed it. That proves that the download is complete, not that it is the original |
-| Does not fit the checksum file, or not the original | The file has another checksum |
-| Do not trust | The signature is wrong. The checksum file was changed or is damaged |
+| Original (green) | The checksum fits, and one of these distributions signed it |
+| Fits the checksum file (grey) | The checksum fits, but no known key signed it. That proves that the download is complete, not that it is the original |
+| Does not fit the checksum file, or not the original (red) | The file has another checksum |
+| Do not trust (red) | The signature is wrong. The checksum file was changed or is damaged |
 
 If the ISO is in the list of known ISO files, the list counts more than a checksum file next to it. If the list has another checksum for its name, only a signed file can change the answer.
 
@@ -79,8 +81,8 @@ The installers have the keys of Alpine Linux, Arch Linux, Artix Linux, CachyOS, 
 
 | Answer | Meaning |
 |---|---|
-| Original, the whole ISO file is signed | The signature fits each byte of the file. This counts more than all other answers, and works for an ISO that is newer than the list |
-| Changed or damaged, the signature does not fit | The ISO file or the signature is not the right one. Download both again |
+| Original, the whole ISO file is signed (green) | The signature fits each byte of the file. This counts more than all other answers, and works for an ISO that is newer than the list |
+| Changed or damaged, the signature does not fit (red) | The ISO file or the signature is not the right one. Download both again |
 | Not checked | None of the keys made the signature |
 
 ### How the list is made

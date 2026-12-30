@@ -2,11 +2,12 @@
 
 What changed in each version of LibreVentoy. A version has two parts: 1.1.19-1.18 is version 1.18 of LibreVentoy, based on Ventoy 1.1.19. Up to 1.17.2 only the second part was there. `build/release-notes.sh` puts the part of a version into the text of its release.
 
-## 1.1.19-1.33
+## 1.1.19-1.34
 
-1.1.19-1.29 to 1.1.19-1.32 were never released, so their changes are here too.
+1.1.19-1.29 to 1.1.19-1.33 were never released, so their changes are here too.
 
-- **Newer versions:** for an ISO in the list of known ISO files, the full check of "Check ISOs" names newer files of the same kind. For 16 distributions it also says until when the version has updates, with data from endoflife.date, once the workflow on GitHub has collected that. All of it is in the package, so this needs no internet. See "Newer versions" in the README.
+- **Colors by level of verification:** in the full check of "Check ISOs", green is only for files that the distribution signed. Yellow is signed by a developer, orange is published but not signed, grey is unknown, red is damaged, changed or unreadable. The first word says it too. The worst files come first, with the number of each kind at the top. See "Known ISO files" in the README.
+- **Newer versions:** for an ISO in the list of known ISO files, the full check of "Check ISOs" names newer files of the same kind. For 16 distributions it also says until when the version has updates, and marks a version without updates as END OF LIFE, with data from endoflife.date, once the workflow on GitHub has collected that. All of it is in the package, so this needs no internet. See "Newer versions" in the README.
 - **The boot menu remembers checksums:** it notices from the second start on if an ISO changed, without a full check in the installers before. If you start a changed ISO anyway, it does not ask again. An update of the stick keeps these checksums.
 - **Fixed:** on a write-protected stick, no ISO started on a computer with UEFI. This was so since 1.1.19-1.18, because of the boot log.
 - **Signature of the ISO file itself:** put the signature file of an ISO next to it, such as `x.iso.sig`, and the full check of "Check ISOs" verifies the whole ISO file with it, without internet. For Alpine Linux, Arch Linux, Artix Linux, CachyOS, EndeavourOS, Gentoo, Manjaro, Proxmox and Tails. See "Signature of an ISO file" in the README.

@@ -30,6 +30,7 @@
 #endif
 #ifndef ISOCHECK_GRUB
 #include <stdio.h>
+#include <time.h>
 #include <stdlib.h>
 #include <string.h>
 #endif
@@ -147,6 +148,7 @@ typedef struct check_state
     const char *keys;   /* the content of ISOCHECK_KEYS, or NULL */
     const char *newer;  /* the content of ISOCHECK_NEWER, or NULL */
     const char *date;   /* of ISOCHECK_KNOWN, as day/month/year */
+    char today[16];     /* as year-month-day */
     iso_list *beside;   /* all checksum files of the stick */
 #endif
 } check_state;
@@ -1961,7 +1963,7 @@ static void newer_say(check_state *s, const iso_sums *sums)
                 if (strlen(text) == 10)
                 {
                     sprintf(name, "%.2s/%.2s/%.4s", text + 8, text + 5, text);
-                    say(s, SC_ISO_SUPPORT, name);
+                    say(s, strcmp(text, s->today) < 0 ? SC_ISO_EOL : SC_ISO_SUPPORT, name);
                 }
                 return;
             }
@@ -2284,6 +2286,7 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
     hash_ctx sha, md5, whole_md5;
     hash512_ctx sha512;
     iso_sums own;
+    stickcheck_text level;
 #ifndef ISOCHECK_GRUB
     near_file *beside = NULL;
     const near_file *best = NULL;
@@ -2499,19 +2502,27 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
         }
     }
 
-    if (length == 0)
+    level = SC_ISO_FINE;
+#ifndef ISOCHECK_GRUB
+    if (s->full)
+    {
+        level = own_state == PGP_GOOD || near_best == NEAR_SIGNED || known == KNOWN_SIGNED ? SC_ISO_IS_ORIGINAL :
+                known == KNOWN_DEVELOPER ? SC_ISO_IS_DEVELOPER : known == KNOWN_PUBLISHED ? SC_ISO_IS_PUBLISHED : SC_ISO_IS_UNKNOWN;
+    }
+#endif
+    if (length == 0 && (level == SC_ISO_FINE || level == SC_ISO_IS_UNKNOWN))
     {
         say(s, SC_ISO_UNKNOWN, iso->path);
         rc = 2;
     }
     else
     {
-        say(s, SC_ISO_FINE, iso->path);
+        say(s, level, iso->path);
         if (sums)
         {
             say(s, SC_ISO_SUMS_FIT, "");
         }
-        else if (!s->looked_inside)
+        else if (length && !s->looked_inside)
         {
             say(s, SC_ISO_LENGTH, "");
         }
@@ -2567,6 +2578,133 @@ end:
 }
 
 #ifndef ISOCHECK_GRUB
+/*
+ * The lines about the ISO files are kept until the end, to show the worst first:
+ * red, grey, orange, yellow, green, see isocheck_color.
+ */
+#define LEVELS 5
+
+typedef struct report_line
+{
+    stickcheck_text id;
+    int part;           /* number of the ISO file */
+    int level;          /* the same for all lines of a part */
+    char *arg;
+} report_line;
+
+typedef struct report
+{
+    report_line *line;
+    int count;
+    int max;
+    int part;
+    int files[LEVELS];
+    stickcheck_print_pf print;      /* where it goes in the end */
+    isocheck_progress_pf progress;
+    void *ctx;
+} report;
+
+static int report_level(stickcheck_text id)
+{
+    switch (isocheck_color(id))
+    {
+        case 'r': return 0;
+        case 'o': return 2;
+        case 'y': return 3;
+        case 'g': return 4;
+        default: return 1;
+    }
+}
+
+/* The first line about an ISO file says its level. */
+static void report_print(void *ctx, stickcheck_text id, const char *arg)
+{
+    report *r = (report *)ctx;
+    report_line *line;
+    int first = r->count == 0 || r->line[r->count - 1].part != r->part;
+
+    if (r->count == r->max)
+    {
+        line = (report_line *)realloc(r->line, (r->max + 256) * sizeof(report_line));
+        if (!line)
+        {
+            r->print(r->ctx, id, arg);      /* in the wrong place, but not lost */
+            return;
+        }
+        r->line = line;
+        r->max += 256;
+    }
+    line = r->line + r->count;
+    line->arg = (char *)malloc(strlen(arg) + 1);
+    if (!line->arg)
+    {
+        r->print(r->ctx, id, arg);
+        return;
+    }
+    strcpy(line->arg, arg);
+    line->id = id;
+    line->part = r->part;
+    line->level = first ? report_level(id) : r->line[r->count - 1].level;
+    if (first)
+    {
+        r->files[line->level]++;
+    }
+    r->count++;
+}
+
+static int report_progress(void *ctx, int percent)
+{
+    report *r = (report *)ctx;
+
+    return r->progress ? r->progress(r->ctx, percent) : 0;
+}
+
+static void report_end(report *r, int full)
+{
+    static const stickcheck_text name[LEVELS] = { SC_ISO_COUNT_BAD, SC_ISO_COUNT_UNKNOWN, SC_ISO_COUNT_PUBLISHED, SC_ISO_COUNT_DEVELOPER, SC_ISO_COUNT_ORIGINAL };
+    char number[16];
+    int i, level;
+
+    /* The quick check does not look where a file is from. */
+    for (level = 0; full && level < LEVELS; level++)
+    {
+        sprintf(number, "%d", r->files[level]);
+        r->print(r->ctx, name[level], number);
+    }
+    for (level = 0; level < LEVELS; level++)
+    {
+        for (i = 0; i < r->count; i++)
+        {
+            if (r->line[i].level == level)
+            {
+                r->print(r->ctx, r->line[i].id, r->line[i].arg);
+            }
+        }
+    }
+    for (i = 0; i < r->count; i++)
+    {
+        free(r->line[i].arg);
+    }
+    free(r->line);
+}
+
+/* The date of this computer, but not before the one of the list, in case its clock is wrong. */
+static void today_set(char *today, const char *list_date)
+{
+    time_t now = time(NULL);
+    struct tm *t = gmtime(&now);
+    char list[16] = "";
+
+    if (strlen(list_date) == 10)
+    {
+        sprintf(list, "%.4s-%.2s-%.2s", list_date + 6, list_date + 3, list_date);
+    }
+    if (!t || t->tm_year < 0 || t->tm_year > 8000 || strftime(today, 16, "%Y-%m-%d", t) == 0 || strcmp(today, list) < 0)
+    {
+        strcpy(today, list);
+    }
+}
+
 int isocheck(const char *root, int full, stickcheck_print_pf print, isocheck_progress_pf progress, void *ctx)
 {
     int i, rc, bad = 0;
@@ -2574,14 +2712,19 @@ int isocheck(const char *root, int full, stickcheck_print_pf print, isocheck_pro
     iso_list isos, saved, beside;
     iso_entry *entry, *old;
     check_state s;
+    report lines;
 
     memset(&isos, 0, sizeof(isos));
     memset(&saved, 0, sizeof(saved));
     memset(&beside, 0, sizeof(beside));
     memset(&s, 0, sizeof(s));
-    s.print = print;
-    s.progress = progress;
-    s.ctx = ctx;
+    memset(&lines, 0, sizeof(lines));
+    lines.print = print;
+    lines.progress = progress;
+    lines.ctx = ctx;
+    s.print = report_print;
+    s.progress = report_progress;
+    s.ctx = &lines;
     s.full = full;
 
     if (find_isos(&isos, full ? &beside : NULL, root, "", 0))
@@ -2614,6 +2757,7 @@ int isocheck(const char *root, int full, stickcheck_print_pf print, isocheck_pro
         s.keys = keys;
         s.newer = newer;
         s.date = date;
+        today_set(s.today, date);
         s.beside = &beside;
     }
 
@@ -2621,9 +2765,11 @@ int isocheck(const char *root, int full, stickcheck_print_pf print, isocheck_pro
     {
         entry = isos.entry + i;
         old = list_find(&saved, entry->path);
+        lines.part = i;
         rc = check_iso(&s, root, entry, old);
         bad += rc == 1;
     }
+    report_end(&lines, full);
     if (s.stop)
     {
         print(ctx, SC_ISO_STOPPED, "");
@@ -2686,17 +2832,28 @@ char isocheck_color(stickcheck_text id)
         case SC_ISO_NEAR_OTHER:
         case SC_ISO_FORGED:
         case SC_ISO_FILE_FORGED:
+        case SC_ISO_READ:
+        case SC_ISO_NOT_SAVED:
+        case SC_ISO_COUNT_BAD:
             return 'r';
         case SC_ISO_FAILED:
         case SC_ISO_NO_PART:
         case SC_ISO_NONE:
         case SC_ISO_STOPPED:
-        case SC_ISO_READ:
         case SC_ISO_UNKNOWN:
-        case SC_ISO_NOT_SAVED:
-            return 'y';
-        case SC_ISO_OK:
         case SC_ISO_FINE:
+        case SC_ISO_IS_UNKNOWN:
+        case SC_ISO_COUNT_UNKNOWN:
+            return 'n';
+        case SC_ISO_IS_PUBLISHED:
+        case SC_ISO_COUNT_PUBLISHED:
+        case SC_ISO_EOL:
+            return 'o';
+        case SC_ISO_IS_DEVELOPER:
+        case SC_ISO_COUNT_DEVELOPER:
+            return 'y';
+        case SC_ISO_IS_ORIGINAL:
+        case SC_ISO_COUNT_ORIGINAL:
             return 'g';
         default:
             return 0;
@@ -2705,6 +2862,19 @@ char isocheck_color(stickcheck_text id)
 
 int isocheck_new_part(stickcheck_text id)
 {
-    return isocheck_color(id) || id == SC_ISO_SAVED;
+    switch (id)
+    {
+        case SC_ISO_SAVED:
+        case SC_ISO_OK:
+            return 1;
+        case SC_ISO_EOL:
+        case SC_ISO_COUNT_UNKNOWN:
+        case SC_ISO_COUNT_PUBLISHED:
+        case SC_ISO_COUNT_DEVELOPER:
+        case SC_ISO_COUNT_ORIGINAL:
+            return 0;
+        default:
+            return isocheck_color(id) != 0;
+    }
 }
 #endif

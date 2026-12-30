@@ -29,7 +29,7 @@ static char *g_iso_report = NULL;   /* the verdict comes before the details, but
 static char *g_iso_details = NULL;
 static int g_iso_pos = 0;
 
-/* Like the lines of ventoy_stick_check, but with "r:", "y:" or "g:" in front of the ones with a color. */
+/* Like the lines of ventoy_stick_check, but with the letter of isocheck_color and ":" in front of the ones with a color. */
 static void iso_add(char *report, int len, stickcheck_text id, const char *arg)
 {
     char line[STICKCHECK_LINE_LEN];

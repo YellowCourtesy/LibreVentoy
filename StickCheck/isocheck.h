@@ -59,7 +59,11 @@ int isocheck(const char *root, int full, stickcheck_print_pf print, isocheck_pro
 /* What the result means. Line 0 is always there, line 1 maybe. SC_MAX if not. */
 stickcheck_text isocheck_verdict(int result, int line);
 
-/* 'r' red, 'y' yellow, 'g' green, or 0 for a line without a color of its own */
+/*
+ * How well a file was verified: 'g' green: signed by the distribution, 'y' yellow:
+ * signed by a developer, 'o' orange: published, but not signed, 'n' grey: unknown,
+ * 'r' red: damaged, changed or unreadable. 0 for a line without a color of its own.
+ */
 char isocheck_color(stickcheck_text id);
 
 /* 1 if an empty line in front of this one makes the list easier to read */

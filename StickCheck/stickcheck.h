@@ -52,7 +52,7 @@ typedef int (*stickcheck_read_pf)(void *ctx, unsigned long long offset, void *bu
     X(ISO_TITLE_QUICK,  "Check ISOs (quick)") \
     X(ISO_TITLE_FULL,   "Check ISOs (full)") \
     X(ISO_OK,           "No damage was found in your ISO files.") \
-    X(ISO_OK_NOTE,      "This does not prove that they are the original files or that every byte is right. For that, compare the SHA-256 of the full check with the one that the maker of the ISO publishes.") \
+    X(ISO_OK_NOTE,      "No damage found does not mean that a file is the original. If its origin is unknown, compare the SHA-256 of the full check with the one that the maker of the ISO publishes.") \
     X(ISO_BAD,          "Some of your ISO files are damaged or changed.") \
     X(ISO_BAD_NOTE,     "Download or copy them again, and eject the stick before you unplug it. If that does not help, the stick may be failing.") \
     X(ISO_FAILED,       "The ISO files could not be checked, or not all of them.") \
@@ -96,7 +96,17 @@ typedef int (*stickcheck_read_pf)(void *ctx, unsigned long long offset, void *bu
     X(ISO_FILE_UNKNOWN, "- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.") \
     X(ISO_NEWER, "- There are newer files of this kind: %s") \
     X(ISO_NEWEST, "- No newer file of this kind was in the list on %s (dd/mm/yyyy).") \
-    X(ISO_SUPPORT, "- Updates for this version end or ended on %s (dd/mm/yyyy), according to endoflife.date.")
+    X(ISO_SUPPORT, "- Updates for this version end on %s (dd/mm/yyyy), according to endoflife.date.") \
+    X(ISO_IS_ORIGINAL, "ORIGINAL: %s") \
+    X(ISO_IS_DEVELOPER, "SIGNED BY A DEVELOPER: %s") \
+    X(ISO_IS_PUBLISHED, "PUBLISHED, NOT SIGNED: %s") \
+    X(ISO_IS_UNKNOWN, "NO DAMAGE FOUND, ORIGIN UNKNOWN: %s") \
+    X(ISO_COUNT_BAD, "Damaged, changed, not the original or unreadable: %s") \
+    X(ISO_COUNT_UNKNOWN, "No damage found, origin unknown: %s") \
+    X(ISO_COUNT_PUBLISHED, "Published, not signed: %s") \
+    X(ISO_COUNT_DEVELOPER, "Signed by a developer: %s") \
+    X(ISO_COUNT_ORIGINAL, "Original: %s") \
+    X(ISO_EOL, "- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.")
 
 typedef enum
 {
