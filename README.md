@@ -111,31 +111,26 @@ With Ventoy, you can also browse ISO/WIM/IMG/VHD(x)/EFI files in local disk and 
 A GUI Ventoy plugin configurator. [VentoyPlugson](https://www.ventoy.net/en/plugin_plugson.html)
 
 # Documentation
-
-**For users**
-
-- [SecureBoot.md](SecureBoot.md): what to do at the first start with Secure Boot on
-- [IsoCheck.md](IsoCheck.md): how ISO files are checked, and what the colors mean
-- [Troubleshooting.md](Troubleshooting.md): what to do if something does not start, and the boot log
-- [CHANGELOG.md](CHANGELOG.md): what changed in each version
-
 **About the project**
-
 - [REMOVED.md](REMOVED.md): every file taken out or replaced, and what that breaks
 - [build/README.md](build/README.md): how it is built and checked, and which systems were tested
 - [UPDATING.md](UPDATING.md): how new versions of Ventoy are taken over
 - [PLAN.md](PLAN.md): features that may come later
 - [CLAUDE.md](CLAUDE.md): the rules for Claude, which may write code for this project
+- [CHANGELOG.md](CHANGELOG.md): what changed in each version
+
+**For users**
+- [SecureBoot.md](SecureBoot.md): what to do at the first start with Secure Boot on
+- [IsoCheck.md](IsoCheck.md): how ISO files are checked, and what the colors mean
+- [Troubleshooting.md](Troubleshooting.md): what to do if something does not start, and the boot log
 
 **Ventoy's documentation**
-
 Settings files and folders in LibreVentoy keep Ventoy's names, such as `ventoy/ventoy.json`. So Ventoy's documentation applies here too.
 
 Title | Link
 -|-
 **Install & Update** | [https://www.ventoy.net/en/doc_start.html](https://www.ventoy.net/en/doc_start.html)
 **Browse/Boot Files In Local Disk** | [https://www.ventoy.net/en/doc_browser.html](https://www.ventoy.net/en/doc_browser.html)
-**Secure Boot** | [SecureBoot.md](SecureBoot.md)
 **Customize Theme** | [https://www.ventoy.net/en/plugin_theme.html](https://www.ventoy.net/en/plugin_theme.html)  
 **Global Control** | [https://www.ventoy.net/en/plugin_control.html](https://www.ventoy.net/en/plugin_control.html)  
 **Image List** | [https://www.ventoy.net/en/plugin_imagelist.html](https://www.ventoy.net/en/plugin_imagelist.html)  
