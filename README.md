@@ -157,13 +157,13 @@ See [https://www.ventoy.net/en/faq.html](https://www.ventoy.net/en/faq.html) for
 # Forum
 [https://forums.ventoy.net](https://forums.ventoy.net)
 
-# Donation
+# Donations
 
-## LibreVentoy
+## LibreVentoy devs
 
 <!-- Details of LibreVentoy go here -->
 
-## Ventoy
+## Ventoy devs
 
 It would be much appreciated if you want to make a small donation to support the work of longpanda, the author of Ventoy!  
 Alipay, WeChat Pay, PayPal and Bitcoin are available for donation. You can choose any of them.  
