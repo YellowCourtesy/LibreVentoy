@@ -140,7 +140,7 @@ While checking Ventoy's files, we found these license problems in Ventoy 1.1.19.
 | Microsoft's `bootmgr` | Microsoft's license terms for Windows do not allow you to publish the software, for example [those of Windows IoT Enterprise](https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/eula/license_en-us_english_united_states.pdf), section 2c. We found no permission for this file. | Removed |
 | Kerio Control module | A module for the Linux kernel, which is under the GPL. The GPL requires the source to be available, but Ventoy does not say where the module or its source comes from. | Removed |
 | Ventoy's logo | Its [license](https://github.com/ventoy/Ventoy/blob/master/License/license-logo.txt) (CC BY-NC-SA 3.0) forbids commercial use. The GPLv3 allows it and forbids further restrictions, so the two conflict where the logo is built into a program. | Removed |
-| License texts | Several parts, such as those under the MIT license, require their license text in every copy. Ventoy's packages do not contain these texts. | In the packages, folder `License` |
+| License texts | Several parts, such as those under the MIT license, require their license text in every copy. Ventoy's packages do not contain these texts. | Added in folder `License` |
 
 [REMOVED.md](REMOVED.md) lists every removed file, most of them for other reasons.
 
