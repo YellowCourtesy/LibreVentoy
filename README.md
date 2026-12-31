@@ -128,7 +128,7 @@ The compilers come from Debian, Rocky Linux and Microsoft, and are trusted as th
 ## Editions
 
 - **LibreVentoy:** the normal one. The installers may show it as **LibreVentoy-Standard**, that is the same edition. It has no file whose source is closed.
-- **LibreVentoy-Ultraparanoia:** the normal one without the files that others signed or compiled. No Secure Boot, no Windows installer, and no Windows or DragonFly BSD ISOs.
+- **LibreVentoy-Ultraparanoia:** the normal one without the files that others signed or compiled. No Secure Boot, no Windows installer, and no Windows or DragonFly BSD ISOs. Windows **will not** boot with this option.
 
 ## License issues in Ventoy
 
@@ -137,10 +137,10 @@ While checking Ventoy's files, we found these license problems in Ventoy 1.1.19.
 | What | Problem | In LibreVentoy |
 |---|---|---|
 | Porteus Kiosk files | The build of Ventoy's graphical LiveCD downloads a Porteus Kiosk ISO from a copy that Ventoy hosts, and uses its files, with a changed start script. Ventoy's [license note](https://github.com/ventoy/Ventoy/blob/master/License/license-PorteusKiosk.txt) says GPL. [Porteus Kiosk's own license](https://porteus-kiosk.org/public/files/LICENSE.Porteus-Kiosk) covers the parts for booting, configuration and installation, allows redistribution "only with Porteus Kiosk products", and prohibits any other use or modification. That text is from 2024. We did not find the one from the time of the ISO, version 5.2. | Removed |
-| Microsoft's `bootmgr` | Microsoft's license terms for Windows do not allow you to publish the software, for example [those of Windows IoT Enterprise](https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/eula/license_en-us_english_united_states.pdf), section 2c. We found no permission for this file. | Removed. WIMBOOT mode takes it from the ISO, from 1.1.19-1.42 on |
+| Microsoft's `bootmgr` | Microsoft's license terms for Windows do not allow you to publish the software, for example [those of Windows IoT Enterprise](https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/eula/license_en-us_english_united_states.pdf), section 2c. We found no permission for this file. | Removed |
 | Kerio Control module | A module for the Linux kernel, which is under the GPL. The GPL requires the source to be available, but Ventoy does not say where the module or its source comes from. | Removed |
-| Ventoy's logo | Its [license](https://github.com/ventoy/Ventoy/blob/master/License/license-logo.txt) (CC BY-NC-SA 3.0) forbids commercial use. The GPLv3 allows it and forbids further restrictions, so the two conflict where the logo is built into a program. | Removed from 1.1.19-1.41 on, without a replacement |
-| License texts | Several parts, such as those under the MIT license, require their license text in every copy. Ventoy's packages do not contain these texts. | In the packages, folder `License`, from 1.1.19-1.41 on |
+| Ventoy's logo | Its [license](https://github.com/ventoy/Ventoy/blob/master/License/license-logo.txt) (CC BY-NC-SA 3.0) forbids commercial use. The GPLv3 allows it and forbids further restrictions, so the two conflict where the logo is built into a program. | Removed |
+| License texts | Several parts, such as those under the MIT license, require their license text in every copy. Ventoy's packages do not contain these texts. | In the packages, folder `License` |
 
 [REMOVED.md](REMOVED.md) lists every removed file, most of them for other reasons.
 
