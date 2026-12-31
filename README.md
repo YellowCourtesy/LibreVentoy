@@ -18,8 +18,9 @@ It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and bo
 - [IsoCheck.md](IsoCheck.md): how ISO files are checked, and what the colors mean
 - [SecureBoot.md](SecureBoot.md): what to do at the first start with Secure Boot on
 
-# New in LibreVentoy
+# Features
 
+## LibreVentoy
 * Programs built from source, see [How everything is verified](#how-everything-is-verified)
 * Secure Boot without a permanent key: you accept one file, once for each computer
 * ["Check Boot Files"](#check-boot-files) finds changes to the boot files on a stick
@@ -34,8 +35,7 @@ It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and bo
 * Fixed: some systems failed to start from an ISO file stored in several pieces on the stick
 * Fixed: LibreELEC and Lakka did not get the module they need
 
-# Features from Ventoy
-
+## Inherited from Ventoy
 * Open source
 * Simple to use
 * Fast (limited only by the speed of copying iso file)
