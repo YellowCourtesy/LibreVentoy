@@ -5,8 +5,9 @@
 # Usage: pack.sh TREE OUTPUT_FOLDER
 # TREE is a copy of this repository with the build results copied over it. If
 # it has fbx64.sig, the proof from sign-list.py, the package is a signed one.
-# With EDITION=Ultraparanoia it leaves files out, see "Editions" in README.md. The
-# name of the edition is then in the file names.
+# With EDITION=MicrosoftBootmgr it adds a file, and with EDITION=Ultraparanoia it
+# leaves files out, see "Editions" in README.md. The name of the edition is then
+# in the file names.
 # With LIST_ONLY=1 the only output is fbx64.list, which is what to sign.
 # Runs in the "pack" container. It does the same as INSTALL/ventoy_pack.sh for
 # the parts that can be built from source, but needs no root and no loop device,
@@ -24,7 +25,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
 edition=${EDITION:-}
-case $edition in ''|Ultraparanoia) ;; *) echo "unknown edition: $edition" >&2; exit 1 ;; esac
+case $edition in ''|MicrosoftBootmgr|Ultraparanoia) ;; *) echo "unknown edition: $edition" >&2; exit 1 ;; esac
 paranoid=; [ "$edition" != Ultraparanoia ] || paranoid=1
 
 xz32() { xz --check=crc32 -c "$1"; }
@@ -48,7 +49,7 @@ rm -r "$esp/grub/help" "$esp/grub/menu"
 if [ -n "$edition" ]; then
     # The menu shows the edition, below the name and in text mode.
     sed -i "s/VTOY_TEXT_MENU_VER=\"LibreVentoy /VTOY_TEXT_MENU_VER=\"LibreVentoy-$edition /" "$esp/grub/grub.cfg"
-    [ "$(grep -c "LibreVentoy-$edition " "$esp/grub/grub.cfg")" = 1 ]
+    [ "$(grep -c "LibreVentoy-$edition " "$esp/grub/grub.cfg")" = 5 ]
     printf '\n+ label {\n  left = 0\n  top = 22%%\n  width = 100%%\n  align = "center"\n  text = "%s"\n  color = "#cdd6f4"\n}\n' \
         "$edition" >> "$esp/grub/themes/ventoy/theme.txt"
 fi
@@ -102,6 +103,13 @@ fi
 # The boot configuration for WinPE ISOs.
 python3 "$here/bcd/make-bcd.py" "$here/bcd/common_bcd.txt" "$work/common_bcd"
 xz32 "$work/common_bcd" > "$esp/ventoy/common_bcd.xz"
+# Microsoft's boot manager, from microsoft/fetch.sh. Its source is closed, so only
+# one edition has it. Compressed again here, so that the result does not depend on
+# the xz version of the computer it ran on.
+if [ "$edition" = MicrosoftBootmgr ]; then
+    xz -dc "$inst/ventoy/common_bootmgr.xz" > "$work/common_bootmgr"
+    xz32 "$work/common_bootmgr" > "$esp/ventoy/common_bootmgr.xz"
+fi
 
 # Secure Boot, see SecureBoot.md. BOOTX64.EFI is Rocky Linux's shim, signed by
 # Microsoft. It starts fbx64.efi, which starts GRUB. The user accepts the hash
@@ -139,18 +147,11 @@ for a in i386 x86_64 aarch64; do
     echo "Marker file. Ventoy's GRUB checks that it exists." > "$esp/tool/mount.exfat-fuse_$a"
 done
 cp "$inst/tool/create_ventoy_iso_part_dm.sh" "$esp/tool/"
-# The Windows files that a third party copied (mark t) go into a file of their own,
-# which is a tenth of the size.
-sed '/^[0-9a-f]\{40,64\} t /d' "$inst/ventoy/iso_known.txt" > "$esp/ventoy/iso_known.txt"
-python3 "$here/iso-copy.py" "$inst/ventoy/iso_known.txt" "$esp/ventoy/iso_copy.bin"
+cp "$inst/ventoy/iso_known.txt" "$esp/ventoy/"
 
 # The log of the last 16 starts, 32 KB for each. GRUB can only write into a file
 # that exists, in one piece: GRUB2/MOD_SRC/grub-2.04/grub-core/ventoy/ventoy_bootlog.c
 head -c 524288 /dev/zero | tr '\0' '\n' > "$esp/boot_log.txt"
-
-# The checksums that the menu saves after its check, one sector for each of 512
-# ISO files: GRUB2/MOD_SRC/grub-2.04/grub-core/ventoy/ventoy_isocheck.c
-head -c 262144 /dev/zero | tr '\0' '\n' > "$esp/iso_sums.txt"
 
 find "$esp" -exec touch -d "@$SOURCE_DATE_EPOCH" {} +
 img=$work/ventoy.disk.img
@@ -175,8 +176,6 @@ pkg=$work/$dir
 mkdir -p "$pkg/boot" "$pkg/ventoy" "$pkg/tool"
 echo "$version" > "$pkg/ventoy/version"
 cp "$inst/ventoy/iso_known.txt" "$pkg/ventoy/"
-python3 "$here/iso-keys.py" "$pkg/ventoy/iso_keys.txt"
-python3 "$here/iso-newer.py" "$pkg/ventoy/iso_newer.txt"
 # Only the installers show the name "Standard".
 echo "${edition:-Standard}" > "$pkg/ventoy/edition"
 xz32 "$img" > "$pkg/ventoy/ventoy.disk.img.xz"
@@ -240,10 +239,6 @@ for f in Ventoy2Disk VentoyWeb VentoyPlugson; do cp "$inst/$f.sh" "$pkg/Libre$f.
 cp "$tree/Vlnk/VentoyVlnk.sh" "$pkg/LibreVentoyVlnk.sh"
 cp -r "$inst/plugin" "$pkg/"
 cp "$tree/COPYING" "$pkg/"
-# Several of the licenses ask for their text in every copy. Without those of the
-# parts that REMOVED.md lists as removed.
-cp -r "$tree/License" "$pkg/"
-rm "$pkg"/License/license-{imdisk,PorteusKiosk,tinycore}.txt
 sed -i 's/\r$//' "$pkg"/*.sh "$pkg"/tool/*.{sh,glade,json}
 find "$pkg" -type d -exec chmod 755 {} +
 find "$pkg" -type f -exec chmod 644 {} +

@@ -48,11 +48,11 @@ typedef int (*stickcheck_read_pf)(void *ctx, unsigned long long offset, void *bu
     X(SYSTEM_FILES,     "Made by an operating system and without effect: %s") \
     X(SECURE_BOOT_YES,  "Secure Boot support: yes") \
     X(SECURE_BOOT_NO,   "Secure Boot support: no") \
-    X(LOG_SAVED,        "Boot log of the stick saved as %s - LibreVentoy censored the serial numbers and MAC addresses in it") \
+    X(LOG_SAVED,        "Boot log of the stick saved as %s") \
     X(ISO_TITLE_QUICK,  "Check ISOs (quick)") \
     X(ISO_TITLE_FULL,   "Check ISOs (full)") \
     X(ISO_OK,           "No damage was found in your ISO files.") \
-    X(ISO_OK_NOTE,      "No damage found does not mean that a file is the original. If its origin is unknown, compare the SHA-256 of the full check with the one that the maker of the ISO publishes.") \
+    X(ISO_OK_NOTE,      "This does not prove that they are the original files or that every byte is right. For that, compare the SHA-256 of the full check with the one that the maker of the ISO publishes.") \
     X(ISO_BAD,          "Some of your ISO files are damaged or changed.") \
     X(ISO_BAD_NOTE,     "Download or copy them again, and eject the stick before you unplug it. If that does not help, the stick may be failing.") \
     X(ISO_FAILED,       "The ISO files could not be checked, or not all of them.") \
@@ -78,39 +78,7 @@ typedef int (*stickcheck_read_pf)(void *ctx, unsigned long long offset, void *bu
     X(ISO_NOT_LISTED,   "- It is not in the list of known ISO files, so this cannot say if it is the original.") \
     X(ISO_OTHER,        "NOT THE ORIGINAL: %s") \
     X(ISO_OTHER_NOTE,   "- The file that %s publishes under this name has another checksum. Download it again from the official site.") \
-    X(ISO_LIST_DATE,    "Last ISO verification hash update: %s (dd/mm/yyyy)") \
-    X(ISO_NEAR_SIGNED,  "- It is the original file. The checksum file next to it has it, signed by %s.") \
-    X(ISO_NEAR_FITS,    "- It fits the checksum file next to it, %s. No signature confirms that file.") \
-    X(ISO_NEAR_OTHER,   "DOES NOT FIT THE CHECKSUM FILE NEXT TO IT: %s") \
-    X(ISO_NEAR_OTHER_NOTE, "- %s has another checksum for it. Download the ISO again from the official site.") \
-    X(ISO_FORGED,       "DO NOT TRUST: %s") \
-    X(ISO_FORGED_NOTE,  "- The signature of the checksum file next to it, %s, is wrong. Somebody changed that file, or it is damaged. Download both again from the official site.") \
-    X(ISO_OTHER_SIGNED, "- That other checksum is signed, and the signature was verified.") \
-    X(ISO_OTHER_UNSIGNED, "- No signature confirms that other checksum. It is only what the official site had when the list was made.") \
-    X(ISO_DEVELOPER,    "- Its checksum is the one that %s publishes. A developer signed that checksum with a personal key, not with the key of the distribution. The signature was verified.") \
-    X(ISO_OTHER_DEVELOPER, "- A developer signed that other checksum with a personal key, not with the key of the distribution. The signature was verified.") \
-    X(ISO_FILE_SIGNED, "- It is the original file. %s signed the whole ISO file, and the signature file next to it fits.") \
-    X(ISO_FILE_FORGED, "CHANGED OR DAMAGED, THE SIGNATURE DOES NOT FIT: %s") \
-    X(ISO_FILE_FORGED_NOTE, "- The signature file next to it, %s, is from a known key of a distribution, but not for this ISO file. The ISO file was changed or is damaged, or the signature belongs to another one. Download both again from the official site.") \
-    X(ISO_FILE_WRONG, "- The signature file next to it, %s, is for another file.") \
-    X(ISO_FILE_UNKNOWN, "- The signature file next to it, %s, was not checked, because it is not from a key that this program knows.") \
-    X(ISO_NEWER, "- There are newer files of this kind: %s") \
-    X(ISO_NEWEST, "- No newer file of this kind was in the list on %s (dd/mm/yyyy).") \
-    X(ISO_SUPPORT, "- Updates for this version end on %s (dd/mm/yyyy), according to endoflife.date.") \
-    X(ISO_IS_ORIGINAL, "ORIGINAL: %s") \
-    X(ISO_IS_DEVELOPER, "SIGNED BY A DEVELOPER: %s") \
-    X(ISO_IS_PUBLISHED, "MATCHES PUBLISHED HASH, NOT SIGNED: %s") \
-    X(ISO_IS_UNKNOWN, "ORIGIN UNKNOWN: %s") \
-    X(ISO_COUNT_BAD, "Damaged, changed, not the original or unreadable: %s") \
-    X(ISO_COUNT_UNKNOWN, "Origin unknown: %s") \
-    X(ISO_COUNT_PUBLISHED, "Matches published hash, not signed: %s") \
-    X(ISO_COUNT_DEVELOPER, "Signed by a developer: %s") \
-    X(ISO_COUNT_ORIGINAL, "Original: %s") \
-    X(ISO_EOL, "- END OF LIFE: no more updates for this version since %s (dd/mm/yyyy), according to endoflife.date.") \
-    X(ISO_IS_COPY, "MATCHES A THIRD-PARTY COPY OF MICROSOFT'S CATALOG: %s") \
-    X(ISO_COUNT_COPY, "Matches a third-party copy of Microsoft's catalog: %s") \
-    X(ISO_COPY, "- Its checksum is in the %s, which a third party copied from Microsoft's catalog of files. Neither Microsoft nor a signature confirms that copy.") \
-    X(ISO_SHA1, "- It matches by SHA-1 (%s), because that copy has no SHA-256 for this file. SHA-1 is weaker than SHA-256.")
+    X(ISO_LIST_DATE,    "Last ISO verification hash update: %s (dd/mm/yyyy)")
 
 typedef enum
 {
@@ -145,21 +113,9 @@ int stickcheck
  * Save the log of the last starts (boot_log.txt in partition 2, see
  * ventoy_bootlog.c) as a file, the newest start last. Returns 0 if there was
  * something to save. It does not need the package, so any version is fine.
- * Serial numbers and MAC addresses are replaced, and the file says so.
  */
 #define STICKCHECK_LOG_NAME "boot_log.txt"
 int stickcheck_save_log(stickcheck_read_pf read_disk, void *ctx, const char *path);
-
-/* Also in partition 2: the checksums that the menu saves, see ventoy_isocheck.c */
-#define STICKCHECK_SUMS_NAME "iso_sums.txt"
-
-/*
- * An update writes all of partition 2 again. To keep both files, load them
- * from the stick before the first write (NULL if there is none, else free it), and
- * put them into the new partition 2 (32 MB) in memory. put returns 0 if it kept any.
- */
-unsigned char *stickcheck_load_kept(stickcheck_read_pf read_disk, void *ctx);
-int stickcheck_put_kept(unsigned char *part, const unsigned char *kept);
 
 /*
  * Whose files these are: "Ventoy", or "LibreVentoy-" and the name of the edition.

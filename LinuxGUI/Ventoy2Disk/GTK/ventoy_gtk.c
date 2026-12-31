@@ -601,7 +601,7 @@ void on_clear_ventoy(GtkMenuItem *menuItem, gpointer data)
 
 /*
  * Put the text of the language into one line of the report of a check, which
- * is changed by this. Returns the letter of isocheck_color if the line has a color, else 0.
+ * is changed by this. Returns 'r', 'y' or 'g' if the line has a color, else 0.
  */
 static char check_report_line(char *line, GString *text)
 {
@@ -711,10 +711,7 @@ static void show_iso_report(GtkTextBuffer *buffer, const char *report)
     GtkTextIter end;
 
     gtk_text_buffer_create_tag(buffer, "r", "foreground", "#e53935", "weight", PANGO_WEIGHT_BOLD, NULL);
-    gtk_text_buffer_create_tag(buffer, "y", "foreground", "#b39700", "weight", PANGO_WEIGHT_BOLD, NULL);
-    gtk_text_buffer_create_tag(buffer, "o", "foreground", "#d48300", "weight", PANGO_WEIGHT_BOLD, NULL);
-    gtk_text_buffer_create_tag(buffer, "t", "foreground", "#e8561c", "weight", PANGO_WEIGHT_BOLD, NULL);
-    gtk_text_buffer_create_tag(buffer, "n", "foreground", "#808080", "weight", PANGO_WEIGHT_BOLD, NULL);
+    gtk_text_buffer_create_tag(buffer, "y", "foreground", "#c07d00", "weight", PANGO_WEIGHT_BOLD, NULL);
     gtk_text_buffer_create_tag(buffer, "g", "foreground", "#2e9e4f", "weight", PANGO_WEIGHT_BOLD, NULL);
     for (i = 0; lines[i]; i++)
     {

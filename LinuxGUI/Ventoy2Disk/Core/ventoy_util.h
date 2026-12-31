@@ -59,7 +59,6 @@ int VentoyGetLocalBootImg(MBR_HEAD *pMBR);
 
 #define VTOY_CHECK_REPORT_LEN  32768
 int ventoy_stick_check(const char *devpath, char *report, int len);
-void ventoy_keep_sums(int fd, uint8_t *part);
 int ventoy_iso_check_start(const char *partpath, int full);
 /* A stick can have many ISO files. */
 #define VTOY_ISO_REPORT_LEN  262144

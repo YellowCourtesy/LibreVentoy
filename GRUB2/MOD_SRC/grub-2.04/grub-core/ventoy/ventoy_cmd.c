@@ -2198,12 +2198,14 @@ int ventoy_fill_data(grub_uint32_t buflen, char *buffer)
     int len = GRUB_UINT_MAX;
     const char *value = NULL;
     char name[32] = {0};
+    char plat[32] = {0};
     char guidstr[32] = {0};
     ventoy_guid guid = VENTOY_GUID;
     const char *fmt1 = NULL;
     const char *fmt2 = NULL;
     const char *fmt3 = NULL;
     grub_uint32_t *puint = (grub_uint32_t *)name;
+    grub_uint32_t *puint2 = (grub_uint32_t *)plat;
     const char fmtdata[]={ 0x39, 0x35, 0x25, 0x00, 0x35, 0x00, 0x23, 0x30, 0x30, 0x30, 0x30, 0x66, 0x66, 0x00 };
     const char fmtcode[]={
         0x22, 0x0A, 0x2B, 0x20, 0x68, 0x62, 0x6F, 0x78, 0x20, 0x7B, 0x0A, 0x20, 0x20, 0x74, 0x6F, 0x70,
@@ -2243,13 +2245,15 @@ int ventoy_fill_data(grub_uint32_t buflen, char *buffer)
     (void)guid;
     grub_snprintf(guidstr, sizeof(guidstr), "  LibreVentoy");
 
+    puint2[0] = grub_swap_bytes32(g_ventoy_plat_data);
+
     /* Easter egg :) It will be appreciated if you reserve it, but NOT mandatory. */
     #pragma GCC diagnostic push
     #pragma GCC diagnostic ignored "-Wformat-nonliteral"
     len = grub_snprintf(buffer, buflen, fmtcode,
                         fmt1 ? fmt1 : fmtdata,
                         fmt2 ? fmt2 : fmtdata + 4,
-                        value ? value : "", g_ventoy_plat_text, "", /* no name: this has to fit in front of the hotkeys */
+                        value ? value : "", plat, guidstr,
                         fmt3 ? fmt3 : fmtdata + 6);
     #pragma GCC diagnostic pop
 

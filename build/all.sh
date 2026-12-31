@@ -9,7 +9,7 @@
 # SIGNATURE is the file EFI/BOOT/fbx64.lst from the second partition of a stick.
 # With it you can make the same signed package again.
 #
-# Needs an x86-64 Linux computer with docker, git, curl and xz.
+# Needs an x86-64 Linux computer with docker, git, curl, xz and osslsigncode.
 # - The ARM64 and MIPS64 components run in QEMU. Your system must have it
 #   registered for foreign programs (package qemu-user-static).
 # - The Windows components need Microsoft's compiler, which does not run here.
@@ -30,7 +30,7 @@ if ! git diff --quiet HEAD -- . ; then
     exit 1
 fi
 missing=
-for tool in docker curl xz; do command -v "$tool" > /dev/null || missing="$missing $tool"; done
+for tool in docker curl xz osslsigncode; do command -v "$tool" > /dev/null || missing="$missing $tool"; done
 [ -z "$missing" ] || { echo "Please install:$missing" >&2; exit 1; }
 for arch in aarch64 mips64el; do
     [ -e "/proc/sys/fs/binfmt_misc/qemu-$arch" ] ||

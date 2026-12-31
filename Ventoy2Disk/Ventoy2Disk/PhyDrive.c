@@ -1086,7 +1086,7 @@ static BOOL TryWritePart2(HANDLE hDrive, UINT64 StartSectorId)
     return FALSE;
 }
 
-static int FormatPart2Fat(HANDLE hDrive, UINT64 StartSectorId, BOOL KeepSums)
+static int FormatPart2Fat(HANDLE hDrive, UINT64 StartSectorId)
 {
     int i;
     int rc = 0;
@@ -1132,11 +1132,6 @@ static int FormatPart2Fat(HANDLE hDrive, UINT64 StartSectorId, BOOL KeepSums)
         if (len == writelen)
         {
             Log("decompress finished success");
-
-            if (KeepSums)
-            {
-                KeepSumsPut(g_part_img_buf[0]);
-            }
 
 			VentoyProcSecureBoot(g_SecureBoot);
 
@@ -2121,7 +2116,7 @@ int InstallVentoy2PhyDrive(PHY_DRIVE_INFO *pPhyDrive, int PartStyle, int TryId)
     PROGRESS_BAR_SET_POS(PT_FORMAT_PART2);
     Log("Writing part2 FAT img ...");
     
-    if (0 != FormatPart2Fat(hDrive, Part2StartSector, FALSE))
+    if (0 != FormatPart2Fat(hDrive, Part2StartSector))
     {
         Log("FormatPart2Fat failed.");
         rc = 1;
@@ -2438,7 +2433,7 @@ int PartitionResizeForVentoy(PHY_DRIVE_INFO *pPhyDrive)
 
 	//Write partition 2 data
 	PROGRESS_BAR_SET_POS(PT_FORMAT_PART2);
-	if (0 != FormatPart2Fat(hDrive, pPhyDrive->ResizePart2StartSector, FALSE))
+	if (0 != FormatPart2Fat(hDrive, pPhyDrive->ResizePart2StartSector))
 	{
 		Log("FormatPart2Fat failed.");
 		goto End;
@@ -2917,8 +2912,6 @@ int UpdateVentoy2PhyDrive(PHY_DRIVE_INFO *pPhyDrive, int TryId)
 	SetFilePointer(hDrive, 512 * 2040, NULL, FILE_BEGIN);
 	ReadFile(hDrive, ReservedData, sizeof(ReservedData), &dwSize, NULL);
 
-    KeepSumsLoad(hDrive, TryId);
-
     DeleteVtoyEFIMountPoint(pPhyDrive->PhyDrive);
 
 	// It kind of blows, but we have to relinquish access to the physical drive
@@ -3136,7 +3129,7 @@ int UpdateVentoy2PhyDrive(PHY_DRIVE_INFO *pPhyDrive, int TryId)
     PROGRESS_BAR_SET_POS(PT_FORMAT_PART2);
 
     Log("Write LibreVentoy to disk ............................ ");
-    if (0 != FormatPart2Fat(hDrive, StartSector, TRUE))
+    if (0 != FormatPart2Fat(hDrive, StartSector))
     {
         rc = 1;
         goto End;

@@ -27,10 +27,6 @@
 #include <grub/command.h>
 #include <grub/extcmd.h>
 #include <grub/datetime.h>
-#ifdef GRUB_MACHINE_EFI
-#include <grub/efi/efi.h>
-#include <grub/efi/disk.h>
-#endif
 #include <grub/ventoy.h>
 #include "ventoy_def.h"
 
@@ -82,24 +78,6 @@ static void ventoy_log_read_hook(grub_disk_addr_t sector, unsigned offset, unsig
     s->count += length / VTOY_LOG_SECTOR;
 }
 
-/*
- * Is the disk write-protected, as far as the firmware says? Ask this before each
- * write: after a refused one, UEFI firmware from EDK2 does not read the disk any more.
- */
-int ventoy_disk_readonly(grub_disk_t disk)
-{
-#ifdef GRUB_MACHINE_EFI
-    grub_efi_guid_t guid = GRUB_EFI_BLOCK_IO_GUID;
-    grub_efi_handle_t handle = disk->dev->id == GRUB_DISK_DEVICE_EFIDISK_ID ? grub_efidisk_get_device_handle(disk) : NULL;
-    grub_efi_block_io_t *bio = handle ? grub_efi_open_protocol(handle, &guid, GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL) : NULL;
-
-    return bio && bio->media && bio->media->read_only;
-#else
-    (void)disk;
-    return 0;
-#endif
-}
-
 /* Write the sectors from..to of the first part, or of the whole place. */
 static void ventoy_log_write(int from, int to)
 {
@@ -114,11 +92,7 @@ static void ventoy_log_write(int from, int to)
     grub_error_push();
 
     dev = grub_device_open(g_log_dev);
-    if (dev && dev->disk && ventoy_disk_readonly(dev->disk))
-    {
-        grub_errno = GRUB_ERR_WRITE_ERROR;
-    }
-    else if (dev && dev->disk)
+    if (dev && dev->disk)
     {
         grub_disk_write(dev->disk, g_log_sector + from, 0, (grub_size_t)(to - from) * VTOY_LOG_SECTOR,
                         g_log_buf + from * VTOY_LOG_SECTOR);

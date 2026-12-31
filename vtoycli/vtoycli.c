@@ -116,10 +116,6 @@ int main(int argc, char **argv)
     {
         return stickcheck_main(argc - 1, argv + 1);
     }
-    else if (strcmp(argv[1], "keepsums") == 0)
-    {
-        return keepsums_main(argc - 1, argv + 1);
-    }
     else if (strcmp(argv[1], "isocheck") == 0)
     {
         return isocheck_main(argc - 1, argv + 1);

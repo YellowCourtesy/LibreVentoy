@@ -277,8 +277,6 @@
                       该选项只对标准Windows 11 ISO文件有效，对于其他镜像文件无效。
                       当设置为1时，LibreVentoy 会在安装时创建以下注册表项用来绕过 Windows 11 安装时对在线账户的需求。<br/>
                       <code>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE\BypassNRO</code><br/>
-                      <code>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE\HideOnlineAccountScreens</code><br/>
-                      新版 Windows 11 不再使用第一项，因此 LibreVentoy 还会写入应答文件 <code>Windows\Panther\unattend.xml</code>，用来隐藏在线账户页面。
                     </td>
                   </tr>
                   <tr id="tr_title_desc_en">
@@ -286,9 +284,7 @@
                     <td>
                       This option only avaliable for standard Windows 11 ISO files.
                       When set to 1, LibreVentoy will create the following registry to bypass Windows 11 online account requirement when install. <br/>
-                      <code>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE\BypassNRO</code><br/>
-                      <code>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE\HideOnlineAccountScreens</code><br/>
-                      Newer versions of Windows 11 ignore the first one, so LibreVentoy also writes an answer file, <code>Windows\Panther\unattend.xml</code>, that hides the online account screen.
+                      <code>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE\BypassNRO</code>
                     </td>
                   </tr>
               </table>
@@ -373,13 +369,13 @@
                   <tr id="tr_title_desc_cn">
                     <td class="td_ctrl_col" id="td_title_desc">选项说明</td>
                     <td>
-                      每次启动 ISO 文件前完整读取并检查它，并显示检查结果 10 秒，然后启动。按 Enter 立即启动，按 Esc 返回。如果发现问题，会等待您的选择。大文件可能需要几分钟，检查过程中按 Esc 可跳过。
+                      每次启动 ISO 文件前完整读取并检查它，只有发现问题时才提示。大文件可能需要几分钟，按 Esc 可跳过。
                     </td>
                   </tr>
                   <tr id="tr_title_desc_en">
                     <td class="td_ctrl_col" id="td_title_desc">Option Description</td>
                     <td>
-                      Read and check every ISO file completely before it starts, show the result for 10 seconds, and then start it. Enter starts it at once, Esc goes back. If something is wrong, it waits for your choice. The check can take minutes for a large file. Esc during the check skips it.
+                      Read and check every ISO file completely before it starts, and only say something if it is damaged or changed. This can take minutes for a large file. Esc skips it.
                     </td>
                   </tr>
               </table>
