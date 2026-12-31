@@ -61,13 +61,18 @@ It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and bo
 * Data nondestructive during version upgrade
 
 # Editions
-
 - **LibreVentoy:** the normal one. The installers may show it as **LibreVentoy-Standard**, that is the same edition. It has no file whose source is closed.
 - **LibreVentoy-Ultraparanoia:** the normal one without the files that others signed or compiled. No Secure Boot, no Windows installer, and no DragonFly BSD ISOs. Windows **cannot be installed** with this edition.
 
+# How everything is verified
+- **Sources:** every downloaded source has a fixed SHA-256, and the build stops if a file differs.
+- **Built twice:** every program is compiled twice and every package is put together twice. If the results are not identical, nothing is kept. GitHub signs a record of where each result was built.
+- **Files signed by others:** two boot files come from Rocky Linux, because a signature cannot be built from source. The build compiles Rocky's source and checks that the result is the same apart from the signatures.
+- **Secure Boot without a permanent key:** you accept one file, not a key. It only starts boot files that this repository's workflow signed, after the owner approved it. Nobody keeps the key for that. [SecureBoot.md](SecureBoot.md) says how this works and what you still have to trust.
+- **What is trusted as it is:** the compilers from Debian, Rocky Linux and Microsoft.
+- **Check it yourself:** `gh attestation verify FILE -R YellowCourtesy/LibreVentoy` checks where a package was built, with the name of your file in place of `FILE`. [build/all.sh](build/all.sh) builds the same commit on your computer, except for the Windows programs. [build/README.md](build/README.md) has the details.
 
 # Check Boot Files
-
 Plugged your stick into a computer you don't trust? The installers can compare everything that starts from it with the package, and change nothing. Use a computer that you trust, and the package of the version that is on the stick. It does not check your ISO files or your settings.
 
 - **Window:** "Option", "Check Boot Files"
@@ -75,7 +80,6 @@ Plugged your stick into a computer you don't trust? The installers can compare e
 - **Windows:** `LibreVentoy2Disk.exe VTOYCLI /C /PhyDrive:N`, where `N` is the number of the disk. The answer is in `cli_log.txt`
 
 # Check ISOs
-
 "Option", "Check ISOs" in the installers looks for damaged, changed and outdated ISO files on the stick. The boot menu does the same check before each start, and tells you if something is wrong. Press Esc to skip it. Both work with a list of more than 13,000 known ISO files in the package:
 
 | Color | Meaning |
@@ -88,15 +92,6 @@ Plugged your stick into a computer you don't trust? The installers can compare e
 | Red | Damaged, changed or not the original |
 
 [IsoCheck.md](IsoCheck.md) has the details, the command line, and how to check ISO files that are not in the list.
-
-# How everything is verified
-
-- **Sources:** every downloaded source has a fixed SHA-256, and the build stops if a file differs.
-- **Built twice:** every program is compiled twice and every package is put together twice. If the results are not identical, nothing is kept. GitHub signs a record of where each result was built.
-- **Files signed by others:** two boot files come from Rocky Linux, because a signature cannot be built from source. The build compiles Rocky's source and checks that the result is the same apart from the signatures.
-- **Secure Boot without a permanent key:** you accept one file, not a key. It only starts boot files that this repository's workflow signed, after the owner approved it. Nobody keeps the key for that. [SecureBoot.md](SecureBoot.md) says how this works and what you still have to trust.
-- **What is trusted as it is:** the compilers from Debian, Rocky Linux and Microsoft.
-- **Check it yourself:** `gh attestation verify FILE -R YellowCourtesy/LibreVentoy` checks where a package was built, with the name of your file in place of `FILE`. [build/all.sh](build/all.sh) builds the same commit on your computer, except for the Windows programs. [build/README.md](build/README.md) has the details.
 
 # License issues in Ventoy
 While checking Ventoy's files, we found these license problems in Ventoy 1.1.19. This is our reading of the licenses, not legal advice.
