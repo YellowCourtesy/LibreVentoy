@@ -1,6 +1,6 @@
 # LibreVentoy
 
-LibreVentoy makes a USB stick that starts the ISO files you copy to it. It is a fork of [Ventoy](https://github.com/ventoy/Ventoy) by longpanda, without any unverified files, withextra layers of verificaiton, and some (potential) license issues resolved. Every external part in it is built from source in this repository's workflow, or comes from Rocky Linux and is checked against its signature. It is not made or supported by the author of Ventoy.
+LibreVentoy makes a USB stick that starts the ISO files you copy to it. It is a fork of [Ventoy](https://github.com/ventoy/Ventoy) by longpanda, without any unverified files, with extra layers of verification, and some (potential) license issues resolved. Every external part in it is built from source in this repository's workflow, or comes from Rocky Linux and is checked against its signature. It is not made or supported by the author of Ventoy.
 
 ![The boot menu of LibreVentoy](DOC/img/menu.png)
 
