@@ -65,7 +65,7 @@ It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and bo
 - **LibreVentoy-Ultraparanoia:** the normal one without the files that others signed or compiled. No Secure Boot, no Windows installer, and no DragonFly BSD ISOs. Windows **cannot be installed** with this edition.
 
 # How everything is verified
-- **Sources:** every downloaded source has a fixed SHA-256, and the build stops if a file differs.
+- **Sources:** every downloaded source has a fixed SHA-256 (unless otherwise stated), and the build stops if a file differs.
 - **Built twice:** every program is compiled twice and every package is put together twice. If the results are not identical, nothing is kept. GitHub signs a record of where each result was built.
 - **Files signed by others:** two boot files come from Rocky Linux, because a signature cannot be built from source. The build compiles Rocky's source and checks that the result is the same apart from the signatures.
 - **Secure Boot without a permanent key:** you accept one file, not a key. It only starts boot files that this repository's workflow signed, after the owner approved it. Nobody keeps the key for that. [SecureBoot.md](SecureBoot.md) says how this works and what you still have to trust.
