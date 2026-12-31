@@ -22,23 +22,16 @@ It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and bo
 
 ## LibreVentoy
 * Programs built from source, see [How everything is verified](#how-everything-is-verified)
-* Secure Boot without a permanent key: you accept one file, once for each computer
+* Secure Boot without a permanent key
 * ["Check Boot Files"](#check-boot-files) finds changes to the boot files on a stick
 * ["Check ISOs"](#check-isos) finds damaged or changed ISO files, in the installers and before each start
 * The installers show whether a stick has Ventoy or LibreVentoy, and which edition
-* A boot log on the stick helps to find out why something does not start
-* The menu shows the type of the processor, such as x86-64-v3, because some systems need a newer one
-* Windows 11 can be set up without a Microsoft account. LibreVentoy sets `BypassNRO` and hides the sign-in screen, in the registry and with an answer file, unless you use your own. You can still add an account later in Settings. To turn this off, set `VTOY_WIN11_BYPASS_NRO` to `0` in the global control plugin.
-* Dark menu theme in the colours of [Catppuccin Mocha](https://github.com/catppuccin/catppuccin), without a background image
-* MidnightBSD 3 and 4 supported
-* The "virt" edition of Alpine Linux starts
-* Fixed: some systems failed to start from an ISO file stored in several pieces on the stick
-* Fixed: LibreELEC and Lakka did not get the module they need
+* An off-by-default boot log helps to find out why something does not start
+* The menu shows the type of the processor, such as x86-64-v3
+* Various features on top of the original Ventoy’s to bypass the Windows 11 account and install requirements
+* Dark menu theme in the colours of [Catppuccin Mocha](https://github.com/catppuccin/catppuccin)
 
-## Inherited from Ventoy
-* Open source
-* Simple to use
-* Fast (limited only by the speed of copying iso file)
+## Features from Ventoy
 * Can be installed in USB/Local Disk/SSD/NVMe/SD Card
 * Directly boot from ISO/WIM/IMG/VHD(x)/EFI files, no extraction needed
 * Support to browse and boot ISO/WIM/IMG/VHD(x)/EFI files in local disk
@@ -76,9 +69,6 @@ Settings files and folders on the stick keep Ventoy's names, such as `ventoy/ven
 - **LibreVentoy:** the normal one. The installers may show it as **LibreVentoy-Standard**, that is the same edition. It has no file whose source is closed.
 - **LibreVentoy-Ultraparanoia:** the normal one without the files that others signed or compiled. No Secure Boot, no Windows installer, and no DragonFly BSD ISOs. Windows **cannot be installed** with this edition.
 
-# Installation
-
-Download a package from [Releases](https://github.com/YellowCourtesy/LibreVentoy/releases). The steps are the same as with Ventoy, see [its instructions](https://www.ventoy.net/en/doc_start.html). On a computer with Secure Boot, the first start needs one more step, see [SecureBoot.md](SecureBoot.md).
 
 # Check Boot Files
 
@@ -112,12 +102,7 @@ Plugged your stick into a computer you don't trust? The installers can compare e
 - **What is trusted as it is:** the compilers from Debian, Rocky Linux and Microsoft.
 - **Check it yourself:** `gh attestation verify FILE -R YellowCourtesy/LibreVentoy` checks where a package was built, with the name of your file in place of `FILE`. [build/all.sh](build/all.sh) builds the same commit on your computer, except for the Windows programs. [build/README.md](build/README.md) has the details.
 
-# If something does not start
-
-Run "Check ISOs" first, because a damaged copy is a common reason. The stick also records its last 16 starts. "Check Boot Files" saves that log as `boot_log.txt`, without serial numbers and MAC addresses, so that you can show it to others. [Troubleshooting.md](Troubleshooting.md) has the details.
-
-# License issues in Ventoy
-
+# License issues in Vento
 While checking Ventoy's files, we found these license problems in Ventoy 1.1.19. This is our reading of the licenses, not legal advice.
 
 | What | Problem | In LibreVentoy |
@@ -130,14 +115,20 @@ While checking Ventoy's files, we found these license problems in Ventoy 1.1.19.
 
 [REMOVED.md](REMOVED.md) lists every removed file, most of them for other reasons.
 
+# If something does not start
+Run "Check ISOs" first, because a damaged copy is a common reason. The stick also records its last 16 starts. "Check Boot Files" saves that log as `boot_log.txt`, without serial numbers and MAC addresses, so that you can show it to others. [Troubleshooting.md](Troubleshooting.md) has the details.
+
+# Compile Instructions
+Please refer to [BuildVentoyFromSource.txt](DOC/BuildVentoyFromSource.txt)
+
+# Installation
+Download a package from [Releases](https://github.com/YellowCourtesy/LibreVentoy/releases). The steps are the same as with Ventoy, see [its instructions](https://www.ventoy.net/en/doc_start.html). On a computer with Secure Boot, the first start needs one more step, see [SecureBoot.md](SecureBoot.md).
+
 # LibreVentoy Browser
 With LibreVentoy, you can also browse ISO/WIM/IMG/VHD(x)/EFI files in local disk and boot them. [Notes](https://www.ventoy.net/en/doc_browser.html)
   
 # LibreVentoyPlugson
 A GUI LibreVentoy plugin configurator. [LibreVentoyPlugson](https://www.ventoy.net/en/plugin_plugson.html)
-
-# Compile Instructions
-Please refer to [BuildVentoyFromSource.txt](DOC/BuildVentoyFromSource.txt)
 
 # Document
 Title | Link
