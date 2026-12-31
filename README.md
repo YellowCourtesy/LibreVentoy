@@ -1,6 +1,8 @@
 # LibreVentoy
 
-LibreVentoy makes a USB stick that starts the ISO files you copy to it. It is a fork of [Ventoy](https://github.com/ventoy/Ventoy) by longpanda, without unverified files: every program in it is built from source in this repository's workflow, or comes from Rocky Linux and is checked against its signature. It is not made or supported by the author of Ventoy.
+LibreVentoy makes a USB stick that starts the ISO files you copy to it. It is a fork of [Ventoy](https://github.com/ventoy/Ventoy) by longpanda, without any unverified files, withextra layers of verificaiton, and some (potential) license issues resolved. Every external part in it is built from source in this repository's workflow, or comes from Rocky Linux and is checked against its signature. It is not made or supported by the author of Ventoy.
+
+![The boot menu of LibreVentoy](DOC/img/menu.png)
 
 It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and boots Linux, Windows and BSD ISOs. It works without an internet connection. Secure Boot works on 64-bit x86.
 
@@ -201,9 +203,6 @@ A GUI LibreVentoy plugin configurator. [LibreVentoyPlugson](https://www.ventoy.n
 * USB normal use unaffected
 * Data nondestructive during version upgrade
 * No need to update LibreVentoy when a new distro is released
-
-![The boot menu of LibreVentoy](DOC/img/menu.png)
-
 
 # Installation Instructions
 See [https://www.ventoy.net/en/doc_start.html](https://www.ventoy.net/en/doc_start.html) for detailed instructions. 
