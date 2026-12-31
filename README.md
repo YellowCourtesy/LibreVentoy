@@ -102,7 +102,7 @@ Plugged your stick into a computer you don't trust? The installers can compare e
 - **What is trusted as it is:** the compilers from Debian, Rocky Linux and Microsoft.
 - **Check it yourself:** `gh attestation verify FILE -R YellowCourtesy/LibreVentoy` checks where a package was built, with the name of your file in place of `FILE`. [build/all.sh](build/all.sh) builds the same commit on your computer, except for the Windows programs. [build/README.md](build/README.md) has the details.
 
-# License issues in Vento
+# License issues in Ventoy
 While checking Ventoy's files, we found these license problems in Ventoy 1.1.19. This is our reading of the licenses, not legal advice.
 
 | What | Problem | In LibreVentoy |
