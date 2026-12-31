@@ -52,7 +52,6 @@ It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and bo
 * Linux vDisk boot supported
 * Not only boot but also complete installation process
 * Menu dynamically switchable between List/TreeView mode
-* "Ventoy Compatible" concept
 * Plugin Framework and GUI plugin configurator
 * Injection files to runtime environment
 * Boot configuration file dynamically replacement
@@ -60,9 +59,6 @@ It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and bo
 * USB drive write-protected support
 * USB normal use unaffected
 * Data nondestructive during version upgrade
-* No need to update LibreVentoy when a new distro is released
-
-Settings files and folders on the stick keep Ventoy's names, such as `ventoy/ventoy.json`. So Ventoy's documentation applies here too.
 
 # Editions
 
@@ -130,7 +126,8 @@ With LibreVentoy, you can also browse ISO/WIM/IMG/VHD(x)/EFI files in local disk
 # LibreVentoyPlugson
 A GUI LibreVentoy plugin configurator. [LibreVentoyPlugson](https://www.ventoy.net/en/plugin_plugson.html)
 
-# Document
+# Documentation
+Settings files and folders in LibreVentoy keep Ventoy's names, such as `ventoy/ventoy.json`. So Ventoy's documentation applies here too.
 Title | Link
 -|-
 **Install & Update** | [https://www.ventoy.net/en/doc_start.html](https://www.ventoy.net/en/doc_start.html)
