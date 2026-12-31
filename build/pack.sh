@@ -48,7 +48,7 @@ rm -r "$esp/grub/help" "$esp/grub/menu"
 if [ -n "$edition" ]; then
     # The menu shows the edition, below the name and in text mode.
     sed -i "s/VTOY_TEXT_MENU_VER=\"LibreVentoy /VTOY_TEXT_MENU_VER=\"LibreVentoy-$edition /" "$esp/grub/grub.cfg"
-    [ "$(grep -c "LibreVentoy-$edition " "$esp/grub/grub.cfg")" = 5 ]
+    [ "$(grep -c "LibreVentoy-$edition " "$esp/grub/grub.cfg")" = 1 ]
     printf '\n+ label {\n  left = 0\n  top = 22%%\n  width = 100%%\n  align = "center"\n  text = "%s"\n  color = "#cdd6f4"\n}\n' \
         "$edition" >> "$esp/grub/themes/ventoy/theme.txt"
 fi

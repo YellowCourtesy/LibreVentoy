@@ -1141,6 +1141,7 @@ extern int g_ventoy_disk_bios_id;
 extern grub_uint64_t g_ventoy_disk_size;
 extern grub_uint64_t g_ventoy_disk_part_size[2];
 extern grub_uint32_t g_ventoy_plat_data;
+extern char g_ventoy_plat_text[32];
 
 #define ventoy_unix_fill_virt(new_data, new_len) \
 { \

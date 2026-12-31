@@ -59,7 +59,7 @@ jobs:
     - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
     - run: build/check-updates.sh | tee "$GITHUB_STEP_SUMMARY"
 
-  # The only part of this project that asks the servers of distributions, see "Known ISO files" in README.md.
+  # The only part of this project that asks the servers of distributions, see "How the list is made" in IsoCheck.md.
   iso-list:
     if: ${{ inputs.update_iso_list && !inputs.check_updates }}
     runs-on: ubuntu-24.04

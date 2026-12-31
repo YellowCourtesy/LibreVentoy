@@ -2,19 +2,21 @@
 
 What changed in each version of LibreVentoy. A version has two parts: 1.1.19-1.18 is version 1.18 of LibreVentoy, based on Ventoy 1.1.19. Up to 1.17.2 only the second part was there. `build/release-notes.sh` puts the part of a version into the text of its release.
 
-## 1.1.19-1.42
+## 1.1.19-1.43
 
-1.1.19-1.38 to 1.1.19-1.41 were never released, so their changes are here too.
+1.1.19-1.38 to 1.1.19-1.42 were never released, so their changes are here too.
 
 - **Fixed: an update could turn Secure Boot support back on.** On the command line, `LibreVentoy2Disk.sh -u` and `LibreVentoy2Disk.exe VTOYCLI /U` enabled it on a stick that was installed without it. Ventoy has the same fault. Now an update keeps the setting of the stick, as the windows do. `-s` and `-S`, or `/SB` (new) and `/NoSB`, still change it. A stick from the edition Ultraparanoia counts as one without Secure Boot support.
 - **No file from Microsoft any more:** WIMBOOT mode on BIOS computers now takes Microsoft's `bootmgr` from the WinPE ISO itself. So the edition LibreVentoy-MicrosoftBootmgr no longer exists. If your stick has it, update it with the normal LibreVentoy.
+- **The processor in the menu:** the line at the bottom shows what the processor can run, next to BIOS or UEFI: x86-32, x86-64-v1 to v4, ARM64 or MIPS64. Some systems need x86-64-v2 or v3. The boot log has it too. The name LibreVentoy is no longer in that line, because the hotkeys would not fit beside both. 32-bit UEFI is now called UEFI32.
+- **Shorter README:** the details are in IsoCheck.md and Troubleshooting.md.
 - **Licenses in the packages:** the folder `License` with the licenses of all parts. Before, only LibreVentoy's own was there.
 - **No logo:** Ventoy's logo is gone, because its license forbids commercial use and does not fit the GPLv3. The programs have the standard icon of the system. The README lists this and other license issues in Ventoy.
 - **Texts:** the `README` in the Linux package names all files that are not built from source, and all options of `LibreVentoy2Disk.sh`. The settings page describes the check before the start and the Windows 11 account setting as they are now.
 - **Result before the start:** the boot menu shows the result of the check for 10 seconds, with the reason and the colors of "Check ISOs", and then starts the ISO. Enter starts it at once, Esc goes back. If something is wrong, it still waits for your choice.
-- **Older Windows in the boot menu:** the menu also knows the Windows files from the MVS dump that have a SHA-256. See "Known ISO files" in the README.
+- **Older Windows in the boot menu:** the menu also knows the Windows files from the MVS dump that have a SHA-256. See IsoCheck.md.
 - **The boot log survives an update:** the installers put the log of the last 16 starts back after an update of the stick, as they do with the saved checksums. This works from 1.1.19-1.18 on.
-- **Censored boot log:** "Check Boot Files" replaces serial numbers and MAC addresses in the `boot_log.txt` that it saves, and says in the file that LibreVentoy did it, and how often. The log on the stick itself stays complete. See "If something does not start" in the README.
+- **Censored boot log:** "Check Boot Files" replaces serial numbers and MAC addresses in the `boot_log.txt` that it saves, and says in the file that LibreVentoy did it, and how often. The log on the stick itself stays complete. See Troubleshooting.md.
 - **Old Manjaro versions:** with the next update of the list, it has about 1,100 more Manjaro ISO files, from 21.0 (2021) on. Manjaro does not sign the checksums, only the ISO files, so the answer is "Matches published hash, not signed". With the `.sig` file next to the ISO, the full check verifies the signature.
 
 ## 1.1.19-1.37
