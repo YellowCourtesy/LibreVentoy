@@ -6,16 +6,17 @@ LibreVentoy makes a USB stick that starts the ISO files you copy to it. It is a 
 
 It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and boots Linux, Windows and BSD ISOs. It works without an internet connection. Secure Boot works on 64-bit x86.
 
-- [IsoCheck.md](IsoCheck.md): how ISO files are checked, and what the colors mean
-- [SecureBoot.md](SecureBoot.md): what to do at the first start with Secure Boot on
-- [Troubleshooting.md](Troubleshooting.md): what to do if something does not start, and the boot log
+
 - [CHANGELOG.md](CHANGELOG.md): what changed in each version
-- [REMOVED.md](REMOVED.md): every file taken out or replaced, and what that breaks
-- [build/README.md](build/README.md): how it is built and checked, and which systems were tested
 - [UPDATING.md](UPDATING.md): how new versions of Ventoy are taken over
 - [PLAN.md](PLAN.md): features that may come later
-- [BLOB_List.md](BLOB_List.md): Ventoy's own list of the binary files in its repository
-- [CLAUDE.md](CLAUDE.md): the rules for Claude, which writes code for this project
+- [CLAUDE.md](CLAUDE.md): the rules for Claude, which may write code for this project
+- [Troubleshooting.md](Troubleshooting.md): what to do if something does not start, and the boot log
+
+- [REMOVED.md](REMOVED.md): every file taken out or replaced, and what that breaks
+- [build/README.md](build/README.md): how it is built and checked, and which systems were tested
+- [IsoCheck.md](IsoCheck.md): how ISO files are checked, and what the colors mean
+- [SecureBoot.md](SecureBoot.md): what to do at the first start with Secure Boot on
 
 # New in LibreVentoy
 
