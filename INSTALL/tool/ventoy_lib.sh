@@ -210,7 +210,8 @@ get_disk_ventoy_version() {
     ventoy_false
 }
 
-# Whose files are on the disk: Ventoy, LibreVentoy-Standard, LibreVentoy-MicrosoftBootmgr or LibreVentoy-Ultraparanoia
+# Whose files are on the disk: Ventoy, LibreVentoy-Standard, LibreVentoy-Ultraparanoia,
+# or LibreVentoy-MicrosoftBootmgr, an edition that existed up to 1.1.19-1.37
 get_disk_ventoy_name() {
     vtoycli fat -n $(get_disk_part_name $1 2) || echo "LibreVentoy"
 }

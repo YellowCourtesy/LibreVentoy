@@ -119,7 +119,6 @@
     "VTLANG_ISO_NOTE_SAME": "यह पिछली पूर्ण जाँच जैसी ही है।",
     "VTLANG_ISO_CHECK_STARTS": "कोई समस्या नहीं मिली। यह अपने आप शुरू होगा। अभी शुरू करने के लिए एंटर, वापस जाने के लिए Esc दबाएं।",
     "VTLANG_ISO_LIST_DATE": "ISO सत्यापन हैश का पिछला अपडेट: @ISO_LIST_DATE@ (दिन/माह/वर्ष)",
-    "VTLANG_LEFT_OUT_BOOTMGR": "LibreVentoy के इस संस्करण में Microsoft का बूट मैनेजर नहीं है, जिसकी इस ISO फ़ाइल को WIMBOOT मोड में ज़रूरत है। इसे सामान्य मोड में शुरू किया जाएगा। यह LibreVentoy-MicrosoftBootmgr संस्करण में है।",
     "VTLANG_LEFT_OUT_WINDOWS": "LibreVentoy का यह संस्करण Windows ISO फ़ाइलों का समर्थन नहीं करता। Windows सेटअप शुरू हो सकता है, पर उसे अपनी फ़ाइलें नहीं मिलेंगी। LibreVentoy का दूसरा संस्करण इस्तेमाल करें।",
     "VTLANG_LEFT_OUT_DRAGONFLY": "LibreVentoy का यह संस्करण DragonFly ISO फ़ाइलों का समर्थन नहीं करता। सिस्टम शायद पूरी तरह शुरू न हो। LibreVentoy का दूसरा संस्करण इस्तेमाल करें।",
 

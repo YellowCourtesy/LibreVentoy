@@ -119,7 +119,6 @@
     "VTLANG_ISO_NOTE_SAME": "Файл такой же, как при последней полной проверке.",
     "VTLANG_ISO_CHECK_STARTS": "Проблем не найдено. Запуск начнётся сам. Enter - запустить сейчас, Esc - вернуться.",
     "VTLANG_ISO_LIST_DATE": "Последнее обновление хешей ISO: @ISO_LIST_DATE@ (дд/мм/гггг)",
-    "VTLANG_LEFT_OUT_BOOTMGR": "В этой редакции LibreVentoy нет загрузчика Microsoft, который нужен этому ISO-файлу в режиме WIMBOOT. Он запустится в обычном режиме. Он есть в редакции LibreVentoy-MicrosoftBootmgr.",
     "VTLANG_LEFT_OUT_WINDOWS": "Эта редакция LibreVentoy не поддерживает ISO-файлы Windows. Программа установки Windows может запуститься, но не найдёт свои файлы. Используйте другую редакцию LibreVentoy.",
     "VTLANG_LEFT_OUT_DRAGONFLY": "Эта редакция LibreVentoy не поддерживает ISO-файлы DragonFly. Система может запуститься не полностью. Используйте другую редакцию LibreVentoy.",
 

@@ -59,7 +59,7 @@ jobs:
     - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
     - run: build/check-updates.sh | tee "$GITHUB_STEP_SUMMARY"
 
-  # The only part of this project that asks the servers of distributions, see "Known ISO files" in README.md.
+  # The only part of this project that asks the servers of distributions, see "How the list is made" in IsoCheck.md.
   iso-list:
     if: ${{ inputs.update_iso_list && !inputs.check_updates }}
     runs-on: ubuntu-24.04
@@ -243,7 +243,6 @@ jobs:
         merge-multiple: true
     - name: List the hashes of the boot files
       run: |
-        sudo apt-get update && sudo apt-get install -y osslsigncode
         LIST_ONLY=1 build/pack-twice.sh parts list
         {
           echo "To sign: the boot files of $(sed -n 's/^set VENTOY_VERSION="\(.*\)"$/\1/p' INSTALL/grub/grub.cfg), commit $GITHUB_SHA"
@@ -296,7 +295,6 @@ jobs:
         merge-multiple: true
     - name: Pack the installers twice and compare
       run: |
-        sudo apt-get update && sudo apt-get install -y osslsigncode
         build/pack-twice.sh parts package ${{ (inputs.sign || inputs.release) && 'parts/fbx64.sig' || '' }}
     - name: Test the check of the signed list
       run: |
@@ -306,7 +304,7 @@ jobs:
         test/bootlist.py "$file" 500
     - name: Test the check of the boot files
       run: |
-        sudo apt-get install -y mtools
+        sudo apt-get update && sudo apt-get install -y mtools
         mkdir test-package
         tar xzf package/LibreVentoy-[0-9]*-linux.tar.gz -C test-package --strip-components=1
         unxz test-package/tool/x86_64/vtoycli.xz
@@ -389,8 +387,7 @@ jobs:
         xorriso -as mkisofs -quiet -iso-level 3 -J -R -V WINPE -b boot/etfsboot.com -no-emul-boot -boot-load-size 8 \
           -eltorito-alt-boot -e efi/microsoft/boot/efisys_noprompt.bin -no-emul-boot -o pe.iso pe
         sudo test/make-stick.sh installer/LibreVentoy-[0-9]*.tar.gz windows.img MBR windows.iso
-        # On BIOS this needs Microsoft's boot manager, which only this edition has.
-        sudo test/make-stick.sh installer/LibreVentoy-MicrosoftBootmgr-*.tar.gz pe.img GPT pe.iso
+        sudo test/make-stick.sh installer/LibreVentoy-[0-9]*.tar.gz pe.img GPT pe.iso
         sudo chown "$USER" ./*.img
     - name: Start both
       run: |

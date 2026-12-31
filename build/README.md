@@ -17,7 +17,7 @@ The files in this folder replace prebuilt binaries that upstream Ventoy keeps in
 - `iso-hashes.py` collects the checksums that distributions publish for their ISO files, for `INSTALL/ventoy/iso_known.txt`. `iso-sources.tsv` has the addresses, and `iso-keys/` the keys that sign the checksums, see below. `iso-confirm.tsv` has the git repositories in which a developer signs checksums, with the keys in `iso-keys/developers/`: those checksums get the mark D and not S. The Windows files from the MVS dump get the mark t, and `iso-copy.py` puts those with a SHA-256 into the small `ventoy/iso_copy.bin` for the boot menu. Only the workflow may write the list and `iso-done.txt`, and `iso-proof.sh` checks that. `iso-keys.py` writes the keys in the simple form that the installers read, for checksum files next to an ISO. `iso-newer.py` finds the newer files of the same kind in the list, for each build. `iso-support.py` gets from endoflife.date until when versions have updates: `iso-support.tsv` says for which files, and only the workflow may write the result, `iso-support.txt`.
 - `rename.py` changes the name that people see from Ventoy to LibreVentoy. `check-updates.sh` reports what is new in Ventoy. Both are for [UPDATING.md](../UPDATING.md). `ventoy-base` has the version of Ventoy that this fork is based on.
 - `pack-cpio.sh` packs the Linux programs and the kernel modules into the archives Ventoy uses at boot.
-- `pack.sh` packs the installers: `LibreVentoy-VERSION-linux.tar.gz` and `LibreVentoy-VERSION-windows.zip`. The editions `MicrosoftBootmgr` and `Ultraparanoia` have their name in front of the version. `pack-twice.sh` runs it twice for each edition and compares. `../test/editions.sh` checks which files each edition adds or leaves out. The result is the `installer` artifact of the run.
+- `pack.sh` packs the installers: `LibreVentoy-VERSION-linux.tar.gz` and `LibreVentoy-VERSION-windows.zip`. The edition `Ultraparanoia` has its name in front of the version. `pack-twice.sh` runs it twice for each edition and compares. `../test/editions.sh` checks which files that edition leaves out. The result is the `installer` artifact of the run.
 - `shim-hashes.py`, `sign-list.py`, `fbx64.sha256` and `same-except-signature.py` are for Secure Boot, see [SecureBoot.md](../SecureBoot.md). `../test/bootlist.py` tests the check of the signed list, and `../test/isocheck.py` the check of ISO files.
 - `key.sh` prints the cache key: a hash of the recipe, the sources and the build environment.
 
@@ -25,7 +25,7 @@ The workflow `ci.yml` is started by hand. It stores results in the `build-cache`
 
 ## Making a release
 
-1. Raise the second part of `VENTOY_VERSION` in `INSTALL/grub/grub.cfg` and push. 1.1.19-1.39 is version 1.39 of LibreVentoy, based on Ventoy 1.1.19.
+1. Raise the second part of `VENTOY_VERSION` in `INSTALL/grub/grub.cfg` and push. 1.1.19-1.44 is version 1.44 of LibreVentoy, based on Ventoy 1.1.19.
 2. Start `ci.yml` by hand on the branch, with "release" ticked.
 3. Approve the step "signing" when GitHub asks.
 4. The run makes a draft release with all packages. Its text is `release.md` with the part of [CHANGELOG.md](../CHANGELOG.md) about this version, so write that part first. Without it the run stops at the start. Then publish the draft on GitHub, with "Set as the latest release" ticked: by number alone, GitHub may take an older version such as 1.17.1 for the latest.

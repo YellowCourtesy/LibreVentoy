@@ -179,6 +179,7 @@ static int CLI_CheckParam(int argc, char** argv, PHY_DRIVE_INFO* pDrvInfo, CLI_C
     int ReserveMB = 0;
     BOOL USBCheck = TRUE;
     BOOL NonDest = FALSE;
+    BOOL SecureBootOpt = FALSE;
     MBR_HEAD MBR;
     UINT64 Part2GPTAttr = 0;
     UINT64 Part2StartSector = 0;
@@ -213,6 +214,12 @@ static int CLI_CheckParam(int argc, char** argv, PHY_DRIVE_INFO* pDrvInfo, CLI_C
         else if (_stricmp(opt, "/NoSB") == 0)
         {
             g_SecureBoot = FALSE;
+            SecureBootOpt = TRUE;
+        }
+        else if (_stricmp(opt, "/SB") == 0)
+        {
+            g_SecureBoot = TRUE;
+            SecureBootOpt = TRUE;
         }
         else if (_stricmp(opt, "/NoUSBCheck") == 0)
         {
@@ -289,6 +296,12 @@ static int CLI_CheckParam(int argc, char** argv, PHY_DRIVE_INFO* pDrvInfo, CLI_C
         {
             pDrvInfo->VentoyVersion[0] = '?';
             Log("Unknown LibreVentoy Version");
+        }
+        else if (op == 1 && !SecureBootOpt)
+        {
+            // Without /SB or /NoSB an update keeps the setting of the stick, as in the window.
+            g_SecureBoot = pDrvInfo->SecureBootSupport;
+            Log("Keep the Secure Boot setting of the stick: %d", g_SecureBoot);
         }
     }
 
@@ -470,6 +483,7 @@ PHY_DRIVE_INFO* CLI_PhyDrvInfo(void)
  * /C checks if the boot files on the stick are the same as in this package. It changes nothing.
  * /ISO checks the ISO files on the stick for damage, /ISOFULL reads all of them and saves their checksums on the stick.
  * Ventoy2Disk.exe VTOYCLI  { /I | /U | /C | /ISO | /ISOFULL }  { /Drive:F: | /PhyDrive:1 }  /GPT  /NoSB  /R:4096 /NoUSBCheck
+ * /NoSB and /SB disable and enable Secure Boot support. Without them /I enables it, and /U keeps the setting of the stick.
  * 
  */
 int VentoyCLIMain(int argc, char** argv)

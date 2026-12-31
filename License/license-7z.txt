@@ -1,5 +1,5 @@
       
-imdisk follows LGPL license (see lgpl-3.0.txt)
+7-Zip follows LGPL license (see lgpl-3.0.txt)
 
 Ventoy only use its binaries 7za.exe
       

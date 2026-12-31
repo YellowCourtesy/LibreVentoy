@@ -118,7 +118,6 @@
     "VTLANG_ISO_NOTE_SAME": "It is the same as at the last full check.",
     "VTLANG_ISO_CHECK_STARTS": "No problem found. It starts by itself. Enter starts it now, Esc goes back.",
     "VTLANG_ISO_LIST_DATE": "Last ISO verification hash update: @ISO_LIST_DATE@ (dd/mm/yyyy)",
-    "VTLANG_LEFT_OUT_BOOTMGR": "This edition of LibreVentoy does not include Microsoft's boot manager, which this ISO file needs in WIMBOOT mode. It starts in normal mode instead. The edition LibreVentoy-MicrosoftBootmgr has it.",
     "VTLANG_LEFT_OUT_WINDOWS": "This edition of LibreVentoy does not support Windows ISO files. Windows Setup may start, but will not find its files. Use another edition of LibreVentoy.",
     "VTLANG_LEFT_OUT_DRAGONFLY": "This edition of LibreVentoy does not support DragonFly ISO files. The system may not start completely. Use another edition of LibreVentoy.",
 

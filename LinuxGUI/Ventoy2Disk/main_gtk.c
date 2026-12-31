@@ -33,18 +33,6 @@ static int set_image_from_pixbuf(GtkBuilder *pBuilder, const char *id, const voi
     return 0;
 }
 
-static int set_window_icon_from_pixbuf(GtkWindow *window, const void *pData, int len)
-{
-    GdkPixbuf *pPixbuf = NULL;
-    GInputStream *pStream = NULL;
-
-    pStream = g_memory_input_stream_new_from_data(pData, len, NULL);
-    pPixbuf = gdk_pixbuf_new_from_stream(pStream, NULL, NULL);
-
-    gtk_window_set_icon(window, pPixbuf);
-    return 0;
-}
-
 int early_msgbox(GtkMessageType type, GtkButtonsType buttons, const char *str)
 {
     int ret;
@@ -206,9 +194,6 @@ int main(int argc, char *argv[])
 
     pWidget = GTK_WIDGET(gtk_builder_get_object(pBuilder, "window"));
     gtk_widget_show_all(pWidget);
-
-    pData = get_window_icon_raw_data(&len);
-    set_window_icon_from_pixbuf(GTK_WINDOW(pWidget), pData, len);
 
     on_init_window(pBuilder);
     g_signal_connect(G_OBJECT(pWidget), "delete_event", G_CALLBACK(on_exit_window), NULL);

@@ -23,10 +23,10 @@ It changes nothing.
 Read the changes of the source at the address in the report. For each binary file and each new download, do one of these:
 
 - build it from source with a recipe in `build/recipes/` and compare it with Ventoy's file
-- get it from the project or company that made it, if it is a signed file like Rocky Linux's shim or Microsoft's boot manager, and check it during the build
+- get it from the project or company that made it, if it is a signed file like Rocky Linux's shim, and check it during the build
 - leave it out
 
-Write the result into [REMOVED.md](REMOVED.md) or [MICROSOFT.md](MICROSOFT.md).
+Write the result into [REMOVED.md](REMOVED.md).
 
 ## 3. Merge into `Testing`
 

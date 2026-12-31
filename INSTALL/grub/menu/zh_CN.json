@@ -118,7 +118,6 @@
     "VTLANG_ISO_NOTE_SAME": "与上次完整检查时相同。",
     "VTLANG_ISO_CHECK_STARTS": "未发现问题，将自动启动。按回车键立即启动，按 Esc 返回。",
     "VTLANG_ISO_LIST_DATE": "ISO 校验值上次更新：@ISO_LIST_DATE@（日/月/年）",
-    "VTLANG_LEFT_OUT_BOOTMGR": "此版本的 LibreVentoy 不包含微软的启动管理器，而该 ISO 文件在 WIMBOOT 模式下需要它。将改用正常模式启动。LibreVentoy-MicrosoftBootmgr 版本包含它。",
     "VTLANG_LEFT_OUT_WINDOWS": "此版本的 LibreVentoy 不支持 Windows ISO 文件。Windows 安装程序可能会启动，但找不到所需文件。请使用其他版本的 LibreVentoy。",
     "VTLANG_LEFT_OUT_DRAGONFLY": "此版本的 LibreVentoy 不支持 DragonFly ISO 文件。系统可能无法完全启动。请使用其他版本的 LibreVentoy。",
 
