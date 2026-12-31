@@ -115,11 +115,11 @@ Please refer to [BuildVentoyFromSource.txt](DOC/BuildVentoyFromSource.txt)
 # Installation
 Download a package from [Releases](https://github.com/YellowCourtesy/LibreVentoy/releases). The steps are the same as with Ventoy, see [its instructions](https://www.ventoy.net/en/doc_start.html). On a computer with Secure Boot, the first start needs one more step, see [SecureBoot.md](SecureBoot.md).
 
-# LibreVentoy Browser
-With LibreVentoy, you can also browse ISO/WIM/IMG/VHD(x)/EFI files in local disk and boot them. [Notes](https://www.ventoy.net/en/doc_browser.html)
+# Ventoy Browser
+With Ventoy, you can also browse ISO/WIM/IMG/VHD(x)/EFI files in local disk and boot them. [Notes](https://www.ventoy.net/en/doc_browser.html)
   
-# LibreVentoyPlugson
-A GUI LibreVentoy plugin configurator. [LibreVentoyPlugson](https://www.ventoy.net/en/plugin_plugson.html)
+# VentoyPlugson
+A GUI Ventoy plugin configurator. [VentoyPlugson](https://www.ventoy.net/en/plugin_plugson.html)
 
 # Documentation
 Settings files and folders in LibreVentoy keep Ventoy's names, such as `ventoy/ventoy.json`. So Ventoy's documentation applies here too.
