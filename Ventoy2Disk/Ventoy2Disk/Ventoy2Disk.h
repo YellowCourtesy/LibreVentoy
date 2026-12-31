@@ -382,8 +382,6 @@ int VentoyCLIMain(int argc, char** argv);
 
 #define VTOY_CHECK_REPORT_LEN  32768
 int StickCheckPhyDrive(int PhyDrive, WCHAR *Report, int Len);
-void KeepSumsLoad(HANDLE hDrive, int TryId);
-void KeepSumsPut(BYTE *Part);
 void OnCheckStick(HWND hWnd, HWND hCombox);
 int IsoCheckPhyDrive(int PhyDrive, int Full);
 void OnCheckIso(HWND hWnd, HWND hCombox, int Full);

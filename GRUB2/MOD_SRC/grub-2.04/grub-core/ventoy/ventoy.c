@@ -40,9 +40,6 @@
 #include <grub/efi/efi.h>
 #include <grub/efi/memory.h>
 #endif
-#if defined(__i386__) || defined(__x86_64__)
-#include <grub/i386/cpuid.h>
-#endif
 #include <grub/ventoy.h>
 #include "ventoy_def.h"
 
@@ -51,7 +48,6 @@ GRUB_MOD_LICENSE ("GPLv3+");
 int g_ventoy_debug = 0;
 static int g_efi_os = 0xFF;
 grub_uint32_t g_ventoy_plat_data;
-char g_ventoy_plat_text[32];
 
 static grub_uint8_t g_timeout_lock = 0;
 static grub_uint8_t g_theme_lock = 0;
@@ -482,106 +478,6 @@ static int ventoy_secure_boot_init(void)
 
 #endif
 
-#if defined(__i386__) || defined(__x86_64__)
-/* Not grub_cpuid(), because leaf 7 also needs a value in ecx. r is eax, ebx, ecx, edx. */
-static void ventoy_cpuid(grub_uint32_t leaf, grub_uint32_t *r)
-{
-    asm volatile ("cpuid" : "=a" (r[0]), "=b" (r[1]), "=c" (r[2]), "=d" (r[3]) : "0" (leaf), "2" (0));
-}
-
-/*
- * What the processor can run, not what GRUB was compiled for. Some distributions need
- * a level of x86-64. The levels: table "Micro-Architecture Levels" in the x86-64 psABI,
- * https://gitlab.com/x86-psABIs/x86-64-ABI. The bits: CPUID in Intel's manual, volume 2A.
- * OSXSAVE is set by an operating system, so this looks at XSAVE in its place.
- */
-static const char * ventoy_cpu_name(void)
-{
-    const grub_uint32_t v2_1  = (1U << 0) | (1U << 9) | (1U << 13) | (1U << 19) | (1U << 20) | (1U << 23); /* ecx: SSE3 SSSE3 CX16 SSE4.1 SSE4.2 POPCNT */
-    const grub_uint32_t v3_1  = (1U << 12) | (1U << 22) | (1U << 26) | (1U << 28) | (1U << 29);            /* ecx: FMA MOVBE XSAVE AVX F16C */
-    const grub_uint32_t v3_7  = (1U << 3) | (1U << 5) | (1U << 8);                                         /* ebx: BMI1 AVX2 BMI2 */
-    const grub_uint32_t v4_7  = (1U << 16) | (1U << 17) | (1U << 28) | (1U << 30) | (1U << 31);            /* ebx: AVX512 F DQ CD BW VL */
-    grub_uint32_t r[4], max, ecx1, ecx81, ebx7 = 0;
-
-    if (!grub_cpu_is_cpuid_supported())
-    {
-        return "x86-32";
-    }
-
-    ventoy_cpuid(0x80000000, r);
-    if (r[0] < 0x80000001 || r[0] > 0x8000ffff)
-    {
-        return "x86-32";
-    }
-
-    ventoy_cpuid(0x80000001, r);
-    if ((r[3] & (1U << 29)) == 0) /* long mode */
-    {
-        return "x86-32";
-    }
-    ecx81 = r[2];
-
-    ventoy_cpuid(0, r);
-    max = r[0];
-    ventoy_cpuid(1, r);
-    ecx1 = r[2];
-    if (max >= 7)
-    {
-        ventoy_cpuid(7, r);
-        ebx7 = r[1];
-    }
-
-    if ((ecx1 & v2_1) != v2_1 || (ecx81 & (1U << 0)) == 0) /* LAHF */
-    {
-        return "x86-64-v1";
-    }
-
-    if ((ecx1 & v3_1) != v3_1 || (ebx7 & v3_7) != v3_7 || (ecx81 & (1U << 5)) == 0) /* LZCNT */
-    {
-        return "x86-64-v2";
-    }
-
-    return (ebx7 & v4_7) == v4_7 ? "x86-64-v4" : "x86-64-v3";
-}
-#elif defined(__aarch64__)
-/*
- * Windows 11 24H2 and later need ARMv8.1 and crash on ARMv8.0. The processor does not
- * name its version. This looks for the atomic instructions (FEAT_LSE), which every
- * processor has from ARMv8.1 on: ID_AA64ISAR0_EL1, bits 23 to 20, in Arm's register
- * reference. No finer version, because nothing that starts from a stick needs one.
- */
-static const char * ventoy_cpu_name(void)
-{
-    grub_uint64_t isar0;
-
-    asm volatile ("mrs %0, ID_AA64ISAR0_EL1" : "=r" (isar0));
-    return ((isar0 >> 20) & 0xf) >= 2 ? "ARM64-v8.1+" : "ARM64-v8.0";
-}
-#else
-static const char * ventoy_cpu_name(void)
-{
-    return "MIPS64";
-}
-#endif
-
-/* The firmware and the processor, for the menu and the boot log. */
-static void ventoy_plat_text_init(void)
-{
-    const char *firmware = "UEFI";
-
-    if (g_ventoy_plat_data == VTOY_PLAT_X86_LEGACY)
-    {
-        firmware = "BIOS";
-    }
-    else if (g_ventoy_plat_data == VTOY_PLAT_I386_UEFI)
-    {
-        firmware = "UEFI32"; /* 32-bit firmware, often with a 64-bit processor */
-    }
-
-    grub_snprintf(g_ventoy_plat_text, sizeof(g_ventoy_plat_text), "%s %s", firmware, ventoy_cpu_name());
-    ventoy_env_export("VTOY_PLAT_TEXT", g_ventoy_plat_text);
-}
-
 static int ventoy_arch_mode_init(void)
 {
     #ifdef GRUB_MACHINE_EFI
@@ -791,7 +687,6 @@ GRUB_MOD_INIT(ventoy)
     ventoy_hwinfo_init();
     ventoy_env_init();
     ventoy_arch_mode_init();
-    ventoy_plat_text_init();
 
 #ifdef GRUB_MACHINE_EFI
     ventoy_secure_boot_init();

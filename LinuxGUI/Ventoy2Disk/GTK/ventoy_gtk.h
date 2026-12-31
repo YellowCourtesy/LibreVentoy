@@ -28,6 +28,7 @@ int ventoy_log_init(void);
 void ventoy_log_exit(void);
 void *get_refresh_icon_raw_data(int *len);
 void *get_secure_icon_raw_data(int *len);
+void *get_window_icon_raw_data(int *len);
 int ventoy_func_handler(const char *jsonstr, char *jsonbuf, int buflen);
 const char * ventoy_code_get_cur_language(void);
 int ventoy_code_get_cur_part_style(void);

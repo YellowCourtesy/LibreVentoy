@@ -1,6 +1,6 @@
 #!/bin/bash
-# Check what is in the edition Ultraparanoia: which files are missing or changed,
-# and that nothing else differs from the normal package.
+# Check what is in the editions MicrosoftBootmgr and Ultraparanoia: which files are
+# added or missing, and that nothing else differs from the normal packages.
 # Usage: test/editions.sh FOLDER_WITH_PACKAGES
 # Needs mtools, unzip and xz.
 set -euo pipefail
@@ -40,7 +40,17 @@ compare() { # compare KIND EDITION, with the expected differences on stdin
     echo "ok    $1, $2"
 }
 
-open_package Normal linux
+for kind in linux windows; do
+    open_package Normal $kind
+    open_package MicrosoftBootmgr $kind
+    compare $kind MicrosoftBootmgr <<'END'
+added stick/ventoy/common_bootmgr.xz
+changed ventoy/edition
+changed stick/grub/grub.cfg
+changed stick/grub/themes/ventoy/theme.txt
+END
+done
+
 open_package Ultraparanoia linux
 {
     # Only a signed package has this list.

@@ -1,28 +1,29 @@
 #!/bin/bash
-# Pack the installers of both editions twice from finished components and
+# Pack the installers of all three editions twice from finished components and
 # compare the results.
 # Usage: pack-twice.sh FOLDER_WITH_COMPONENTS OUTPUT_FOLDER [SIGNATURE]
 # The components are the NAME-KEY.tar.xz files that ci.yml and all.sh make.
 # SIGNATURE is the file that sign-list.py made, or EFI/BOOT/fbx64.lst from a
 # stick with a signed package. Without it the package is not signed, see SecureBoot.md.
 # With LIST_ONLY=1 the only output is fbx64.list, which is what to sign.
-# Needs docker.
+# Needs docker, and curl and osslsigncode for the file from Microsoft.
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/.." && pwd)
 parts=$(realpath "$1") out=$(realpath -m "$2")
 . "$repo/build/date.sh"
 
 "$repo/build/image.sh" pack
+bash "$repo/microsoft/fetch.sh"
 tmp=$(mktemp -d)
 trap 'docker run --rm -v "$tmp:/t" libreventoy-pack rm -rf /t/tree /t/1 /t/2; rm -rf "$tmp"' EXIT
 mkdir "$tmp/tree"
-for f in INSTALL IMG COPYING License LANGUAGES LinuxGUI Plugson Unix Vlnk; do cp -r "$repo/$f" "$tmp/tree/"; done
+for f in INSTALL IMG COPYING LANGUAGES LinuxGUI Plugson Unix Vlnk; do cp -r "$repo/$f" "$tmp/tree/"; done
 while IFS=$'\t' read -r name _; do
     tar xJf "$parts/$name-$("$repo/build/key.sh" "$name").tar.xz" -C "$tmp/tree"
 done < <(grep -v '^#' "$repo/build/components.tsv")
 if [ -n "${3:-}" ]; then cp "$3" "$tmp/tree/fbx64.sig"; fi
-editions=('' Ultraparanoia)
-# The second has no Secure Boot, so it has nothing to sign.
+editions=('' MicrosoftBootmgr Ultraparanoia)
+# The first two have the same EFI files, and the third has no Secure Boot.
 [ -z "${LIST_ONLY:-}" ] || editions=('')
 for i in 1 2; do for EDITION in "${editions[@]}"; do
     export EDITION

@@ -59,69 +59,25 @@ jobs:
     - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
     - run: build/check-updates.sh | tee "$GITHUB_STEP_SUMMARY"
 
-  # The only part of this project that asks the servers of distributions, see "How the list is made" in IsoCheck.md.
+  # The only part of this project that asks the servers of distributions, see "Known ISO files" in README.md.
   iso-list:
     if: ${{ inputs.update_iso_list && !inputs.check_updates }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 300
+    timeout-minutes: 90
     permissions:
       contents: write
-      id-token: write
-      attestations: write
     steps:
     - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-    # Nobody else may write these files, not even the owner or Claude.
-    - name: Continue only with a list that this workflow made
-      env:
-        GH_TOKEN: ${{ github.token }}
-      run: build/iso-proof.sh || rm -f INSTALL/ventoy/iso_known.txt build/iso-done.txt build/iso-support.txt
-    # Collecting takes long, so first make sure that its result can be saved.
-    - name: Try to push
-      run: git push --dry-run origin "HEAD:$GITHUB_REF_NAME"
-    - name: Try to record, with the list of addresses
-      uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
-      with:
-        subject-path: build/iso-sources.tsv
-    # From https://github.com/sigstore/cosign/releases, the checksum is the one in its cosign_checksums.txt.
-    - name: Get cosign 3.1.7, for the signatures of Aurora and Bluefin
-      run: |
-        curl -fsSL --retry 5 -o "$RUNNER_TEMP/cosign" https://github.com/sigstore/cosign/releases/download/v3.1.7/cosign-linux-amd64
-        echo "51c91de4d1a42872db0067b48518175e8cb08f6c1d53c21bdc8cb1c552f53afe  $RUNNER_TEMP/cosign" | sha256sum -c
-        chmod +x "$RUNNER_TEMP/cosign"
-        echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
     - name: Collect the checksums
-      env:
-        GH_TOKEN: ${{ github.token }}
       run: |
         # A server that does not answer is no reason to lose the rest. Old entries stay in the list.
-        python3 build/iso-hashes.py | tee "$GITHUB_STEP_SUMMARY" || echo "Some distributions had nothing, see above."
-    - name: Get from endoflife.date until when versions have updates
-      if: always()
-      run: python3 build/iso-support.py | tee -a "$GITHUB_STEP_SUMMARY" || echo "Some had nothing, see above. Their old entries stay."
-    # always(): a cancelled run keeps the distributions that it finished.
-    - name: Record that this workflow made the list
-      if: always()
-      uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
-      with:
-        subject-path: |
-          INSTALL/ventoy/iso_known.txt
-          build/iso-done.txt
-          build/iso-support.txt
+        python3 build/iso-hashes.py 2>&1 | tee "$GITHUB_STEP_SUMMARY" || echo "Some distributions had nothing, see above."
     - name: Commit the list
-      if: always()
       run: |
-        # Onto the newest commit, in case someone pushed in the meantime.
-        cp INSTALL/ventoy/iso_known.txt build/iso-done.txt build/iso-support.txt "$RUNNER_TEMP/"
-        git fetch --depth=1 origin "$GITHUB_REF_NAME"
-        git reset -q --hard FETCH_HEAD
-        mkdir -p INSTALL/ventoy
-        cp "$RUNNER_TEMP/iso_known.txt" INSTALL/ventoy/
-        cp "$RUNNER_TEMP/iso-done.txt" "$RUNNER_TEMP/iso-support.txt" build/
-        git add INSTALL/ventoy/iso_known.txt build/iso-done.txt build/iso-support.txt
-        if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+        if git diff --quiet INSTALL/ventoy/iso_known.txt; then echo "Nothing new"; exit 0; fi
         git config user.name "github-actions[bot]"
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-        git commit -m "Update the list of known ISO files" -m "Made by $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+        git commit -m "Update the list of known ISO files" INSTALL/ventoy/iso_known.txt
         git push origin "HEAD:$GITHUB_REF_NAME"
 
   # All other jobs need this one, so none of them runs without it.
@@ -145,10 +101,6 @@ jobs:
         fi
         # Stops here if the changelog has nothing about this version.
         build/release-notes.sh "$version"
-    - name: Stop if the list of known ISO files is not from this workflow
-      env:
-        GH_TOKEN: ${{ github.token }}
-      run: build/iso-proof.sh
     - id: list
       run: |
         echo "components=$(grep -v '^#' build/components.tsv | cut -f1,2 | jq -Rnc \
@@ -223,7 +175,6 @@ jobs:
       run: gh release upload build-cache "${{ steps.cache.outputs.file }}" -R "$GITHUB_REPOSITORY" --clobber
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        retention-days: 7
         name: ${{ matrix.name }}
         path: ${{ steps.cache.outputs.file }}
 
@@ -243,6 +194,7 @@ jobs:
         merge-multiple: true
     - name: List the hashes of the boot files
       run: |
+        sudo apt-get update && sudo apt-get install -y osslsigncode
         LIST_ONLY=1 build/pack-twice.sh parts list
         {
           echo "To sign: the boot files of $(sed -n 's/^set VENTOY_VERSION="\(.*\)"$/\1/p' INSTALL/grub/grub.cfg), commit $GITHUB_SHA"
@@ -251,7 +203,6 @@ jobs:
         } | tee "$GITHUB_STEP_SUMMARY"
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        retention-days: 7
         name: boot-files
         path: list/fbx64.list
 
@@ -274,7 +225,6 @@ jobs:
     - run: build/sign-list.py fbx64.list fbx64.sig
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        retention-days: 7
         name: signature
         path: fbx64.sig
 
@@ -295,6 +245,7 @@ jobs:
         merge-multiple: true
     - name: Pack the installers twice and compare
       run: |
+        sudo apt-get update && sudo apt-get install -y osslsigncode
         build/pack-twice.sh parts package ${{ (inputs.sign || inputs.release) && 'parts/fbx64.sig' || '' }}
     - name: Test the check of the signed list
       run: |
@@ -304,7 +255,7 @@ jobs:
         test/bootlist.py "$file" 500
     - name: Test the check of the boot files
       run: |
-        sudo apt-get update && sudo apt-get install -y mtools
+        sudo apt-get install -y mtools
         mkdir test-package
         tar xzf package/LibreVentoy-[0-9]*-linux.tar.gz -C test-package --strip-components=1
         unxz test-package/tool/x86_64/vtoycli.xz
@@ -322,7 +273,6 @@ jobs:
       run: test/editions.sh package
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        retention-days: 7
         name: installer
         path: package
 
@@ -387,7 +337,8 @@ jobs:
         xorriso -as mkisofs -quiet -iso-level 3 -J -R -V WINPE -b boot/etfsboot.com -no-emul-boot -boot-load-size 8 \
           -eltorito-alt-boot -e efi/microsoft/boot/efisys_noprompt.bin -no-emul-boot -o pe.iso pe
         sudo test/make-stick.sh installer/LibreVentoy-[0-9]*.tar.gz windows.img MBR windows.iso
-        sudo test/make-stick.sh installer/LibreVentoy-[0-9]*.tar.gz pe.img GPT pe.iso
+        # On BIOS this needs Microsoft's boot manager, which only this edition has.
+        sudo test/make-stick.sh installer/LibreVentoy-MicrosoftBootmgr-*.tar.gz pe.img GPT pe.iso
         sudo chown "$USER" ./*.img
     - name: Start both
       run: |
@@ -401,7 +352,6 @@ jobs:
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       if: always()
       with:
-        retention-days: 7
         name: windows-test-${{ matrix.firmware }}
         path: pictures
 
@@ -430,7 +380,6 @@ jobs:
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       if: always()
       with:
-        retention-days: 7
         name: windows-installer-test
         path: result
 
@@ -459,6 +408,5 @@ jobs:
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       if: always()
       with:
-        retention-days: 7
         name: windows-installer-boot
         path: pictures

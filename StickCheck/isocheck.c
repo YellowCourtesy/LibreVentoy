@@ -10,8 +10,7 @@
  * at its end. This checks them with the rules that Linux uses to mount one.
  *
  * What it cannot see: a wrong byte somewhere in the middle, when the ISO has no
- * checksum of its own, none is known or saved, and no checksum file is next to
- * it. No message may claim more.
+ * checksum of its own and none was saved. No message may claim more.
  *
  * What is on the stick may have been made to mislead this program, so nothing
  * in it is trusted.
@@ -30,7 +29,6 @@
 #endif
 #ifndef ISOCHECK_GRUB
 #include <stdio.h>
-#include <time.h>
 #include <stdlib.h>
 #include <string.h>
 #endif
@@ -52,33 +50,15 @@ typedef unsigned long long u64;
 #define MAX_SHOW      400                   /* stickcheck.h: an argument is shorter than 512 */
 #define MAX_DIR_SECT  65536                 /* for all folders of one ISO, against endless ones */
 #define MAX_SUM_FILE  (16 * 1024 * 1024)
-#define MAX_NEAR_FILE (1024 * 1024)         /* a checksum file next to an ISO */
-#define MAX_NEAR      64                    /* of them, for one ISO */
 #define META_SIZE     8192                  /* squashfs: SQUASHFS_METADATA_SIZE */
 
 typedef struct hash_ctx
 {
-    int sha;            /* 1: SHA-256, 0: MD5, 2: SHA-1 */
+    int sha;            /* 1: SHA-256, 0: MD5 */
     u32 h[8];
     u64 len;
     u8 buf[64];
 } hash_ctx;
-
-typedef struct hash512_ctx
-{
-    u64 h[8];
-    u64 len;
-    u8 buf[128];
-} hash512_ctx;
-
-/* The checksums of a whole ISO, in hex. Empty if it was not needed. */
-typedef struct iso_sums
-{
-    char md5[33];
-    char sha1[41];
-    char sha256[65];
-    char sha512[129];
-} iso_sums;
 
 typedef struct iso_file
 {
@@ -142,17 +122,9 @@ typedef struct check_state
     int has_iso_md5;
     u8 iso_md5[16];
     u64 iso_md5_len;
-    int windows;        /* it can be a Windows ISO of Microsoft */
     int looked_inside;  /* something apart from the length was checked */
 
     const char *known;  /* the content of ISOCHECK_KNOWN, or NULL */
-#ifndef ISOCHECK_GRUB
-    const char *keys;   /* the content of ISOCHECK_KEYS, or NULL */
-    const char *newer;  /* the content of ISOCHECK_NEWER, or NULL */
-    const char *date;   /* of ISOCHECK_KNOWN, as day/month/year */
-    char today[16];     /* as year-month-day */
-    iso_list *beside;   /* all checksum files of the stick */
-#endif
 } check_state;
 
 static u32 get16(const u8 *p) { return p[0] | ((u32)p[1] << 8); }
@@ -188,7 +160,7 @@ static void cut_line(char *line)
     *line = 0;
 }
 
-/* ---------- SHA-256 (FIPS 180-4), SHA-1 (RFC 3174) and MD5 (RFC 1321) ---------- */
+/* ---------- SHA-256 (FIPS 180-4) and MD5 (RFC 1321) ---------- */
 
 static const u32 g_sha_k[64] =
 {
@@ -257,37 +229,6 @@ static void sha_block(u32 *h, const u8 *p)
     }
 }
 
-static void sha1_block(u32 *h, const u8 *p)
-{
-    u32 w[80], a = h[0], b = h[1], c = h[2], d = h[3], e = h[4], t;
-    int i;
-
-    for (i = 0; i < 16; i++, p += 4)
-    {
-        w[i] = ((u32)p[0] << 24) | ((u32)p[1] << 16) | ((u32)p[2] << 8) | p[3];
-    }
-    for (; i < 80; i++)
-    {
-        t = w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16];
-        w[i] = ROL(t, 1);
-    }
-    for (i = 0; i < 80; i++)
-    {
-        t = ROL(a, 5) + e + w[i] + (i < 20 ? ((b & c) | (~b & d)) + 0x5a827999 : i < 40 ? (b ^ c ^ d) + 0x6ed9eba1 :
-                                    i < 60 ? ((b & c) | (b & d) | (c & d)) + 0x8f1bbcdc : (b ^ c ^ d) + 0xca62c1d6);
-        e = d;
-        d = c;
-        c = ROL(b, 30);
-        b = a;
-        a = t;
-    }
-    h[0] += a;
-    h[1] += b;
-    h[2] += c;
-    h[3] += d;
-    h[4] += e;
-}
-
 static void md5_block(u32 *h, const u8 *p)
 {
     static const u8 shift[4][4] = { { 7, 12, 17, 22 }, { 5, 9, 14, 20 }, { 4, 11, 16, 23 }, { 6, 10, 15, 21 } };
@@ -323,22 +264,18 @@ static void hash_init(hash_ctx *c, int sha)
         0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c,
         0x1f83d9ab, 0x5be0cd19
     };
-    static const u32 md5_h[5] = { 0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0 };    /* SHA-1 has the fifth one too */
+    static const u32 md5_h[4] = { 0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476 };
 
     memset(c, 0, sizeof(hash_ctx));
     c->sha = sha;
-    memcpy(c->h, sha == 1 ? sha_h : md5_h, sha == 1 ? sizeof(sha_h) : sizeof(md5_h));
+    memcpy(c->h, sha ? sha_h : md5_h, sha ? sizeof(sha_h) : sizeof(md5_h));
 }
 
 static void hash_block(hash_ctx *c, const u8 *p)
 {
-    if (c->sha == 1)
+    if (c->sha)
     {
         sha_block(c->h, p);
-    }
-    else if (c->sha)
-    {
-        sha1_block(c->h, p);
     }
     else
     {
@@ -370,7 +307,7 @@ static void hash_add(hash_ctx *c, const u8 *p, u32 n)
     memcpy(c->buf, p, n);
 }
 
-/* out has 32 bytes for SHA-256, 20 for SHA-1 and 16 for MD5 */
+/* out has 32 bytes for SHA-256 and 16 for MD5 */
 static void hash_end(hash_ctx *c, u8 *out)
 {
     static const u8 pad[64] = { 0x80 };
@@ -384,175 +321,10 @@ static void hash_end(hash_ctx *c, u8 *out)
         len[i] = (u8)(bits >> (c->sha ? 56 - 8 * i : 8 * i));
     }
     hash_add(c, len, 8);
-    for (i = 0; i < (c->sha == 1 ? 32 : c->sha ? 20 : 16); i++)
+    for (i = 0; i < (c->sha ? 32 : 16); i++)
     {
         out[i] = (u8)(c->h[i / 4] >> (c->sha ? 24 - 8 * (i % 4) : 8 * (i % 4)));
     }
-}
-
-/* ---------- SHA-512 (FIPS 180-4) ---------- */
-
-static const u64 g_sha512_k[80] =
-{
-    0x428a2f98d728ae22ULL, 0x7137449123ef65cdULL, 0xb5c0fbcfec4d3b2fULL, 0xe9b5dba58189dbbcULL,
-    0x3956c25bf348b538ULL, 0x59f111f1b605d019ULL, 0x923f82a4af194f9bULL, 0xab1c5ed5da6d8118ULL,
-    0xd807aa98a3030242ULL, 0x12835b0145706fbeULL, 0x243185be4ee4b28cULL, 0x550c7dc3d5ffb4e2ULL,
-    0x72be5d74f27b896fULL, 0x80deb1fe3b1696b1ULL, 0x9bdc06a725c71235ULL, 0xc19bf174cf692694ULL,
-    0xe49b69c19ef14ad2ULL, 0xefbe4786384f25e3ULL, 0x0fc19dc68b8cd5b5ULL, 0x240ca1cc77ac9c65ULL,
-    0x2de92c6f592b0275ULL, 0x4a7484aa6ea6e483ULL, 0x5cb0a9dcbd41fbd4ULL, 0x76f988da831153b5ULL,
-    0x983e5152ee66dfabULL, 0xa831c66d2db43210ULL, 0xb00327c898fb213fULL, 0xbf597fc7beef0ee4ULL,
-    0xc6e00bf33da88fc2ULL, 0xd5a79147930aa725ULL, 0x06ca6351e003826fULL, 0x142929670a0e6e70ULL,
-    0x27b70a8546d22ffcULL, 0x2e1b21385c26c926ULL, 0x4d2c6dfc5ac42aedULL, 0x53380d139d95b3dfULL,
-    0x650a73548baf63deULL, 0x766a0abb3c77b2a8ULL, 0x81c2c92e47edaee6ULL, 0x92722c851482353bULL,
-    0xa2bfe8a14cf10364ULL, 0xa81a664bbc423001ULL, 0xc24b8b70d0f89791ULL, 0xc76c51a30654be30ULL,
-    0xd192e819d6ef5218ULL, 0xd69906245565a910ULL, 0xf40e35855771202aULL, 0x106aa07032bbd1b8ULL,
-    0x19a4c116b8d2d0c8ULL, 0x1e376c085141ab53ULL, 0x2748774cdf8eeb99ULL, 0x34b0bcb5e19b48a8ULL,
-    0x391c0cb3c5c95a63ULL, 0x4ed8aa4ae3418acbULL, 0x5b9cca4f7763e373ULL, 0x682e6ff3d6b2b8a3ULL,
-    0x748f82ee5defb2fcULL, 0x78a5636f43172f60ULL, 0x84c87814a1f0ab72ULL, 0x8cc702081a6439ecULL,
-    0x90befffa23631e28ULL, 0xa4506cebde82bde9ULL, 0xbef9a3f7b2c67915ULL, 0xc67178f2e372532bULL,
-    0xca273eceea26619cULL, 0xd186b8c721c0c207ULL, 0xeada7dd6cde0eb1eULL, 0xf57d4f7fee6ed178ULL,
-    0x06f067aa72176fbaULL, 0x0a637dc5a2c898a6ULL, 0x113f9804bef90daeULL, 0x1b710b35131c471bULL,
-    0x28db77f523047d84ULL, 0x32caab7b40c72493ULL, 0x3c9ebe0a15c9bebcULL, 0x431d67c49c100d4cULL,
-    0x4cc5d4becb3e42b6ULL, 0x597f299cfc657e2aULL, 0x5fcb6fab3ad6faecULL, 0x6c44198c4a475817ULL
-};
-
-#define ROR64(x, n) (((x) >> (n)) | ((x) << (64 - (n))))
-
-static void sha512_block(u64 *h, const u8 *p)
-{
-    u64 w[80], s[8], t1, t2;
-    int i;
-
-    for (i = 0; i < 16; i++, p += 8)
-    {
-        w[i] = ((u64)p[0] << 56) | ((u64)p[1] << 48) | ((u64)p[2] << 40) | ((u64)p[3] << 32) |
-               ((u64)p[4] << 24) | ((u64)p[5] << 16) | ((u64)p[6] << 8) | p[7];
-    }
-    for (; i < 80; i++)
-    {
-        w[i] = w[i - 16] + (ROR64(w[i - 15], 1) ^ ROR64(w[i - 15], 8) ^ (w[i - 15] >> 7)) +
-               w[i - 7] + (ROR64(w[i - 2], 19) ^ ROR64(w[i - 2], 61) ^ (w[i - 2] >> 6));
-    }
-    memcpy(s, h, sizeof(s));
-    for (i = 0; i < 80; i++)
-    {
-        t1 = s[7] + (ROR64(s[4], 14) ^ ROR64(s[4], 18) ^ ROR64(s[4], 41)) + ((s[4] & s[5]) ^ (~s[4] & s[6])) + g_sha512_k[i] + w[i];
-        t2 = (ROR64(s[0], 28) ^ ROR64(s[0], 34) ^ ROR64(s[0], 39)) + ((s[0] & s[1]) ^ (s[0] & s[2]) ^ (s[1] & s[2]));
-        s[7] = s[6];
-        s[6] = s[5];
-        s[5] = s[4];
-        s[4] = s[3] + t1;
-        s[3] = s[2];
-        s[2] = s[1];
-        s[1] = s[0];
-        s[0] = t1 + t2;
-    }
-    for (i = 0; i < 8; i++)
-    {
-        h[i] += s[i];
-    }
-}
-
-static void hash512_init(hash512_ctx *c)
-{
-    static const u64 h[8] =
-    {
-        0x6a09e667f3bcc908ULL, 0xbb67ae8584caa73bULL, 0x3c6ef372fe94f82bULL, 0xa54ff53a5f1d36f1ULL,
-        0x510e527fade682d1ULL, 0x9b05688c2b3e6c1fULL, 0x1f83d9abfb41bd6bULL, 0x5be0cd19137e2179ULL
-    };
-
-    memset(c, 0, sizeof(hash512_ctx));
-    memcpy(c->h, h, sizeof(h));
-}
-
-static void hash512_add(hash512_ctx *c, const u8 *p, u32 n)
-{
-    u32 have = (u32)(c->len % 128), part;
-
-    c->len += n;
-    if (have)
-    {
-        part = n < 128 - have ? n : 128 - have;
-        memcpy(c->buf + have, p, part);
-        p += part;
-        n -= part;
-        if (have + part < 128)
-        {
-            return;
-        }
-        sha512_block(c->h, c->buf);
-    }
-    for (; n >= 128; p += 128, n -= 128)
-    {
-        sha512_block(c->h, p);
-    }
-    memcpy(c->buf, p, n);
-}
-
-/* out has 64 bytes */
-static void hash512_end(hash512_ctx *c, u8 *out)
-{
-    static const u8 pad[128] = { 0x80 };
-    u64 bits = c->len * 8;
-    u8 len[16];
-    int i;
-
-    /* The length has 128 bits. No file needs the upper half. */
-    hash512_add(c, pad, 1 + (u32)((239 - c->len % 128) % 128));
-    for (i = 0; i < 16; i++)
-    {
-        len[i] = i < 8 ? 0 : (u8)(bits >> (120 - 8 * i));
-    }
-    hash512_add(c, len, 16);
-    for (i = 0; i < 64; i++)
-    {
-        out[i] = (u8)(c->h[i / 8] >> (56 - 8 * (i % 8)));
-    }
-}
-
-static void to_hex(char *out, const u8 *p, int n)
-{
-    static const char digit[] = "0123456789abcdef";
-    int i;
-
-    for (i = 0; i < n; i++)
-    {
-        out[i * 2] = digit[p[i] >> 4];
-        out[i * 2 + 1] = digit[p[i] & 15];
-    }
-    out[n * 2] = 0;
-}
-
-/* How many hex digits there are, up to 129 */
-static int hex_len(const char *p)
-{
-    int n = 0;
-
-    while (n < 129 && ((*p >= '0' && *p <= '9') || (lower(*p) >= 'a' && lower(*p) <= 'f')))
-    {
-        n++;
-        p++;
-    }
-    return n;
-}
-
-/* The checksum with this many hex digits, or NULL if it is not known */
-static const char *sum_of_len(const iso_sums *sums, int len)
-{
-    const char *sum = len == 32 ? sums->md5 : len == 64 ? sums->sha256 : len == 128 ? sums->sha512 : "";
-
-    return sum[0] ? sum : NULL;
-}
-
-/* 1 if the line begins with this checksum */
-static int sum_is(const char *line, const char *sum)
-{
-    while (*sum && lower(*line) == *sum)
-    {
-        line++;
-        sum++;
-    }
-    return *sum == 0;
 }
 
 /* Read n bytes from 2 * n hex digits. Returns 0 if they are all there. */
@@ -865,35 +637,8 @@ static int list_order(const void *a, const void *b)
     return strcmp(((const iso_entry *)a)->path, ((const iso_entry *)b)->path);
 }
 
-/* If text is in name */
-static int has_text(const char *name, const char *text)
-{
-    size_t i;
-
-    for (; *name; name++)
-    {
-        for (i = 0; text[i] && lower(name[i]) == text[i]; i++)
-        {
-        }
-        if (!text[i])
-        {
-            return 1;
-        }
-    }
-    return 0;
-}
-
-/* Files like SHA256SUMS, sha256sum.txt, x.iso.sha512, Fedora-43-CHECKSUM or x.iso.DIGESTS */
-static int is_sum_file(const char *name, u64 size)
-{
-    return size > 0 && size <= MAX_NEAR_FILE && !ends_with(name, ".gpg") && !ends_with(name, ".sign") && !ends_with(name, ".sig") &&
-           !same_name(name, ISOCHECK_SUM_NAME) &&
-           (has_text(name, "sha256") || has_text(name, "sha512") || has_text(name, "checksum") || has_text(name, "digests") ||
-            has_text(name, "md5sum") || ends_with(name, ".md5"));
-}
-
 /* A file or folder of the stick was found. Returns the path of a folder that has to be searched, or NULL. */
-static char *found_name(iso_list *list, iso_list *beside, const char *dir, const char *name, int is_dir, u64 size, long long mtime)
+static char *found_name(iso_list *list, const char *dir, const char *name, int is_dir, u64 size, long long mtime)
 {
     size_t len = strlen(dir) + strlen(name) + 2;
     iso_entry *entry;
@@ -904,7 +649,7 @@ static char *found_name(iso_list *list, iso_list *beside, const char *dir, const
         return NULL;
     }
     if (is_dir ? (same_name(name, "System Volume Information") || same_name(name, "$RECYCLE.BIN") || strncmp(name, ".Trash", 6) == 0) :
-                 ((!ends_with(name, ".iso") && !(beside && is_sum_file(name, size))) || strncmp(name, "._", 2) == 0))
+                 (!ends_with(name, ".iso") || strncmp(name, "._", 2) == 0))
     {
         return NULL;
     }
@@ -918,7 +663,6 @@ static char *found_name(iso_list *list, iso_list *beside, const char *dir, const
     {
         return path;
     }
-    list = ends_with(name, ".iso") ? list : beside;
     if (list->count < MAX_ISOS)
     {
         entry = list_add(list, path);
@@ -932,9 +676,8 @@ static char *found_name(iso_list *list, iso_list *beside, const char *dir, const
     return NULL;
 }
 
-/* Find the ISO files, and the checksum files if beside is not NULL. Links are not followed.
- * Returns 0 if the folder could be opened. */
-static int find_isos(iso_list *list, iso_list *beside, const char *root, const char *dir, int depth)
+/* Find the ISO files. Links are not followed. Returns 0 if the folder could be opened. */
+static int find_isos(iso_list *list, const char *root, const char *dir, int depth)
 {
     char *sub;
 #ifdef _WIN32
@@ -966,11 +709,11 @@ static int find_isos(iso_list *list, iso_list *beside, const char *root, const c
         }
         /* 100 ns since 1601 to seconds since 1970 */
         time = ((u64)data.ftLastWriteTime.dwHighDateTime << 32) | data.ftLastWriteTime.dwLowDateTime;
-        sub = found_name(list, beside, dir, name, (data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) ? 1 : 0,
+        sub = found_name(list, dir, name, (data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) ? 1 : 0,
                          ((u64)data.nFileSizeHigh << 32) | data.nFileSizeLow, (long long)(time / 10000000) - 11644473600LL);
         if (sub && depth < MAX_DEPTH)
         {
-            find_isos(list, beside, root, sub, depth + 1);
+            find_isos(list, root, sub, depth + 1);
         }
         free(sub);
     } while (FindNextFileW(find, &data));
@@ -996,10 +739,10 @@ static int find_isos(iso_list *list, iso_list *beside, const char *root, const c
         {
             continue;
         }
-        sub = found_name(list, beside, dir, e->d_name, S_ISDIR(st.st_mode) ? 1 : 0, (u64)st.st_size, (long long)st.st_mtime);
+        sub = found_name(list, dir, e->d_name, S_ISDIR(st.st_mode) ? 1 : 0, (u64)st.st_size, (long long)st.st_mtime);
         if (sub && depth < MAX_DEPTH)
         {
-            find_isos(list, beside, root, sub, depth + 1);
+            find_isos(list, root, sub, depth + 1);
         }
         free(sub);
     }
@@ -1401,20 +1144,6 @@ static void find_iso_md5(check_state *s, const u8 *pvd, u64 length)
     }
 }
 
-static int field_has(const u8 *field, int len, const char *text)
-{
-    int i, n = (int)strlen(text);
-
-    for (i = 0; i + n <= len; i++)
-    {
-        if (memcmp(field + i, text, n) == 0)
-        {
-            return 1;
-        }
-    }
-    return 0;
-}
-
 /*
  * How long the ISO has to be, from its own data. 0 if this is not a known kind
  * of image. Many ISOs are both ISO 9660 and UDF.
@@ -1436,8 +1165,6 @@ static u64 iso_length(check_state *s)
         {
             s->pvd = (u64)i * SECTOR;
             length = (u64)get32(b + 80) * SECTOR;
-            /* Microsoft's ISO files of Server 2012 R2 to 2025 and Windows 11 have both in the fields for the publisher and the program */
-            s->windows = field_has(b + 8, 694, "MICROSOFT") || field_has(b + 8, 694, "CDIMAGE");
             find_iso_md5(s, b, length);
             /* Only names, places and sizes, so a damaged one is no reason to stop. */
             iso_folder(s, (u64)get32(b + 156 + 2) * SECTOR, get32(b + 156 + 10), "", 0);
@@ -1538,8 +1265,8 @@ static void hash_range(hash_ctx *c, const u8 *data, u32 n, u64 off, u64 start, u
     }
 }
 
-/* Read all of the ISO. Returns 0 if everything could be read. The checksums are complete then. md5 is for the one inside the ISO, and the others can be NULL. */
-static int read_all(check_state *s, hash_ctx *md5, hash_ctx *sha, hash512_ctx *sha512, hash_ctx *whole_md5, hash_ctx *sha1)
+/* Read all of the ISO. Returns 0 if everything could be read. The checksums are complete then. sha can be NULL. */
+static int read_all(check_state *s, hash_ctx *sha, hash_ctx *md5)
 {
     static const u8 blank[] = "                                ";     /* 32 spaces */
     iso_file *f = &s->file;
@@ -1556,18 +1283,6 @@ static int read_all(check_state *s, hash_ctx *md5, hash_ctx *sha, hash512_ctx *s
         if (sha)
         {
             hash_add(sha, f->buf, f->buf_len);
-        }
-        if (sha512)
-        {
-            hash512_add(sha512, f->buf, f->buf_len);
-        }
-        if (sha1)
-        {
-            hash_add(sha1, f->buf, f->buf_len);
-        }
-        if (whole_md5)
-        {
-            hash_add(whole_md5, f->buf, f->buf_len);
         }
         if (s->has_iso_md5)
         {
@@ -1786,17 +1501,12 @@ static int same_time(long long a, long long b)
 
 /* ---------- The checksums that the distributions publish ---------- */
 
-/* The first one that fits the checksum says the most. The KNOWN_OTHER ones are last, and there the last one says the most: known_find compares them. */
 typedef enum
 {
     KNOWN_NOT,          /* not in the list */
     KNOWN_SIGNED,       /* the checksum is in the list, and its signature was verified when the list was made */
-    KNOWN_DEVELOPER,    /* the same, but it was the signature of a developer with a personal key */
     KNOWN_PUBLISHED,    /* the checksum is in the list, without a signature */
-    KNOWN_COPY,         /* the same, but from a third party's copy of what the maker publishes */
-    KNOWN_OTHER,        /* a file with this name is in the list, but with another checksum, without a signature */
-    KNOWN_OTHER_DEVELOPER,  /* the same, and a developer signed that checksum with a personal key */
-    KNOWN_OTHER_SIGNED  /* the same, and the distribution signed that checksum */
+    KNOWN_OTHER         /* a file with this name is in the list, but with another checksum */
 } known_state;
 
 /* 1 if the text up to the end of the line is this name */
@@ -1810,45 +1520,21 @@ static int line_is(const char *line, const char *name)
     return *name == 0 && (*line == '\n' || *line == '\r' || *line == 0);
 }
 
-static const char *base_name(const char *path)
+/*
+ * Look for a checksum. "= DISTRIBUTION" is a line in front of its files, and
+ * each file is "CHECKSUM FLAG NAME". FLAG is S (signed) or U, and a small
+ * letter if other files can have the same name. distro has room for 64 bytes.
+ */
+static known_state known_find(const char *list, const char *sha, const char *path, char *distro)
 {
-    const char *name = path;
+    const char *line, *next, *title = NULL, *found = NULL, *name = path;
+    known_state state = KNOWN_NOT;
+    int i;
 
     for (; *path; path++)
     {
         name = *path == '/' ? path + 1 : name;
     }
-    return name;
-}
-
-static void copy_title(char *out, const char *title)
-{
-    int i;
-
-    for (i = 0; title && i < 63 && title[i] && title[i] != '\n' && title[i] != '\r'; i++)
-    {
-        out[i] = title[i];
-    }
-    out[i] = 0;
-}
-
-/*
- * Look for a checksum. "= DISTRIBUTION" is a line in front of its files, and
- * each file is "CHECKSUM FLAG NAME". FLAG is S (signed), D (signed by a
- * developer with a personal key), U or t (from a copy of a third party, whose
- * names are not compared. Some of these only have a SHA-1), and a small letter if other files can
- * have the same name. Most are SHA-256. SHA-512 and
- * MD5 are there for the distributions that publish nothing else, and only
- * calculated for files with a name from the list, see known_needs. distro has
- * room for 64 bytes. by_sha1 gets 1 if the checksum that fits is a SHA-1.
- */
-static known_state known_find(const char *list, const iso_sums *sums, const char *path, char *distro, int *by_sha1)
-{
-    const char *line, *next, *sum, *title = NULL, *found = NULL, *name = base_name(path);
-    known_state state = KNOWN_NOT, now;
-    int len;
-    char flag;
-
     for (line = list; line; line = next)
     {
         next = strchr(line, '\n');
@@ -1862,63 +1548,40 @@ static known_state known_find(const char *list, const iso_sums *sums, const char
         {
             continue;
         }
-        len = hex_len(line);
-        sum = len == 40 && sums->sha1[0] ? sums->sha1 : sum_of_len(sums, len);
-        if (!sum || line[len] != ' ' || !line[len + 1] || line[len + 2] != ' ')
+        for (i = 0; i < 64 && line[i] == sha[i]; i++)
         {
-            continue;
         }
-        flag = line[len + 1];
-        if (sum_is(line, sum))
+        if (i == 64 && line[64] == ' ')
         {
-            now = lower(flag) == 's' ? KNOWN_SIGNED : lower(flag) == 'd' ? KNOWN_DEVELOPER : lower(flag) == 't' ? KNOWN_COPY : KNOWN_PUBLISHED;
-            if (state == KNOWN_NOT || now < state || state >= KNOWN_OTHER)
-            {
-                state = now;
-                found = title;
-                *by_sha1 = len == 40;
-            }
+            state = lower(line[65]) == 's' ? KNOWN_SIGNED : KNOWN_PUBLISHED;
+            found = title;
             if (state == KNOWN_SIGNED)
             {
                 break;
             }
+            continue;
         }
-        else if ((flag == 'S' || flag == 'D' || flag == 'U') && (state == KNOWN_NOT || state >= KNOWN_OTHER))
+        for (; i < 67 && line[i] && line[i] != '\n'; i++)
         {
-            now = flag == 'S' ? KNOWN_OTHER_SIGNED : flag == 'D' ? KNOWN_OTHER_DEVELOPER : KNOWN_OTHER;
-            if (now > state && line_is(line + len + 3, name))
-            {
-                state = now;
-                found = title;
-            }
+        }
+        if (state == KNOWN_NOT && i == 67 && (line[65] == 'S' || line[65] == 'U') && line_is(line + 67, name))
+        {
+            state = KNOWN_OTHER;
+            found = title;
         }
     }
-    copy_title(distro, found);
+    for (i = 0; found && i < 63 && found[i] && found[i] != '\n' && found[i] != '\r'; i++)
+    {
+        distro[i] = found[i];
+    }
+    distro[found ? i : 0] = 0;
     return state;
 }
 
-/* Which checksums the list has for a file with this name, apart from SHA-256 */
-static void known_needs(const char *list, const char *path, int *sha512, int *md5)
-{
-    const char *line, *next, *name = base_name(path);
-    int len;
-
-    for (line = list; line; line = next)
-    {
-        next = strchr(line, '\n');
-        next = next ? next + 1 : NULL;
-        len = hex_len(line);
-        if ((len == 128 || len == 32) && line[len] == ' ' && line[len + 1] && line[len + 2] == ' ' && line_is(line + len + 3, name))
-        {
-            *(len == 128 ? sha512 : md5) = 1;
-        }
-    }
-}
-
 #ifndef ISOCHECK_GRUB
-static char *package_read(const char *name)
+static char *known_read(void)
 {
-    FILE *f = fopen(name, "rb");
+    FILE *f = fopen(ISOCHECK_KNOWN, "rb");
     char *text = NULL;
     size_t len;
 
@@ -1965,367 +1628,6 @@ void isocheck_list_date(char *date)
     }
     fclose(f);
 }
-
-/* The rest of the line, without its end */
-static void copy_line(char *out, const char *line, int size)
-{
-    int i;
-
-    for (i = 0; i < size - 1 && line[i] && line[i] != '\n' && line[i] != '\r'; i++)
-    {
-        out[i] = line[i];
-    }
-    out[i] = 0;
-}
-
-/*
- * Say if the list has a newer file of the same kind, and until when this version
- * has updates. The checksum decides what file it is, and not its name.
- * ISOCHECK_NEWER has blocks: "> NEWER FILES", "! YEAR-MONTH-DAY", and then the
- * names for which that is true.
- */
-static void newer_say(check_state *s, const iso_sums *sums)
-{
-    const char *line, *next, *p, *after, *sum, *files, *until;
-    char name[256], text[512];
-    int len;
-
-    for (line = s->newer ? s->known : NULL; line; line = next)
-    {
-        next = strchr(line, '\n');
-        next = next ? next + 1 : NULL;
-        len = hex_len(line);
-        sum = sum_of_len(sums, len);
-        if (!sum || !sum_is(line, sum) || line[len] != ' ' || !line[len + 1] || line[len + 2] != ' ')
-        {
-            continue;
-        }
-        copy_line(name, line + len + 3, sizeof(name));
-        files = until = "";
-        for (p = s->newer; p; p = after)
-        {
-            after = strchr(p, '\n');
-            after = after ? after + 1 : NULL;
-            if (p[0] == '>' && p[1] == ' ')
-            {
-                files = p + 2;
-                until = "";
-            }
-            else if (p[0] == '!' && p[1] == ' ')
-            {
-                until = p + 2;
-            }
-            else if (line_is(p, name))
-            {
-                copy_line(text, files, sizeof(text));
-                say(s, text[0] ? SC_ISO_NEWER : SC_ISO_NEWEST, text[0] ? text : s->date);
-                copy_line(text, until, 11);
-                if (strlen(text) == 10)
-                {
-                    sprintf(name, "%.2s/%.2s/%.4s", text + 8, text + 5, text);
-                    say(s, strcmp(text, s->today) < 0 ? SC_ISO_EOL : SC_ISO_SUPPORT, name);
-                }
-                return;
-            }
-        }
-    }
-}
-
-#include "pgpcheck.c"
-
-/* ---------- The checksum files next to an ISO ---------- */
-
-typedef enum
-{
-    NEAR_NOT,           /* no checksum file says something about this ISO */
-    NEAR_FITS,          /* one has its checksum, but no signature that this knows confirms that file */
-    NEAR_DIFFERENT,     /* one has another checksum for its name */
-    NEAR_FORGED,        /* the signature of one that has its name or checksum is wrong */
-    NEAR_SIGNED_OTHER,  /* one that is signed has another checksum for its name */
-    NEAR_SIGNED         /* one that is signed has its checksum */
-} near_state;           /* a higher one counts more */
-
-typedef struct near_file
-{
-    const char *path;
-    char *text;
-    char *sig;
-    const char *data;   /* the part of text or sig that counts */
-    u32 len;
-    pgp_state state;
-    char distro[64];
-} near_file;
-
-static char *near_read(const char *root, const char *path, u32 *len)
-{
-    iso_file f;
-    char *text = NULL;
-
-    if (file_open(&f, root, path) == 0 && f.size > 0 && f.size <= MAX_NEAR_FILE)
-    {
-        text = (char *)malloc((size_t)f.size + 1);
-        if (text && file_read(&f, 0, text, (u32)f.size))
-        {
-            free(text);
-            text = NULL;
-        }
-        if (text)
-        {
-            text[f.size] = 0;
-            *len = (u32)f.size;
-        }
-    }
-    file_close(&f);
-    return text;
-}
-
-/*
- * One line of a checksum file: "CHECKSUM  NAME", "CHECKSUM *NAME", "SHA256
- * (NAME) = CHECKSUM", or only the checksum. Returns how many hex digits it has,
- * or 0. *name is NULL if there is no name, and has no 0 at its end.
- */
-static int near_line(const char *line, const char *end, const char **sum, const char **name, int *name_len)
-{
-    const char *p, *a, *b;
-    int len;
-
-    while (end > line && (end[-1] == '\r' || end[-1] == ' ' || end[-1] == '\t'))
-    {
-        end--;
-    }
-    while (line < end && (*line == ' ' || *line == '\t'))
-    {
-        line++;
-    }
-    len = hex_len(line);
-    a = b = NULL;
-    if ((len == 32 || len == 64 || len == 128) && (line + len == end || line[len] == ' ' || line[len] == '\t'))
-    {
-        *sum = line;
-        for (p = line + len; p < end && (*p == ' ' || *p == '\t'); p++)
-        {
-        }
-        if (p < end && *p == '*')
-        {
-            p++;
-        }
-        a = p;
-        b = end;
-    }
-    else
-    {
-        for (p = line; p < end && *p != '('; p++)
-        {
-        }
-        for (a = p + 1, b = end; b > a && b[-1] != '='; b--)
-        {
-        }
-        if (p >= end || b <= a)
-        {
-            return 0;
-        }
-        for (p = b; p < end && *p == ' '; p++)
-        {
-        }
-        len = hex_len(p);
-        if ((len != 32 && len != 64 && len != 128) || p + len != end)
-        {
-            return 0;
-        }
-        *sum = p;
-        for (b--; b > a && *b != ')'; b--)
-        {
-        }
-    }
-    for (p = a; p < b; p++)
-    {
-        if (*p == '/' || *p == '\\')
-        {
-            a = p + 1;
-        }
-    }
-    *name = a < b ? a : NULL;
-    *name_len = (int)(b - a);
-    return len;
-}
-
-static int near_name_is(const char *name, int len, const char *want)
-{
-    int i;
-
-    for (i = 0; i < len && want[i] && lower(name[i]) == lower(want[i]); i++)
-    {
-    }
-    return i == len && !want[i];
-}
-
-/* What one file says about the ISO. The longest kind of checksum counts, because it is the best. */
-static near_state near_compare(const near_file *beside, const iso_sums *sums, const char *iso)
-{
-    const char *line, *next, *stop = beside->data + beside->len, *sum, *name, *own;
-    int len, name_len, fits = 0, differs = 0;
-
-    for (line = beside->data; line < stop; line = next + 1)
-    {
-        next = (const char *)memchr(line, '\n', stop - line);
-        next = next ? next : stop;
-        len = near_line(line, next, &sum, &name, &name_len);
-        own = len ? sum_of_len(sums, len) : NULL;
-        if (!own)
-        {
-            continue;
-        }
-        if (sum_is(sum, own))
-        {
-            fits = len > fits ? len : fits;
-        }
-        /* Only a checksum: it is for this ISO if the file has its name, like "x.iso.sha256". */
-        else if (name ? near_name_is(name, name_len, iso) : has_text(beside->path, ".iso"))
-        {
-            differs = len > differs ? len : differs;
-        }
-    }
-    if (!fits && !differs)
-    {
-        return NEAR_NOT;
-    }
-    if (beside->state == PGP_BAD)
-    {
-        return NEAR_FORGED;
-    }
-    if (fits >= differs)
-    {
-        return beside->state == PGP_GOOD ? NEAR_SIGNED : NEAR_FITS;
-    }
-    return beside->state == PGP_GOOD ? NEAR_SIGNED_OTHER : NEAR_DIFFERENT;
-}
-
-/* If this checksum file can say something about this ISO: it is in the same folder, and not for another ISO. */
-static int near_belongs(const char *path, const char *iso)
-{
-    const char *name = base_name(path), *iso_name = base_name(iso);
-    size_t i;
-
-    if (name - path != iso_name - iso || strncmp(path, iso, name - path))
-    {
-        return 0;
-    }
-    if (!has_text(name, ".iso"))
-    {
-        return 1;
-    }
-    for (i = 0; iso_name[i] && lower(name[i]) == lower(iso_name[i]); i++)
-    {
-    }
-    return !iso_name[i];
-}
-
-/* Read the checksum files for this ISO and check their signatures. Returns how many. */
-static int near_load(check_state *s, const char *root, const char *iso, near_file *beside, int *sha512, int *md5)
-{
-    static const char *const ends[] = { ".gpg", ".sign", ".asc", ".sig" };
-    char path[MAX_PATH_LEN + 8];
-    const char *line, *next, *sum, *name;
-    char *dot;
-    near_file *n;
-    int i, k, len, name_len, count = 0;
-    u32 sig_len = 0;
-
-    for (i = 0; s->beside && i < s->beside->count && count < MAX_NEAR; i++)
-    {
-        n = beside + count;
-        n->path = s->beside->entry[i].path;
-        if (!near_belongs(n->path, iso) || !(n->text = near_read(root, n->path, &n->len)))
-        {
-            continue;
-        }
-        count++;
-        n->data = n->text;
-        if (s->keys)
-        {
-            n->state = pgp_check(&n->data, &n->len, n->text, n->len, s->keys, n->distro, NULL);
-        }
-        /* "SHA256SUMS.gpg", and "sha256sum.gpg" for "sha256sum.txt" */
-        for (k = 0; s->keys && k < 8 && n->state == PGP_NONE && n->data == n->text; k++)
-        {
-            strcpy(path, n->path);
-            dot = strrchr(path, '.');
-            if (k >= 4)
-            {
-                if (!dot || strchr(dot, '/') || ends_with(path, ".iso"))
-                {
-                    break;
-                }
-                *dot = 0;
-                /* "x.iso.sig" is the signature of the ISO and not of "x.iso.sha256" */
-                if (ends_with(path, ".iso"))
-                {
-                    break;
-                }
-            }
-            strcat(path, ends[k % 4]);
-            if (same_name(path, n->path))
-            {
-                continue;
-            }
-            free(n->sig);
-            n->sig = near_read(root, path, &sig_len);
-            if (n->sig)
-            {
-                n->state = pgp_check(&n->data, &n->len, n->sig, sig_len, s->keys, n->distro, NULL);
-            }
-        }
-        for (line = n->data; line < n->data + n->len; line = next + 1)
-        {
-            next = (const char *)memchr(line, '\n', n->data + n->len - line);
-            next = next ? next : n->data + n->len;
-            len = near_line(line, next, &sum, &name, &name_len);
-            if (len == 128 || len == 32)
-            {
-                *(len == 128 ? sha512 : md5) = 1;
-            }
-        }
-    }
-    return count;
-}
-
-/*
- * The signature of the ISO file itself, such as "x.iso.sig". Returns its text, or
- * NULL if there is none. path has room for MAX_PATH_LEN + 8 bytes. The first one
- * with a known key counts, else the first one.
- */
-static char *own_load(check_state *s, const char *root, const char *iso, char *path, u32 *len, int *sha512)
-{
-    static const char *const ends[] = { ".sig", ".asc", ".gpg", ".sign" };
-    char *text = NULL;
-    int i;
-
-    for (i = 0; s->keys && i < 4 && !text; i++)
-    {
-        strcpy(path, iso);
-        strcat(path, ends[i]);
-        text = near_read(root, path, len);
-        if (text)
-        {
-            pgp_iso need = { NULL, NULL, 0 };
-            char distro[64];
-
-            pgp_check(NULL, NULL, text, *len, s->keys, distro, &need);
-            *sha512 |= need.need512;
-        }
-    }
-    return text;
-}
-
-static void near_free(near_file *beside, int count)
-{
-    while (count-- > 0)
-    {
-        free(beside[count].text);
-        free(beside[count].sig);
-    }
-    free(beside);
-}
 #endif
 
 /* ---------- One ISO ---------- */
@@ -2337,34 +1639,20 @@ static void near_free(near_file *beside, int count)
  */
 static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry *saved)
 {
+    static const char digit[] = "0123456789abcdef";
     char distro[64];
     known_state known = KNOWN_NOT;
     int i, rc = 0, sums = 0, sums_bad = 0;
     u64 length, before = s->done;
-    int need512 = 0, need_md5 = 0, need_sha1 = 0, by_sha1 = 0;
-    u8 sum[64];
-    hash_ctx sha, md5, whole_md5, sha1;
-    hash512_ctx sha512;
-    iso_sums own;
-    stickcheck_text level;
-#ifndef ISOCHECK_GRUB
-    near_file *beside = NULL;
-    const near_file *best = NULL;
-    near_state state, near_best = NEAR_NOT;
-    int near_count = 0;
-    char *own_sig = NULL, own_path[MAX_PATH_LEN + 8], own_distro[64];
-    u32 own_len = 0;
-    pgp_state own_state = PGP_NONE;
-#endif
+    u8 sum[32];
+    hash_ctx sha, md5;
 
-    memset(&own, 0, sizeof(own));
     s->inner = (inner_file *)calloc(MAX_INNER, sizeof(inner_file));
     s->inner_count = 0;
     s->dir_sectors = 0;
     s->pvd = 0;
     s->has_iso_md5 = 0;
     s->looked_inside = 0;
-    s->windows = 0;
 
     if (file_open(&s->file, root, iso->path) || !s->inner)
     {
@@ -2415,18 +1703,12 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
         read_md5_list(s);
         hash_init(&sha, 1);
         hash_init(&md5, 0);
-        hash_init(&whole_md5, 0);
-        hash_init(&sha1, 2);
-        hash512_init(&sha512);
-        known_needs(s->known, iso->path, &need512, &need_md5);
-#ifndef ISOCHECK_GRUB
-        /* The list only has SHA-1 for old files of Windows, and the menu does not have those. */
-        need_sha1 = s->known && (s->windows || !s->pvd || has_text(base_name(iso->path), "win"));
-        beside = (near_file *)calloc(MAX_NEAR, sizeof(near_file));
-        near_count = beside ? near_load(s, root, iso->path, beside, &need512, &need_md5) : 0;
-        own_sig = own_load(s, root, iso->path, own_path, &own_len, &need512);
+#ifdef ISOCHECK_GRUB
+        /* The menu only needs it to compare, and does not wait for it otherwise. */
+        if (read_all(s, saved || s->known ? &sha : NULL, &md5))
+#else
+        if (read_all(s, &sha, &md5))
 #endif
-        if (read_all(s, &md5, &sha, need512 ? &sha512 : NULL, need_md5 ? &whole_md5 : NULL, need_sha1 ? &sha1 : NULL))
         {
             if (!s->stop)
             {
@@ -2472,84 +1754,20 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
             goto end;
         }
 
-#ifndef ISOCHECK_GRUB
-        if (own_sig)
-        {
-            pgp_iso whole = { &sha, need512 ? &sha512 : NULL, 0 };
-
-            own_state = pgp_check(NULL, NULL, own_sig, own_len, s->keys, own_distro, &whole);
-        }
-#endif
         hash_end(&sha, sum);
-        to_hex(iso->sha, sum, 32);
-        strcpy(own.sha256, iso->sha);
-        if (need512)
+        for (i = 0; i < 32; i++)
         {
-            hash512_end(&sha512, sum);
-            to_hex(own.sha512, sum, 64);
+            iso->sha[i * 2] = digit[sum[i] >> 4];
+            iso->sha[i * 2 + 1] = digit[sum[i] & 15];
         }
-        if (need_md5)
-        {
-            hash_end(&whole_md5, sum);
-            to_hex(own.md5, sum, 16);
-        }
-        if (need_sha1)
-        {
-            hash_end(&sha1, sum);
-            to_hex(own.sha1, sum, 20);
-        }
+        iso->sha[64] = 0;
 
         /* A published checksum says more than the one of the last check, which may be of another file. */
-        known = known_find(s->known, &own, iso->path, distro, &by_sha1);
-#ifndef ISOCHECK_GRUB
-        /* What the package knows counts more than an old file next to the ISO. But a new signed one can know more. */
-        for (i = 0; i < near_count && (known == KNOWN_NOT || known >= KNOWN_OTHER); i++)
-        {
-            state = near_compare(beside + i, &own, base_name(iso->path));
-            if (state > near_best)
-            {
-                near_best = state;
-                best = beside + i;
-            }
-        }
-        if (own_state == PGP_GOOD)
-        {
-            /* It covers each byte of this file, so nothing else can say more. */
-            known = KNOWN_NOT;
-        }
-        else if (own_state == PGP_BAD && known != KNOWN_SIGNED && near_best != NEAR_SIGNED)
-        {
-            say(s, SC_ISO_FILE_FORGED, iso->path);
-            say(s, SC_ISO_FILE_FORGED_NOTE, base_name(own_path));
-            say(s, SC_ISO_SHA, iso->sha);
-            iso->sha[0] = 0;
-            rc = 1;
-            goto end;
-        }
-        else if (near_best == NEAR_SIGNED)
-        {
-            known = KNOWN_NOT;
-        }
-        else if (near_best == NEAR_SIGNED_OTHER && known == KNOWN_NOT)
-        {
-            known = KNOWN_OTHER_SIGNED;
-            strcpy(distro, best->distro);
-        }
-        else if (known == KNOWN_NOT && (near_best == NEAR_DIFFERENT || near_best == NEAR_FORGED))
-        {
-            say(s, near_best == NEAR_FORGED ? SC_ISO_FORGED : SC_ISO_NEAR_OTHER, iso->path);
-            say(s, near_best == NEAR_FORGED ? SC_ISO_FORGED_NOTE : SC_ISO_NEAR_OTHER_NOTE, base_name(best->path));
-            say(s, SC_ISO_SHA, iso->sha);
-            iso->sha[0] = 0;
-            rc = 1;
-            goto end;
-        }
-#endif
-        if (known >= KNOWN_OTHER)
+        known = known_find(s->known, iso->sha, iso->path, distro);
+        if (known == KNOWN_OTHER)
         {
             say(s, SC_ISO_OTHER, iso->path);
             say(s, SC_ISO_OTHER_NOTE, distro);
-            say(s, known == KNOWN_OTHER_SIGNED ? SC_ISO_OTHER_SIGNED : known == KNOWN_OTHER_DEVELOPER ? SC_ISO_OTHER_DEVELOPER : SC_ISO_OTHER_UNSIGNED, "");
             say(s, SC_ISO_SHA, iso->sha);
             iso->sha[0] = 0;
             rc = 1;
@@ -2560,7 +1778,7 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
 #ifdef ISOCHECK_GRUB
         if (known == KNOWN_NOT && saved && !same_name(saved->sha, iso->sha))
 #else
-        if (known == KNOWN_NOT && near_best == NEAR_NOT && own_state != PGP_GOOD && saved && saved->size == iso->size && same_time(saved->mtime, iso->mtime) && !same_name(saved->sha, iso->sha))
+        if (known == KNOWN_NOT && saved && saved->size == iso->size && same_time(saved->mtime, iso->mtime) && !same_name(saved->sha, iso->sha))
 #endif
         {
             say(s, SC_ISO_CHANGED, iso->path);
@@ -2571,27 +1789,19 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
         }
     }
 
-    level = SC_ISO_FINE;
-#ifndef ISOCHECK_GRUB
-    if (s->full)
-    {
-        level = own_state == PGP_GOOD || near_best == NEAR_SIGNED || known == KNOWN_SIGNED ? SC_ISO_IS_ORIGINAL :
-                known == KNOWN_DEVELOPER ? SC_ISO_IS_DEVELOPER : known == KNOWN_PUBLISHED ? SC_ISO_IS_PUBLISHED : known == KNOWN_COPY ? SC_ISO_IS_COPY : SC_ISO_IS_UNKNOWN;
-    }
-#endif
-    if (length == 0 && (level == SC_ISO_FINE || level == SC_ISO_IS_UNKNOWN))
+    if (length == 0)
     {
         say(s, SC_ISO_UNKNOWN, iso->path);
         rc = 2;
     }
     else
     {
-        say(s, level, iso->path);
+        say(s, SC_ISO_FINE, iso->path);
         if (sums)
         {
             say(s, SC_ISO_SUMS_FIT, "");
         }
-        else if (length && !s->looked_inside)
+        else if (!s->looked_inside)
         {
             say(s, SC_ISO_LENGTH, "");
         }
@@ -2602,44 +1812,14 @@ static int check_iso(check_state *s, const char *root, iso_entry *iso, iso_entry
         {
             say(s, SC_ISO_SAME, "");
         }
-#ifndef ISOCHECK_GRUB
-        if (own_sig && own_state != PGP_GOOD)
-        {
-            say(s, own_state == PGP_BAD ? SC_ISO_FILE_WRONG : SC_ISO_FILE_UNKNOWN, base_name(own_path));
-        }
-        if (own_state == PGP_GOOD)
-        {
-            say(s, SC_ISO_FILE_SIGNED, own_distro);
-        }
-        else if (near_best == NEAR_SIGNED)
-        {
-            say(s, SC_ISO_NEAR_SIGNED, best->distro);
-        }
-        else if (near_best == NEAR_FITS)
-        {
-            say(s, SC_ISO_NEAR_FITS, base_name(best->path));
-        }
-        else
-#endif
         if (s->known)
         {
-            say(s, known == KNOWN_SIGNED ? SC_ISO_ORIGINAL : known == KNOWN_DEVELOPER ? SC_ISO_DEVELOPER : known == KNOWN_PUBLISHED ? SC_ISO_PUBLISHED : known == KNOWN_COPY ? SC_ISO_COPY : SC_ISO_NOT_LISTED, distro);
-            if (by_sha1 && known == KNOWN_COPY)
-            {
-                say(s, SC_ISO_SHA1, own.sha1);
-            }
+            say(s, known == KNOWN_SIGNED ? SC_ISO_ORIGINAL : known == KNOWN_PUBLISHED ? SC_ISO_PUBLISHED : SC_ISO_NOT_LISTED, distro);
         }
-#ifndef ISOCHECK_GRUB
-        newer_say(s, &own);
-#endif
         say(s, SC_ISO_SHA, iso->sha);
     }
 
 end:
-#ifndef ISOCHECK_GRUB
-    near_free(beside, near_count);
-    free(own_sig);
-#endif
     file_close(&s->file);
     inner_free(s);
     if (!s->stop)
@@ -2651,168 +1831,32 @@ end:
 }
 
 #ifndef ISOCHECK_GRUB
-/*
- * The lines about the ISO files are kept until the end, to show the worst first:
- * red, grey, red-orange, orange, yellow, green, see isocheck_color.
- */
-#define LEVELS 6
-
-typedef struct report_line
-{
-    stickcheck_text id;
-    int part;           /* number of the ISO file */
-    int level;          /* the same for all lines of a part */
-    char *arg;
-} report_line;
-
-typedef struct report
-{
-    report_line *line;
-    int count;
-    int max;
-    int part;
-    int files[LEVELS];
-    stickcheck_print_pf print;      /* where it goes in the end */
-    isocheck_progress_pf progress;
-    void *ctx;
-} report;
-
-static int report_level(stickcheck_text id)
-{
-    switch (isocheck_color(id))
-    {
-        case 'r': return 0;
-        case 't': return 2;
-        case 'o': return 3;
-        case 'y': return 4;
-        case 'g': return 5;
-        default: return 1;
-    }
-}
-
-/* The first line about an ISO file says its level. */
-static void report_print(void *ctx, stickcheck_text id, const char *arg)
-{
-    report *r = (report *)ctx;
-    report_line *line;
-    int first = r->count == 0 || r->line[r->count - 1].part != r->part;
-
-    if (r->count == r->max)
-    {
-        line = (report_line *)realloc(r->line, (r->max + 256) * sizeof(report_line));
-        if (!line)
-        {
-            r->print(r->ctx, id, arg);      /* in the wrong place, but not lost */
-            return;
-        }
-        r->line = line;
-        r->max += 256;
-    }
-    line = r->line + r->count;
-    line->arg = (char *)malloc(strlen(arg) + 1);
-    if (!line->arg)
-    {
-        r->print(r->ctx, id, arg);
-        return;
-    }
-    strcpy(line->arg, arg);
-    line->id = id;
-    line->part = r->part;
-    line->level = first ? report_level(id) : r->line[r->count - 1].level;
-    if (first)
-    {
-        r->files[line->level]++;
-    }
-    r->count++;
-}
-
-static int report_progress(void *ctx, int percent)
-{
-    report *r = (report *)ctx;
-
-    return r->progress ? r->progress(r->ctx, percent) : 0;
-}
-
-static void report_end(report *r, int full)
-{
-    static const stickcheck_text name[LEVELS] = { SC_ISO_COUNT_BAD, SC_ISO_COUNT_UNKNOWN, SC_ISO_COUNT_COPY, SC_ISO_COUNT_PUBLISHED, SC_ISO_COUNT_DEVELOPER, SC_ISO_COUNT_ORIGINAL };
-    char number[16];
-    int i, level;
-
-    /* The quick check does not look where a file is from. */
-    for (level = 0; full && level < LEVELS; level++)
-    {
-        sprintf(number, "%d", r->files[level]);
-        r->print(r->ctx, name[level], number);
-    }
-    for (level = 0; level < LEVELS; level++)
-    {
-        for (i = 0; i < r->count; i++)
-        {
-            if (r->line[i].level == level)
-            {
-                r->print(r->ctx, r->line[i].id, r->line[i].arg);
-            }
-        }
-    }
-    for (i = 0; i < r->count; i++)
-    {
-        free(r->line[i].arg);
-    }
-    free(r->line);
-}
-
-/* The date of this computer, but not before the one of the list, in case its clock is wrong. */
-static void today_set(char *today, const char *list_date)
-{
-    time_t now = time(NULL);
-    struct tm *t = gmtime(&now);
-    char list[16] = "";
-
-    if (strlen(list_date) == 10)
-    {
-        sprintf(list, "%.4s-%.2s-%.2s", list_date + 6, list_date + 3, list_date);
-    }
-    if (!t || t->tm_year < 0 || t->tm_year > 8000 || strftime(today, 16, "%Y-%m-%d", t) == 0 || strcmp(today, list) < 0)
-    {
-        strcpy(today, list);
-    }
-}
-
 int isocheck(const char *root, int full, stickcheck_print_pf print, isocheck_progress_pf progress, void *ctx)
 {
     int i, rc, bad = 0;
-    char *known = NULL, *keys = NULL, *newer = NULL, date[16];
-    iso_list isos, saved, beside;
+    char *known = NULL;
+    iso_list isos, saved;
     iso_entry *entry, *old;
     check_state s;
-    report lines;
 
     memset(&isos, 0, sizeof(isos));
     memset(&saved, 0, sizeof(saved));
-    memset(&beside, 0, sizeof(beside));
     memset(&s, 0, sizeof(s));
-    memset(&lines, 0, sizeof(lines));
-    lines.print = print;
-    lines.progress = progress;
-    lines.ctx = ctx;
-    s.print = report_print;
-    s.progress = report_progress;
-    s.ctx = &lines;
+    s.print = print;
+    s.progress = progress;
+    s.ctx = ctx;
     s.full = full;
 
-    if (find_isos(&isos, full ? &beside : NULL, root, "", 0))
+    if (find_isos(&isos, root, "", 0))
     {
         print(ctx, SC_ISO_NO_PART, "");
         list_free(&isos);
-        list_free(&beside);
         return STICKCHECK_FAILED;
     }
     if (isos.count == 0)
     {
         print(ctx, SC_ISO_NONE, "");
         list_free(&isos);
-        list_free(&beside);
         return STICKCHECK_FAILED;
     }
     qsort(isos.entry, isos.count, sizeof(iso_entry), list_order);
@@ -2823,27 +1867,17 @@ int isocheck(const char *root, int full, stickcheck_print_pf print, isocheck_pro
     if (full)
     {
         sums_load(&saved, root);
-        known = package_read(ISOCHECK_KNOWN);
-        keys = package_read(ISOCHECK_KEYS);
+        known = known_read();
         s.known = known;
-        newer = package_read(ISOCHECK_NEWER);
-        isocheck_list_date(date);
-        s.keys = keys;
-        s.newer = newer;
-        s.date = date;
-        today_set(s.today, date);
-        s.beside = &beside;
     }
 
     for (i = 0; i < isos.count && !s.stop; i++)
     {
         entry = isos.entry + i;
         old = list_find(&saved, entry->path);
-        lines.part = i;
         rc = check_iso(&s, root, entry, old);
         bad += rc == 1;
     }
-    report_end(&lines, full);
     if (s.stop)
     {
         print(ctx, SC_ISO_STOPPED, "");
@@ -2875,10 +1909,7 @@ int isocheck(const char *root, int full, stickcheck_print_pf print, isocheck_pro
 
     list_free(&isos);
     list_free(&saved);
-    list_free(&beside);
     free(known);
-    free(keys);
-    free(newer);
     return bad ? STICKCHECK_DIFFERENT : s.stop ? STICKCHECK_FAILED : STICKCHECK_OK;
 }
 
@@ -2903,34 +1934,17 @@ char isocheck_color(stickcheck_text id)
         case SC_ISO_DAMAGED:
         case SC_ISO_CHANGED:
         case SC_ISO_OTHER:
-        case SC_ISO_NEAR_OTHER:
-        case SC_ISO_FORGED:
-        case SC_ISO_FILE_FORGED:
-        case SC_ISO_READ:
-        case SC_ISO_NOT_SAVED:
-        case SC_ISO_COUNT_BAD:
             return 'r';
         case SC_ISO_FAILED:
         case SC_ISO_NO_PART:
         case SC_ISO_NONE:
         case SC_ISO_STOPPED:
+        case SC_ISO_READ:
         case SC_ISO_UNKNOWN:
-        case SC_ISO_FINE:
-        case SC_ISO_IS_UNKNOWN:
-        case SC_ISO_COUNT_UNKNOWN:
-            return 'n';
-        case SC_ISO_IS_PUBLISHED:
-        case SC_ISO_COUNT_PUBLISHED:
-        case SC_ISO_EOL:
-            return 'o';
-        case SC_ISO_IS_COPY:
-        case SC_ISO_COUNT_COPY:
-            return 't';
-        case SC_ISO_IS_DEVELOPER:
-        case SC_ISO_COUNT_DEVELOPER:
+        case SC_ISO_NOT_SAVED:
             return 'y';
-        case SC_ISO_IS_ORIGINAL:
-        case SC_ISO_COUNT_ORIGINAL:
+        case SC_ISO_OK:
+        case SC_ISO_FINE:
             return 'g';
         default:
             return 0;
@@ -2939,20 +1953,6 @@ char isocheck_color(stickcheck_text id)
 
 int isocheck_new_part(stickcheck_text id)
 {
-    switch (id)
-    {
-        case SC_ISO_SAVED:
-        case SC_ISO_OK:
-            return 1;
-        case SC_ISO_EOL:
-        case SC_ISO_COUNT_UNKNOWN:
-        case SC_ISO_COUNT_COPY:
-        case SC_ISO_COUNT_PUBLISHED:
-        case SC_ISO_COUNT_DEVELOPER:
-        case SC_ISO_COUNT_ORIGINAL:
-            return 0;
-        default:
-            return isocheck_color(id) != 0;
-    }
+    return isocheck_color(id) || id == SC_ISO_SAVED;
 }
 #endif
