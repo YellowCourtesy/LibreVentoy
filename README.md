@@ -6,18 +6,6 @@ LibreVentoy makes a USB stick that starts the ISO files you copy to it. It is a 
 
 It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and boots Linux, Windows and BSD ISOs. It works without an internet connection. Secure Boot works on 64-bit x86.
 
-
-- [CHANGELOG.md](CHANGELOG.md): what changed in each version
-- [UPDATING.md](UPDATING.md): how new versions of Ventoy are taken over
-- [PLAN.md](PLAN.md): features that may come later
-- [CLAUDE.md](CLAUDE.md): the rules for Claude, which may write code for this project
-- [Troubleshooting.md](Troubleshooting.md): what to do if something does not start, and the boot log
-
-- [REMOVED.md](REMOVED.md): every file taken out or replaced, and what that breaks
-- [build/README.md](build/README.md): how it is built and checked, and which systems were tested
-- [IsoCheck.md](IsoCheck.md): how ISO files are checked, and what the colors mean
-- [SecureBoot.md](SecureBoot.md): what to do at the first start with Secure Boot on
-
 # Features
 
 ## LibreVentoy
@@ -26,7 +14,7 @@ It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and bo
 * ["Check Boot Files"](#check-boot-files) finds changes to the boot files on a stick
 * ["Check ISOs"](#check-isos) finds damaged or changed ISO files, in the installers and before each start
 * The installers show whether a stick has Ventoy or LibreVentoy, and which edition
-* An off-by-default boot log helps to find out why something does not start
+* A boot log, with an optional detailed mode, helps to find out why something does not start
 * The menu shows the type of the processor, such as x86-64-v3
 * Various features on top of the original Ventoy’s to bypass the Windows 11 account and install requirements
 * Dark menu theme in the colours of [Catppuccin Mocha](https://github.com/catppuccin/catppuccin)
@@ -65,7 +53,8 @@ It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and bo
 - **LibreVentoy-Ultraparanoia:** the normal one without the files that others signed or compiled. No Secure Boot, no Windows installer, and no DragonFly BSD ISOs. Windows **cannot be installed** with this edition.
 
 # How everything is verified
-- **Sources:** every downloaded source has a fixed SHA-256 (unless otherwise stated), and the build stops if a file differs.
+- **Sources:** every source that the programs are built from has a fixed SHA-256 in [build/sources.tsv](build/sources.tsv), and the build stops if a file differs.
+- **ISO files:** checked with SHA-256 where the distribution publishes it, otherwise with SHA-512, SHA-1 or MD5. [IsoCheck.md](IsoCheck.md) has the details.
 - **Built twice:** every program is compiled twice and every package is put together twice. If the results are not identical, nothing is kept. GitHub signs a record of where each result was built.
 - **Files signed by others:** two boot files come from Rocky Linux, because a signature cannot be built from source. The build compiles Rocky's source and checks that the result is the same apart from the signatures.
 - **Secure Boot without a permanent key:** you accept one file, not a key. It only starts boot files that this repository's workflow signed, after the owner approved it. Nobody keeps the key for that. [SecureBoot.md](SecureBoot.md) says how this works and what you still have to trust.
@@ -122,7 +111,26 @@ With Ventoy, you can also browse ISO/WIM/IMG/VHD(x)/EFI files in local disk and 
 A GUI Ventoy plugin configurator. [VentoyPlugson](https://www.ventoy.net/en/plugin_plugson.html)
 
 # Documentation
+
+**For users**
+
+- [SecureBoot.md](SecureBoot.md): what to do at the first start with Secure Boot on
+- [IsoCheck.md](IsoCheck.md): how ISO files are checked, and what the colors mean
+- [Troubleshooting.md](Troubleshooting.md): what to do if something does not start, and the boot log
+- [CHANGELOG.md](CHANGELOG.md): what changed in each version
+
+**About the project**
+
+- [REMOVED.md](REMOVED.md): every file taken out or replaced, and what that breaks
+- [build/README.md](build/README.md): how it is built and checked, and which systems were tested
+- [UPDATING.md](UPDATING.md): how new versions of Ventoy are taken over
+- [PLAN.md](PLAN.md): features that may come later
+- [CLAUDE.md](CLAUDE.md): the rules for Claude, which may write code for this project
+
+**Ventoy's documentation**
+
 Settings files and folders in LibreVentoy keep Ventoy's names, such as `ventoy/ventoy.json`. So Ventoy's documentation applies here too.
+
 Title | Link
 -|-
 **Install & Update** | [https://www.ventoy.net/en/doc_start.html](https://www.ventoy.net/en/doc_start.html)
