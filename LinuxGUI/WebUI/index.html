@@ -924,7 +924,7 @@
     function show_check_report(title, data) {
         var icon = (data.check === 0) ? 'fa-check-circle" style="color:green;' : 'fa-warning" style="color:#f39c12;';
         // Each line is the name of a text, "=" and what to put in place of the %s. Some have a color and ":" in front.
-        var colors = {r : '#d32f2f', y : '#a86a00', g : '#1e8e3e'};
+        var colors = {r : '#c62828', t : '#cc4400', o : '#b36b00', y : '#958000', g : '#1e8e3e', n : '#6b6b6b'};
         var report = (data.report ? data.report : 'STR_CHECK_FAILED=').split('|').map(function(line) {
             var color = line.charAt(1) === ':' ? colors[line.charAt(0)] : '';
             line = color ? line.substr(2) : line;

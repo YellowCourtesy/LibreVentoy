@@ -230,6 +230,46 @@ end:
     return rc;
 }
 
+/* The checksums that the menu saved on the stick, for the time of an update */
+static BYTE *g_KeepSums = NULL;
+
+/* Before the first write. Later tries of an update keep them if the first one already damaged the stick. */
+void KeepSumsLoad(HANDLE hDrive, int TryId)
+{
+    BYTE *Sums;
+    CHECK_CTX Ctx;
+
+    if (TryId == 1)
+    {
+        free(g_KeepSums);
+        g_KeepSums = NULL;
+    }
+
+    memset(&Ctx, 0, sizeof(Ctx));
+    Ctx.hDrive = hDrive;
+    Ctx.Bounce = (BYTE *)VirtualAlloc(NULL, SIZE_1MB, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    if (Ctx.Bounce)
+    {
+        Sums = stickcheck_load_kept(CheckRead, &Ctx);
+        if (Sums)
+        {
+            free(g_KeepSums);
+            g_KeepSums = Sums;
+        }
+        VirtualFree(Ctx.Bounce, 0, MEM_RELEASE);
+    }
+    Log("Saved checksums and boot log: %s", g_KeepSums ? "found" : "none");
+}
+
+/* Part is the new partition 2, 32 MB */
+void KeepSumsPut(BYTE *Part)
+{
+    if (g_KeepSums)
+    {
+        Log("Keep the saved checksums and the boot log, ret:%d", stickcheck_put_kept(Part, g_KeepSums));
+    }
+}
+
 void OnCheckStick(HWND hWnd, HWND hCombox)
 {
     int rc;
@@ -278,7 +318,8 @@ typedef struct ISO_JOB
 }ISO_JOB;
 
 /* The first character of a line with a color is this one, which IsoShowReport takes out again. */
-#define ISO_MARK(Color)  ((Color) == 'r' ? 1 : (Color) == 'y' ? 2 : 3)
+#define ISO_MARKS        6
+#define ISO_MARK(Color)  ((Color) == 'r' ? 1 : (Color) == 'y' ? 2 : (Color) == 'g' ? 3 : (Color) == 'o' ? 4 : (Color) == 't' ? 6 : 5)
 
 static void IsoPrint(void *ctx, stickcheck_text id, const char *arg)
 {
@@ -419,19 +460,22 @@ static void IsoShowReport(HWND hText, WCHAR *Report, BOOL Rich)
     int i, Mark = 0, Count = 0;
     CHARRANGE Range;
     CHARFORMATW Format;
-    static const COLORREF Color[4] = { 0, RGB(0xD3, 0x2F, 0x2F), RGB(0xA8, 0x6A, 0x00), RGB(0x1E, 0x8E, 0x3E) };
+    static const COLORREF Color[ISO_MARKS + 1] =
+    {
+        0, RGB(0xC6, 0x28, 0x28), RGB(0x95, 0x80, 0x00), RGB(0x1E, 0x8E, 0x3E), RGB(0xB3, 0x6B, 0x00), RGB(0x6B, 0x6B, 0x6B), RGB(0xCC, 0x44, 0x00)
+    };
     struct ISO_PART { LONG Start; LONG End; int Mark; } *Part;
 
     for (From = Report; *From; From++)
     {
-        Count += *From <= 3;
+        Count += *From <= ISO_MARKS;
     }
     Part = (struct ISO_PART *)calloc(Count + 1, sizeof(struct ISO_PART));
     Count = 0;
 
     for (From = Report; *From; From++)
     {
-        if (*From <= 3)
+        if (*From <= ISO_MARKS)
         {
             Mark = *From;
             if (Part)

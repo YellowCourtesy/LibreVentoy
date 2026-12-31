@@ -36,7 +36,7 @@ A list in every version would be useless if anybody could write one. So `fbx64.e
 2. GitHub confirms to [Sigstore](https://www.sigstore.dev) which repository, workflow and approval step this is.
 3. Sigstore writes that into a certificate for a key that was made a moment ago. The key is deleted when the job ends. See [build/sign-list.py](build/sign-list.py).
 
-`fbx64.efi` checks the signature and that the certificate names this repository, `ci.yml`, a computer of GitHub and the approval step "signing". The values are in `VtoyCert.h`. A certificate for another project has other values and is refused. The computer itself does not know Sigstore or this list, so the list means nothing to any other program.
+`fbx64.efi` checks the signature and that the certificate names this repository (by its number, which a new repository with the same name does not get), `ci.yml`, a computer of GitHub and the approval step "signing". The values are in `VtoyCert.h`. A certificate for another project has other values and is refused. The computer itself does not know Sigstore or this list, so the list means nothing to any other program.
 
 What you still have to trust:
 

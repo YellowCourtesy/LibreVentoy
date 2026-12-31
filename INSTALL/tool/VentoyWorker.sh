@@ -16,7 +16,7 @@ print_usage() {
     echo ''
     echo '  OPTION: (optional)'
     echo '   -r SIZE_MiB preserve some space (MiB) at the bottom of the disk (only for install)'
-    echo '   -s/-S       enable/disable secure boot support (default is enabled)'
+    echo '   -s/-S       enable/disable secure boot support (default is enabled, an update keeps the setting of the stick)'
     echo '   -g          use GPT partition style, default is MBR (only for install)'
     echo '   -L          Label of the 1st exfat partition (default is LibreVentoy)'
     echo '   -n          try non-destructive installation (only for install)'
@@ -24,7 +24,8 @@ print_usage() {
 }
 
 
-SECUREBOOT="YES"
+# Empty: the user did not choose. Then an update keeps the setting of the stick, and an installation enables it.
+SECUREBOOT=""
 VTNEW_LABEL='LibreVentoy'
 RESERVE_SIZE_MB=0
 while [ -n "$1" ]; do
@@ -158,6 +159,10 @@ if [ "$MODE" = "isocheck" ]; then
     rc=$?
     echo ""
     exit $rc
+fi
+
+if [ "$MODE" = "install" ] && [ -z "$SECUREBOOT" ]; then
+    SECUREBOOT="YES"
 fi
 
 #check mountpoint
@@ -569,6 +574,7 @@ else
     if [ $? -ne 0 ]; then
         if is_disk_contains_ventoy $DISK; then
             oldver="Unknown"
+            SECUREBOOT=${SECUREBOOT:-YES}
             oldname="LibreVentoy"
         else
             vtwarn "$DISK does not contain LibreVentoy or data corrupted"
@@ -645,7 +651,16 @@ else
 
     check_umount_disk "$DISK"
     
-    xzcat ./ventoy/ventoy.disk.img.xz | dd status=none iflag=fullblock conv=fsync of=$DISK bs=512 count=$VENTOY_SECTOR_NUM seek=$part2_start
+    # Keep the checksums of ISO files and the boot log that the menu saved in this partition.
+    rm -f ./newpart2.bin
+    if xzcat ./ventoy/ventoy.disk.img.xz | vtoycli keepsums $DISK > ./newpart2.bin; then
+        vtdebug "keep the saved checksums and the boot log"
+        dd status=none iflag=fullblock conv=fsync if=./newpart2.bin of=$DISK bs=512 count=$VENTOY_SECTOR_NUM seek=$part2_start
+    else
+        vtdebug "no saved checksums and no boot log"
+        xzcat ./ventoy/ventoy.disk.img.xz | dd status=none iflag=fullblock conv=fsync of=$DISK bs=512 count=$VENTOY_SECTOR_NUM seek=$part2_start
+    fi
+    rm -f ./newpart2.bin
     sync
 
     vtinfo "esp partition processing ..."

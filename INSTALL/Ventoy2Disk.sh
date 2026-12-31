@@ -8,7 +8,7 @@ fi
 
 if [ -f ./ventoy/version ]; then
     curver=$(cat ./ventoy/version) 
-    # Standard, MicrosoftBootmgr or Ultraparanoia
+    # Standard or Ultraparanoia
     [ -f ./ventoy/edition ] && edition=" $(cat ./ventoy/edition)"
 fi
 

@@ -834,7 +834,8 @@ QString Ventoy2DiskWindow::check_report_text(const char *report, bool html)
         if (line.size() > 1 && line.at(1) == ':')
         {
             /* These can be read on a light and on a dark background. */
-            color = (line.at(0) == 'r') ? "#e53935" : (line.at(0) == 'y') ? "#c07d00" : "#2e9e4f";
+            color = (line.at(0) == 'r') ? "#e53935" : (line.at(0) == 'o') ? "#d48300" : (line.at(0) == 't') ? "#e8561c" :
+                    (line.at(0) == 'y') ? "#b39700" : (line.at(0) == 'g') ? "#2e9e4f" : "#808080";
             line = line.mid(2);
         }
         int pos = line.indexOf('=');

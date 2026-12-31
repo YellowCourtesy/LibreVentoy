@@ -34,7 +34,8 @@ static void iso_print(void *ctx, stickcheck_text id, const char *arg)
     first = 0;
     if (color)
     {
-        printf("\033[1;%dm%s\033[0m\n", color == 'r' ? 31 : color == 'y' ? 33 : 32, line);
+        /* 38;5;208 is orange, 38;5;202 red-orange and 90 is grey. The basic colors have no orange. */
+        printf("\033[1;%sm%s\033[0m\n", color == 'r' ? "31" : color == 'o' ? "38;5;208" : color == 't' ? "38;5;202" : color == 'y' ? "33" : color == 'g' ? "32" : "90", line);
     }
     else
     {
