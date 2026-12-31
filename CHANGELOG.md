@@ -2,13 +2,13 @@
 
 What changed in each version of LibreVentoy. A version has two parts: 1.1.19-1.18 is version 1.18 of LibreVentoy, based on Ventoy 1.1.19. Up to 1.17.2 only the second part was there. `build/release-notes.sh` puts the part of a version into the text of its release.
 
-## 1.1.19-1.43
+## 1.1.19-1.44
 
-1.1.19-1.38 to 1.1.19-1.42 were never released, so their changes are here too.
+1.1.19-1.38 to 1.1.19-1.43 were never released, so their changes are here too.
 
 - **Fixed: an update could turn Secure Boot support back on.** On the command line, `LibreVentoy2Disk.sh -u` and `LibreVentoy2Disk.exe VTOYCLI /U` enabled it on a stick that was installed without it. Ventoy has the same fault. Now an update keeps the setting of the stick, as the windows do. `-s` and `-S`, or `/SB` (new) and `/NoSB`, still change it. A stick from the edition Ultraparanoia counts as one without Secure Boot support.
 - **No file from Microsoft any more:** WIMBOOT mode on BIOS computers now takes Microsoft's `bootmgr` from the WinPE ISO itself. So the edition LibreVentoy-MicrosoftBootmgr no longer exists. If your stick has it, update it with the normal LibreVentoy.
-- **The processor in the menu:** the line at the bottom shows what the processor can run, next to BIOS or UEFI: x86-32, x86-64-v1 to v4, ARM64 or MIPS64. Some systems need x86-64-v2 or v3. The boot log has it too. The name LibreVentoy is no longer in that line, because the hotkeys would not fit beside both. 32-bit UEFI is now called UEFI32.
+- **The processor in the menu:** the line at the bottom shows what the processor can run, next to BIOS or UEFI: x86-32, x86-64-v1 to v4, ARM64-v8.0, ARM64-v8.1+ or MIPS64. Some systems need x86-64-v2 or v3, and Windows 11 24H2 for ARM needs ARMv8.1. The boot log has it too. The name LibreVentoy is no longer in that line, because the hotkeys would not fit beside both. 32-bit UEFI is now called UEFI32.
 - **Shorter README:** the details are in IsoCheck.md and Troubleshooting.md.
 - **Licenses in the packages:** the folder `License` with the licenses of all parts. Before, only LibreVentoy's own was there.
 - **No logo:** Ventoy's logo is gone, because its license forbids commercial use and does not fit the GPLv3. The programs have the standard icon of the system. The README lists this and other license issues in Ventoy.

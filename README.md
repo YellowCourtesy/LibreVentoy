@@ -33,6 +33,41 @@ It can be installed from Windows and from Linux on x86, ARM64 and MIPS64, and bo
 * Fixed: some systems failed to start from an ISO file stored in several pieces on the stick
 * Fixed: LibreELEC and Lakka did not get the module they need
 
+# Features from Ventoy
+
+* Open source
+* Simple to use
+* Fast (limited only by the speed of copying iso file)
+* Can be installed in USB/Local Disk/SSD/NVMe/SD Card
+* Directly boot from ISO/WIM/IMG/VHD(x)/EFI files, no extraction needed
+* Support to browse and boot ISO/WIM/IMG/VHD(x)/EFI files in local disk
+* No need to be continuous in disk for ISO/WIM/IMG/VHD(x)/EFI files
+* MBR and GPT partition style supported (1.0.15+)
+* x86 Legacy BIOS, IA32 UEFI, x86_64 UEFI, ARM64 UEFI, MIPS64EL UEFI supported
+* x86_64 UEFI Secure Boot supported, see [SecureBoot.md](SecureBoot.md)
+* Linux Persistence supported (1.0.11+)
+* Windows auto installation supported (1.0.09+)
+* Linux auto installation supported (1.0.09+)
+* Variables Expansion supported for Windows/Linux auto installation script
+* FAT32/exFAT/NTFS/UDF/XFS/Btrfs/Ext2(3)(4) supported for main partition
+* ISO files larger than 4GB supported
+* Menu alias, Menu tip message supported
+* Password protect supported
+* Native boot menu style for Legacy & UEFI
+* Most types of OS supported
+* Linux vDisk boot supported
+* Not only boot but also complete installation process
+* Menu dynamically switchable between List/TreeView mode
+* "Ventoy Compatible" concept
+* Plugin Framework and GUI plugin configurator
+* Injection files to runtime environment
+* Boot configuration file dynamically replacement
+* Highly customizable theme and menu
+* USB drive write-protected support
+* USB normal use unaffected
+* Data nondestructive during version upgrade
+* No need to update LibreVentoy when a new distro is released
+
 Settings files and folders on the stick keep Ventoy's names, such as `ventoy/ventoy.json`. So Ventoy's documentation applies here too.
 
 # Editions
@@ -93,41 +128,6 @@ While checking Ventoy's files, we found these license problems in Ventoy 1.1.19.
 | License texts | Several parts, such as those under the MIT license, require their license text in every copy. Ventoy's packages do not contain these texts. | Added in folder `License` |
 
 [REMOVED.md](REMOVED.md) lists every removed file, most of them for other reasons.
-
-# Features from Ventoy
-
-* Open source
-* Simple to use
-* Fast (limited only by the speed of copying iso file)
-* Can be installed in USB/Local Disk/SSD/NVMe/SD Card
-* Directly boot from ISO/WIM/IMG/VHD(x)/EFI files, no extraction needed
-* Support to browse and boot ISO/WIM/IMG/VHD(x)/EFI files in local disk
-* No need to be continuous in disk for ISO/WIM/IMG/VHD(x)/EFI files
-* MBR and GPT partition style supported (1.0.15+)
-* x86 Legacy BIOS, IA32 UEFI, x86_64 UEFI, ARM64 UEFI, MIPS64EL UEFI supported
-* x86_64 UEFI Secure Boot supported, see [SecureBoot.md](SecureBoot.md)
-* Linux Persistence supported (1.0.11+)
-* Windows auto installation supported (1.0.09+)
-* Linux auto installation supported (1.0.09+)
-* Variables Expansion supported for Windows/Linux auto installation script
-* FAT32/exFAT/NTFS/UDF/XFS/Btrfs/Ext2(3)(4) supported for main partition
-* ISO files larger than 4GB supported
-* Menu alias, Menu tip message supported
-* Password protect supported
-* Native boot menu style for Legacy & UEFI
-* Most types of OS supported
-* Linux vDisk boot supported
-* Not only boot but also complete installation process
-* Menu dynamically switchable between List/TreeView mode
-* "Ventoy Compatible" concept
-* Plugin Framework and GUI plugin configurator
-* Injection files to runtime environment
-* Boot configuration file dynamically replacement
-* Highly customizable theme and menu
-* USB drive write-protected support
-* USB normal use unaffected
-* Data nondestructive during version upgrade
-* No need to update LibreVentoy when a new distro is released
 
 # LibreVentoy Browser
 With LibreVentoy, you can also browse ISO/WIM/IMG/VHD(x)/EFI files in local disk and boot them. [Notes](https://www.ventoy.net/en/doc_browser.html)

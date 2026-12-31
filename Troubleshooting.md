@@ -8,7 +8,7 @@
 
 ## The line at the bottom of the menu
 
-It shows the version, how the computer started the stick, and what its processor can run, such as `1.1.19-1.43 UEFI x86-64-v3`. The log has the same line.
+It shows the version, how the computer started the stick, and what its processor can run, such as `1.1.19-1.44 UEFI x86-64-v3`. The log has the same line.
 
 | Text | Meaning |
 |---|---|
@@ -18,7 +18,8 @@ It shows the version, how the computer started the stick, and what its processor
 | x86-64-v2 | Needed by openSUSE Leap 16.0, for example |
 | x86-64-v3 | Needed by Red Hat Enterprise Linux 10, for example |
 | x86-64-v4 | Has AVX-512 |
-| ARM64 | ISO files for it are called arm64 or aarch64. There is no finer level: LibreVentoy only starts on 64-bit ARM, and most distributions make one ISO for all of these processors |
+| ARM64-v8.0 | A 64-bit ARM processor of the first version, such as Cortex-A53, A57, A72 or Snapdragon 835. ISO files for it are called arm64 or aarch64. Windows 11 24H2 and later do not run on it |
+| ARM64-v8.1+ | ARMv8.1 or newer, ARMv9 included. There is no finer level, because we know of no system that needs one |
 | MIPS64 | ISO files for it are called mips64el |
 
 Each level contains the ones before it. A system that needs a higher level than the menu shows does not run on that computer.

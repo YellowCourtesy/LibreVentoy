@@ -544,10 +544,18 @@ static const char * ventoy_cpu_name(void)
     return (ebx7 & v4_7) == v4_7 ? "x86-64-v4" : "x86-64-v3";
 }
 #elif defined(__aarch64__)
-/* No versions here: distributions have one build for all 64-bit ARM processors. */
+/*
+ * Windows 11 24H2 and later need ARMv8.1 and crash on ARMv8.0. The processor does not
+ * name its version. This looks for the atomic instructions (FEAT_LSE), which every
+ * processor has from ARMv8.1 on: ID_AA64ISAR0_EL1, bits 23 to 20, in Arm's register
+ * reference. No finer version, because nothing that starts from a stick needs one.
+ */
 static const char * ventoy_cpu_name(void)
 {
-    return "ARM64";
+    grub_uint64_t isar0;
+
+    asm volatile ("mrs %0, ID_AA64ISAR0_EL1" : "=r" (isar0));
+    return ((isar0 >> 20) & 0xf) >= 2 ? "ARM64-v8.1+" : "ARM64-v8.0";
 }
 #else
 static const char * ventoy_cpu_name(void)
