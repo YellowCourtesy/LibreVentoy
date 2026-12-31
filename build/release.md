@@ -1,4 +1,4 @@
-LibreVentoy makes a USB stick that starts the ISO files you copy to it. It is a fork of [Ventoy](https://github.com/ventoy/Ventoy) without unverified files. The [README](https://github.com/YellowCourtesy/LibreVentoy/blob/v@VERSION@/README.md#new-in-libreventoy) lists what is new compared with Ventoy and how everything is verified.
+LibreVentoy makes a USB stick that starts the ISO files you copy to it. It is a fork of [Ventoy](https://github.com/ventoy/Ventoy) without unverified files. The [README](https://github.com/YellowCourtesy/LibreVentoy/blob/v@VERSION@/README.md#features) lists what is new compared with Ventoy and how everything is verified.
 
 ## What is new in @VERSION@
 
